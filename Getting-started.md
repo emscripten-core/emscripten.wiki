@@ -1,8 +1,8 @@
-#summary Getting Started
+# Getting Started
 
-# Preparations
+## Preparations
 
-## LLVM & Clang
+### LLVM & Clang
 
 You will need to get and build LLVM and Clang (or, instead of Clang you can use llvm-gcc). You should really read their docs, but here is a short sketch:
 
@@ -11,7 +11,7 @@ You will need to get and build LLVM and Clang (or, instead of Clang you can use 
  * Make a `cbuild/` directory inside the LLVM (not Clang) directory
  * In `cbuild/`, run `cmake ..` (or `../configure`) and then `make`. This will build LLVM and Clang.
 
-### LLVM-GCC
+#### LLVM-GCC
 
 If you want to use llvm-gcc instead of Clang, do the above except for the part about Clang, then do this:
 
@@ -26,20 +26,20 @@ If you want to use llvm-gcc instead of Clang, do the above except for the part a
 
 Note: LLVM 2.7 and 2.8 may also work, but currently all testing is done on 2.9.
 
-## JavaScript Engine
+### JavaScript Engine
 
 Next you need a JavaScript engine like SpiderMonkey or V8. Get one of those and build it. Or better yet get both.
 
 Note that you should get a recent version - from hg for SpiderMonkey, and svn for V8.
 
-# Running the Automated Tests
+## Running the Automated Tests
 
  * In the top directory, run **`python tests/runner.py`**. That will run all the tests. They should all pass. This will take a *long time* - we have a lot of tests!
   * Note that the first time you run the tests (or emscripten.py), it will create a config file, ~/.emscripten. It's initial values are taken from tests/settings.py. **You should edit the paths in ~/.emscripten to those relevant for you**, and other settings therein.
   * You can do **`python tests/runner.py clang_0_0.test_X`** where X is one of the tests in runner.py (for example, `intvars` or `fannkuch`). This will run that single test. You can then view the generated code by going to the temp directory mentioned in settings.cfg, and looking at `src.cpp.o.js`.
     * **clang_0_0** in the example above defines how to compile it. First is the compiler name, clang or llvm_gcc. Then whether to run LLVM optimizations (1 for yes, 0 for no), and whether to optimize&reloop (1 for yes, 0 for no).
 
-# Compiling Code
+## Compiling Code
 
 Run
 
@@ -51,7 +51,7 @@ The output will be sent to stdout, so you might want to add ` > OUTFILE ` to sen
 
 If you have issues with compiling or with the generated code, see the [[Debugging]] page.
 
-# Running Emscriptened Code on the Web
+## Running Emscriptened Code on the Web
 
 By default the generated code is meant to run in a console engine, which is useful for the automated tests (for example, `arguments` is then equal to the commandline arguments). To run that code in a browser, a few trivial changes should be done. For an example, see `demos/cubescript.html` and `demos/cubescript.js`. The basic steps are:
 
