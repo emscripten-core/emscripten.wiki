@@ -1,12 +1,10 @@
-#summary Tips on generating fast code with Emscripten.
-
-# Introduction
+# Optimizing the Generated Code
 
 By default Emscripten will compile code in a fairly safe way, and without all the possible optimizations. You should generally try this first, to see if things work properly (if not, see the [Debugging] page). Afterwards, you may want to compile your code so it runs faster. This page gives some tips on how to do that.
 
 The most important settings are in `src/settings.js`. Change them and recompile your code for them to take effect.
 
-# Decrease Runtime Corrections
+## Decrease Runtime Corrections
 
 CORRECT_SIGNS, CORRECT_OVERFLOWS and CORRECT_ROUNDINGS are needed in some code. They add a lot of runtime overhead though. If you can, disable them entirely.
 
@@ -14,7 +12,7 @@ If you can't, try to enable them just for the lines they are needed, by setting 
 
 Note that you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.
 
-# Optimizations
+## Optimizations
 
 The following settings are **very** important for fast code:
 
