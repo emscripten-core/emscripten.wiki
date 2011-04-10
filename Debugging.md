@@ -1,4 +1,4 @@
-# Introduction
+# Debugging
 
 If you compile code and things don't go right, you may have run into a bug in Emscripten, or a limitation of it. This page gives some ideas of how to figure out what is going wrong.
 
