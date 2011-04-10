@@ -1,1 +1,23 @@
-Welcome to the emscripten wiki!
+Emscripten is an **LLVM**-to-**JavaScript** compiler. It takes LLVM bitcode (which can be generated from C/C++, using llvm-gcc or clang, or any other language that can be converted into LLVM) and compiles that into JavaScript, which can be run on the web (or anywhere else JavaScript can run).
+
+# Demos
+
+ * [Python](http://syntensity.com/static/python.html) - CPython compiled to JavaScript.
+ * [Bullet physics](http://www.syntensity.com/static/bullet.html) - The Bullet physics engine, combined with WebGL rendering
+ * [Poppler](http://syntensity.com/static/poppler.html) - PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download.
+ * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
+ * [OpenJPEG](http://www.syntensity.com/static/openjpeg.html) - JPEG 2000 decoding in JavaScript, using OpenJPEG
+ * [FreeType](http://www.syntensity.com/static/freetype.html) - TrueType font rendering in JavaScript, using FreeType
+ * [Lua](http://syntensity.com/static/lua.html) - The Lua interpreter
+
+Note: Most or all of the demos are not optimized or even minified. It may take a short while to download a few MB of source code for each one.
+
+# Links
+
+ * [[FAQ]] - Goals of this project, what it can be used for, architecture overview, limitations, etc.
+ * [[Getting Started]] - How to build the project, run the tests, etc.
+ * [Technical Paper](https://github.com/kripken/emscripten/blob/8a6e2d67c156d9eaedf88b752be4d1cf4242e088/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.).
+
+# IRC channel
+
+**#emscripten** on *irc.mozilla.org*
