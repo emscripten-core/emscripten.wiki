@@ -1,4 +1,4 @@
-#summary Links to issues related to Emscripten in browser bug trackers
+# Links to issues related to Emscripten in browser bug trackers
 
 Emscripten is on the edge of what !JavaScript engines are meant to do, so we often bump into JS engine bugs. This page will link to issues/bugs in browser bug trackers, that are related to Emscripten.
 
