@@ -8,19 +8,19 @@ The documentation below gives more low-level details of the process, most of whi
 
 The basic idea is:
 
- * Replace the normal compiler with Clang or llvm-gcc, and tell it to emit LLVM bitcode. Also replace the linker with {{{llvm-link}}}. For example, in CMake this can be done with
+ * Replace the normal compiler with Clang or llvm-gcc, and tell it to emit LLVM bitcode. Also replace the linker with `llvm-link`. For example, in CMake this can be done with
 
-    SET(CMAKE_C_COMPILER "/..PATH../llvm-gcc-4.2-2.8.source/cbuild/install/bin/llvm-gcc")
-    SET(CMAKE_CXX_COMPILER "/..PATH../llvm-gcc-4.2-2.8.source/cbuild/install/bin/llvm-g++")
-    SET(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} -emit-llvm)
-    SET(CMAKE_LINKER "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")
-    SET(CMAKE_CXX_LINKER "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")
-    SET(CMAKE_C_LINK_EXECUTABLE "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")
-    SET(CMAKE_CXX_LINK_EXECUTABLE "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")
-    SET(CMAKE_AR "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")
-    SET(CMAKE_C_ARCHIVE_CREATE "<CMAKE_AR> -S -o <TARGET> <LINK_FLAGS> <OBJECTS>")
-    SET(CMAKE_CXX_ARCHIVE_CREATE "<CMAKE_AR> -S -o <TARGET> <LINK_FLAGS> <OBJECTS>")
-    SET(CMAKE_RANLIB "echo") # Hackish way to disable it
+     `SET(CMAKE_C_COMPILER "/..PATH../llvm-gcc-4.2-2.8.source/cbuild/install/bin/llvm-gcc")`
+     `SET(CMAKE_CXX_COMPILER "/..PATH../llvm-gcc-4.2-2.8.source/cbuild/install/bin/llvm-g++")`
+     `SET(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} -emit-llvm)`
+     `SET(CMAKE_LINKER "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")`
+     `SET(CMAKE_CXX_LINKER "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")`
+     `SET(CMAKE_C_LINK_EXECUTABLE "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")`
+     `SET(CMAKE_CXX_LINK_EXECUTABLE "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")`
+     `SET(CMAKE_AR "/..PATH../llvm-2.8/cbuild/Release/bin/llvm-link")`
+     `SET(CMAKE_C_ARCHIVE_CREATE "<CMAKE_AR> -S -o <TARGET> <LINK_FLAGS> <OBJECTS>")`
+     `SET(CMAKE_CXX_ARCHIVE_CREATE "<CMAKE_AR> -S -o <TARGET> <LINK_FLAGS> <OBJECTS>")`
+     `SET(CMAKE_RANLIB "echo") # Hackish way to disable it`
 
 And here is an example for the changes needed in a Makefile:
 
