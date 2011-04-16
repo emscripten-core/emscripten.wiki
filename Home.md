@@ -2,7 +2,7 @@ Emscripten is an **LLVM**-to-**JavaScript** compiler. It takes LLVM bitcode (whi
 
 Using Emscripten, you can
 
- * Compile C and C++ code into JavaScript and run that on the Web
+ * Compile C and C++ code into JavaScript and run that on the web
  * Run code in languages like Python as well, by compiling CPython from C to JavaScript and interpreting code in that on the web
 
 # Demos
