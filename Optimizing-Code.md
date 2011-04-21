@@ -23,3 +23,7 @@ Other settings:
 
   * USE_TYPED_ARRAYS: Typed arrays in !JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not.
   * GUARD_MEMORY: Set this to zero to disable some memory allocation checks
+
+## Additional Optimization
+
+For additional speed, use the Closure Compiler, which both minifies and optimizes the code. The YUI compressor is also useful (tends to optimize less though, but runs faster).
