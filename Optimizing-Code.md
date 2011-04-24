@@ -1,6 +1,6 @@
 # Optimizing the Generated Code
 
-By default Emscripten will compile code in a fairly safe way, and without all the possible optimizations. You should generally try this first, to see if things work properly (if not, see the [Debugging] page). Afterwards, you may want to compile your code so it runs faster. This page gives some tips on how to do that.
+By default Emscripten will compile code in a fairly safe way, and without all the possible optimizations. You should generally try this first, to see if things work properly (if not, see the [[Debugging]] page). Afterwards, you may want to compile your code so it runs faster. This page gives some tips on how to do that.
 
 The most important settings are in `src/settings.js`. Change them and recompile your code for them to take effect.
 
