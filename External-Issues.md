@@ -24,3 +24,7 @@ Emscripten is on the edge of what !JavaScript engines are meant to do, so we oft
 = LLVM =
 
   * [http://llvm.org/bugs/show_bug.cgi?id=9498 Bug 9498] - Building Poppler with clang/llvm fails in linker assertion
+
+= Closure Compiler =
+
+  * [Issue 435](http://code.google.com/p/closure-compiler/issues/detail?id=435) - Fail to compile compiled Bullet
