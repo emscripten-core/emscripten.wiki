@@ -31,6 +31,7 @@ Note: LLVM 2.7 and 2.8 may also work, but currently all testing is done on 2.9.
 Next you need a JavaScript engine like SpiderMonkey or V8. Get one of those and build it. Or better yet get both.
 
 Note that you should get a recent version - from hg for SpiderMonkey, and svn for V8.
+ * For V8, build it with `scons d8` to build the d8 shell.
 
 ## Running the Automated Tests
 
