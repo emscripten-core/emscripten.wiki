@@ -24,6 +24,10 @@ Other settings:
   * USE_TYPED_ARRAYS: Typed arrays in !JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not.
   * GUARD_MEMORY: Set this to zero to disable some memory allocation checks
 
-## Additional Optimization
+Advanced settings:
 
-For additional speed, use the Closure Compiler, which both minifies and optimizes the code. The YUI compressor is also useful (tends to optimize less though, but runs faster).
+  * QUANTUM_SIZE of 1 can speed up your code, but is dangerous. See [[Memory Compression]]. The default is 4, which is the 'normal', safe value.
+
+## Post-Emscripten Optimization
+
+For additional speed, JavaScript optimizers can be run after Emscripten. The best is probably the Closure Compiler, which both minifies and optimizes the code. The YUI compressor is also useful (tends to optimize less, but runs faster).
