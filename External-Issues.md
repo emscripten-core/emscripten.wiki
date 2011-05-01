@@ -4,6 +4,7 @@ Emscripten is on the edge of what !JavaScript engines are meant to do, so we oft
 
 ## Firefox
 
+  * [Mozilla Bug 653967](https://bugzilla.mozilla.org/show_bug.cgi?id=653967) - Bullet is slow in worker
   * [https://bugzilla.mozilla.org/show_bug.cgi?id=644004 Mozilla Bug 644004] - Compiling Poppler test fails due to out of memory
   * [https://bugzilla.mozilla.org/show_bug.cgi?id=593659 Mozilla Bug 593659] - Emscripten uses lots of memory
   * [https://bugzilla.mozilla.org/show_bug.cgi?id=610296 Mozilla Bug 610296] - Code in a closure is slower
