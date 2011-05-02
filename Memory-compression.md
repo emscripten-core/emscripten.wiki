@@ -11,6 +11,6 @@ However, this is risky, since with QUANTUM_SIZE of 1, Emscripten rewrites the .l
 Notes:
 
  * Clang works much better than llvm-gcc (llvm-gcc hardcodes more numbers).
- * With QUANTUM_SIZE == 1, Emscripten will warn you about ptrtoint and inttoptr operations. You should make sure there are no problems in each of those cases, and perhaps modify the original C/C++ to avoid generating that kind of code (the changes are often simple).
+ * With QUANTUM_SIZE == 1, Emscripten will warn you about ptrtoint and inttoptr operations (in the generated .js file). You should make sure there are no problems in each of those cases, and perhaps modify the original C/C++ to avoid generating that kind of code (the changes are often simple).
 
 The second version of the Bullet demo in Emscripten uses QUANTUM_SIZE == 1. It appears to give a speedup of around 25%.
