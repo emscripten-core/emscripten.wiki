@@ -25,6 +25,7 @@ Emscripten is on the edge of what !JavaScript engines are meant to do, so we oft
 ## LLVM
 
   * [Bug 9893](http://llvm.org/bugs/show_bug.cgi?id=9893) - pvs.cpp from sauer fails in clang
+  * [Bug 9894](http://llvm.org/bugs/show_bug.cgi?id=9894) - rendermodel.cpp from sauer fails in clang
   * [http://llvm.org/bugs/show_bug.cgi?id=9498 Bug 9498] - Building Poppler with clang/llvm fails in linker assertion
 
 ## Closure Compiler
