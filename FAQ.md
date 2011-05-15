@@ -57,7 +57,7 @@ You can also compare the goals of Emscripten to Google NaCl. NaCl has two main b
 
 **Q**| Where does Emscripten itself run?
 
-**A**| It's tested on Linux. But it should work anywhere you can get JavaScript and LLVM working. Python is needed for the automatic test runner and for `emscripten.py`.
+**A**| It's tested on Linux. In theory it should work anywhere you can get JavaScript and LLVM working (plus Python for the automatic test runner and for `emscripten.py`), however, non-Linux platforms currently have problems (see our issue tracker). Help with supporting other platforms would be very welcome.
 
 (That's for the compiler. Of course, the generated code is valid JavaScript, so it will run anywhere JavaScript can run.)
 
