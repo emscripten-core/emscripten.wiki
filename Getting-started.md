@@ -2,6 +2,12 @@
 
 ## Preparations
 
+### Operating System
+
+Emscripten is developed and tested on Linux, and is known to have problems elsewhere. Help with supporting other platforms would be very welcome, see our issue tracker.
+
+For now, if you are not on Linux already, it would be best to run Emscripten in a Linux VM.
+
 ### LLVM & Clang
 
 You will need to get and build LLVM and Clang (or, instead of Clang you can use llvm-gcc). You should really read their docs, but here is a short sketch:
