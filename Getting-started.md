@@ -44,8 +44,9 @@ Note that you should get a recent version - from hg for SpiderMonkey, and svn fo
 
  * In the top directory, run **`python tests/runner.py`**. That will run all the tests. They should all pass. This will take a *long time* - we have a lot of tests!
   * Note that the first time you run the tests (or emscripten.py), it will create a config file, ~/.emscripten. It's initial values are taken from tests/settings.py. **You should edit the paths in ~/.emscripten to those relevant for you**, and other settings therein.
-  * You can do **`python tests/runner.py clang_0_0.test_X`** where X is one of the tests in runner.py (for example, `intvars` or `fannkuch`). This will run that single test. You can then view the generated code by going to the temp directory mentioned in settings.cfg, and looking at `src.cpp.o.js`.
+  * You can do **`python tests/runner.py clang_0_0.test_X`** where X is one of the tests in runner.py (for example, `intvars` or `fannkuch`). This will run that single test. You can then view the generated code by going to the temp directory (TEMP_DIR) mentioned in settings.cfg, and looking at `src.cpp.o.js`. The other files in that directory can also be useful to figure out what went wrong.
     * **clang_0_0** in the example above defines how to compile it. First is the compiler name, clang or llvm_gcc. Then whether to run LLVM optimizations (1 for yes, 0 for no), and whether to optimize&reloop (1 for yes, 0 for no).
+ * If you get errors on all the tests, there is probably something wrong in the config file that is mentioned above. To debug that, run a single test, say **`python tests/runner.py clang_0_0.test_hello_world`**, and look at the output files in the temp directory as mentioned above.
 
 ## Compiling Code
 
