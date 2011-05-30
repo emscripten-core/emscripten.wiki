@@ -7,6 +7,7 @@ Using Emscripten, you can
 
 # Demos
 
+ * [Doom](https://developer.mozilla.org/en-US/demos/detail/doom-on-the-web/) - The class FPS Doom running on the web. **[new!]**
  * [Python](http://syntensity.com/static/python.html) - CPython compiled to JavaScript.
  * [Bullet physics](http://www.syntensity.com/static/bullet.html) - The Bullet physics engine, combined with WebGL rendering **[recently updated!]**
  * [Poppler](http://syntensity.com/static/poppler.html) - PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download.
