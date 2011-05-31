@@ -14,6 +14,7 @@ Emscripten is on the edge of what !JavaScript engines are meant to do, so we oft
 
 ## Chrome/V8
 
+  * [Chromium Issue 84521](http://code.google.com/p/chromium/issues/detail?id=84521) - Doom demo crashes
   * [Issue 1407](http://code.google.com/p/v8/issues/detail?id=1407) - Bullet fails (llvm_gcc_0_0 only)
   * [http://code.google.com/p/v8/issues/detail?id=1257 V8 issue 1257] - FreeType test fails
   * [http://code.google.com/p/v8/issues/detail?id=947 V8 Issue 947] - Compiled Sauerbraten runs very slowly
