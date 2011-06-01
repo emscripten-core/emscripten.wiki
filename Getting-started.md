@@ -28,7 +28,6 @@ If you want to use llvm-gcc instead of Clang, do the above except for the part a
   * **Note**: Need ABSOLUTE path as shown there!
  * Then do `make`. Takes a very long time.
  * Then `make install`. **Don't forget this**, it sets up a `cbuild/build-i686-linux[..]` (or similar) directory, with the actual gcc, g++ etc.
- * Note that you will need to edit the emscripten test settings file at tests/settings.py, commenting out the line with Clang and uncommenting the one with llvm-gcc.
 
 Note: LLVM 2.7 and 2.8 may also work, but currently all testing is done on 2.9.
 
