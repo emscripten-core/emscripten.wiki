@@ -49,11 +49,17 @@ Note that you should get a recent version - from hg for SpiderMonkey, and svn fo
 
 ## Compiling Code
 
-Run
+Emscripten compiles LLVM .ll files. To generate those from C or C++, you normally run clang or llvm-gcc with **-emit-llvm**, which generates LLVM binary. You translate that to .ll using **llvm-dis**. Note that the automatic test runner `tests/runner.py` does all of this during the tests, so reading what it does can be a useful way to learn.
+
+For building large projects, see [[Building Projects]].
+
+When you have an .ll file, compile it using
 
 **`  ./emscripten.py INFILE PATH-TO-JS-ENGINE`**
 
-where INFILE is the path of the file you want to compile. The file should contain LLVM bitcode in human-readable assembly form (that is, as text, and probably beginning with something like **`; ModuleID =`**). **Note: the .ll file must have annotations, use `-show-annotations` in llvm-dis**. PATH-TO-JS-ENGINE is the JavaScript engine to use to run the compiler.
+where INFILE is the path of the file you want to compile. The file should contain LLVM bitcode in human-readable assembly form (that is, as text, and probably beginning with something like **`; ModuleID =`**). **Note: the .ll file must have annotations, use `-show-annotations` in llvm-dis**.
+
+You will need an ~/.emscripten file, see the 'Running the Automatic Tests' section.
 
 The output will be sent to stdout, so you might want to add ` > OUTFILE ` to send it to a file. You can then run that file in a JavaScript engine.
 
