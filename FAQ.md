@@ -93,8 +93,10 @@ Using frontends for other languages should be possible, but hasn't really been f
 
 **A**| Try compiling with `RELOOP = 0` in settings.js. The generated code will be less optimized, but compilation will be much faster.
 
-**Q**| Why does code compiled with iostream (`cout <<` etc.) fail to run?
+**Q**| Why does code compiled with iostream (`cout <<` etc.), or std::string, etc. not work?
 
-**A**| C/C++ library code, like iostream, needs to be implemented (or compiled). Currently emscripten has the basics of stdio.h in place, but not C++ iostream stuff.
+**A**| C/C++ library code, like iostream or std::string, is normally linked to the native code when compiled. With Emscripten, library code that is linked in is in src/library*.js, which currently has the basics of stdio.h in place, but not C++ iostream or std::string stuff.
+
+It should be possible to compile an entire libc++ implementation and use that with your compiled code.
 
 Note that if you compile into LLVM using optimization (with llvm-gcc or clang), it may include the source of some relevant libraries into the .ll file. This is not what Emscripten intends, and results may be odd. Instead, compile without optimization, like the automatic tests do.
