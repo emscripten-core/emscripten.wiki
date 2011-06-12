@@ -28,4 +28,4 @@ Note: Most or all of the demos are not optimized or even minified. It may take a
 
  * IRC: **#emscripten** on *irc.mozilla.org*
  * Mailing list: [emscripten-discuss](http://groups.google.com/group/emscripten-discuss)
- * Bug reports: Please file issues here on GitHub.
+ * Bug reports: Please file Issues here on GitHub.
