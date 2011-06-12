@@ -107,8 +107,9 @@ Note that if you compile into LLVM using optimization (with llvm-gcc or clang), 
 
 Many projects have build options that generate only platform-independent code, without inline assembly. That should be used for Emscripten. For example, the following might help:
 
-#undef __i386__
-#undef __x86_64__
+  `#undef __i386__`
+
+  `#undef __x86_64__`
 
 since when no CPU-specific #define exists, many projects will not generate CPU specific code. In general though, you will need to find where inline assembly is generated, and how to disable that.
 
