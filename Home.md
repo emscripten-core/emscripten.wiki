@@ -24,6 +24,8 @@ Note: Most or all of the demos are not optimized or even minified. It may take a
  * Developer blogs: [kripken/azakai](http://syntensity.blogspot.com/)
  * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.).
 
-# IRC channel
+# Get in Touch
 
-**#emscripten** on *irc.mozilla.org*
+ * IRC: **#emscripten** on *irc.mozilla.org*
+ * Mailing list: [emscripten-discuss](http://groups.google.com/group/emscripten-discuss)
+ * Bug reports: Please file issues here on GitHub.
