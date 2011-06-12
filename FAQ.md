@@ -112,5 +112,3 @@ Many projects have build options that generate only platform-independent code, w
   `#undef __x86_64__`
 
 since when no CPU-specific #define exists, many projects will not generate CPU specific code. In general though, you will need to find where inline assembly is generated, and how to disable that.
-
-- azakai
