@@ -100,3 +100,16 @@ Using frontends for other languages should be possible, but hasn't really been f
 It should be possible to compile an entire libc++ implementation and use that with your compiled code.
 
 Note that if you compile into LLVM using optimization (with llvm-gcc or clang), it may include the source of some relevant libraries into the .ll file. This is not what Emscripten intends, and results may be odd. Instead, compile without optimization, like the automatic tests do.
+
+**Q**| My code fails to compile, the error includes something about inline assembly (or {"text":"asm"}).
+
+**A**| Emscripten cannot compile inline assembly code, which is CPU specific, because Emscripten is not a CPU emulator.
+
+Many projects have build options that generate only platform-independent code, without inline assembly. That should be used for Emscripten. For example, the following might help:
+
+#undef __i386__
+#undef __x86_64__
+
+since when no CPU-specific #define exists, many projects will not generate CPU specific code. In general though, you will need to find where inline assembly is generated, and how to disable that.
+
+- azakai
