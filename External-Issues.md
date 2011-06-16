@@ -14,6 +14,7 @@ Emscripten is on the edge of what !JavaScript engines are meant to do, so we oft
 
 ## Chrome/V8
 
+  * [V8 issue 1477](http://code.google.com/p/v8/issues/detail?id=1477) - |arguments| no longer defined, makes many tests fail in emscripten test runner
   * [Chromium Issue 84521](http://code.google.com/p/chromium/issues/detail?id=84521) - Doom demo crashes
   * [Issue 1407](http://code.google.com/p/v8/issues/detail?id=1407) - Bullet fails (llvm_gcc_0_0 only)
   * [http://code.google.com/p/v8/issues/detail?id=1257 V8 issue 1257] - FreeType test fails
