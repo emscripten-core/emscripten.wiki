@@ -7,8 +7,8 @@ Using Emscripten, you can
 
 # Demos
 
- * [Python](http://syntensity.com/static/python.html) - CPython compiled to JavaScript.
- * [Bullet physics](http://www.syntensity.com/static/bullet.html) - The Bullet physics engine, combined with WebGL rendering **[recently updated!]**
+ * [Python](http://syntensity.com/static/python.html) - CPython compiled to JavaScript. **[recently updated!]**
+ * [Bullet physics](http://www.syntensity.com/static/bullet.html) - The Bullet physics engine, combined with WebGL rendering
  * [Poppler](http://syntensity.com/static/poppler.html) - PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download.
  * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
  * [OpenJPEG](http://www.syntensity.com/static/openjpeg.html) - JPEG 2000 decoding in JavaScript, using OpenJPEG
