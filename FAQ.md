@@ -112,3 +112,7 @@ Many projects have build options that generate only platform-independent code, w
   `#undef __x86_64__`
 
 since when no CPU-specific #define exists, many projects will not generate CPU specific code. In general though, you will need to find where inline assembly is generated, and how to disable that.
+
+**Q**| My SDL app doesn't work.
+
+**A**| There are several things that could be the problem, see the documentation inside library_sdl.js for the details. Updates are in that file as opposed to the wiki for now.
