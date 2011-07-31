@@ -15,7 +15,7 @@ If any of the callbacks throws an exception, it will be caught and handled as if
 By default:
 
 * `stdin` will read from the terminal in command line engines and use `window.prompt()` in browsers (in both cases, with line buffering).
-* `stdout` will use a `print` function if one such is defined, printing to the terminal in command line engines and to the browser console in browsers that have a console (again, both line-buffered).
+* `stdout` will use a `print` function if one such is defined, printing to the terminal in command line engines and to the browser console in browsers that have a console (again, line-buffered).
 * `stderr` will use the same output function as `stdout`.
 
 ## Setting up files and folders
