@@ -4,17 +4,15 @@ By default Emscripten will compile code in a fairly safe way, and without all th
 
 ## Pre-Emscripten Optimization
 
-You optimize the .ll file that Emscripten receives, by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or, you can run llvm-opt on an LLVM bitcode file.
-
-Note that -O3 optimization will generate faster code, but significantly bigger - which can be an issue on the web.
+You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or you can run llvm-opt on an LLVM bitcode file. Note that `-O3` optimization will generate faster code, but significantly bigger - which can be an issue on the web.
 
 An additional optimization you can run before Emscripten is the dead function elimination tool, that is in `tools/dead_function_eliminator.py` in Emscripten. This tool will scrub an .ll file and remove all functions that cannot be run, leaving only those functions that can be reached (through some chain of calls) from main() or from a global constant. This is useful in reducing the size of the .ll file, which both leads to smaller code and faster compilation, but make sure it doesn't remove functions that you want left in (if you are compiling a library, for example).
 
 ## Decrease Emscripten Runtime Corrections
 
-CORRECT_SIGNS, CORRECT_OVERFLOWS and CORRECT_ROUNDINGS are needed in some code. They add a lot of runtime overhead though. If you can, disable them entirely, by editing `src/settings.js`, and recompiling your code for them to take effect.
+`CORRECT_SIGNS`, `CORRECT_OVERFLOWS` and `CORRECT_ROUNDINGS` are needed in some code. They add a lot of runtime overhead though. If you can, disable them entirely by editing `src/settings.js`, and recompiling your code for them to take effect.
 
-If you can't, try to enable them just for the lines they are needed, by setting the CORRECT- option to 2 (see the linespecific test for more). Use the CHECK- option to find the relevant lines - you should compile with -g to see the original source file and line numbers in the generated !JavaScript. As you add more lines to be corrected, the check will no longer warn about them, so you can recompile and run, finding a single line each time.
+If you can't, try to enable them just for the lines they are needed, by setting the `CORRECT_*` option to 2 (see the `linespecific` test for more). Use the `CHECK_*` option to find the relevant lines - you should compile with -g to see the original source file and line numbers in the generated JavaScript. As you add more lines to be corrected, the check will no longer warn about them, so you can recompile and run, finding a single line each time.
 
 Note that you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.
 
@@ -22,18 +20,17 @@ Note that you don't necessarily need to recompile each time. You can edit the ge
 
 The following settings are **very** important for fast code:
 
-  * OPTIMIZE: This will use native !JavaScript variables and other enhancements.
-  * RELOOP: This will generate native !JavaScript code flow structures (ifs, loops, etc.), instead of emulating code flow using the switch-in-a-loop pattern. Note that currently using this setting will make the compiler very slow.
+  * `OPTIMIZE`: This will use native JavaScript variables and other enhancements.
+  * `RELOOP`: This will generate native JavaScript code flow structures (ifs, loops, etc.), instead of emulating code flow using the switch-in-a-loop pattern. Note that currently using this setting will make the compiler very slow.
 
 Other settings:
 
-  * USE_TYPED_ARRAYS: Typed arrays in !JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not.
-  * GUARD_MEMORY: Set this to zero to disable some memory allocation checks
+  * `USE_TYPED_ARRAYS`: Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not.
 
 Advanced settings:
 
-  * QUANTUM_SIZE of 1 can speed up your code, but is dangerous. See [[Memory Compression]]. The default is 4, which is the 'normal', safe value.
+  * `QUANTUM_SIZE` of 1 can speed up your code, but is dangerous. See [[Memory Compression]]. The default is 4, which is the 'normal', safe value.
 
 ## Post-Emscripten Optimization
 
-For additional speed, JavaScript optimizers can be run after Emscripten. The best is probably the Closure Compiler, which both minifies and optimizes the code. The YUI compressor is also useful (tends to optimize less, but runs faster).
+For additional speed, JavaScript optimizers can be run after Emscripten. The best is probably the [Closure Compiler](http://code.google.com/closure/compiler/), which both minifies and optimizes the code. The [YUI Compressor](http://developer.yahoo.com/yui/compressor/) is also useful (tends to optimize less, but runs faster).
