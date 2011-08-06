@@ -1,4 +1,3 @@
-
  #FAQ
 
 ## General
@@ -101,6 +100,12 @@
     It should be possible to compile an entire libc++ implementation and use that with your compiled code.
 
     Note that if you compile into LLVM using optimization (with llvm-gcc or clang), it may include the source of some relevant libraries into the .ll file. This is not what Emscripten intends, and results may be odd. Instead, compile without optimization, like the automatic tests do. You can run a separate `llvm-opt` pass afterwards.
+
+  * **Q.** Code compiled on my 64-bit system doesn't run properly.
+
+    **A.** Emscripten is meant to be used on 32-bit data. The main reason is that 64 bits are a poor fit for JavaScript: JavaScript integers are 32-bit in all major JS engines, and in the spec numbers are 64-bit doubles, which leaves only 53 bits for integer values. In other words, even the fundamental 64-bit integer type is hard to directly implement in JavaScript. It could be done through slow emulation, but Emscripten's approach is to compile to fast-running code.
+
+    Compiling on 64-bit systems can still be done, though. Add -m32 (the automatic tests should do this, for example) when compiling the source code into .ll. You may need to install 32-bit headers on your system. You can then compile 32-bit code on a 64-bit machine. (Long term, Emscripten should bundle a complete set of headers, like an NDK - for example, the Android NDK - does.)
 
   * **Q.** My code fails to compile, the error includes something about inline assembly (or `{"text":"asm"}`).
 
