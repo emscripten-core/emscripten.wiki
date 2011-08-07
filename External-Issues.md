@@ -25,3 +25,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
   * [Bug 9893](http://llvm.org/bugs/show_bug.cgi?id=9893) - `pvs.cpp` from sauer fails in clang.
   * [Bug 9894](http://llvm.org/bugs/show_bug.cgi?id=9894) - `rendermodel.cpp` from sauer fails in clang.
+
+## Closure Compiler
+
+  * [Closure Compiler Issue 492](http://code.google.com/p/closure-compiler/issues/detail?id=492) - Emscriptened CPython hits a hardcoded iteration limit during Closure analysis.
