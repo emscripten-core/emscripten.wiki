@@ -4,9 +4,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Firefox/SpiderMonkey
 
-  * [Mozilla Bug 653967](https://bugzilla.mozilla.org/show_bug.cgi?id=653967) - Bullet is slow in worker.
-  * [Mozilla Bug 644004](https://bugzilla.mozilla.org/show_bug.cgi?id=644004) - Compiling Poppler test fails due to out of memory.
-  * [Mozilla Bug 593659](https://bugzilla.mozilla.org/show_bug.cgi?id=593659) - Emscripten uses lots of memory.
+  * [Mozilla Bug 678687](https://bugzilla.mozilla.org/show_bug.cgi?id=678687) - ammo.js is slower with TI.
   * [Mozilla Bug 610296](https://bugzilla.mozilla.org/show_bug.cgi?id=610296) - Code in a closure is slower.
   * [Mozilla Bug 610438](https://bugzilla.mozilla.org/show_bug.cgi?id=610438) - Tracing does poorly on compiled Bullet.
   * [Mozilla Bug 610440](https://bugzilla.mozilla.org/show_bug.cgi?id=610440) - Tracing heuristics do poorly on compiled Bullet.
