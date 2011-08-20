@@ -29,4 +29,4 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 ## Closure Compiler
 
   * [Closure Compiler Issue 492](http://code.google.com/p/closure-compiler/issues/detail?id=492) - Emscriptened CPython hits a hardcoded iteration limit during Closure analysis.
-  * [Closure Compiler Issue 492](http://code.google.com/p/closure-compiler/issues/detail?id=534) - OutOfMemoryError on LLVM-optimized ammo.js.
+  * [Closure Compiler Issue 534](http://code.google.com/p/closure-compiler/issues/detail?id=534) - OutOfMemoryError on LLVM-optimized ammo.js.
