@@ -4,6 +4,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Firefox/SpiderMonkey
 
+  * [Mozilla Bug 680951](https://bugzilla.mozilla.org/show_bug.cgi?id=680951) - primes benchmark has regressed in speed.
   * [Mozilla Bug 678687](https://bugzilla.mozilla.org/show_bug.cgi?id=678687) - ammo.js is slower with TI.
   * [Mozilla Bug 610296](https://bugzilla.mozilla.org/show_bug.cgi?id=610296) - Code in a closure is slower.
   * [Mozilla Bug 610438](https://bugzilla.mozilla.org/show_bug.cgi?id=610438) - Tracing does poorly on compiled Bullet.
