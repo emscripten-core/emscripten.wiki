@@ -12,7 +12,7 @@ An additional optimization you can run before Emscripten is the dead function el
 
 `CORRECT_SIGNS`, `CORRECT_OVERFLOWS` and `CORRECT_ROUNDINGS` are needed in some code. They add a lot of runtime overhead though. If you can, disable them entirely by editing `src/settings.js`, and recompiling your code for them to take effect.
 
-If you can't, try to enable them just for the lines they are needed, by setting the `CORRECT_*` option to 2 (see the `linespecific` test for more). Use the `CHECK_*` option to find the relevant lines - you should compile with -g to see the original source file and line numbers in the generated JavaScript. As you add more lines to be corrected, the check will no longer warn about them, so you can recompile and run, finding a single line each time.
+If you can't, try to enable them just for the lines they are needed, by setting the `CORRECT_*` option to 2 (see the `linespecific` test for more). Use the `CHECK_*` options with `AUTO_OPTIMIZE` to find the relevant lines - you should compile with -g to see the original source file and line numbers in the generated JavaScript. As you add more lines to be corrected, the check will no longer warn about them, so you can recompile and run, finding a single line each time.
 
 Note that you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.
 
@@ -26,6 +26,7 @@ The following settings are **very** important for fast code:
 Other settings:
 
   * `USE_TYPED_ARRAYS`: Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not.
+  * `FAST_MEMORY`: This is the amount of memory that is set to 0 at startup. This tells the JS engine that HEAP should be implemented as a flat fast array, otherwise it may implement HEAP as a hashtable which is extremely slow. This appears to be a problem mainly with V8. Try increasing the value of `FAST_MEMORY` if you suspect this is the problem. You can also try `USE_TYPED_ARRAYS` since they are always flat arrays, however you must then also make sure that `TOTAL_MEMORY` is correct.
 
 Advanced settings:
 
