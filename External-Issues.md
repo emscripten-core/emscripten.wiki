@@ -4,6 +4,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Firefox/SpiderMonkey
 
+  * [Mozilla Bug 686919](https://bugzilla.mozilla.org/show_bug.cgi?id=686919) - sqlite is slow on TI
   * [Mozilla Bug 681062](https://bugzilla.mozilla.org/show_bug.cgi?id=681062) - dlmalloc is slow on SpiderMonkey
   * [Mozilla Bug 681004](https://bugzilla.mozilla.org/show_bug.cgi?id=681004) - fasta is slow on TI+closure
   * [Mozilla Bug 680951](https://bugzilla.mozilla.org/show_bug.cgi?id=680951) - primes benchmark has regressed in speed.
