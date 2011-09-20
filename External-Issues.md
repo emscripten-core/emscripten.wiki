@@ -4,6 +4,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Firefox/SpiderMonkey
 
+  * [Mozilla Bug 687951](https://bugzilla.mozilla.org/show_bug.cgi?id=687951) - "too much recursion"
   * [Mozilla Bug 687127](https://bugzilla.mozilla.org/show_bug.cgi?id=687127) - sqlite is slow on TI
   * [Mozilla Bug 686919](https://bugzilla.mozilla.org/show_bug.cgi?id=686919) - sqlite is wrong on TI
   * [Mozilla Bug 681062](https://bugzilla.mozilla.org/show_bug.cgi?id=681062) - dlmalloc is slow on SpiderMonkey
