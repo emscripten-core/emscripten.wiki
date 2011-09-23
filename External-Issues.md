@@ -8,8 +8,6 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
   * [Mozilla Bug 687127](https://bugzilla.mozilla.org/show_bug.cgi?id=687127) - sqlite is slow on TI
   * [Mozilla Bug 686919](https://bugzilla.mozilla.org/show_bug.cgi?id=686919) - sqlite is wrong on TI
   * [Mozilla Bug 681062](https://bugzilla.mozilla.org/show_bug.cgi?id=681062) - dlmalloc is slow on SpiderMonkey
-  * [Mozilla Bug 681004](https://bugzilla.mozilla.org/show_bug.cgi?id=681004) - fasta is slow on TI+closure
-  * [Mozilla Bug 680951](https://bugzilla.mozilla.org/show_bug.cgi?id=680951) - primes benchmark has regressed in speed.
   * [Mozilla Bug 678687](https://bugzilla.mozilla.org/show_bug.cgi?id=678687) - ammo.js is slower with TI.
   * [Mozilla Bug 610296](https://bugzilla.mozilla.org/show_bug.cgi?id=610296) - Code in a closure is slower.
   * [Mozilla Bug 610438](https://bugzilla.mozilla.org/show_bug.cgi?id=610438) - Tracing does poorly on compiled Bullet.
