@@ -18,7 +18,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Chrome/V8
 
-  * [V8 Issue 1630](http://code.google.com/p/v8/issues/detail?id=1630) - Compiled raytrace benchmark is very slow.
+  * [V8 Issue 1630](http://code.google.com/p/v8/issues/detail?id=1630) - Compiled raytrace benchmark is very slow. Update: Looks like this is the case with most or all Emscripten benchmarks now.
   * [Chromium Issue 64600](http://code.google.com/p/chromium/issues/detail?id=64600) - Bullet demo has many GC pauses.
   * [Chromium Issue 84521](http://code.google.com/p/chromium/issues/detail?id=84521) - Doom demo crashes.
 
