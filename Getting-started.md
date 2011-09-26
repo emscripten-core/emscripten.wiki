@@ -1,5 +1,12 @@
 # Getting Started
 
+## TD;DR
+
+* Get LLVM and Clang, version 2.9
+* Get the **trunk** versions of SpiderMonkey and V8. Older versions will not work!
+* Run the emscripten test runner, `python tests/runner.py`. On first run it will create `~/.emscripten`. Edit that so the paths are to the right places
+* Run the test runner and see that the tests pass. Or run just an individual test with `python tests/runner.py clang_0_0.test_hello_world`
+
 ## Preparations
 
 ### Operating System
