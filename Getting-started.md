@@ -1,6 +1,6 @@
 # Getting Started
 
-## TD;DR
+## TL;DR
 
 * Get LLVM and Clang, version 2.9
 * Get the **trunk** versions of SpiderMonkey and V8. Older versions will not work!
