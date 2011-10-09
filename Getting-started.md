@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-* Get LLVM and Clang, version 2.9
+* Get LLVM and Clang, version 3.0 (or SVN, until 3.0 is released)
 * Get the **trunk** versions of SpiderMonkey and V8. Older versions will not work!
 * Run the emscripten test runner, `python tests/runner.py`. On first run it will create `~/.emscripten`. Edit that so the paths are to the right places
 * Run the test runner and see that the tests pass. Or run just an individual test with `python tests/runner.py clang_0_0.test_hello_world`
@@ -11,35 +11,20 @@
 
 ### Operating System
 
-Emscripten is developed and tested on Linux, and is known to have problems elsewhere. Help with supporting other platforms would be very welcome, see our issue tracker. For now, if you are not on Linux already, it would be best to run Emscripten in a Linux VM.
+Emscripten is developed and tested on Linux, but should work on every platform where you can run a JS engine, LLVM, and Python.
 
 ### LLVM & Clang
 
-You will need to get and build LLVM and Clang (or, instead of Clang you can use llvm-gcc). You should really read [the official Clang installation guide](http://clang.llvm.org/get_started.html), but here is a short sketch:
+You will need to get and build LLVM and Clang. You should really read [the official Clang installation guide](http://clang.llvm.org/get_started.html), but here is a short sketch:
 
-* Get LLVM 2.9 (other versions may not work).
-* Get Clang 2.9 and place it in your LLVM directory under `tools/clang` (note: not `clang-2.9` or anything like that - simply `clang`)
+* Get LLVM 3.0 (or SVN, until 3.0 is released). Other versions may not work!
+* Get Clang 3.0 and place it in your LLVM directory under `tools/clang` (note: not `clang-3.0` or anything like that - simply `clang`)
 * Make a `cbuild/` directory inside the LLVM (not Clang) directory
 * In `cbuild/`, run `cmake ..` (or `../configure`) and then `make`. This will build LLVM and Clang.
 
 #### LLVM-GCC
 
-If you want to use llvm-gcc instead of Clang, do the above except for the part about Clang, then do this:
-
-* Get LLVM-GCC 2.9
-* As before, make a `cbuild` directory inside it
-* If you're on an x86 machine, in `cbuild/` run:
-
-        ../configure --prefix=`pwd`/install --program-prefix=llvm- --enable-llvm=ABSOLUTE_PATH_TO_LLVM/cbuild --enable-languages=c,c++ --target=i686-pc-linux-gnu --with-tune=generic --with-arch=pentium4
-    If you're on a x86-64 machine, run:
-
-        ../configure --prefix=`pwd`/install --program-prefix=llvm- --enable-llvm=ABSOLUTE_PATH_TO_LLVM/cbuild --enable-languages=c,c++ --enable-multilib
-  * **Note**: Must run configure with `flex` and `bison` already installed
-  * **Note**: Need ABSOLUTE path as shown there!
-* Then do `make`. Takes a very long time.
-* Then `make install`. **Don't forget this**, it sets up a `cbuild/build-i686-linux[..]` (or similar) directory, with the actual gcc, g++ etc.
-
-Note: LLVM 2.7 and 2.8 may also work, but currently all testing is done on 2.9.
+As of LLVM 3.0, llvm-gcc is deprecated, so Emscripten doesn't officially support it either. It might still work, or it might not.
 
 ### JavaScript Engine
 
@@ -49,7 +34,6 @@ Next you need a JavaScript engine like SpiderMonkey ([building guide](https://de
 
 * In the top directory, run `python tests/runner.py`. That will run all the tests. They should all pass. This will take a *long time* - we have a lot of tests!
 * Note that the first time you run the tests (or emscripten.py), it will create a config file, `~/.emscripten`. Its initial values are taken from `settings.py`. **You should edit the paths in `~/.emscripten` to those relevant for you**.
-  * In Ubuntu 11.10, it looks like you need to add `'-I/usr/include/i386-linux-gnu'` to `COMPILER_OPTS`
 * You can do `python tests/runner.py clang_0_0.test_X` where `X` is one of the tests in `runner.py` (for example, `intvars` or `fannkuch`). This will run that single test. You can then view the generated code by going to the temp directory (`TEMP_DIR`) mentioned in `~/.emscripten`, and looking at `src.cpp.o.js`. The other files in that directory can also be useful to figure out what went wrong.
   * `clang_0_0` in the example above defines how to compile it. First is the compiler name, clang or llvm_gcc. Then whether to run LLVM optimizations (1 for yes, 0 for no), and whether to optimize & reloop (1 for yes, 0 for no).
 * If you get errors on all the tests, there is probably something wrong in the config file that is mentioned above. To debug that, run a single test, say `python tests/runner.py clang_0_0.test_hello_world`, and look at the output files in the temp directory as mentioned above.
