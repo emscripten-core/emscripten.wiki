@@ -40,7 +40,15 @@ Next you need a JavaScript engine like SpiderMonkey ([building guide](https://de
 
 ## Compiling Code
 
-Emscripten compiles LLVM bytecode (.bc) or assembly (.ll) files. To generate the .bc files from C or C++, you run clang with `-emit-llvm`. You should also use the `-g` flag when compiling to preserving symbols, since Emscripten uses these to calculate struct field offsets. To generate the human-readable assembly, you translate that to .ll using `llvm-dis` with the `-show-annotations` option. Note that the automatic test runner, `tests/runner.py`, does all of this during the tests, so reading what it does can be a useful way to learn.
+Emscripten compiles LLVM bytecode (.bc) or assembly (.ll) files. To generate the .bc files from C or C++, you should run `emmaken.py` (in tools/), which is a script that wraps around clang. emmaken runs clang with the proper parameters so it generates LLVM bitcode, uses the emscripten header files instead of your system ones, and sets various flags that tell clang not to generate platform-specific code if possible. For example, you can use emmaken as follows:
+
+    ```python emmaken.py myfile.cpp -o myfile.bc```
+
+That will generate myfile.bc, which contains LLVM bytecode, you can then run emscripten.py on that.
+
+You can also run clang directly, instead of with emmaken. In this case, you should run it with `-emit-llvm`. You should also use the `-g` flag when compiling to preserving symbols, since Emscripten uses these to calculate struct field offsets.
+
+To generate human-readable assembly (.ll) from a .bc file, you should translate that to .ll using `llvm-dis` with the `-show-annotations` option (emscripten.py will do this for you if necessary). Note that the automatic test runner, `tests/runner.py`, does all of this during the tests, so reading what it does can be a useful way to learn.
 
 * Note that Emscripten expects the output to be formatted and annotated the way `llvm-dis -show-annotations` does. So if you get .ll output from something else, you should run it through `llvm-as` (to generate LLVM bitcode) and then `llvm-dis -show-annotations` (to get properly formatted and annotated .ll).
 
