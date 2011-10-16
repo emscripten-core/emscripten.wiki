@@ -42,7 +42,7 @@ Next you need a JavaScript engine like SpiderMonkey ([building guide](https://de
 
 Emscripten compiles LLVM bytecode (.bc) or assembly (.ll) files. To generate the .bc files from C or C++, you should run `emmaken.py` (in tools/), which is a script that wraps around clang. emmaken runs clang with the proper parameters so it generates LLVM bitcode, uses the emscripten header files instead of your system ones, and sets various flags that tell clang not to generate platform-specific code if possible. For example, you can use emmaken as follows:
 
-    ```python emmaken.py myfile.cpp -o myfile.bc```
+    python emmaken.py myfile.cpp -o myfile.bc
 
 That will generate myfile.bc, which contains LLVM bytecode, you can then run emscripten.py on that.
 
