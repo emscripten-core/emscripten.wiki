@@ -93,6 +93,10 @@
 
     **A.** Try compiling with `RELOOP = 0` in settings.js. The generated code will be less optimized, but compilation will be much faster.
 
+  * **Q.** When I compile code that should work, I get odd errors in Emscripten about various things. I get different errors (or it works) on another machine.
+
+    **A.** Emscripten 2.0 (and trunk as of October 2011) has a set of bundled header files. You should compile your source code with those headers to ensure that things work everywhere (otherwise, you are using your computers system headers, and results can differ). To use those headers, use `emmaken.py` instead of your normal compiler. `emmaken.py` wraps around clang (you can tell it to use another compiler as well), telling it to use the bundled headers, as well as to generate LLVM bitcode and other useful things.
+
   * **Q.** Why does code compiled with iostream (`cout <<`, etc.), STL (`std::string`, etc.) not work?
 
     **A.** C/C++ library code, like `iostream` or `std::string`, is normally linked to the native code when compiled. With Emscripten, the library code that is linked in is in `src/library*.js`, which currently has the basics of `unistd.h`, `stdio.h` and many C libraries in place, but not C++ `iostream` or STL stuff.
