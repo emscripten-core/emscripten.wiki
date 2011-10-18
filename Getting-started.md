@@ -46,6 +46,8 @@ Emscripten compiles LLVM bytecode (.bc) or assembly (.ll) files. To generate the
 
 That will generate myfile.bc, which contains LLVM bytecode, you can then run emscripten.py on that.
 
+ * As just mentioned, Emscripten is meant to be used with the included headers. The included headers are a complete environment for building, which allows you to compile code for purposes of Emscripten from any OS (this is similar to say the Android NDK: it ships with its own header files, so building for Android can be done from any OS). So it shouldn't matter what local header files you have, and so forth - you can build on Linux, OS X or Windows, and the results should be the same. Note that the headers are fairly similar to a *NIX-type environment, because that was easiest to do.
+
 You can also run clang directly, instead of with emmaken. In this case, you should run it with `-emit-llvm`. You should also use the `-g` flag when compiling to preserving symbols, since Emscripten uses these to calculate struct field offsets.
 
 To generate human-readable assembly (.ll) from a .bc file, you should translate that to .ll using `llvm-dis` with the `-show-annotations` option (emscripten.py will do this for you if necessary). Note that the automatic test runner, `tests/runner.py`, does all of this during the tests, so reading what it does can be a useful way to learn.
