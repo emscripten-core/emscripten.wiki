@@ -40,11 +40,23 @@ Next you need a JavaScript engine like SpiderMonkey ([building guide](https://de
 
 ## Compiling Code
 
-Emscripten compiles LLVM bytecode (.bc) or assembly (.ll) files. To generate the .bc files from C or C++, you should run `emmaken.py` (in tools/), which is a script that wraps around clang. emmaken runs clang with the proper parameters so it generates LLVM bitcode, uses the emscripten header files instead of your system ones, and sets various flags that tell clang not to generate platform-specific code if possible. For example, you can use emmaken as follows:
+The are two phases to compiling C/C++ (or something else) to JS:
+
+ * C/C++ => LLVM bitcode
+ * LLVM bitcode => JS
+
+We have scripts to help with both:
+
+ * C/C++ => LLVM bitcode: **emmaken.py** wraps around clang (the LLVM compiler), and gets it to generate LLVM bitcode from your project
+ * LLVM bitcode => JS: **emscripten.py** transforms LLVM bitcode into JS (writing to stdout)
+
+emmaken.py is in tools/. You can either use it just like you would use clang or gcc, for example
 
     python emmaken.py myfile.cpp -o myfile.bc
 
-That will generate myfile.bc, which contains LLVM bytecode, you can then run emscripten.py on that.
+will compile myfile.cpp to LLVM bitcode in myfile.bc. You can also tell your project to use emmaken.py instead of gcc/ld/ranlib/ar, and then build your project normally using configure/make (see docs in emmaken.py). Note that emmaken.py will tell clang to use the emscripten bundled headers, not your system headers, so that compilation is portable.
+
+After you have LLVM bitcode, you can use emscripten.py to compile it to JS. 
 
  * As just mentioned, Emscripten is meant to be used with the included headers. The included headers are a complete environment for building, which allows you to compile code for purposes of Emscripten from any OS (this is similar to say the Android NDK: it ships with its own header files, so building for Android can be done from any OS). So it shouldn't matter what local header files you have, and so forth - you can build on Linux, OS X or Windows, and the results should be the same. Note that the headers are fairly similar to a *NIX-type environment, because that was easiest to do.
 
