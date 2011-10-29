@@ -2,6 +2,12 @@
 
 See the **emmaken** tool (`tools/emmaken.py`), and instructions inside, which helps with building large projects. Also see how the large tests in `tests/runner.py` are built - the C/C++ project is actually built using `configure`, `make` and so forth (using `emmaken.py`). Specifically, the large tests include: `freetype`, `openjpeg`, `zlib` and `poppler`.
 
+Also worth looking at the build scripts in the following projects:
+
+* https://github.com/kripken/ammo.js/blob/master/make.py
+* https://github.com/mbebenita/Broadway/blob/master/Avc/make.py
+* https://github.com/kripken/j2k.js/blob/master/make.py
+
 The documentation below gives more low-level details of the process, most of which you do **not** need if you use emmaken.py (but it might help to understand things).
 
 ## Detailed Overview
