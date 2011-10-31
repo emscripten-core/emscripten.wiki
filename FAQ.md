@@ -39,7 +39,7 @@
 
   * **Q.** How fast can the generated code get?
 
-    **A.** Right now generated code is around 3 times slower than `gcc -O3`, however, note that there are substantial differences between benchmarks, and in some cases JS engine bugs cause significantly poorer performance. See `docs/paper.pdf` for more details.
+    **A.** Right now generated code is around 3-4 times slower than `gcc -O3`, however, note that there are substantial differences between benchmarks, and in some cases JS engine bugs cause significantly poorer performance. See `http://syntensity.com/static/splashpres.pdf` (slides from a SPLASH 2011 presentation) for more details. `docs/paper.pdf` also has some numbers, but they are out of date.
 
   * **Q.** What is the compiler written in?
 
