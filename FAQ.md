@@ -39,7 +39,7 @@
 
   * **Q.** How fast can the generated code get?
 
-    **A.** Right now generated code is around 10 times slower than `gcc -O3` - which is not great, but not that bad either. This will get better with improvements in LLVM, JavaScript optimizers like the Closure Compiler, and JavaScript engines themselves, so expect the generated code to get much faster. There are also plans for additional optimizations that Emscripten itself can perform, which will help significantly as well.
+    **A.** Right now generated code is around 3 times slower than `gcc -O3`, however, note that there are substantial differences between benchmarks, and in some cases JS engine bugs cause significantly poorer performance. See `docs/paper.pdf` for more details.
 
   * **Q.** What is the compiler written in?
 
