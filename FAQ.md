@@ -41,6 +41,8 @@
 
     **A.** Right now generated code is around 3-4 times slower than `gcc -O3`, however, note that there are substantial differences between benchmarks, and in some cases JS engine bugs cause significantly poorer performance. See `http://syntensity.com/static/splashpres.pdf` (slides from a SPLASH 2011 presentation) for more details. `docs/paper.pdf` also has some numbers, but they are out of date.
 
+    To run the emscripten benchmarks yourself, do `python tests/runner.py benchmark`. You can tweak the settings in `tests/runner.py`.
+
   * **Q.** What is the compiler written in?
 
     **A.** JavaScript. Paralleling the language we are generating code for has various benefits. For example, if we determine some expression can be known at compile time, we can do evaluate it immediately in the compiler; otherwise we can simply `JSON.stringify()` it for the generated code to solve at runtime. Also, (nice) JavaScript is cool.
