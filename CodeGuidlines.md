@@ -1,0 +1,25 @@
+Emscripten can work with pretty much any C/C++ code (that is portable). However, it might be useful to know what types of code Emscripten compiles better than others, if you are rewriting part of the code you will be compiling.
+
+## Code that CANNOT be compiled
+
+These issues are fundamental difficulties. We can get around them by emulation in theory, but it would be very slow.
+
+* Code that relies on 64-bit integers that use their full span of values. Emscripten currently implements 64-bit integers as JS doubles, which means they work up to 53 bits of size. Larger values will be rounded.
+* Code that is multithreaded and uses shared state. JS has threads - web workers - but they cannot share state, instead they pass messages.
+* Nonportable code that relies on endianness is problematic. It can work with USE_TYPED_ARRAYS=2, but it will not be portable!
+
+## Code that DOES compile, but might be slower than expected
+
+None of the issues here is a showstopper, but they might be slower than you expect.
+
+* 32-bit floats will end up as 64-bit doubles in JS engines. That means they might be a little slower than expected, depending on your CPU.
+* memcpy/memset works, but JS engines don't optimize it very well. Native code will use SIMD on this, JS engines will not - yet.
+* Structures/classes. Unlike simple variables, they are not yet nativized in Emscripten, which adds some overhead. Inner loops that do property accesses, for example, might be rewritten to avoid this.
+
+## Code that MIGHT be useful to avoid
+
+Avoiding these kinds of code might be nice to do, to prevent warnings and to enable additional optimizations.
+
+* Unions. These will trigger SAFE_HEAP warnings (like valgrind), and make the QUANTUM_SIZE=1 optimization impossible.
+* Bitfields. Also SAFE_HEAP warnings.
+* Reusing memory, that is, using the same allocated block of memory once for one kind of object, later for another. This prevents the QUANTUM_SIZE=1 optimization.
