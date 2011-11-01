@@ -10,7 +10,7 @@ These issues are fundamental difficulties. We can get around them by emulation i
 
 ## Code that DOES compile, but might be slower than expected
 
-None of the issues here is a showstopper, but they might be slower than you expect.
+None of the issues here is a showstopper, but they might be slower than you expect. You probably don't need to worry about this stuff, but it might be useful to know about it.
 
 * 32-bit floats will end up as 64-bit doubles in JS engines. That means they might be a little slower than expected, depending on your CPU.
 * memcpy/memset works, but JS engines don't optimize it very well. Native code will use SIMD on this, JS engines will not - yet.
@@ -18,7 +18,7 @@ None of the issues here is a showstopper, but they might be slower than you expe
 
 ## Code that MIGHT be useful to avoid
 
-Avoiding these kinds of code might be nice to do, to prevent warnings and to enable additional optimizations.
+Avoiding these kinds of code might be nice to do, to prevent warnings and to enable additional optimizations. But unless it is very easy for you to avoid them, just ignore this section.
 
 * Unions. These will trigger SAFE_HEAP warnings (like valgrind), and make the QUANTUM_SIZE=1 optimization impossible.
 * Bitfields. Also SAFE_HEAP warnings.
