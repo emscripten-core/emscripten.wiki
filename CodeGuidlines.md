@@ -1,4 +1,4 @@
-Emscripten can work with pretty much any C/C++ code (that is portable). However, it might be useful to know what types of code Emscripten compiles better than others, if you are rewriting part of the code you will be compiling.
+Emscripten can work with pretty much any C/C++ code. However, it might be useful to know what types of code Emscripten compiles better than others, if you are rewriting part of the code you will be compiling.
 
 ## Code that CANNOT be compiled
 
