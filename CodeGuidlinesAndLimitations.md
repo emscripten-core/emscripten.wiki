@@ -7,6 +7,7 @@ These issues are fundamental difficulties. We can get around them by emulation i
 * Code that relies on 64-bit integers that use their full span of values. Emscripten currently implements 64-bit integers as JS doubles, which means they work up to 53 bits of size. Larger values will be rounded.
 * Code that is multithreaded and uses shared state. JS has threads - web workers - but they cannot share state, instead they pass messages.
 * Nonportable code that relies on endianness is problematic. It can work with USE_TYPED_ARRAYS=2, but it will not be portable!
+* Code that uses low-level features of the native environment, like setjmp/longjmp (although some cases of setjmp/longjmp can be emulated with exceptions, which do work).
 
 ## Code that DOES compile, but might be slower than expected
 
