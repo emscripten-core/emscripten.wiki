@@ -6,7 +6,7 @@ By default Emscripten will compile code in a fairly safe way, and without all th
 
 You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or you can run llvm-opt on an LLVM bitcode file. Note that `-O3` optimization will generate faster code, but significantly bigger - which can be an issue on the web.
 
-Important: Note that emmaken.py will **discard** optimizations parameters. emmaken's job is just to generate .bc. You can then run llvm-opt on the bitcode file yourself, or pass `--optimize` to emscripten.py which will run LLVM optimizations. (We should rename that flag...)
+Important: Note that emmaken.py will **discard** optimization parameters. emmaken's job is just to generate .bc. You can then run llvm-opt on the bitcode file yourself, or pass `--optimize` to emscripten.py which will run LLVM optimizations. (We should rename that flag...)
 
 An additional optimization you can run before Emscripten is the dead function elimination tool, that is in `tools/dead_function_eliminator.py` in Emscripten. This tool will scrub an .ll file and remove all functions that cannot be run, leaving only those functions that can be reached (through some chain of calls) from main() or from a global constant. This is useful in reducing the size of the .ll file, which both leads to smaller code and faster compilation, but make sure it doesn't remove functions that you want left in (if you are compiling a library, for example).
 
