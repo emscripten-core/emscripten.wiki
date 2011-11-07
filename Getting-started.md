@@ -47,8 +47,10 @@ The are two phases to compiling C/C++ (or something else) to JS:
 
 We have scripts to help with both:
 
- * C/C++ => LLVM bitcode: **emmaken.py** wraps around clang (the LLVM compiler), and gets it to generate LLVM bitcode from your project
- * LLVM bitcode => JS: **emscripten.py** transforms LLVM bitcode into JS (writing to stdout)
+ * C/C++ => LLVM bitcode: **emmaken.py** wraps around clang (the LLVM compiler), and gets it to generate LLVM bitcode from your project.
+ * LLVM bitcode => JS: **emscripten.py** transforms LLVM bitcode into JS (writing to stdout).
+
+In more detail:
 
 emmaken.py is in tools/. You can either use it just like you would use clang or gcc, for example
 
@@ -56,19 +58,19 @@ emmaken.py is in tools/. You can either use it just like you would use clang or 
 
 will compile myfile.cpp to LLVM bitcode in myfile.bc. You can also tell your project to use emmaken.py instead of gcc/ld/ranlib/ar, and then build your project normally using configure/make (see docs in emmaken.py). Note that emmaken.py will tell clang to use the emscripten bundled headers, not your system headers, so that compilation is portable.
 
-After you have LLVM bitcode, you can use emscripten.py to compile it to JS. 
+After you have LLVM bitcode, you can use emscripten.py to compile it to JS. Note that by default this is **unoptimized** code! To optimize it, see [[Optimizing-Code]].
 
- * As just mentioned, Emscripten is meant to be used with the included headers. The included headers are a complete environment for building, which allows you to compile code for purposes of Emscripten from any OS (this is similar to say the Android NDK: it ships with its own header files, so building for Android can be done from any OS). So it shouldn't matter what local header files you have, and so forth - you can build on Linux, OS X or Windows, and the results should be the same. Note that the headers are fairly similar to a *NIX-type environment, because that was easiest to do.
+Notes:
 
-You can also run clang directly, instead of with emmaken. In this case, you should run it with `-emit-llvm`. You should also use the `-g` flag when compiling to preserving symbols, since Emscripten uses these to calculate struct field offsets.
+* For building large projects, see [[Building Projects]].
 
-To generate human-readable assembly (.ll) from a .bc file, you should translate that to .ll using `llvm-dis` with the `-show-annotations` option (emscripten.py will do this for you if necessary). Note that the automatic test runner, `tests/runner.py`, does all of this during the tests, so reading what it does can be a useful way to learn.
+* If you have issues with compiling or with the generated code, see the [[Debugging]] page.
+
+* As just mentioned, Emscripten is meant to be used with the included headers. The included headers are a complete environment for building, which allows you to compile code for purposes of Emscripten from any OS (this is similar to say the Android NDK: it ships with its own header files, so building for Android can be done from any OS). So it shouldn't matter what local header files you have, and so forth - you can build on Linux, OS X or Windows, and the results should be the same. Note that the headers are fairly similar to a *NIX-type environment, because that was easiest to do.
+
+* You can also run clang directly, instead of with emmaken. In this case, you should run it with `-emit-llvm`. You should also use the `-g` flag when compiling to preserving symbols, since Emscripten uses these to calculate struct field offsets. After that, to generate human-readable assembly (.ll) from a .bc file, you should translate that to .ll using `llvm-dis` with the `-show-annotations` option (emscripten.py will do this for you if necessary). Note that the automatic test runner, `tests/runner.py`, does all of this during the tests, so reading what it does can be a useful way to learn.
 
 * Note that Emscripten expects the output to be formatted and annotated the way `llvm-dis -show-annotations` does. So if you get .ll output from something else, you should run it through `llvm-as` (to generate LLVM bitcode) and then `llvm-dis -show-annotations` (to get properly formatted and annotated .ll).
-
-For building large projects, see [[Building Projects]].
-
-When you have a .bc or .ll file, compile it using `./emscripten.py infile`. For more options, run `./emscripten.py --help`. You can then run the resulting code in a JavaScript engine. You will need an `~/.emscripten` file; see the 'Running the Automatic Tests' section. If you have issues with compiling or with the generated code, see the [[Debugging]] page.
 
 ## Running Emscriptened Code on the Web
 
