@@ -44,4 +44,4 @@ The documentation below gives more low-level details of the process, most of whi
 
 ## Other Tips
 
-See the readmes and makefiles in the big tests, like `tests/python`, `tests/lua`, `tests/bullet`, etc., they explain how the project was built into a .bc or .ll file.
+* If you manually link your .bc files yourself, do **NOT** use `llvm-ld` to link your files. It will also optimize them, in potentially dangerous ways (for us). Instead, use `llvm-link`.
