@@ -58,7 +58,16 @@ emmaken.py is in tools/. You can either use it just like you would use clang or 
 
 will compile myfile.cpp to LLVM bitcode in myfile.bc. You can also tell your project to use emmaken.py instead of gcc/ld/ranlib/ar, and then build your project normally using configure/make (see docs in emmaken.py). Note that emmaken.py will tell clang to use the emscripten bundled headers, not your system headers, so that compilation is portable.
 
-After you have LLVM bitcode, you can use emscripten.py to compile it to JS. Note that by default this is **unoptimized** code! To optimize it, see [[Optimizing-Code]].
+After you have LLVM bitcode, you can use emscripten.py to compile it to JS, for example with
+
+    python emscripten.py myfile.bc > myfile.js
+
+Note that by default this is **unoptimized** code! To optimize it, see [[Optimizing-Code]].
+
+You can then run your code using a JS engine shell, for example one of
+
+    js -m -n myfile.js arg1 arg2
+    d8 myfile.js -- arg1 arg2
 
 Notes:
 
