@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-* Get LLVM and Clang, version 3.0 (or SVN, until 3.0 is released)
+* Get LLVM and Clang, version 3.0 (or SVN rev. 141881, until 3.0 is released)
 * Get the **trunk** versions of SpiderMonkey and V8. Older versions will not work!
 * Run the emscripten test runner, `python tests/runner.py`. On first run it will create `~/.emscripten`. Edit that so the paths are to the right places
 * Run the test runner and see that the tests pass. Or run just an individual test with `python tests/runner.py clang_0_0.test_hello_world`
@@ -17,7 +17,7 @@ Emscripten is developed and tested on Linux, but should work on every platform w
 
 You will need to get and build LLVM and Clang. You should really read [the official Clang installation guide](http://clang.llvm.org/get_started.html), but here is a short sketch:
 
-* Get LLVM 3.0 (or SVN, until 3.0 is released). Other versions may not work!
+* Get LLVM 3.0 (or SVN rev 141881, until 3.0 is released). Other versions may not work!
 * Get Clang 3.0 and place it in your LLVM directory under `tools/clang` (note: not `clang-3.0` or anything like that - simply `clang`)
 * Make a `cbuild/` directory inside the LLVM (not Clang) directory
 * In `cbuild/`, run `cmake ..` (or `../configure`) and then `make`. This will build LLVM and Clang.
