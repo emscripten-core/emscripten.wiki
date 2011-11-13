@@ -1,6 +1,18 @@
 # Building Projects
 
-See the **emmaken** tool (`tools/emmaken.py`), and instructions inside, which helps with building large projects. Also see how the large tests in `tests/runner.py` are built - the C/C++ project is actually built using `configure`, `make` and so forth (using `emmaken.py`). Specifically, the large tests include: `freetype`, `openjpeg`, `zlib` and `poppler`.
+Building large projects with Emscripten can generally be very simple, the process looks like
+
+````
+   [SOME FLAGS] ./configure
+   make
+   emscripten.py project.bc > project.js
+````
+
+That is, you run configure and make normally, the only changes being some flags to configure (which tell it to use clang in a way that generates proper LLVM bitcode), and running emscripten.py afterwards to convert the LLVM bitcode to JS. For more details, see the **emmaken** tool (`tools/emmaken.py`), the latest docs are inside that file.
+
+## Examples
+
+You can see how the large tests in `tests/runner.py` are built - the C/C++ projects are built using `configure`, `make` and so forth (using `emmaken.py`). Specifically, the large tests include: `freetype`, `openjpeg`, `zlib` and `poppler`.
 
 Also worth looking at the build scripts in the following projects:
 
