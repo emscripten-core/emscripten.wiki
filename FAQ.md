@@ -2,11 +2,7 @@
 
 ## General
 
-  * **Q.** What is this project's goal?
-
-    **A.** To allow people to run code on the web, no matter what language it's written in.
-
-  * **Q.** How are you trying to do that?
+  * **Q.** How does this project work?
 
     **A.** Emscripten's strategy is to compile LLVM bytecode into JavaScript, which then allows:
 
@@ -19,17 +15,9 @@
 
   * **Q.** What is the status of this project?
 
-    **A.** A substantial amount of C/C++, including large projects like CPython, Poppler and Bullet, compiles and run properly, see the [demos](https://github.com/kripken/emscripten/wiki).
+    **A.** The great majority of C/C++ code should work. Emscripten has been used to port a very long list of real-world codebases to JavaScript, including large projects like CPython, Poppler and Bullet. See somee [demos](https://github.com/kripken/emscripten/wiki).
 
-    While a lot of stuff already works, expect to find plenty of bugs and rough edges. Compiling some random C/C++ code might not currently work due to various small issues. Please file a bug if you encounter code that doesn't compile!
-
-  * **Q.** What C/C++ code is expected to be compilable later?
-
-    **A.** The goal is to compile almost all C/C++ code out there, but not all of it - that would require running a bit-for-bit LLVM emulator, which would be slow, and for most C++ code out there, completely unjustified.
-
-    An example of code that will *not* work in this approach: `void func(int* y) { char* x = (char*)y; x += 17; y = (int*)x; *y = 10; }`. This will confuse Emscripten, but you really don't want to write this kind of C/C++ code anyhow, generally speaking - it isn't portable. If you use pointers 'normally' (including casting to `void*`, casting to parent/child classes, etc. - stuff that *is* portable), things will work.
-
-    Other limitations are the obvious ones - we will be running in a JavaScript engine. So no threads and so forth (although we may emulate them later on).
+    However, there are some limitations: [[CodeGuidlinesAndLimitations]]
 
   * **Q.** How is memory management done?
 
@@ -59,15 +47,9 @@
 
   * **Q.** Where does Emscripten itself run?
 
-    **A.** It's tested on Linux. In theory it should work anywhere you can get JavaScript and LLVM working (plus Python for the automatic test runner and for `emscripten.py`). However, non-Linux platforms currently have problems (see our issue tracker). Help with supporting other platforms would be very welcome.
+    **A.** It's tested on Linux. In theory it should work anywhere you can get JavaScript and LLVM working (plus Python for the automatic test runner and for `emscripten.py`). Help with supporting other platforms would be very welcome.
 
     That's for the compiler, of course, the generated code is valid JavaScript, so it will run anywhere JavaScript can run.
-
-  * **Q.** Which frontends for LLVM can be used? What can be used to generate LLVM bitcode for Emscripten to then compile into JavaScript?
-
-    **A.** Both Clang and llvm-gcc are supported. Clang is simpler to set up, but might not be able to compile all the C++ code that llvm-gcc does (however it does compile most of our test code successfully).
-
-    Using frontends for other languages should be possible, but hasn't really been focused on yet. We would be very happy if someone experimented with it, though!
 
   * **Q.** Is this really a compiler? Isn't it better described as a translator?
 
