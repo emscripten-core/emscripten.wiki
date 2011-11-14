@@ -73,6 +73,10 @@
     * Using older versions of LLVM. The recommended LLVM version is the 2.9 release. Using LLVM trunk might or might not work.
     * Typos in `~/.emscripten`.
 
+  * **Q.** Can I compile my project using Emscripten? Do I need a new build system?
+
+    **A.** You can in most cases very easily use your project's current build system with Emscripten. See [[Building-Projects]].
+
   * **Q.** My code compiles very slowly.
 
     **A.** Try compiling with `RELOOP = 0` in settings.js. The generated code will be less optimized, but compilation will be much faster.
