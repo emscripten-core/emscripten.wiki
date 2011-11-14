@@ -15,7 +15,7 @@
 
   * **Q.** What is the status of this project?
 
-    **A.** The great majority of C/C++ code should work. Emscripten has been used to port a very long list of real-world codebases to JavaScript, including large projects like CPython, Poppler and Bullet. See somee [demos](https://github.com/kripken/emscripten/wiki).
+    **A.** The great majority of C/C++ code should work. Emscripten has been used to port a very long list of real-world codebases to JavaScript, including large projects like CPython, Poppler and Bullet. You can see some demos [here](https://github.com/kripken/emscripten/wiki).
 
     However, there are some limitations: [[CodeGuidlinesAndLimitations]]
 
