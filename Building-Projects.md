@@ -3,12 +3,14 @@
 Building large projects with Emscripten can generally be very simple, the process looks like
 
 ````
-   [SOME FLAGS] ./configure
+   emconfiguren.py ./configure
    make
    emscripten.py project.bc > project.js
 ````
 
-That is, you run configure and make normally, the only changes being some flags to configure (which tell it to use clang in a way that generates proper LLVM bitcode), and running emscripten.py afterwards to convert the LLVM bitcode to JS. For more details, see the **emmaken** tool (`tools/emmaken.py`), the latest docs are inside that file.
+That is, you run configure and make pretty much normally, the only changes being running configure through tools/emconfiguren.py (which tells configure and later make to use clang in a way that generates proper LLVM bitcode), and running emscripten.py afterwards to convert the LLVM bitcode to JS.
+
+For more details, see the **emmaken** tool (`tools/emmaken.py`), the latest docs are inside that file.
 
 ## Examples
 
