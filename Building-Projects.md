@@ -1,6 +1,6 @@
 # Building Projects
 
-Building large projects with Emscripten can generally be very simple, the process looks like
+Building large projects with Emscripten is generally very simple, the process looks like
 
 ````
    emconfiguren.py ./configure
