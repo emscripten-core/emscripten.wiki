@@ -25,11 +25,15 @@
 
     We also tested with another memory model, of multiple dynamic heaps and letting the JavaScript GC take care of freeing memory automatically. This seems to be slower, so it isn't being focused on currently.
 
-  * **Q.** How fast can the generated code get?
+  * **Q.** How fast will the compiled code be?
 
     **A.** Right now generated code is around 3-4 times slower than `gcc -O3`, however, note that there are substantial differences between benchmarks, and in some cases JS engine bugs cause significantly poorer performance. See `http://syntensity.com/static/splashpres.pdf` (slides from a SPLASH 2011 presentation) for more details. `docs/paper.pdf` also has some numbers, but they are out of date.
 
     To run the emscripten benchmarks yourself, do `python tests/runner.py benchmark`. You can tweak the settings in `tests/runner.py`.
+
+  * **Q.** How big will the compiled code be?
+
+    **A.** The effective size of the code will be about the same as native code. That is, if you gzip your code, it will be about the same size as gzipped native code. For more, see [this blog post](http://mozakai.blogspot.com/2011/11/code-size-when-compiling-to-javascript.html).
 
   * **Q.** What is the compiler written in?
 
