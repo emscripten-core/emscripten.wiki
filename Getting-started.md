@@ -30,6 +30,10 @@ As of LLVM 3.0, llvm-gcc is deprecated, so Emscripten doesn't officially support
 
 Next you need a JavaScript engine like SpiderMonkey ([building guide](https://developer.mozilla.org/En/SpiderMonkey/Build_Documentation)) or V8 ([building guide](http://code.google.com/apis/v8/build.html)). Get one of those and build it. Or better yet get both. Note that you should get a recent version - from hg for SpiderMonkey, and svn for V8. For V8, build it with `scons d8` to build the `d8` shell.
 
+### node.js
+
+node.js is needed to run the Eliminator (a tool that eliminates unneeded variables and optimizes the code). This is used in only 1 test and in the benchmarks, so you don't strictly need it at first.
+
 ## Running the Automated Tests
 
 * In the top directory, run `python tests/runner.py`. That will run all the tests. They should all pass. This will take a *long time* - we have a lot of tests!
