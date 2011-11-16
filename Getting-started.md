@@ -55,9 +55,9 @@ In more detail, the stages are:
  * C/C++ => LLVM bitcode: This stage is just about compiling the source code to LLVM bitcode. **No** optimization is done at this stage.
  * LLVM bitcode => JS: Optionally, some LLVM optimizations can be done. Then Emscripten compiles the LLVM bitcode to JavaScript, optionally optimizing it. Typically you will then further optimize it afterwards using the Emscripten eliminator or Closure Compiler.
 
-Going back to the first stage, emmaken.py is in tools/. You can either use it just like you would use clang or gcc, for example
+Now let's go back to the beginning and see what the actual commands would look like. For the first stage, emmaken.py is in tools/. You can either use it just like you would use clang or gcc, for example
 
-    python emmaken.py myfile.cpp -o myfile.bc
+    python tools/emmaken.py myfile.cpp -o myfile.bc
 
 will compile myfile.cpp to LLVM bitcode in myfile.bc. You can also tell your project to use emmaken.py instead of gcc/ld/ranlib/ar, and then build your project normally using configure/make (see docs in emmaken.py). Note that emmaken.py will tell clang to use the emscripten bundled headers, not your system headers, so that compilation is portable.
 
