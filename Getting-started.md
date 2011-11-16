@@ -50,9 +50,12 @@ We have scripts to help with both:
  * C/C++ => LLVM bitcode: **emmaken.py** wraps around clang (the LLVM compiler), and gets it to generate LLVM bitcode from your project.
  * LLVM bitcode => JS: **emscripten.py** transforms LLVM bitcode into JS (writing to stdout).
 
-In more detail:
+In more detail, the stages are:
 
-emmaken.py is in tools/. You can either use it just like you would use clang or gcc, for example
+ * C/C++ => LLVM bitcode: This stage is just about compiling the source code to LLVM bitcode. **No** optimization is done at this stage.
+ * LLVM bitcode => JS: Optionally, some LLVM optimizations can be done. Then Emscripten compiles the LLVM bitcode to JavaScript, optionally optimizing it. Typically you will then further optimize it afterwards using the Emscripten eliminator or Closure Compiler.
+
+Going back to the first stage, emmaken.py is in tools/. You can either use it just like you would use clang or gcc, for example
 
     python emmaken.py myfile.cpp -o myfile.bc
 
