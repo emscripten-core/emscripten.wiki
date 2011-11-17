@@ -17,8 +17,8 @@ Emscripten is developed and tested on Linux, but should work on every platform w
 
 You will need to get and build LLVM and Clang. You should really read [the official Clang installation guide](http://clang.llvm.org/get_started.html), but here is a short sketch:
 
-* Get LLVM 3.0. Other versions may not work!
-* Get Clang 3.0 and place it in your LLVM directory under `tools/clang` (note: not `clang-3.0` or anything like that - simply `clang`)
+* Get LLVM 3.0. Other versions may not work! As of this writing LLVM 3.0 is at RC3, which is available [here](https://llvm.org/svn/llvm-project/llvm/tags/RELEASE_30/rc3/).
+* Get Clang 3.0 and place it in your LLVM directory under `tools/clang` (note: not `clang-3.0` or anything like that - simply `clang`). As of this writing Clang 3.0 is at RC3, which is available [here](https://llvm.org/svn/llvm-project/cfe/tags/RELEASE_30/rc3/).
 * Make a `cbuild/` directory inside the LLVM (not Clang) directory
 * In `cbuild/`, run `cmake ..` (or `../configure`) and then `make`. This will build LLVM and Clang.
 
