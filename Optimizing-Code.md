@@ -16,7 +16,11 @@ An additional optimization you can run before Emscripten is the dead function el
 
 If you can't disable them entirely, you can enable corrections for specific lines. Setting the `CORRECT_*` option to 2 (see the `linespecific` test for more) will correct only those lines.
 
-To automatically find which lines need correction, you can use Emscripten's **Profile Guided Optimization** (PGO). To do so,
+To automatically find which lines need correction, you can use Emscripten's **Profile Guided Optimization** (PGO), described in the next section
+
+### Profile Guided Optimization (PGO)
+
+To optimize your code with PGO, you should do the following steps:
 
  * Compile your code with `PGO=1, CHECK_SIGNS=1, CHECK_OVERFLOWS=1`. The generated code is now instrumented to correct everything, and to take note of what needed correction.
  * Run your code on a representative workload. The code will run slowly because of the PGO instrumentation. PGO info will be written out when the program stops normally (if it doesn't stop normally, you can call `CorrectionsMonitor.print()` manually). Save the PGO output.
