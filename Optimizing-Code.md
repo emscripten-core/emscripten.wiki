@@ -12,11 +12,32 @@ An additional optimization you can run before Emscripten is the dead function el
 
 ## Decrease Emscripten Runtime Corrections
 
-`CORRECT_SIGNS`, `CORRECT_OVERFLOWS` and `CORRECT_ROUNDINGS` are needed in some code. They add a lot of runtime overhead though. If you can, disable them entirely by editing `src/settings.js`, and recompiling your code for them to take effect.
+`CORRECT_SIGNS`, `CORRECT_OVERFLOWS` and `CORRECT_ROUNDINGS` are needed in some code. They add a lot of runtime overhead though. If you can, disable them entirely (by compiling with `-s OPTION=0` etc., or by editing `src/settings.js`). Test your code carefully with those options disabled, because it is very possible it will no longer run properly.
 
-If you can't, try to enable them just for the lines they are needed, by setting the `CORRECT_*` option to 2 (see the `linespecific` test for more). Use the `CHECK_*` options with `AUTO_OPTIMIZE` to find the relevant lines - you should compile with -g to see the original source file and line numbers in the generated JavaScript. As you add more lines to be corrected, the check will no longer warn about them, so you can recompile and run, finding a single line each time.
+If you can't disable them entirely, you can enable corrections for specific lines. Setting the `CORRECT_*` option to 2 (see the `linespecific` test for more) will correct only those lines.
 
-Note that you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.
+To automatically find which lines need correction, you can use Emscripten's **Profile Guided Optimization** (PGO). To do so,
+
+ * Compile your code with `PGO=1, CHECK_SIGNS=1, CHECK_OVERFLOWS=1`. The generated code is now instrumented to correct everything, and to take note of what needed correction.
+ * Run your code on a representative workload. The code will run slowly because of the PGO instrumentation. PGO info will be written out when the program stops normally (if it doesn't stop normally, you can call `CorrectionsMonitor.print()` manually). Save the PGO output.
+ * Recompile your code with something like
+
+````
+      pgo_data = read_pgo_data(pgo_filename)
+      Settings.CORRECT_SIGNS = 2
+      Settings.CORRECT_SIGNS_LINES = pgo_data['signs_lines']
+      Settings.CORRECT_OVERFLOWS = 2
+      Settings.CORRECT_OVERFLOWS_LINES = pgo_data['overflows_lines']
+````
+
+   Here `read_pgo_data` is a utility function from tools/shared.py, using that we take the processed PGO output and use corrections in mode 2 (correct only the specified lines) on the right lines.
+
+Notes:
+
+ * You should compile your source code with -g to see the original source file and line numbers in the generated JavaScript.
+ * For the first step, you might need `CHECK_SIGNED_OVERFLOWS=1` in rare cases and not just `CHECK_OVERFLOWS=1`.
+
+(Note for manual tweaking of corrections - you can probably ignore this - you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.)
 
 ## Emscripten Optimizations
 
