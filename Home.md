@@ -31,7 +31,7 @@ Note: Most or all of the demos are not optimized or even minified. It may take a
 
  * IRC: **#emscripten** on *irc.mozilla.org*
  * Mailing list: [emscripten-discuss](http://groups.google.com/group/emscripten-discuss)
- * Bug reports: Please file Issues here on GitHub.
+ * Bug reports: Please file Issues here on GitHub. If relevant, please supply the original source, the generated .ll, and the generated .js files (in a gist, pastebin, or any other method)
 
 # Contributing
 
