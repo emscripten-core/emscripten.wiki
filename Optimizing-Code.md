@@ -40,7 +40,7 @@ Notes:
 
  * You should compile your source code with -g to see the original source file and line numbers in the generated JavaScript.
  * Your code must be run on a **representative** workload. Corrections will only be done if they were seen to be needed, so if you later run on different input that uses different code paths, things may break.
- * There is no `CHECK_ROUNDINGS`, so PGO can't work on roundings corrections. This is rarely need and has much less runtime overhead though, so just check if your code only works with `CHECK_ROUNDINGS`, and if so, build that way.
+ * There is no `CHECK_ROUNDINGS`, so PGO can't work on roundings corrections. This is rarely needed and has much less runtime overhead though, so just check if your code only works with `CHECK_ROUNDINGS`, and if so, build that way.
  * For the first step, you might need `CHECK_SIGNED_OVERFLOWS=1` in rare cases and not just `CHECK_OVERFLOWS=1`.
 
 (Note for manual tweaking of corrections - you can probably ignore this - you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.)
