@@ -49,7 +49,7 @@ Notes:
 
 The following settings are **very** important for fast code:
 
-  * `OPTIMIZE`: This will use native JavaScript variables and other enhancements.
+  * `MICRO_OPTS`: This will use native JavaScript variables and other enhancements.
   * `RELOOP`: This will generate native JavaScript code flow structures (ifs, loops, etc.), instead of emulating code flow using the switch-in-a-loop pattern. Note that currently using this setting will make the compiler very slow.
 
 Other settings:
