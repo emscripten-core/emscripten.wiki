@@ -11,13 +11,10 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
   * [Mozilla Bug 681062](https://bugzilla.mozilla.org/show_bug.cgi?id=681062) - dlmalloc is slow on SpiderMonkey
   * [Mozilla Bug 678687](https://bugzilla.mozilla.org/show_bug.cgi?id=678687) - ammo.js is slower with TI.
   * [Mozilla Bug 610296](https://bugzilla.mozilla.org/show_bug.cgi?id=610296) - Code in a closure is slower.
-  * [Mozilla Bug 610438](https://bugzilla.mozilla.org/show_bug.cgi?id=610438) - Tracing does poorly on compiled Bullet.
-  * [Mozilla Bug 610440](https://bugzilla.mozilla.org/show_bug.cgi?id=610440) - Tracing heuristics do poorly on compiled Bullet.
-  * [Mozilla Bug 612019](https://bugzilla.mozilla.org/show_bug.cgi?id=612019) - Tracing typed arrays is fast, but combined with method JIT loses most of that.
 
 ## Chrome/V8
 
-  * [V8 issue 1822](http://code.google.com/p/v8/issues/detail?id=1822) - No .subarray or .set
+  * [V8 issue 1822](http://code.google.com/p/v8/issues/detail?id=1822) - No .subarray or .set or ArrayBuffer
   * [V8 Issue 1630](http://code.google.com/p/v8/issues/detail?id=1630) - Compiled raytrace benchmark is very slow. Update: Looks like this is the case with most or all Emscripten benchmarks now.
   * [Chromium Issue 64600](http://code.google.com/p/chromium/issues/detail?id=64600) - Bullet demo has many GC pauses.
   * [Chromium Issue 84521](http://code.google.com/p/chromium/issues/detail?id=84521) - Doom demo crashes.
