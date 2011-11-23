@@ -31,7 +31,12 @@ Note: Most or all of the demos are not optimized or even minified. It may take a
 
  * IRC: **#emscripten** on *irc.mozilla.org*
  * Mailing list: [emscripten-discuss](http://groups.google.com/group/emscripten-discuss)
- * Bug reports: Please file Issues here on GitHub. If relevant, please supply the original source, the generated .ll, and the generated .js files (in a gist, pastebin, or any other method)
+
+## Bug Reports
+
+You can file issues here on GitHub. If relevant, please supply the original source, the generated .ll, and the generated .js files (in a gist, pastebin, or any other method).
+
+If you file an issue with what looks like a bug in the generated code - it behaves differently than it should - please describe how the results differ when that code is compiled and run as native code. Also, please mention exactly how you compiled the code to JavaScript, as changing options from their safe defaults (for example, `CORRECT_SIGNS`) can greatly affect the results.
 
 # Contributing
 
