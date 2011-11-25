@@ -26,16 +26,7 @@ Assuming the last two agree, and differ from the first, then you can proceed to 
 
 ## Limitation or Bug?
 
-Emscripten cannot compile all C/C++ code out there. Some limitations exist, due mainly to one of the following
-
-  * Limitations of the JavaScript runtime environment. For example, no shared-state threads, no extended precision floating points, etc.
-  * Self-imposed limitations, to make the generated code efficient, potentially one of the following:
-    * Numerical overflows. In JavaScript, adding numbers naively will not overflow like in C/C++. For example, in C, adding 1 repeatedly to an `unsigned char` will eventually get you from 255 to 0, but in JavaScript that won't happen by default. To see if this issue occurs, compile with `CHECK_OVERFLOWS` (set that to 1 in `settings.js`). You can correct them using `CORRECT_OVERFLOWS = 1`, but this is slow. It is better to use `CORRECT_OVERFLOWS = 2` and specify the precise lines that need this optimization - see the `linespecific` test.
-    * Signing issues. In C/C++, comparing two 8-bit values of -1 and 255 will return true, but JavaScript will return false. Use `CORRECT_SIGNS` to force the generated code to fix signs depending on the type of the variable. You can also use `CORRECT_SIGNS=2` and specify specific lines to fix. Use `CHECK_SIGNS` to see what lines are an issue.
-    * Rounding of integers. To get true C-like rounding, use `CORRECT_ROUNDINGS = 1`, or `= 2` with line-specific instructions like with `CORRECT_OVERFLOWS`.
-    * The load-store consistency hypothesis (see [the paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true)). To check if there is a problem with this, compile with `SAFE_HEAP`. Code that violates this is rare, and to make it work properly would mean emulating an x86 (or other) CPU, which would be very slow. So usually you should find a way to change the original code. Note though that `SAFE_HEAP` might generate warnings that can be ignored - like valgrind, if you are familiar with that useful tool.
-
-If you wrote the code you are compiling, you might know if it runs into any of these limitations already. If not, you can use the techniques described in above to find out (`CHECK_*`). See also the methods mentioned later down in this page.
+Emscripten cannot compile all C/C++ code out there. Some limitations exist, see [CodeGuidlinesAndLimitations].
 
 Aside from these limitations, it's possible you ran into a bug in Emscripten, such as:
 
