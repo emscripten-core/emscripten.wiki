@@ -26,7 +26,7 @@ Assuming the last two agree, and differ from the first, then you can proceed to 
 
 ## Limitation or Bug?
 
-Emscripten cannot compile all C/C++ code out there. Some limitations exist, see [CodeGuidlinesAndLimitations].
+Emscripten can compile almost but not all C/C++ code out there. Some limitations exist, see [[CodeGuidlinesAndLimitations]].
 
 Aside from these limitations, it's possible you ran into a bug in Emscripten, such as:
 
