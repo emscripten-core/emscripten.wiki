@@ -1,6 +1,6 @@
-# Memory Compression
+# Code Generation Modes
 
-## (a.k.a QUANTUM_SIZE == 1)
+## Memory Compression (a.k.a QUANTUM_SIZE == 1)
 
 By default, Emscripten sets QUANTUM_SIZE to 4, which means that a 'normal' element - like an int or a pointer - takes 4 'bytes'. That is the normal behavior on 32-bit systems, and allows Emscripten to properly compile a great deal of C/C++ code. However, the downside is that each int or pointer takes 4 places in the HEAP array, which is how Emscripten models the normal C/C++ memory space. This makes HEAP much bigger than it needs to be, which takes more memory, and also slows things down (for example, memset ends up clearing larger areas of memory).
 
