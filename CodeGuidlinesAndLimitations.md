@@ -4,7 +4,7 @@ Emscripten can work with pretty much any C/C++ code. However, it might be useful
 
 These issues are fundamental difficulties. We can get around them by emulation in theory, but it would be very slow.
 
-* Code that relies on 64-bit integers that use their full span of values. Emscripten by default implements 64-bit integers as JS doubles (`I64_MODE=0`), which means they work up to 53 bits of size, and larger values will be rounded. There is also a partial emulation mode (`I64_MODE=1`), which can properly do 64-bit bitwise operations, but math operations like addition will still potentially round.
+* Code that relies on 64-bit integers that use their full span of values. Emscripten by default implements 64-bit integers as JS doubles (`I64_MODE=0`), which means they work up to 53 bits of size, and larger values will be rounded. There is also a partial emulation mode (`I64_MODE=1`), which can properly do 64-bit bitwise operations, but math operations like addition will still potentially round, for more details on that see [[Code Generation Modes]].
 * Code that is multithreaded and uses shared state. JS has threads - web workers - but they cannot share state, instead they pass messages.
 * Nonportable code that relies on endianness is problematic. It can work with USE_TYPED_ARRAYS=2, but it will not be portable!
 * Code that uses low-level features of the native environment, like setjmp/longjmp (although some cases of setjmp/longjmp can be emulated with exceptions, which do work).
