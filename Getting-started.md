@@ -69,7 +69,7 @@ After you have LLVM bitcode, you can use emscripten.py to compile it to JS, for 
 
     python emscripten.py myfile.bc > myfile.js
 
-Note that by default this is **unoptimized** code! To optimize it, see [[Optimizing-Code]].
+Note that by default this is **unoptimized** code! To optimize it, see [[Optimizing-Code]]. For more advanced code generation options see [[Code Generation Modes]].
 
 You can then run your code using a JS engine shell, for example one of
 
