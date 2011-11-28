@@ -16,11 +16,11 @@ The benefit of this mode is that memory is implemented as two typed arrays, whic
 
  * In things like memcpy, where we don't know the types, we must copy **both** arrays.
  * We can take more memory than without typed arrays, since we have two arrays now for memory, one of which uses 32 bits for each memory address, and one of which uses 64.
- * We cannot dynamically resize these arrays in an easy way. Right now if you read values from addresses larger than the size, you will get undefined values - silent failure. We should add code to enlarge the heap if malloc needs more room, but the problem is that typed arrays cannot be enlarged - we would create a new one and copy the whole thing.
+ * We cannot dynamically resize these arrays in an easy way. Right now if you read values from addresses larger than the size, you will get undefined values - silent failure (if assertions are enabled, you should get an error message). We should add code to enlarge the heap if malloc needs more room, but the problem is that typed arrays cannot be enlarged - we would need to create a new one and copy the whole thing.
 
 Still, the speedup from using typed arrays in this mode is usually worth it.
 
-### Typed Arrays Mode 1
+### Typed Arrays Mode 2
 
 With `USE_TYPED_ARRAYS=2`, one typed array buffer will represent memory, while different views into it will allow us to access different types (`HEAPU32` for 32-bit unsigned integers, for example). Because of that, it is possible to violate the load-store consistency assumption: The different views show the same data. You can write a 32-bit integer, then read a byte from the middle, and it will work just like in C or C++.
 
@@ -30,11 +30,11 @@ The main benefit of this mode is that it uses as much memory on the heap as C an
  * We currently align the stack and so forth to 4-byte boundaries. This means that reading 8-byte values is problematic, since unaligned reads and writes will fail silently (we will try to access a non-integer index of the array, in effect). To work around this, right now we treat 64-bit doubles as floats in this mode.
  * A related problem is 64-bit integers. They cannot be represented directly in JavaScript (whose numbers are doubles, which cannot contain all 64-bit integer values), so there is also no typed array of 64-bit integers. We are therefore forced to use 32-bit integers instead in this mode. However, see "64-bit Integer Modes", below, mode 1 there can help with this.
 
-Note that `SAFE_HEAP`, in this mode, will ignore load-store consistency violations, since they don't matter. Alignment of reads and writes, though, will be checked, which is important since reading unaligned values will fail as mentioned earlier
+Note that `SAFE_HEAP`, in this mode, will ignore load-store consistency violations, since they don't matter. Alignment of reads and writes, though, will be checked, which is important since reading unaligned values will fail as mentioned earlier.
 
 ## 64-bit Integer Modes
 
-As mentioned earlier, 64-bit integers cannot be represented directly in JavaScript, whose numbers are doubles, which cannot contain all 64-bit integer values. In `I64_MODE=0`, the default, we emulate 64-bit integers as doubles. That works ok for up to 53 bits or so, and is reasonably fast. However, larger numbers will not work, they will be rounded. Imagine that you have a 64-bit bitmask, then rounding would obviously be catastrophic. (It's also bad for mathematical calculations, but less horribly - rounding might not be devastating in all cases.)
+As mentioned earlier, 64-bit integers cannot be represented directly in JavaScript, whose numbers are doubles, which cannot contain all 64-bit integer values. In `I64_MODE=0`, the default, we implement 64-bit integers as doubles. That works ok for up to 53 bits or so, and is reasonably fast. However, larger numbers will not work, they will be rounded. Imagine that you have a 64-bit bitmask, then rounding would obviously be catastrophic. (It's also bad for mathematical calculations, but less horribly - rounding might not be devastating in all cases.)
 
 If you have no 64-bit integers in your code, or you have them but they are in practice 53 bits or less (for example, an inode_t is 64 bits, but in practice you don't really need the top bits), then mode 0 here is fine.
 
