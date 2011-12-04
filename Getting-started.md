@@ -30,9 +30,9 @@ As of LLVM 3.0, llvm-gcc is deprecated, so Emscripten doesn't officially support
 
 Next you need a JavaScript shell environment. You can use either [node.js](http://nodejs.org/), or the console shell of SpiderMonkey ([building guide](https://developer.mozilla.org/En/SpiderMonkey/Build_Documentation)) or V8 ([building guide](http://code.google.com/apis/v8/build.html), remember to do `scons d8` to get the D8 shell built).
 
-Not all versions of these may work. See version number comments at the top of the document in the tl;dr section.
+Not all versions of these may work. See version number comments at the top of this document in the tl;dr section.
 
-To run all the tests and benchmarks, you will need node.js and the SpiderMonkey shell. However, node.js by itself suffices to run almost all the automatic tests.
+To run all the tests and benchmarks, you will need both node.js and the SpiderMonkey shell. However, one of the two is enough to get started. (The v8 shell is somewhat limited here due to v8 issue 1822, so it isn't recommended.)
 
 ## Running the Automated Tests
 
