@@ -3,7 +3,7 @@
 ## TL;DR
 
 * Get LLVM and Clang, version 3.0
-* Get the **trunk** versions of SpiderMonkey and V8. Older versions will not work!
+* Get a JavaScript shell, either node.js (0.5.5 is known to work) or the SpiderMonkey or V8 shells (a recent trunk version of either of the last two)
 * Run the emscripten test runner, `python tests/runner.py`. On first run it will create `~/.emscripten`. Edit that so the paths are to the right places
 * Run the test runner and see that the tests pass. Or run just an individual test with `python tests/runner.py clang_0_0.test_hello_world`
 
@@ -26,13 +26,13 @@ You will need to get and build LLVM and Clang. You should really read [the offic
 
 As of LLVM 3.0, llvm-gcc is deprecated, so Emscripten doesn't officially support it either. It might still work, or it might not.
 
-### JavaScript Engine
+### JavaScript Shell
 
-Next you need a JavaScript engine like SpiderMonkey ([building guide](https://developer.mozilla.org/En/SpiderMonkey/Build_Documentation)) or V8 ([building guide](http://code.google.com/apis/v8/build.html)). Get one of those and build it. Or better yet get both. Note that you should get a recent version - from hg for SpiderMonkey, and svn for V8. For V8, build it with `scons d8` to build the `d8` shell.
+Next you need a JavaScript shell environment. You can use either [node.js](http://nodejs.org/), or the console shell of SpiderMonkey ([building guide](https://developer.mozilla.org/En/SpiderMonkey/Build_Documentation)) or V8 ([building guide](http://code.google.com/apis/v8/build.html), remember to do `scons d8` to get the D8 shell built).
 
-### node.js
+Not all versions of these may work. See version number comments at the top of the document in the tl;dr section.
 
-node.js is needed to run the Eliminator (a tool that eliminates unneeded variables and optimizes the code). This is used in only 1 test and in the benchmarks, so you don't strictly need it at first.
+To run all the tests and benchmarks, you will need node.js and the SpiderMonkey shell. However, node.js by itself suffices to run almost all the automatic tests.
 
 ## Running the Automated Tests
 
