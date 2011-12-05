@@ -3,7 +3,7 @@
 ## TL;DR
 
 * Get LLVM and Clang, version 3.0
-* Get a JavaScript shell, either node.js (0.5.5 is known to work) or the SpiderMonkey or V8 shells (a recent trunk version of either of the last two)
+* Get a JavaScript shell, either node.js (0.5.5 is known to work, earlier versions may lack typed arrays) or the SpiderMonkey or V8 shells (a recent trunk version of either of the last two)
 * Run the emscripten test runner, `python tests/runner.py`. On first run it will create `~/.emscripten`. Edit that so the paths are to the right places
 * Run the test runner and see that the tests pass. Or run just an individual test with `python tests/runner.py clang_0_0.test_hello_world`
 
