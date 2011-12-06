@@ -4,7 +4,7 @@ In general it is recommended to build everything together at once. This lets the
 
 ## dlopen() etc.
 
-The `dlopen` family of functions let you load a library and runtime and access symbols from it. To use this, compile the library with `BUILD_AS_SHARED_LIB=1`, and then use `dlopen` normally. See the `dlfcn` family of tests in the test runner for examples.
+The `dlopen` family of functions let you load a library at runtime and access symbols from it. To use this, compile the library with `BUILD_AS_SHARED_LIB=1`, and then use `dlopen` normally. See the `dlfcn` family of tests in the test runner for examples.
 
 ## Runtime Linking
 
