@@ -12,6 +12,10 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
   * [Mozilla Bug 678687](https://bugzilla.mozilla.org/show_bug.cgi?id=678687) - ammo.js is slower with TI.
   * [Mozilla Bug 610296](https://bugzilla.mozilla.org/show_bug.cgi?id=610296) - Code in a closure is slower.
 
+## node.js
+
+  * [Node Issue 2280](https://github.com/joyent/node/issues/2280) - Creating large typed arrays crashes
+
 ## Chrome/V8
 
   * [V8 issue 1822](http://code.google.com/p/v8/issues/detail?id=1822) - No .subarray or .set or ArrayBuffer
