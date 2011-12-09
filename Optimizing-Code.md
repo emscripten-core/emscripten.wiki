@@ -2,6 +2,8 @@
 
 By default Emscripten will compile code in a fairly safe way, and without all the possible optimizations. You should generally try this first, to see if things work properly (if not, see the [[Debugging]] page). Afterwards, you may want to compile your code so it runs faster. This page gives some tips on how to do that.
 
+Note: You can also optimize the source code you are compiling into JavaScript, see [[Optimizing the source code]].
+
 ## Pre-Emscripten Optimization
 
 You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or you can run llvm-opt on an LLVM bitcode file. Note that `-O3` optimization will generate faster code, but significantly bigger - which can be an issue on the web.
