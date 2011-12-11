@@ -18,7 +18,7 @@ The benefit of this mode is that memory is implemented as two typed arrays, whic
 
  * In things like memcpy, where we don't know the types, we must copy **both** arrays.
  * We can take more memory than without typed arrays, since we have two arrays now for memory, one of which uses 32 bits for each memory address, and one of which uses 64.
- * We cannot dynamically resize these arrays in an easy way. Right now if you read values from addresses larger than the size, you will get undefined values - silent failure (if assertions are enabled, you should get an error message). We should add code to enlarge the heap if malloc needs more room, but the problem is that typed arrays cannot be enlarged - we would need to create a new one and copy the whole thing.
+ * We cannot dynamically resize these arrays in an easy way. If you try to use more memory than was originally set up, we need to create new typed arrays and copy everything into them, which is slow. Setting the total size of memory (`TOTAL_MEMORY`) can avoid this, but only if you know in advance the maximum you will need.
 
 Still, the speedup from using typed arrays in this mode is usually worth it.
 
