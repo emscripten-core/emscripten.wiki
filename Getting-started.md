@@ -39,7 +39,7 @@ To run all the tests and benchmarks, you will need both node.js and the SpiderMo
 * In the top directory, run `python tests/runner.py`. That will run all the tests. They should all pass. This will take a *long time* - we have a lot of tests!
 * Note that the first time you run the tests (or emscripten.py), it will create a config file, `~/.emscripten`. Its initial values are taken from `settings.py`. **You should edit the paths in `~/.emscripten` to those relevant for you**.
 * You can do `python tests/runner.py test_X` where `X` is one of the tests in `runner.py` (for example, `intvars` or `fannkuch`). This will run that single test. If you want to view the generated code, do `EM_SAVE_DIR=1 python tests/runner.py test_X`, and then you can look inside the temp directory (`TEMP_DIR/tmp`, where `TEMP_DIR` is defined in `~/.emscripten`), specifically at `src.cpp.o.js`. The other files in that directory can also be useful to figure out what went wrong.
-* If you get errors on all the tests, there is probably something wrong in the config file that is mentioned above. To debug that, run a single test, say `python tests/runner.py clang_0_0.test_hello_world`, and look at the output files in the temp directory as mentioned above.
+* If you get errors on all the tests, there is probably something wrong in the config file that is mentioned above. To debug that, run a single test, say `python tests/runner.py test_hello_world`, and look at the output files in the temp directory as mentioned above.
 
 ## Compiling Code
 
