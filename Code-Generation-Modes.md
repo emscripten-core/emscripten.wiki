@@ -4,9 +4,11 @@ One of the reasons for writing Emscripten itself in JavaScript was to be able to
 
 ## Typed Arrays
 
-By default typed arrays are not used, `USE_TYPED_ARRAYS=0`. This is safer since not all browsers support typed arrays. However, typed arrays can be optimized very well in some cases, and have other benefits as well.
+Typed arrays are currently enabled by default (in mode 2, see below), because that has the greatest support for arbitrary code.
 
 There are two modes for typed arrays in Emscripten, 1 and 2. To explain them, first recall how Emscripten manages memory **without** typed arrays: It uses `HEAP` to represent memory, where `HEAP` is a normal JavaScript array. We write to the first address of multi-byte values to keep things fast, so writing a 32-bit integer will end up as `[value, 0, 0, 0]` - we do not write anything to the upper 3 bytes. We will also read just from the first location. This is much faster than splitting things up into bytes and vice versa, but requires that we have "load-store consistency", which is that if we read a value, we wrote the same type there. (Otherwise, if we write a 32-bit int and read the second byte, we won't get what we expect.) `SAFE_HEAP` when enabled will check for violations of load-store consistency.
+
+Disabling typed arrays can be done with `USE_TYPED_ARRAYS=0`. This is safer in the sense that not all browsers support typed arrays. However, typed arrays can be optimized very well in some cases, and can support code that does not have load-store consistency.
 
 ### Typed Arrays Mode 1
 
@@ -22,23 +24,30 @@ Still, the speedup from using typed arrays in this mode is usually worth it.
 
 ### Typed Arrays Mode 2
 
+This is the default mode.
+
 With `USE_TYPED_ARRAYS=2`, one typed array buffer will represent memory, while different views into it will allow us to access different types (`HEAPU32` for 32-bit unsigned integers, for example). Because of that, it is possible to violate the load-store consistency assumption: The different views show the same data. You can write a 32-bit integer, then read a byte from the middle, and it will work just like in C or C++.
 
-The main benefit of this mode is that it uses as much memory on the heap as C and C++ normally do. We are literally laying things out in memory as they do. This mode is also quite fast in many cases. There are two downsides though,
+The main benefit of this mode is that it uses as much memory on the heap as C and C++ normally do. We are literally laying things out in memory as they do. This mode is also quite fast in many cases. Also, you can successfully run code that does not have load-store consistency. There are two downsides though,
 
  * Because of how typed array views work, we must do pointer shifts: To access a 32-bit value at memory location X, we need to read from the 32-bit view at index X divided by 4 (since it looks like an array, whose indexes each represent 4 bytes). So the code ends up filled with `<<2`, `>>2` and so forth. We can optimize this some more, but it will remain an overhead. (However, other binary data APIs are coming to JavaScript which can help here.)
- * We currently align the stack and so forth to 4-byte boundaries. This means that reading 8-byte values is problematic, since unaligned reads and writes will fail silently (we will try to access a non-integer index of the array, in effect). To work around this, right now we treat 64-bit doubles as floats in this mode.
- * A related problem is 64-bit integers. They cannot be represented directly in JavaScript (whose numbers are doubles, which cannot contain all 64-bit integer values), so there is also no typed array of 64-bit integers. We are therefore forced to use 32-bit integers instead in this mode. However, see "64-bit Integer Modes", below, mode 1 there can help with this.
+ * We currently align the stack and so forth to 4-byte boundaries. This means that reading 8-byte values is slower (we must read them in two parts, and combine them, see `I64_MODE` and `DOUBLE_MODE`, below).
 
 Note that `SAFE_HEAP`, in this mode, will ignore load-store consistency violations, since they don't matter. Alignment of reads and writes, though, will be checked, which is important since reading unaligned values will fail as mentioned earlier.
 
 ## 64-bit Integer Modes
 
-As mentioned earlier, 64-bit integers cannot be represented directly in JavaScript, whose numbers are doubles, which cannot contain all 64-bit integer values. In `I64_MODE=0`, the default, we implement 64-bit integers as doubles. That works ok for up to 53 bits or so, and is reasonably fast. However, larger numbers will not work, they will be rounded. Imagine that you have a 64-bit bitmask, then rounding would obviously be catastrophic. (It's also bad for mathematical calculations, but less horribly - rounding might not be devastating in all cases.)
+As mentioned earlier, 64-bit integers cannot be represented directly in JavaScript, whose numbers are doubles, which cannot contain all 64-bit integer values. In `I64_MODE=0`, we implement 64-bit integers as doubles. That works ok for up to 53 bits or so, and is reasonably fast. However, larger numbers will not work, they will be rounded. Imagine that you have a 64-bit bitmask, then rounding would obviously be catastrophic. (It's also bad for mathematical calculations, but less horribly - rounding might not be devastating in all cases.)
 
 If you have no 64-bit integers in your code, or you have them but they are in practice 53 bits or less (for example, an inode_t is 64 bits, but in practice you don't really need the top bits), then mode 0 here is fine.
 
-If you need 64-bit integers to work with respect to bit operations, then mode 1 (`I64_MODE=1`) does that. Every load of a 64-bit integer will load two 32-bit halves, and represent them as a tiny array of 2 elements. This is a much heavier representation than just a double, which is the downside. But, bit operations in this mode will work perfectly. Note that mathematical operations (addition, etc.) will still round, the only way to get around that is to emulate addition, which would be extremely slow.
+If you need 64-bit integers to work with respect to bit operations, then mode 1 (`I64_MODE=1`) does that. This mode is the default. Every load of a 64-bit integer will load two 32-bit halves, and represent them as a tiny array of 2 elements. This is a much heavier representation than just a double, which is the downside. But, bit operations in this mode will work perfectly. Note that mathematical operations (addition, etc.) will still round, the only way to get around that is to emulate addition, which would be extremely slow.
+
+## Double Mode
+
+In every mode but typed arrays mode 2, doubles work fine in a simple manner. However, in typed arrays mode 2 we cannot read unaligned doubles, because of the typed array API. Therefore the default behavior here is `DOUBLE_MODE=1`, in which we carefully read doubles as two 32-bit values, to not hit alignment problems. This is slower than mode 0, obviously.
+
+It should be possible to modify clang to always align doubles to 64-bit boundaries (gcc has `-malign-double`), this should be investigated - it would mean we no longer need mode 1 here.
 
 ## Memory Compression (a.k.a QUANTUM_SIZE == 1)
 
