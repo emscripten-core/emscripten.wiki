@@ -6,7 +6,7 @@ Note: You can also optimize the source code you are compiling into JavaScript, s
 
 ## Pre-Emscripten Optimization
 
-You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or you can run llvm-opt on an LLVM bitcode file. Note that `-O3` optimization will generate faster code, but significantly bigger - which can be an issue on the web.
+You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or you can run llvm-opt on an LLVM bitcode file. However, **these LLVM optimizations are neither safe nor portable**, they are designed in mind for native code and not JavaScript. It is entirely possible they will break Emscripten. There is a safe subset of them, which are applied if you call emscripten.py with `--optimize`.
 
 Important: Note that emmaken.py will **discard** optimization parameters. emmaken's job is just to generate .bc. You can then run llvm-opt on the bitcode file yourself, or pass `--optimize` to emscripten.py which will run LLVM optimizations. (We should rename that flag...)
 
