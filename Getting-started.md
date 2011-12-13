@@ -72,6 +72,7 @@ Note that by default this is **unoptimized** code! To optimize it, see [[Optimiz
 
 You can then run your code using a JS engine shell, for example one of
 
+    node myfile.js arg1 arg2
     js -m -n myfile.js arg1 arg2
     d8 myfile.js -- arg1 arg2
 
