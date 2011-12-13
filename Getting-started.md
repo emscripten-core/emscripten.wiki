@@ -88,13 +88,13 @@ Notes:
 
 * Note that Emscripten expects the output to be formatted and annotated the way `llvm-dis -show-annotations` does. So if you get .ll output from something else, you should run it through `llvm-as` (to generate LLVM bitcode) and then `llvm-dis -show-annotations` (to get properly formatted and annotated .ll).
 
-## Running Emscriptened Code on the Web
+## Interacting with Compiled Code
 
-By default the generated code is meant to run in a console engine, which is useful for the automated tests (for example, `arguments` is then equal to the command line arguments). To run that code in a browser, a few trivial changes should be done. For an example, see `demos/cubescript.html` and `demos/cubescript.js`. The basic steps are:
+You can interact in various ways with the compiled code:
 
-* If you want to pass command like arguments, define `scriptArgs` to an array of strings.
-* Likely you will want to disable the call to `run()` (the entry point) by setting `INVOKE_RUN` to 0 in `settings.js` before compilation and call it yourself at the right time.
-* Connect your web JavaScript to the Emscriptened JavaScript. Currently this must be done manually. Again, see the cubescript demo mentioned before, but in general:
-  * Calling Emscriptened code requires you to use the name-mangled function names (`thirdparty/demangler.py` can help unmangle them).
-  * Parameters need to be converted. Integers and floats should be fine, but strings need to go through `allocate(intArrayFromString('foo'))` (which makes a string into an int array, then copies that to the heap and returns a pointer to it). Arrays should go through  `allocate([1, 2, 3])`.
-* Optionally, provide some `print()` function, if you expect the code to call that function to show output. For lower level I/O controls, see the [[Filesystem Guide]].
+* Functions in the original source become JS functions, so you can call them. C++ functions will be name-mangled, though - C functions are much more convenient. If you want to call functions, consider defining them with `extern "C" { .. }` in your C++ code.
+* The types of the parameters you pass to functions need to make sense. Integers and floating point values can be passed as is. Aside from those, there are pointers, which are simply integers in the generated code.
+* You can access memory using `getValue(ptr, type)` and `setValue(ptr, value, type)`. The first argument is a pointer, a number representing a memory address. `type` must be an LLVM IR type, one of `i8,i16,i32,i64,float,double` or a pointer type like `i8*`.
+* There are various other convenience functions, see preamble.js (that file will be included with the generated code).
+* The bindings generator can generate convenient JS classes from C++ headers. See the bindings test in the test runner, and the ammo.js project (the main consumer of that tool)
+* For filesystem-related manners, see the [[Filesystem Guide]].
