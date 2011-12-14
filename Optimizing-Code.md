@@ -91,11 +91,9 @@ An additional optimization you can run before Emscripten is the dead function el
 
 Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not. There are also two different typed array modes, see [[Code Generation Modes]].
 
-## Other Settings
+## Memory Compression
 
-  * `FAST_MEMORY`: This is the amount of memory that is set to 0 at startup. This tells the JS engine that HEAP should be implemented as a flat fast array, otherwise it may implement HEAP as a hashtable which is extremely slow. This appears to be a problem mainly with V8. Try increasing the value of `FAST_MEMORY` if you suspect this is the problem. You can also try `USE_TYPED_ARRAYS` since they are always flat arrays, however you must then also make sure that `TOTAL_MEMORY` is correct.
-
-  * `QUANTUM_SIZE` of 1 can speed up your code, but is dangerous. See [[Code Generation Modes]]. The default is 4, which is the 'normal', safe value.
+`QUANTUM_SIZE` of 1 can speed up your code, but is dangerous, see [[Code Generation Modes]]. The default is 4, which is the 'normal', safe value.
 
 ## Post-Emscripten Optimization
 
