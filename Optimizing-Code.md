@@ -4,13 +4,47 @@ By default Emscripten will compile code in a fairly safe way, and without all th
 
 Note: You can also optimize the source code you are compiling into JavaScript, see [[Optimizing the source code]].
 
-## Pre-Emscripten Optimization
+# Using emcc
 
-You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or you can run llvm-opt on an LLVM bitcode file. However, **these LLVM optimizations are neither safe nor portable**, they are designed in mind for native code and not JavaScript. It is entirely possible they will break Emscripten. There is a safe subset of them, which are applied if you call emscripten.py with `--optimize`.
+The recommended way to optimize code is with **emcc**. emcc works like gcc, for example
 
-Important: Note that emmaken.py will **discard** optimization parameters. emmaken's job is just to generate .bc. You can then run llvm-opt on the bitcode file yourself, or pass `--optimize` to emscripten.py which will run LLVM optimizations. (We should rename that flag...)
+````
+  emcc file.cpp
+````
 
-An additional optimization you can run before Emscripten is the dead function elimination tool, that is in `tools/dead_function_eliminator.py` in Emscripten. This tool will scrub an .ll file and remove all functions that cannot be run, leaving only those functions that can be reached (through some chain of calls) from main() or from a global constant. This is useful in reducing the size of the .ll file, which both leads to smaller code and faster compilation, but make sure it doesn't remove functions that you want left in (if you are compiling a library, for example).
+will compile file.cpp to JavaScript, and
+
+````
+  emcc file.bc
+````
+
+will compile bitcode to JavaScript. In both cases you can specify optimization, for example
+
+````
+  emcc -O3 file.cpp
+````
+
+To see what the different optimizations levels do, run
+
+````
+  emcc --help
+````
+
+Note that the meaning of `-O1, -O2` etc. in emcc are not identical to gcc, even though they have been chosen to be as familiar as possible! They can't be, because optimizing JavaScript is very different than optimizing native code. See the `--help` as mentioned before for details.
+
+# How to optimize code
+
+The following is how you should normally optimize your code:
+
+* First, run emcc on your code without optimization. The default settings are set to be safe. Check that your code works (if not, see the [[Debugging]] page) before continuing.
+* Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great!
+  * If not, you should try `-O2`. That includes most optimizations, and should always work. If this fails, please file a bug.
+  * If `-O2` works, you can stop there, the code is fairly well optimized in most cases. However, `-O3` is significantly faster, so you can investigate what stops it from working. See the advanced sections below, in particular Corrections and PGO.
+* If `-O3` works or if you use `-O2` (with or without additional changes like PGO), there is one additional setting that is worth trying, which is memory compression, see the advanced section below.
+
+# Advanced optimization issues
+
+The rest of this page contains some more complex optimization methods.
 
 ## Decrease Emscripten Runtime Corrections
 
@@ -47,22 +81,24 @@ Notes:
 
 (Note for manual tweaking of corrections - you can probably ignore this - you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.)
 
-## Emscripten Optimizations
+## Pre-Emscripten Optimization
 
-The following settings are **very** important for fast code:
+You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or you can run llvm-opt on an LLVM bitcode file. However, **these LLVM optimizations are neither safe nor portable**, they are designed in mind for native code and not JavaScript. It is entirely possible they will break Emscripten. There is a safe subset of them, which are applied if you call emscripten.py with `--optimize` or if you tell emcc to optimize your code (any setting greater than 0 will use LLVM safe optimizations).
 
-  * `MICRO_OPTS`: This will use native JavaScript variables and other enhancements.
-  * `RELOOP`: This will generate native JavaScript code flow structures (ifs, loops, etc.), instead of emulating code flow using the switch-in-a-loop pattern. Note that currently using this setting will make the compiler very slow.
+An additional optimization you can run before Emscripten is the dead function elimination tool, that is in `tools/dead_function_eliminator.py` in Emscripten. This tool will scrub an .ll file and remove all functions that cannot be run, leaving only those functions that can be reached (through some chain of calls) from main() or from a global constant. This is useful in reducing the size of the .ll file, which both leads to smaller code and faster compilation, but make sure it doesn't remove functions that you want left in (if you are compiling a library, for example).
 
-Other settings:
+## Typed Arrays
 
-  * `USE_TYPED_ARRAYS`: Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not. There are two different typed array modes, see [[Code Generation Modes]]
+Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not. There are also two different typed array modes, see [[Code Generation Modes]].
+
+## Other Settings
+
   * `FAST_MEMORY`: This is the amount of memory that is set to 0 at startup. This tells the JS engine that HEAP should be implemented as a flat fast array, otherwise it may implement HEAP as a hashtable which is extremely slow. This appears to be a problem mainly with V8. Try increasing the value of `FAST_MEMORY` if you suspect this is the problem. You can also try `USE_TYPED_ARRAYS` since they are always flat arrays, however you must then also make sure that `TOTAL_MEMORY` is correct.
-
-Advanced settings:
 
   * `QUANTUM_SIZE` of 1 can speed up your code, but is dangerous. See [[Code Generation Modes]]. The default is 4, which is the 'normal', safe value.
 
 ## Post-Emscripten Optimization
 
 For additional speed, JavaScript optimizers can be run after Emscripten. The best is probably the [Closure Compiler](http://code.google.com/closure/compiler/), which both minifies and optimizes the code. The [YUI Compressor](http://developer.yahoo.com/yui/compressor/) is also useful (tends to optimize less, but runs faster).
+
+The closure compiler is run automatically by emcc with `-O3`.
