@@ -43,7 +43,7 @@ The following is how you should normally optimize your code:
 
 # Advanced Optimization Issues
 
-These sections regard optimizations that are all done automatically in `-O3`, and can be added to `-O2` in some cases for additional speed.
+These sections regard some more complex optimizations.
 
 ## Decrease Emscripten Runtime Corrections
 
@@ -52,6 +52,8 @@ These sections regard optimizations that are all done automatically in `-O3`, an
 If you can't disable them entirely, you can enable corrections for specific lines. Setting the `CORRECT_*` option to 2 (see the `linespecific` test for more) will correct only those lines.
 
 To automatically find which lines need correction, you can use Emscripten's **Profile Guided Optimization** (PGO), described in the next section.
+
+In `-O3`, no corrections are done, for maximum speed.
 
 ### Profile Guided Optimization (PGO)
 
@@ -84,13 +86,17 @@ Notes:
 
 Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not. There are also two different typed array modes, see [[Code Generation Modes]].
 
+The default is typed arrays mode 2 (C-like, shared buffers). Mode 1 can be faster in some cases and slower in others - it's worth trying both modes.
+
 ## Memory Compression
 
-`QUANTUM_SIZE` of 1 can speed up your code, but is dangerous, see [[Code Generation Modes]]. The default is 4, which is the 'normal', safe value.
+`QUANTUM_SIZE` of 1 can speed up your code, but is dangerous, see [[Code Generation Modes]]. The default is 4, which is the 'normal', safe value (even in `-O3`, because this optimization is **really** speculative).
 
 ## 64-bit Values
 
 Try changing `I64_MODE` and/or `DOUBLE_MODE` to 0. This may break code in some cases (see [[Code Generation Modes]] for details), but on most code it will work and be much faster.
+
+In `-O3` both of these are optimized to 0.
 
 ## Exception Catching
 
