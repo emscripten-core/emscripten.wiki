@@ -37,10 +37,9 @@ Note that the meaning of `-O1, -O2` etc. in emcc are not identical to gcc, even 
 The following is how you should normally optimize your code:
 
 * First, run emcc on your code without optimization. The default settings are set to be safe. Check that your code works (if not, see the [[Debugging]] page) before continuing.
-* Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great!
-  * If not, you should try `-O2`. That includes most optimizations, and should always work. If this fails, please file a bug.
-  * If `-O2` works, you can stop there, the code is fairly well optimized in most cases. However, `-O3` is significantly faster, so you can investigate what stops it from working. See the advanced sections below, in particular Corrections and PGO.
-* If `-O3` works or if you use `-O2` (with or without additional changes like PGO), there is one additional setting that is worth trying, which is memory compression, see the advanced section below.
+* Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great! The only additional optimization worth investigating is memory compression, see the section below.
+* If not, you should try `-O2`. That includes most optimizations, and should always work. If this fails, please file a bug.
+* If `-O2` works, you can stop there, the code is fairly well optimized in most cases. However, `-O3` is significantly faster, so you can investigate what stops it from working. See the advanced sections below, in particular Corrections and PGO.
 
 # Advanced optimization issues
 
@@ -81,12 +80,6 @@ Notes:
 
 (Note for manual tweaking of corrections - you can probably ignore this - you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.)
 
-## Pre-Emscripten Optimization
-
-You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or you can run llvm-opt on an LLVM bitcode file. However, **these LLVM optimizations are neither safe nor portable**, they are designed in mind for native code and not JavaScript. It is entirely possible they will break Emscripten. There is a safe subset of them, which are applied if you call emscripten.py with `--optimize` or if you tell emcc to optimize your code (any setting greater than 0 will use LLVM safe optimizations).
-
-An additional optimization you can run before Emscripten is the dead function elimination tool, that is in `tools/dead_function_eliminator.py` in Emscripten. This tool will scrub an .ll file and remove all functions that cannot be run, leaving only those functions that can be reached (through some chain of calls) from main() or from a global constant. This is useful in reducing the size of the .ll file, which both leads to smaller code and faster compilation, but make sure it doesn't remove functions that you want left in (if you are compiling a library, for example).
-
 ## Typed Arrays
 
 Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not. There are also two different typed array modes, see [[Code Generation Modes]].
@@ -95,8 +88,22 @@ Typed arrays in JavaScript can be much faster than untyped arrays. However this 
 
 `QUANTUM_SIZE` of 1 can speed up your code, but is dangerous, see [[Code Generation Modes]]. The default is 4, which is the 'normal', safe value.
 
+## 64-bit Values
+
+Try changing `I64_MODE` and/or `DOUBLE_MODE` to 0. This may break code in some cases (see [[Code Generation Modes]] for details), but on most code it will work and be much faster.
+
+## Exception Catching
+
+In `-O3`, exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster. If you can't use `-O3`, it is worth doing `-s DISABLE_EXCEPTION_CATCHING=1` together with `-O2`.
+
 ## Post-Emscripten Optimization
 
 For additional speed, JavaScript optimizers can be run after Emscripten. The best is probably the [Closure Compiler](http://code.google.com/closure/compiler/), which both minifies and optimizes the code. The [YUI Compressor](http://developer.yahoo.com/yui/compressor/) is also useful (tends to optimize less, but runs faster).
 
 The closure compiler is run automatically by emcc with `-O3`.
+
+## Pre-Emscripten Optimization
+
+You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file (clang or llvm-gcc). Or you can run llvm-opt on an LLVM bitcode file. However, **these LLVM optimizations are neither safe nor portable**, they are designed in mind for native code and not JavaScript. It is entirely possible they will break Emscripten. There is a safe subset of them, which are applied if you call emscripten.py with `--optimize` or if you tell emcc to optimize your code (any setting greater than 0 will use LLVM safe optimizations).
+
+An additional optimization you can run before Emscripten is the dead function elimination tool, that is in `tools/dead_function_eliminator.py` in Emscripten. This tool will scrub an .ll file and remove all functions that cannot be run, leaving only those functions that can be reached (through some chain of calls) from main() or from a global constant. This is useful in reducing the size of the .ll file, which both leads to smaller code and faster compilation, but make sure it doesn't remove functions that you want left in (if you are compiling a library, for example).
