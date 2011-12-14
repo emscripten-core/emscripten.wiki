@@ -43,7 +43,7 @@ The following is how you should normally optimize your code:
 
 # Advanced Optimization Issues
 
-The rest of this page contains some more complex optimization methods.
+These sections regard optimizations that are all done automatically in `-O3`, and can be added to `-O2` in some cases for additional speed.
 
 ## Decrease Emscripten Runtime Corrections
 
