@@ -39,9 +39,9 @@ The following is how you should normally optimize your code:
 * First, run emcc on your code without optimization. The default settings are set to be safe. Check that your code works (if not, see the [[Debugging]] page) before continuing.
 * Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great! The only additional optimization worth investigating is memory compression, see the section below.
 * If not, you should try `-O2`. That includes most optimizations, and should always work. If this fails, please file a bug.
-* If `-O2` works, you can stop there, the code is fairly well optimized in most cases. However, `-O3` is significantly faster, so you can investigate what stops it from working. See the advanced sections below, in particular Corrections and PGO.
+* If `-O2` works, you can stop there, the code is fairly well optimized in most cases. However, `-O3` is significantly faster, so you can investigate what stops it from working. See the "Advanced Optimization Issues" sections below. You can probably use `-O2` with some of the optimizations from those sections, giving you performance in between `-O2` and `-O3`.
 
-# Advanced optimization issues
+# Advanced Optimization Issues
 
 The rest of this page contains some more complex optimization methods.
 
@@ -95,6 +95,10 @@ Try changing `I64_MODE` and/or `DOUBLE_MODE` to 0. This may break code in some c
 ## Exception Catching
 
 In `-O3`, exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster. If you can't use `-O3`, it is worth doing `-s DISABLE_EXCEPTION_CATCHING=1` together with `-O2`.
+
+# Other Topics
+
+The following are some additional topics related to optimization. You probably don't need them.
 
 ## Post-Emscripten Optimization
 
