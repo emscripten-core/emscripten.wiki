@@ -37,7 +37,7 @@ Note that the meaning of `-O1, -O2` etc. in emcc are not identical to gcc, even 
 The following is how you should normally optimize your code:
 
 * First, run emcc on your code without optimization. The default settings are set to be safe. Check that your code works (if not, see the [[Debugging]] page) before continuing.
-* Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great! The only additional optimizations potentially worth investigating are memory compression, altering the typed array mode, and disabling LLVM optimizations, see the sections below. It's also worth checking if disabling LLVM optimizations makes it faster.
+* Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great! The only additional optimizations potentially worth investigating are memory compression, altering the typed array mode, and disabling LLVM optimizations; see the sections below.
 * If not, you should try `-O2`. That includes most optimizations, and should always work. If this fails, please file a bug.
 * If `-O2` works, you can stop there, the code is fairly well optimized in most cases. However, `-O3` is significantly faster, so you can investigate what stops it from working. See the "Advanced Optimization Issues" sections below. You can probably use `-O2` with some of the optimizations from those sections, giving you performance in between `-O2` and `-O3`.
 
