@@ -37,13 +37,27 @@ Note that the meaning of `-O1, -O2` etc. in emcc are not identical to gcc, even 
 The following is how you should normally optimize your code:
 
 * First, run emcc on your code without optimization. The default settings are set to be safe. Check that your code works (if not, see the [[Debugging]] page) before continuing.
-* Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great! The only additional optimizations potentially worth investigating are memory compression and altering the typed array mode, see the sections below.
+* Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great! The only additional optimizations potentially worth investigating are memory compression, altering the typed array mode, and disabling LLVM optimizations, see the sections below. It's also worth checking if disabling LLVM optimizations makes it faster.
 * If not, you should try `-O2`. That includes most optimizations, and should always work. If this fails, please file a bug.
 * If `-O2` works, you can stop there, the code is fairly well optimized in most cases. However, `-O3` is significantly faster, so you can investigate what stops it from working. See the "Advanced Optimization Issues" sections below. You can probably use `-O2` with some of the optimizations from those sections, giving you performance in between `-O2` and `-O3`.
 
 # Advanced Optimization Issues
 
 These sections regard some more complex optimizations.
+
+## Typed Arrays
+
+Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not. There are also two different typed array modes, see [[Code Generation Modes]].
+
+The default is typed arrays mode 2 (C-like, shared buffers). Mode 1 can be faster in some cases and slower in others - it's worth trying both modes.
+
+## Memory Compression
+
+`QUANTUM_SIZE` of 1 can speed up your code, but is dangerous, see [[Code Generation Modes]]. The default is 4, which is the 'normal', safe value (even in `-O3`, because this optimization is **really** speculative).
+
+## Disabling LLVM Optimizations
+
+In `-O1` and above, LLVM optimizations are applied. However, in some cases they slow down the code, because they are tuned for optimizing native code, not JavaScript. It is worth trying your code without LLVM optimization as well, with `--llvm-opts 0`.
 
 ## Decrease Emscripten Runtime Corrections
 
@@ -81,16 +95,6 @@ Notes:
  * For the first step, you might need `CHECK_SIGNED_OVERFLOWS=1` in rare cases and not just `CHECK_OVERFLOWS=1`.
 
 (Note for manual tweaking of corrections - you can probably ignore this - you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.)
-
-## Typed Arrays
-
-Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not. There are also two different typed array modes, see [[Code Generation Modes]].
-
-The default is typed arrays mode 2 (C-like, shared buffers). Mode 1 can be faster in some cases and slower in others - it's worth trying both modes.
-
-## Memory Compression
-
-`QUANTUM_SIZE` of 1 can speed up your code, but is dangerous, see [[Code Generation Modes]]. The default is 4, which is the 'normal', safe value (even in `-O3`, because this optimization is **really** speculative).
 
 ## 64-bit Values
 
