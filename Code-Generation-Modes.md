@@ -59,8 +59,7 @@ However, this is risky, since with QUANTUM_SIZE of 1, Emscripten rewrites the .l
 
 Notes:
 
- * Clang works much better than llvm-gcc (llvm-gcc hardcodes more numbers).
  * With QUANTUM_SIZE == 1, Emscripten will warn you about ptrtoint and inttoptr operations (in the generated .js file). You should make sure there are no problems in each of those cases, and perhaps modify the original C/C++ to avoid generating that kind of code (the changes are often simple).
- * You can **not** use QUANTUM_SIZE == 1 with typed arrays mode 2. The reason is that typed arrays mode 2 is C-like memory layout, whereas in QUANTUM_SIZE one we radically change the layout (ints take 1 memory address instead of 4, etc.), and the two can't be mixed.
+ * You can **not** use QUANTUM_SIZE == 1 with typed arrays mode 2. The reason is that typed arrays mode 2 is C-like memory layout, whereas in QUANTUM_SIZE == 1 we radically change the layout (ints take 1 memory address instead of 4, etc.), and the two can't be mixed.
 
 The second version of the Bullet demo in Emscripten uses QUANTUM_SIZE == 1. It appears to give a speedup of around 25%.
