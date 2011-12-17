@@ -28,8 +28,35 @@ node tests/hello_world.js
 
 which should also print out "hello world".
 
+## Setting up Emscripten
 
+If you haven't run Emscripten before, run it now with
 
+````
+./emcc
+````
+
+(Ignore a warning about no input files. If you are on Windows, you don't need "./".)
+
+"emcc" is the "Emscripten compiler frontend", an easy way to use Emscripten basically as a drop-in replacement for a standard compiler like gcc.
+
+The first time you run emcc (or any other of the Emscripten tools), it will create a settings file at `~/.emscripten` (`~` is your user's home directory). You should edit that file now, changing the directory locations of LLVM and Node to the right places in your setup (specifically, edit `LLVM_ROOT` and `NODE_JS`). If these paths are not right, Emscripten will not find LLVM, Clang or Node.js and it will fail.
+
+## Running Emscripten
+
+You can now compile your first file! Build the same "hello world" C++ file from before, but this time using Emscripten:
+
+````
+./emcc tests/hello_world
+````
+
+There should now be an `a.out.js` file in the current directory. Run it with
+
+````
+node a.out.js
+````
+
+and it should print "hello, world!" as expected.
 
 ## ...
 
