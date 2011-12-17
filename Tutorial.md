@@ -47,7 +47,7 @@ The first time you run emcc (or any other of the Emscripten tools), it will crea
 You can now compile your first file! Build the same "hello world" C++ file from before, but this time using Emscripten:
 
 ````
-./emcc tests/hello_world
+./emcc tests/hello_world.cpp
 ````
 
 There should now be an `a.out.js` file in the current directory. Run it with
@@ -57,6 +57,14 @@ node a.out.js
 ````
 
 and it should print "hello, world!" as expected.
+
+Emscripten can also generate HTML with embedded JavaScript. Try this command:
+
+````
+./emcc tests/hello_world_sdl.cpp -o hello.html
+````
+
+By specifying that the output is an HTML file, you have told Emscripten to generate a complete HTML page. In this case, the source code uses the SDL API to show a colored cube. Open the web page in your web browser to see it (it should work in any browser that supports the Canvas element.)
 
 ## ...
 
