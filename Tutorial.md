@@ -7,9 +7,29 @@ Emscripten is an open source LLVM to JavaScript compiler. With it, you can compi
 To use Emscripten and complete this tutorial, you need a few things:
 
 * The Emscripten code, from github
-* LLVM with Clang
-* Node.js
+* LLVM with Clang (3.0)
+* Node.js (0.5.5 or above)
 * Python
+
+After getting those if you don't already have them, change directory to where you put the Emscripten code. The rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
+
+Before continuing, it's a good idea to make sure the requirements work. Try
+
+````
+clang tests/hello_world.cpp
+./a.out
+````
+
+That should use Clang and LLVM compile a "hello world" app and run it. Then, do
+
+````
+node tests/hello_world.js
+````
+
+which should also print out "hello world".
+
+
+
 
 ## ...
 
