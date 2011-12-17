@@ -20,7 +20,7 @@ clang tests/hello_world.cpp
 ./a.out
 ````
 
-That should use Clang and LLVM compile a "hello world" app and run it. Then, do
+That should use Clang and LLVM compile a "hello world" app and run it. Then, test Node.js with
 
 ````
 node tests/hello_world.js
