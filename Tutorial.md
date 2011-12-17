@@ -44,7 +44,7 @@ The first time you run emcc (or any other of the Emscripten tools), it will crea
 
 ## Running Emscripten
 
-You can now compile your first file! Build the same "hello world" C++ file from before, but this time using Emscripten:
+You can now compile your first file! First, let's build the same "hello world" C++ file from before, but this time using Emscripten:
 
 ````
 ./emcc tests/hello_world.cpp
@@ -66,11 +66,44 @@ Emscripten can also generate HTML with embedded JavaScript. Try this command:
 
 By specifying that the output is an HTML file, you have told Emscripten to generate a complete HTML page. In this case, the source code uses the SDL API to show a colored cube. Open the web page in your web browser to see it (it should work in any browser that supports the Canvas element.)
 
-## ...
+## Optimizing Code
+
+Emscripten will by default generate unoptimized code, just like gcc does. You can generate slightly-optimized code with `-O1`, for example
+
+````
+./emcc -O1 tests/hello_world.cpp
+````
+
+The code compiled here doesn't really need to be optimized, so you won't see a difference in speed when running it. But, you can look at the generated code to see the differences.
+
+To more properly optimize code, you will need the Closure Compiler, which is a JavaScript to JavaScript optimizing compiler. Emscripten generates code that is designed to be processed correctly in Closure Compiler's **advanced** mode, which can not only minify but also optimize for speed in significant ways (inlining, for example). The Closure Compiler is run automatically by emcc in -O2 and above,
+
+````
+./emcc -O2 tests/hello_world.cpp
+````
+
+If you inspect the generated code now, you will see it looks very different. This is both because of the Closure Compiler and several other optimizations that are in `-O2` and not `-O1`. Note that `-O2` and above can take a long time to complete.
+
+Finally, there is a higher optimization level, `-O3`. This applies some **speculative** optimizations that are potentially dangerous: Some code compiled with `-O3` will not work, but code that does work will be very fast. For more information, see [[Optimizing-Code]].
+
+## Running the Emscripten Test Suite and Benchmarks
+
+Emscripten has an extensive test suite. You can run it with
+
+````
+python tests/runner.py
+````
+
+This will take a long time, perhaps several hours! (You can make it faster by parallelizing the tests using nose, see the comment at the top of `runner.py`.)
+
+You can run the Emscripten benchmarks using
+
+````
+python tests/runner.py benchmark
+````
 
 ## Next Steps
 
 After completing this tutorial, you can do more sophisticated things with Emscripten. For that, it is recommended to also get
 
-* The Closure Compiler. Emscripten generates code that is designed to be processed correctly in Closure Compiler's advanced mode, which can both minify and optimize for speed in significant ways. The Closure Compiler is run automatically by emcc in -O2 and above.
 * The SpiderMonkey shell. Almost, but not all of the tests in Emscripten's test suite can run using Node.js. It's also a good idea to test using more than one engine anyhow.
