@@ -11,7 +11,7 @@ To use Emscripten and complete this tutorial, you need a few things:
 * Node.js (0.5.5 or above)
 * Python
 
-If you don't already have those things, get them now. Then change directory to where you put the Emscripten code. The rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
+If you don't already have those things, get them now. Next, change directory to where you put the Emscripten code, the rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
 
 Before continuing, it's a good idea to make sure the requirements work. Try
 
