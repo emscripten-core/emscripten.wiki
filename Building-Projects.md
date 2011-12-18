@@ -58,7 +58,7 @@ For more on emcc's capabilites, do `emcc --help` (it can also optimize, change p
 
 ## Examples
 
-You can see how the large tests in `tests/runner.py` are built - the C/C++ projects are built using `configure`, `make` and so forth (using `emmaken.py`). Specifically, the large tests include: `freetype`, `openjpeg`, `zlib` and `poppler`.
+You can see how the large tests in `tests/runner.py` are built - the C/C++ projects there are built using their normal build systems, using emcc as detailed on this page. Specifically, the large tests include: `freetype`, `openjpeg`, `zlib`, `bullet` and `poppler`.
 
 Also worth looking at the build scripts in the following projects, although several are not yet updated to use the new emcc tool:
 
