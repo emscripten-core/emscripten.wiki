@@ -113,4 +113,5 @@ This will compile a sequence of benchmarks and run them several times, reporting
 ## Next Steps
 
 * [[Building Projects]]
+* [[Interacting with Code]]
 * [[Debugging]]
