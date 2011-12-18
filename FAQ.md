@@ -17,13 +17,7 @@
 
     **A.** The great majority of C/C++ code should work. Emscripten has been used to port a very long list of real-world codebases to JavaScript, including large projects like CPython, Poppler and Bullet. You can see some demos [here](https://github.com/kripken/emscripten/wiki).
 
-    However, there are some limitations: [[CodeGuidlinesAndLimitations]]
-
-  * **Q.** How is memory management done?
-
-    **A.** You can use dlmalloc, a popular malloc implementation - it's written in C, and can be compiled into JavaScript using Emscripten (in fact it is one of our automated tests). With that, you will basically be using the same kind of memory management your C/C++ code would use normally.
-
-    We also tested with another memory model, of multiple dynamic heaps and letting the JavaScript GC take care of freeing memory automatically. This seems to be slower, so it isn't being focused on currently.
+    However, there are some unavoidable limitations: [[CodeGuidlinesAndLimitations]]
 
   * **Q.** How fast will the compiled code be?
 
@@ -51,7 +45,7 @@
 
   * **Q.** Where does Emscripten itself run?
 
-    **A.** It's tested on Linux. In theory it should work anywhere you can get JavaScript and LLVM working (plus Python for the automatic test runner and for `emscripten.py`). Help with supporting other platforms would be very welcome.
+    **A.** Emscripten is known to work on Windows, OS X and Linux. Note however that currently the automatic tests are run mainly on Linux. Help with supporting other platforms would be very welcome.
 
     That's for the compiler, of course, the generated code is valid JavaScript, so it will run anywhere JavaScript can run.
 
