@@ -21,8 +21,8 @@ Note: Most or all of the demos are not optimized or even minified. It may take a
 
 # Links
 
- * [[FAQ]] - Goals of this project, what it can be used for, architecture overview, limitations, etc.
  * [[Tutorial]] - How to get started with Emscripten **[new!]**
+ * [[FAQ]] - Goals of this project, what it can be used for, architecture overview, etc.
  * Developer tweets: [@kripken](http://twitter.com/#!/kripken)
  * Developer blog: [kripken/azakai](http://mozakai.blogspot.com/) (also [this](http://syntensity.blogspot.com/))
  * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.).
