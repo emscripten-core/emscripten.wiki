@@ -94,7 +94,13 @@ Emscripten has an extensive test suite. You can run it with
 python tests/runner.py
 ````
 
-This will take a long time, perhaps several hours - there are many many tests! (You can make it faster by parallelizing the tests using nose, see the comment at the top of `runner.py`.) Note that Node.js cannot run all the tests in the suite; if you care about running them all, you should get the SpiderMonkey shell (a recent trunk version).
+This will take a long time, perhaps several hours - there are many many tests! (You can make it faster by parallelizing the tests using nose, see the comment at the top of `runner.py`.) You can run an individual test as follows:
+
+````
+python tests/runner.py test_hello_world
+````
+
+Note that Node.js cannot run 100% of the tests in the suite; if you care about running them all, you should get the SpiderMonkey shell (a recent trunk version).
 
 You can run the Emscripten benchmarks using
 
