@@ -18,6 +18,35 @@ then the process with Emscripten looks like
 * The first change is to run **emconfigure**, with the normal configure command as an argument. emconfigure runs configure but tells it to use emcc instead of gcc, and a few other useful things (for details, since the docs inside `emcc`).
 * The second change is, once the project is built, to add a command to convert the compiled project into JavaScript: emcc is run on the compiled project bitcode, and told to generate JavaScript output. This is necessary because emcc, when called from the makefile, will not automatically generate JavaScript during linking. If it did, there would be a lot of JavaScript generated in intermediary steps in many projects, which is unnecessary and inefficient to link and so forth. Instead, emcc when called from the makefile will generate bitcode. A single line, as shown above, then converts the bitcode into JavaScript.
 
+## Manually Using emcc
+
+As a drop-in replacement for gcc, emcc can be used in all the normal ways you would expect:
+
+````
+    emcc src.cpp
+    # Generates a.out.js from C++. Can also take as input .ll (LLVM assembly) or .bc (LLVM bitcode)
+
+    emcc src.cpp -c
+    # Generates src.o.
+
+    emcc src.cpp -o result.bc
+    # Generates result.bc.
+
+    emcc src1.cpp src2.cpp
+    # Generates a.out.js from two C++ sources.
+
+    emcc src1.cpp src2.cpp -c
+    # Generates src1.o and src2.o, containing LLVM bitcode
+
+    emcc src1.o src2.o
+    # Combine two LLVM bitcode files into a.out.js
+
+    emcc src1.o src2.o -o combined.o
+    # Combine two LLVM bitcode files into another LLVM bitcode file
+````
+
+For more on emcc's capabilites, do `emcc --help` (it can also optimize, change parameters to how Emscripten generates code, generate HTML instead of JavaScript, etc.).
+
 ## Notes
 
 * You can in theory call clang, llvm-ld, etc. yourself. However, not using emcc is dangerous. One reason is that emcc will use the Emscripten bundled headers, while using Clang by itself will not, by default. This can lead to various errors. Also, using things like llvm-ld will result in unsafe/unportable LLVM optimizations being done by default. When you use emcc, it automatically handles all of that for you so that things work properly.
