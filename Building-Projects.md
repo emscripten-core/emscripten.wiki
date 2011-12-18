@@ -1,6 +1,6 @@
 # Building Projects
 
-Building large projects with Emscripten is generally very simple: **emcc** functions as a drop-in replacement for gcc, so if you normally build with
+The [[Tutorial]] shows how **emcc**, the drop-in replacement for gcc, can be used to compile single files very easily into JavaScript. Building large projects with Emscripten is also very simple: You basically use **emcc** instead of gcc in your makefiles. For example, if you normally build with
 
 ````
    ./configure
