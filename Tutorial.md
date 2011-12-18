@@ -122,4 +122,5 @@ After this tutorial, you might be interested in the following pages:
 
 * [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript.
 * [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles etc.
-* [[FAQ]] and [[Debugging]]: Check here if things go wrong.
+* [[FAQ]]: Read this if you have any questions.
+* [[Debugging]]: Check here if things go wrong.
