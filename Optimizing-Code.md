@@ -6,19 +6,7 @@ Note: You can also optimize the source code you are compiling into JavaScript, s
 
 # Using emcc
 
-The recommended way to optimize code is with **emcc**. emcc works like gcc, for example
-
-````
-  emcc file.cpp
-````
-
-will compile file.cpp to JavaScript, and
-
-````
-  emcc file.bc
-````
-
-will compile bitcode to JavaScript. In both cases you can specify optimization, for example
+The recommended way to optimize code is with **emcc**. emcc works like gcc, and basic usage is presented in the Emscripten [[Tutorial]]. As mentioned there, you can use emcc to optimize, for example
 
 ````
   emcc -O3 file.cpp
@@ -30,11 +18,12 @@ To see what the different optimizations levels do, run
   emcc --help
 ````
 
-Note that the meaning of `-O1, -O2` etc. in emcc are not identical to gcc, even though they have been chosen to be as familiar as possible! They can't be, because optimizing JavaScript is very different than optimizing native code. See the `--help` as mentioned before for details.
+ * The meaning of `-O1, -O2` etc. in emcc are not identical to gcc, even though they have been chosen to be as familiar as possible! They can't be, because optimizing JavaScript is very different than optimizing native code. See the `--help` as mentioned before for details.
+ * If you compile several files into a single JavaScript output, be sure to specify optimization during the last emcc invocation, where you transform the code into JavaScript. See [[Building Projects]] for details.
 
 # How to optimize code
 
-The following is how you should normally optimize your code:
+The following procedure is how you should normally optimize your code:
 
 * First, run emcc on your code without optimization. The default settings are set to be safe. Check that your code works (if not, see the [[Debugging]] page) before continuing.
 * Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great! The only additional optimizations potentially worth investigating are memory compression, altering the typed array mode, and disabling LLVM optimizations; see the sections below.
