@@ -11,7 +11,7 @@ To use Emscripten and complete this tutorial, you need a few things:
 * Node.js (0.5.5 or above)
 * Python
 
-After getting those if you don't already have them, change directory to where you put the Emscripten code. The rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
+If you don't already have those things, get them now. Then change directory to where you put the Emscripten code. The rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
 
 Before continuing, it's a good idea to make sure the requirements work. Try
 
@@ -20,13 +20,13 @@ clang tests/hello_world.cpp
 ./a.out
 ````
 
-That should use Clang and LLVM compile a "hello world" app and run it. Then, test Node.js with
+That uses Clang and LLVM to compile a "hello world" app and run it. The second command there should print "hello, world!". Then, test Node.js with
 
 ````
 node tests/hello_world.js
 ````
 
-which should also print out "hello world".
+which should also print out "hello, world!".
 
 ## Setting up Emscripten
 
@@ -40,7 +40,7 @@ If you haven't run Emscripten before, run it now with
 
 "emcc" is the "Emscripten compiler frontend", an easy way to use Emscripten basically as a drop-in replacement for a standard compiler like gcc.
 
-The first time you run emcc (or any other of the Emscripten tools), it will create a settings file at `~/.emscripten` (`~` is your user's home directory). You should edit that file now, changing the directory locations of LLVM and Node to the right places in your setup (specifically, edit `LLVM_ROOT` and `NODE_JS`). If these paths are not right, Emscripten will not find LLVM, Clang or Node.js and it will fail.
+The first time you run emcc (or any other of the Emscripten tools), it will create a settings file at `~/.emscripten` (`~` is your user's home directory). You should edit that file now, changing the directory locations of LLVM and Node to the right places in your setup (specifically, edit `LLVM_ROOT` and `NODE_JS`). If those paths are not right, Emscripten will not find LLVM, Clang or Node.js and it will fail.
 
 ## Running Emscripten
 
@@ -74,7 +74,7 @@ Emscripten will by default generate unoptimized code, just like gcc does. You ca
 ./emcc -O1 tests/hello_world.cpp
 ````
 
-The code compiled here doesn't really need to be optimized, so you won't see a difference in speed when running it. But, you can look at the generated code to see the differences.
+The "hello world" code here doesn't really need to be optimized, so you won't see a difference in speed when running it. But, you can look at the generated code to see the differences. `-O1` applies several minor optimizations to the code, and removes some runtime assertions. `-O1` compiles just as fast as `-O0` (which is the default).
 
 To more properly optimize code, you will need the Closure Compiler, which is a JavaScript to JavaScript optimizing compiler. Emscripten generates code that is designed to be processed correctly in Closure Compiler's **advanced** mode, which can not only minify but also optimize for speed in significant ways (inlining, for example). The Closure Compiler is run automatically by emcc in -O2 and above,
 
