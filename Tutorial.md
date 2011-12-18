@@ -112,5 +112,5 @@ This will compile a sequence of benchmarks and run them several times, reporting
 
 ## Next Steps
 
-* [[FAQ]]
 * [[Building Projects]]
+* [[Debugging]]
