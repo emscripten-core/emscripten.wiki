@@ -27,10 +27,10 @@ As a drop-in replacement for gcc, emcc can be used in all the normal ways you wo
     # Generates a.out.js from C++. Can also take as input .ll (LLVM assembly) or .bc (LLVM bitcode)
 
     emcc src.cpp -c
-    # Generates src.o.
+    # Generates src.o containing LLVM bitcode.
 
     emcc src.cpp -o result.bc
-    # Generates result.bc.
+    # Generates result.bc containing LLVM bitcode.
 
     emcc src1.cpp src2.cpp
     # Generates a.out.js from two C++ sources.
