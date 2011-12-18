@@ -105,3 +105,6 @@ python tests/runner.py benchmark
 This will compile a sequence of benchmarks and run them several times, reporting averaged statistics including a comparison to how fast the same code runs when compiled to a native executable.
 
 ## Next Steps
+
+* [[FAQ]]
+* [[Building Projects]]
