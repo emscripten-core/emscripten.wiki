@@ -118,6 +118,8 @@ The main 'under the hood' topic to be aware of is that **emcc is a cross-compile
 
 ## Next Steps
 
-* [[Building Projects]]
-* [[Interacting with Code]]
-* [[Debugging]]
+After this tutorial, you might be interested in the following pages:
+
+* [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript.
+* [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles etc.
+* [[FAQ]] and [[Debugging]]: Check here if things go wrong.
