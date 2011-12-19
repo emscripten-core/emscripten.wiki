@@ -100,6 +100,8 @@ This will take a long time, perhaps several hours - there are many many tests! (
 python tests/runner.py test_hello_world
 ````
 
+If you want to view the generated code from that individual test, do `EM_SAVE_DIR=1 python tests/runner.py test_hello_world`, and then you can look inside the temp directory (`TEMP_DIR/tmp`, where `TEMP_DIR` is defined in `~/.emscripten`).
+
 Note that Node.js cannot run 100% of the tests in the suite; if you care about running them all, you should get the SpiderMonkey shell (a recent trunk version).
 
 You can run the Emscripten benchmarks using
