@@ -2,28 +2,32 @@
 
 ## General
 
-  * **Q.** How does this project work?
+  * **Q.** What does Emscripten do?
 
-    **A.** Emscripten's strategy is to compile LLVM bytecode into JavaScript, which then allows:
+    **A.** Emscripten compiles LLVM bytecode into JavaScript, which then allows:
 
       * Compiling C/C++ and other code that can be translated into LLVM, **directly** into JavaScript.
       * Compiling the C/C++ **runtimes** of other languages into JavaScript, and then running code in those other languages in an *indirect* way. This works for languages like Python and Lua.
 
   * **Q.** Why are you doing this?
 
-    **A.** The web is standards-based, cross-platform, runs everywhere from PCs to iPads, and has numerous independent compatible implementations. It's arguably the best platform to develop for, for those reasons. But it could be even more developer-friendly: While JavaScript (when used well!) is an excellent language, lots of people want to code in other languages.
+    **A.** The web is standards-based, cross-platform, runs everywhere from PCs to iPads, and has numerous independent compatible implementations. It's arguably the best platform to develop for, for those reasons. But it could be even more developer-friendly: While JavaScript (when used well!) is an excellent language, lots of people want to code in other languages. By compiling to JavaScript, everyone is happy.
 
-  * **Q.** What is the status of this project?
+  * **Q.** What is the status of Emscripten?
 
-    **A.** The great majority of C/C++ code should work. Emscripten has been used to port a very long list of real-world codebases to JavaScript, including large projects like CPython, Poppler and Bullet. You can see some demos [here](https://github.com/kripken/emscripten/wiki).
+    **A.** Emscripten is mature and has been used to port a very long list of real-world codebases to JavaScript, including large projects like CPython, Poppler and Bullet. You can see some demos [here](https://github.com/kripken/emscripten/wiki).
 
-    However, there are some unavoidable limitations: [[CodeGuidlinesAndLimitations]]
+    However, there are some unavoidable limitations, since JavaScript is not native code: [[CodeGuidlinesAndLimitations]]
 
   * **Q.** How fast will the compiled code be?
 
     **A.** Right now generated code is around 3-4 times slower than `gcc -O3`, however, note that there are substantial differences between benchmarks, and in some cases JS engine bugs cause significantly poorer performance. See `http://syntensity.com/static/splashpres.pdf` (slides from a SPLASH 2011 presentation) for more details. `docs/paper.pdf` also has some numbers, but they are out of date.
 
-    To run the emscripten benchmarks yourself, do `python tests/runner.py benchmark`. You can tweak the settings in `tests/runner.py`.
+    Emscripten-compiled code can run at similar speeds to handwritten JavaScript code in many benchmarks. While hand-crafted code can in theory do everything Emscripten does and more, in practice such code is written for clarity. Compilers, like Emscripten or gcc, emit fast code which is not necessarily easy to read, hence in some cases compiled code can be faster than handwritten code.
+
+    It is expected that JavaScript engines will continue to improve, as JIT technology continues to be worked on. Speculation: During 2012 we will get from 3-4X slower than native code to 2-3X slower than native code. At that point JavaScript will be very close to Java, which is probably the limit - both Java and JavaScript are portable and memory-safe, which imposes some performance limitations on both, and Java JITs have been heavily optimized for many years so it will be very hard to exceed them.
+
+    To run the emscripten benchmarks yourself, do `python tests/runner.py benchmark`.
 
   * **Q.** How big will the compiled code be?
 
@@ -39,15 +43,17 @@
 
   * **Q.** How does this relate to similar projects?
 
-    **A.** There are some sort-of-similar things, for example GWT compiles Java into JavaScript, Pyjamas compiles Python into JavaScript, and there was talk of some Adobe project for compiling LLVM into ActionScript for running on Flash. I ([kripken](https://github.com/kripken)) don't know much about any of these projects though.
+    **A.** There are lots of other compilers into JavaScript, see [this list](https://github.com/jashkenas/coffee-script/wiki/List-of-languages-that-compile-to-JS). Most are new languages though, whereas Emscripten focuses on compiling existing code in familiar languages, C and C++.
 
-    You can also compare the goals of Emscripten to Google NaCl. NaCl has two main benefits: Reusing existing C/C++ code on the web, and running that code at native speed. Emscripten aims to provide the first of those two benefits, while hoping that JavaScript engines will get so fast that the second benefit will pretty much be achieved as well, and while doing so in a web-friendly way: Emscripten generates JavaScript, that runs on any browser on any platform and device.
+    There is a proprietary product called Mandreel, which like Emscripten compiles C and C++ to JavaScript. Mandreel focuses on games specifically and has various features related to that. Interestingly, Mandreel appears to have been influenced by Emscripten, almost certainly in ideas (their demo code shows use of concepts appearing in the Relooper algorithm in the Emscripten paper) and possibly in code (many of the variables and so forth in their demo code are identical to Emscripten's), which is great - anything that helps code be ported to the web is awesome. Comparing their generated code to Emscripten's, aside from the similarities already mentioned there are some important differences, both projects do some things better than the other it seems.
+
+    You can also compare Emscripten and related projects to Google NaCl. NaCl has two main benefits: Reusing existing C/C++ code on the web, and running that code at native speed. Emscripten aims to provide the first of those two benefits, while hoping that JavaScript engines will get so fast that the second benefit will pretty much be achieved as well, and while doing so in a web-friendly way: Emscripten generates JavaScript, that runs on any browser on any platform and device.
 
   * **Q.** Where does Emscripten itself run?
 
     **A.** Emscripten is known to work on Windows, OS X and Linux. Note however that currently the automatic tests are run mainly on Linux. Help with supporting other platforms would be very welcome.
 
-    That's for the compiler, of course, the generated code is valid JavaScript, so it will run anywhere JavaScript can run.
+    That's for the compiler, of course, the generated code is valid JavaScript, so it will run anywhere JavaScript can run. By default typed arrays are used (both for code compatibility and speed), however typed arrays are not universally supported yet, so Emscripten lets you also generate code without typed arrays, which will run practically everywhere.
 
   * **Q.** Is this really a compiler? Isn't it better described as a translator?
 
@@ -55,21 +61,21 @@
 
   * **Q.** The name of the project sounds weird to me.
 
-    **A.** I don't know why; it's a perfectly cromulent word!
+    **A.** I don't know why; it's a perfectly [cromulent](http://en.wikipedia.org/wiki/Lisa_the_Iconoclast) word!
 
 ## Using Emscripten
 
   * **Q.** How do I compile code?
 
-    **A.** See [[Getting Started]].
+    **A.** See the [[Tutorial]].
 
   * **Q.** I get lots of errors building the tests.
 
     **A.** Some common problems are:
 
-    * Using older versions of JavaScript engines. Always use the latest, from hg or svn.
-    * Using older versions of LLVM. The recommended LLVM version is the 2.9 release. Using LLVM trunk might or might not work.
-    * Typos in `~/.emscripten`.
+    * Using older versions of Node or JS engines. Use the versions mentioned in the [[Tutorial]].
+    * Using older versions of LLVM. The recommended LLVM version is the 3.0 release. Using LLVM trunk might or might not work.
+    * Typos in the paths `~/.emscripten`.
 
   * **Q.** Can I compile my project using Emscripten? Do I need a new build system?
 
@@ -77,31 +83,23 @@
 
   * **Q.** My code compiles very slowly.
 
-    **A.** Try compiling with `RELOOP = 0` in settings.js. The generated code will be less optimized, but compilation will be much faster.
+    **A.** `-O2` and above can be quite slow. `-O1` should complete very fast which is useful for testing.
 
   * **Q.** When I compile code that should work, I get odd errors in Emscripten about various things. I get different errors (or it works) on another machine.
 
-    **A.** Emscripten 2.0 (and trunk as of October 2011) has a set of bundled header files. You should compile your source code with those headers to ensure that things work everywhere (otherwise, you are using your computers system headers, and results can differ). To use those headers, use `emmaken.py` instead of your normal compiler. `emmaken.py` wraps around clang (you can tell it to use another compiler as well), telling it to use the bundled headers, as well as to generate LLVM bitcode and other useful things.
+    **A.** Make sure you are using the Emscripten bundled system headers. Using `emcc` will do so by default, but if you compile into LLVM bitcode yourself, or you use your local system headers even with `emcc`, problems can happen.
 
   * **Q.** Why does code compiled with iostream (`cout <<`, etc.), STL (`std::string`, etc.) not work?
 
-    **A.** C/C++ library code, like `iostream` or `std::string`, is normally linked to the native code when compiled. With Emscripten, the library code that is linked in is in `src/library*.js`, which currently has the basics of `unistd.h`, `stdio.h` and many C libraries in place, but not C++ `iostream` or STL stuff.
+    **A.** C/C++ library code, like `iostream` or `std::string`, is normally linked to the native code when compiled. With Emscripten, the library code that is linked in is in `src/library*.js`, which currently has the basics of `unistd.h`, `stdio.h` and many C libraries in place, but not all the C++ `iostream` or STL stuff.
 
     It should be possible to compile an entire libc++ implementation and use that with your compiled code.
-
-    Note that if you compile into LLVM using optimization (with llvm-gcc or clang), it may include the source of some relevant libraries into the .ll file. This is not what Emscripten intends, and results may be odd. Instead, compile without optimization, like the automatic tests do. You can run a separate `llvm-opt` pass afterwards.
-
-  * **Q.** Code compiled on my 64-bit system doesn't run properly.
-
-    **A.** Emscripten is meant to be used on 32-bit data. The main reason is that 64 bits are a poor fit for JavaScript: JavaScript integers are 32-bit in all major JS engines, and in the spec numbers are 64-bit doubles, which leaves only 53 bits for integer values. In other words, even the fundamental 64-bit integer type is hard to directly implement in JavaScript. It could be done through slow emulation, but Emscripten's approach is to compile to fast-running code.
-
-    Compiling on 64-bit systems can still be done, though. Add -m32 (the automatic tests should do this, for example) when compiling the source code into .ll. You may need to install 32-bit headers on your system. You can then compile 32-bit code on a 64-bit machine. (Long term, Emscripten should bundle a complete set of headers, like an NDK - for example, the Android NDK - does.)
 
   * **Q.** My code fails to compile, the error includes something about inline assembly (or `{"text":"asm"}`).
 
     **A.** Emscripten cannot compile inline assembly code, which is CPU specific, because Emscripten is not a CPU emulator.
 
-    Many projects have build options that generate only platform-independent code, without inline assembly. That should be used for Emscripten. For example, the following might help:
+    Many projects have build options that generate only platform-independent code, without inline assembly. That should be used for Emscripten. For example, the following might help (and are done automatically for you by `emcc`):
 
         #undef __i386__
         #undef __x86_64__
@@ -110,7 +108,7 @@
 
   * **Q.** My SDL app doesn't work.
 
-    **A.** There are several things that could be the problem, see the documentation inside library_sdl.js for the details. Updates are in that file as opposed to the wiki for now.
+    **A.** There are several things that could be the problem, see the documentation inside library_sdl.js for the details. Updates are in that file as opposed to the wiki for now. See the SDL automatic test, `tests/hello_world_sdl.cpp`, that should always work so it is a useful starting point (build it with `emcc tests/hello_world_sdl.cpp -o hello.html`, then run `hello.html` in your web browser.)
 
   * **Q.** How can my compiled program access files?
 
