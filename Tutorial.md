@@ -42,6 +42,8 @@ If you haven't run Emscripten before, run it now with
 
 The first time you run emcc (or any other of the Emscripten tools), it will create a settings file at `~/.emscripten` (`~` is your user's home directory) and exit. You should edit that file now, changing the directory locations of LLVM and Node to the right places in your setup (specifically, edit `LLVM_ROOT` and `NODE_JS`). If those paths are not right, Emscripten will not find LLVM, Clang or Node.js and it will fail.
 
+After setting those paths, run `./emcc` again. It should do some sanity checks which test the specified paths in `~/.emscripten`. If don't pass, you might have a typo somewhere. When everything is set up properly, running `./emcc` should tell you `emcc: no input files` (since we didn't specify any input files), and you can proceed to the next section in this tutorial.
+
 ## Running Emscripten
 
 You can now compile your first file! First, let's build the same "hello world" C++ file from before, but this time using Emscripten:
