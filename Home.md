@@ -19,7 +19,7 @@ Using Emscripten, you can
 
 Note: Most or all of the demos are not optimized or even minified. It may take a short while to download a few MB of source code for each one.
 
-# Links
+# Useful Things
 
  * [[Tutorial]] - How to get started with Emscripten **[new!]**
  * [[FAQ]] - Goals of this project, what it can be used for, architecture overview, etc.
