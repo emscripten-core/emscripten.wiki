@@ -11,7 +11,13 @@ To use Emscripten and complete this tutorial, you need a few things:
 * Node.js (0.5.5 or above)
 * Python
 
-If you don't already have those things, get them now. Next, change directory to where you put the Emscripten code, the rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
+If you don't already have those things, get them now. Notes:
+
+* Python is probably already installed if you are on Linux or OS X.
+* Node.js and LLVM should have convenient binaries for your OS, if you don't already have them.
+* If you are on OS X, homebrew should be able to get you LLVM and Clang. You will probably need to set the paths to point to `/usr/bin` or `/usr/local/bin` depending on where things get installed.
+
+Next, change directory to where you put the Emscripten code, the rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
 
 Before continuing, it's a good idea to make sure the requirements work. Try
 
