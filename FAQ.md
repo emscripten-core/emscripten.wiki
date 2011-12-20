@@ -25,7 +25,7 @@
 
     Emscripten-compiled code can run at similar speeds to handwritten JavaScript code in many benchmarks. While hand-crafted code can in theory do everything Emscripten does and more, in practice such code is written for clarity. Compilers, like Emscripten or gcc, emit fast code which is not necessarily easy to read, hence in some cases compiled code can be faster than handwritten code.
 
-    It is expected that JavaScript engines will continue to improve, as JIT technology continues to be worked on. Speculation: During 2012 we will get from 3-4X slower than native code to 2-3X slower than native code. At that point JavaScript will be very close to Java, which is probably the limit - both Java and JavaScript are portable and memory-safe, which imposes some performance limitations on both, and Java JITs have been heavily optimized for many years so it will be very hard to exceed them.
+    It is expected that JavaScript engines will continue to get faster. Speculation: During 2012 we will get from 3-4X slower than native code to 2-3X slower than native code. At that point JavaScript will be very close to Java, which is probably the limit - both Java and JavaScript are portable and memory-safe, which imposes some performance limitations on both, and Java JITs have been heavily optimized for many years so it will be very hard to exceed them.
 
     To run the emscripten benchmarks yourself, do `python tests/runner.py benchmark`.
 
