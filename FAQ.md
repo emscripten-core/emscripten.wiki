@@ -43,7 +43,7 @@
 
   * **Q.** How does this relate to similar projects?
 
-    **A.** There are lots of other compilers into JavaScript, see [this list](https://github.com/jashkenas/coffee-script/wiki/List-of-languages-that-compile-to-JS).
+    **A.** There are lots of other compilers into JavaScript, for all sorts of languages, see [this list](https://github.com/jashkenas/coffee-script/wiki/List-of-languages-that-compile-to-JS).
 
     More directly related is a proprietary product called Mandreel, which like Emscripten compiles C and C++ to JavaScript. Mandreel focuses on games specifically and has various features related to that. Interestingly, Mandreel appears to have been influenced by Emscripten, almost certainly in ideas (their demo code shows use of concepts appearing in the Relooper algorithm in the Emscripten paper) and possibly in code (many of the variables and so forth in their demo code are identical to Emscripten's), which is great - anything that helps code be ported to the web is awesome. Comparing their generated code to Emscripten's, aside from the similarities already mentioned there are some important differences, both projects do some things better than the other it seems.
 
