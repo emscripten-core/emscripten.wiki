@@ -26,13 +26,13 @@ clang tests/hello_world.cpp
 ./a.out
 ````
 
-That uses Clang and LLVM to compile a "hello world" app and run it. The second command there should print "hello, world!". Then, test Node.js with
+(Add the path to clang if it isn't installed systemwide.) That uses Clang and LLVM to compile a "hello world" app and run it. The second command there should print "hello, world!". Then, test Node.js with
 
 ````
 node tests/hello_world.js
 ````
 
-which should also print out "hello, world!".
+which should also print out "hello, world!". (As before, add the path to node if it isn't installed systemwide.)
 
 ## Setting up Emscripten
 
