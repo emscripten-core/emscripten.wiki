@@ -14,8 +14,8 @@ To use Emscripten and complete this tutorial, you need a few things:
 If you don't already have those things, get them now. Notes:
 
 * Python is probably already installed if you are on Linux or OS X.
-* Node.js and LLVM should have convenient binaries for your OS, if you don't already have them.
-* If you are on OS X, homebrew should be able to get you LLVM and Clang. You will probably need to set the paths to point to `/usr/bin` or `/usr/local/bin` depending on where things get installed.
+* Node.js and LLVM should have convenient binaries for your OS, but installing them from source is easy, just compile them in their directories, you don't need to bother with installing them systemwide (you will point Emscripten to them in the next step, where you set up directories).
+* If you are on OS X, homebrew should be able to get you LLVM and Clang. They will probably show up in `/usr/bin` or `/usr/local/bin`.
 
 Next, change directory to where you put the Emscripten code, the rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
 
