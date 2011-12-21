@@ -2,6 +2,8 @@
 
 Emscripten allows you to set up a virtual filesystem that points to preloaded data or lazy-loaded URLs, as well as virtual devices that can read and write data. Note that all the configuration should be done before the main `run()` method is executed.
 
+For examples of using the filesystem API, see the automatic tests in `tests/runner.py`. Search for `FS.` for find relevant tests, for example test_files.
+
 ## Setting up standard I/O devices
 
 Emscripten standard I/O works by going though the virtual `/dev/stdin`, `/dev/stdout` and `/dev/stderr` devices. You can set them up using your own I/O functions by calling `FS.init(input_callback, output_callback, error_callback)` (all arguments optional).
