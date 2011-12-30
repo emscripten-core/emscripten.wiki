@@ -4,7 +4,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Firefox/SpiderMonkey
 
-  * [Mozilla Bug 704387](https://bugzilla.mozilla.org/show_bug.cgi?id=704387) - Switch slower than If
+  * [Mozilla Bug 704387](https://bugzilla.mozilla.org/show_bug.cgi?id=714369) - Removing bitshifts makes code slower
   * [Mozilla Bug 687127](https://bugzilla.mozilla.org/show_bug.cgi?id=687127) - sqlite is slow on TI
   * [Mozilla Bug 686919](https://bugzilla.mozilla.org/show_bug.cgi?id=686919) - sqlite is wrong on TI
   * [Mozilla Bug 681062](https://bugzilla.mozilla.org/show_bug.cgi?id=681062) - dlmalloc is slow on SpiderMonkey
