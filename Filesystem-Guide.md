@@ -2,7 +2,7 @@
 
 Emscripten allows you to set up a virtual filesystem that points to preloaded data or lazy-loaded URLs, as well as virtual devices that can read and write data. Note that all the configuration should be done before the main `run()` method is executed.
 
-For examples of using the filesystem API, see the automatic tests in `tests/runner.py`. Search for `FS.` for find relevant tests, for example test_files.
+For examples of using the filesystem API, see the automatic tests in `tests/runner.py`. Search for `FS.` for find relevant tests, for example test_files. For specific examples of how to embed files that can be read from compiled C/C++, see for example the OpenJPEG test.
 
 ## Setting up standard I/O devices
 
