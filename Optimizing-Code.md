@@ -21,6 +21,18 @@ To see what the different optimizations levels do, run
  * The meaning of `-O1, -O2` etc. in emcc are not identical to gcc, even though they have been chosen to be as familiar as possible! They can't be, because optimizing JavaScript is very different than optimizing native code. See the `--help` as mentioned before for details.
  * If you compile several files into a single JavaScript output, be sure to specify optimization during the last emcc invocation, where you transform the code into JavaScript. See [[Building Projects]] for details.
 
+## Viewing code optimization passes
+
+If you run emcc with `EMCC_DEBUG=1` (so, something like `EMCC_DEBUG emcc`), then it will output all the intermediate steps after each optimization pass. The output will be in `TEMP_DIR/emscripten_temp`, where `TEMP_DIR` is by default `/tmp` (and can be modified in `~/.emscripten`).
+
+## Transforming the generated code
+
+Sometimes it is useful to add code to the generated JavaScript **before** optimizations are applied. One reason this is useful is that the added code will then be optimized together with the generated code, which is very important when using the Closure Compiler, for example. Another use case is to modify the generated code in some way, for example to replace a compiled function with a handwritten one.
+
+To do these sorts of things, you can use the `--js-transform` flag to emcc. It lets you define a command that is run on the raw compiled JavaScript, before optimizations. The command is run with the filename as a parameter, and you can then read that file, append to it, and overwrite it as needed. For more details, see `emcc --help`.
+
+* You can see the transformed code as one of the passes that are saved when using EMCC_DEBUG=1, see above.
+
 # How to optimize code
 
 The following procedure is how you should normally optimize your code:
