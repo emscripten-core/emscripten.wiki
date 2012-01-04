@@ -108,7 +108,7 @@ This will take a long time, perhaps several hours - there are many many tests! (
 python tests/runner.py test_hello_world
 ````
 
-If you want to view the generated code from that individual test, do `EMCC_DEBUG=1 python tests/runner.py test_hello_world`, and then you can look inside the temp directory (`TEMP_DIR/emscripten_temp`, where `TEMP_DIR` is defined in `~/.emscripten` - by default it is `/tmp`). Note that you can use `EMCC_DEBUG` with emcc in general, not just with the test runner - it tells EMCC to save the internal code generation stages.
+If you want to view the generated code from that individual test, do `EMCC_DEBUG=1 python tests/runner.py test_hello_world`, and then you can look inside the temp directory (`TEMP_DIR/emscripten_temp`, where `TEMP_DIR` is defined in `~/.emscripten` - by default it is `/tmp`). Note that you can use `EMCC_DEBUG` with emcc in general, not just with the test runner - it tells emcc to save the internal code generation stages.
 
 Note that Node.js cannot run 100% of the tests in the suite; if you care about running them all, you should get the SpiderMonkey shell (a recent trunk version).
 
