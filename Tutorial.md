@@ -120,11 +120,23 @@ python tests/runner.py benchmark
 
 This will compile a sequence of benchmarks and run them several times, reporting averaged statistics including a comparison to how fast the same code runs when compiled to a native executable.
 
-## Under the Hood: Cross-Compiling
+## Under the Hood
 
 The goal in this tutorial is to show you how to use emcc to compile code to JavaScript. The commands are very simple, and normally you don't need to understand what goes on underneath. However, if you're curious or you want to do something more advanced with Emscripten, then understanding more about how it works can be useful.
 
+### Cross-Compiling
+
 The main 'under the hood' topic to be aware of is that **emcc is a cross-compiler**: You are on a 'normal' OS, running native code, but using emcc you are building for a different environment, JavaScript. Other examples of cross-compiling are building for an ARM phone on an x86 desktop, etc. When cross-compiling, the thing to keep in mind is that you need to build with settings for the target platform, not the one you are currently on. For that reason, Emscripten (and other cross-compilers) ship with a complete build environment, including system headers and so forth. When you run emcc, it does **not** use your /usr/include directory, instead it uses the system headers bundled with Emscripten (in system/include). One thing to be aware of is if you build a project that has hardcoded includes, for example `-I/usr/include/something`: Using system headers that way is dangerous when you are cross-compiling, since the headers are meant for your local system, not for the platform you are actually building for.
+
+### Emscripten Options
+
+The Emscripten compiler (the core code called by emcc that translates LLVM assembly to JavaScript) has various options, which sometimes are useful to modify. To see the options look in `src/settings.js`, they appear there with descriptions of what they do in comments. To modify a setting, use the `-s` option to emcc, for example
+
+````
+emcc source.cpp -s TOTAL_STACK=10000000
+````
+
+This invocation of emcc will generate JavaScript that sets aside a lot of space for the stack.
 
 ## Next Steps
 
