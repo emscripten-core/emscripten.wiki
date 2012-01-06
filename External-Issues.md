@@ -11,6 +11,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## node.js
 
+  * [Node Issue 2476](https://github.com/joyent/node/issues/2476) - UglifyJS incorrectness in newer Node (intermittent failures in test_linespecific, and constant failures in speak.js)
   * [Node Issue 2280](https://github.com/joyent/node/issues/2280) - Creating large typed arrays crashes
 
 ## Chrome/V8
@@ -34,3 +35,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
   * [Closure Compiler Issue 540](http://code.google.com/p/closure-compiler/issues/detail?id=540) - Compiler crash
   * [Closure Compiler Issue 492](http://code.google.com/p/closure-compiler/issues/detail?id=492) - Emscriptened CPython hits a hardcoded iteration limit during Closure analysis.
   * [Closure Compiler Issue 534](http://code.google.com/p/closure-compiler/issues/detail?id=534) - OutOfMemoryError on LLVM-optimized ammo.js.
+
+## UglifyJS
+
+  * [UglifyJS Issue 294](https://github.com/mishoo/UglifyJS/issues/294) - Incorrectness with newer Node (see linked Node bug)
