@@ -81,12 +81,6 @@
 
     **A.** Make sure you are using the Emscripten bundled system headers. Using `emcc` will do so by default, but if you compile into LLVM bitcode yourself, or you use your local system headers even with `emcc`, problems can happen.
 
-  * **Q.** Why does code compiled with iostream (`cout <<`, etc.), STL (`std::string`, etc.) not work?
-
-    **A.** C/C++ library code, like `iostream` or `std::string`, is normally linked to the native code when compiled. With Emscripten, the library code that is linked in is in `src/library*.js`, which currently has the basics of `unistd.h`, `stdio.h` and many C libraries in place, but not all the C++ `iostream` or STL stuff.
-
-    It should be possible to compile an entire libc++ implementation and use that with your compiled code.
-
   * **Q.** My code fails to compile, the error includes something about inline assembly (or `{"text":"asm"}`).
 
     **A.** Emscripten cannot compile inline assembly code, which is CPU specific, because Emscripten is not a CPU emulator.
