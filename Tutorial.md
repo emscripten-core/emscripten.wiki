@@ -42,7 +42,7 @@ If you haven't run Emscripten before, run it now with
 ./emcc
 ````
 
-(If you are on Windows, you don't need "./".)
+(If you are on Windows, you might need to do "python emcc".)
 
 "emcc" is the "Emscripten compiler frontend", an easy way to use Emscripten basically as a drop-in replacement for a standard compiler like gcc.
 
