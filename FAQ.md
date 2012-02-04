@@ -77,6 +77,8 @@
 
     Optimization in particular can in some cases be noticeably slower than unoptimized code, `-O1` is slower than `-O0`, which in turn is slower than `-O2` (in return, though, they greatly improve the speed of the generated code). It might be useful to use `-O0` (or not specify an optimization level) during quick development iterations and to do fully optimized builds less frequently.
 
+    Currently builds with line-number debug info (where the source code was compiled with `-g`) are slow, see issue #216. Stripping the debug info leads to much faster compile times.
+
   * **Q.** When I compile code that should work, I get odd errors in Emscripten about various things. I get different errors (or it works) on another machine.
 
     **A.** Make sure you are using the Emscripten bundled system headers. Using `emcc` will do so by default, but if you compile into LLVM bitcode yourself, or you use your local system headers even with `emcc`, problems can happen.
