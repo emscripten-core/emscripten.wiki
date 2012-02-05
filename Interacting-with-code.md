@@ -1,6 +1,8 @@
 # Interacting with Compiled Code
 
-You can interact in various ways with the compiled code:
+## Direct Interaction
+
+You can directly interact in various ways with the compiled code:
 
 * Functions in the original source become JS functions, so you can call them. C++ functions will be name-mangled, though - C functions are much more convenient. If you want to call functions, consider defining them with `extern "C" { .. }` in your C++ code.
 * The types of the parameters you pass to functions need to make sense. Integers and floating point values can be passed as is. Aside from those, there are pointers, which are simply integers in the generated code.
@@ -9,3 +11,21 @@ You can interact in various ways with the compiled code:
 * There are various other convenience functions, see preamble.js (that file will be included with the generated code).
 * The bindings generator can generate convenient JS classes from C++ headers. See the bindings test in the test runner, and the ammo.js project (the main consumer of that tool)
 * For filesystem-related manners, see the [[Filesystem Guide]].
+
+## Affecting Execution
+
+You can affect how code runs by creating an object called `Module` before the compiled script. Certain properties on `Module` can then have various effects:
+
+* `arguments`: The commandline arguments (if the compiled code checks `argc`, `argc`, it will be seeing `arguments`)
+* `print`: Called when something is printed to standard output.
+* `noInitialRun`: If set to true, `run` will not be called (so memory will not be initialized and the compiled code's `main` is not executed), and you should call it yourself later.
+
+For example,
+
+````
+var Module = {
+  print: function(text) { alert(text) }
+};
+````
+
+This will cause all printouts from the program to be calls to `alert`.
