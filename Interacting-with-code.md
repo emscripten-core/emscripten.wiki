@@ -24,8 +24,10 @@ For example,
 
 ````
 var Module = {
-  print: function(text) { alert(text) }
+  'print': function(text) { alert(text) }
 };
 ````
 
 This will cause all printouts from the program to be calls to `alert`.
+
+**Important**: If you run closure compiler on your code, you will need quotation marks around the properties of `Module` as in the example above (and you need to run closure on the compiled code together with the declaration of `Module`).
