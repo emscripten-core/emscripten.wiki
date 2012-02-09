@@ -10,6 +10,7 @@ To use Emscripten and complete this tutorial, you need a few things:
 * LLVM with Clang (3.0)
 * Node.js (0.5.5 or above)
 * Python
+* The following Python modules: `json`
 
 If you don't already have those things, get them now. Notes:
 
