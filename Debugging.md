@@ -49,6 +49,15 @@ The autodebugger can potentially find **any** problem in the generated code, so 
   * The autodebugger generates a lot of output. Using `diff` can be very helpful here.
   * The autodebugger doesn't print out pointer values, just simple numerical values. The reason is that pointer values change from run to run, so you can't compare them. However, on the one hand this may miss potential problems, and on the other, a pointer may be converted into an integer and stored, in which case it would be shown but it should be ignored.
 
+### AutoDebugger Regression Workflow
+
+Fixing regressions is pretty easy with the autodebugger, using the following workflow:
+
+  * Compile the code using `EMCC_DEBUG=1` in the environment. Get the .ll file
+  * Run the autodebugger on that .ll file, giving you a new .ll file
+  * Compile that .ll file using two versions of emcc, before the regression and after the regression, using `EMCC_KEEP_INPUTS_RAW=1` in the environment. This makes emcc just compile the .ll directly, without linking in dlmalloc, optimizing, etc., so the two emcc versions will process the exact same code
+  * Run both versions, saving their output, then do a diff and investigate that. Any difference is likely the bug (other false positives could be things like the time, if something like `clock()` is called, which differs slightly between runs).
+
 ## Debug Info
 
 It can be very useful to compile the C/C++ files with `-g` flag to get debugging into - Emscripten will add source file and line number to each line in the generated code. Note, however, that attempting to interpret code compiled with `-g` using `lli` may cause crashes. So you may need to build once without `-g` for `lli`, then build again with `-g`. Or, use `tools/exec_llvm.py` in Emscripten, which will run lli after cleaning out debug info.
