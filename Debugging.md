@@ -55,7 +55,7 @@ Fixing regressions is pretty easy with the autodebugger, using the following wor
 
   * Compile the code using `EMCC_DEBUG=1` in the environment. Get the .ll file
   * Run the autodebugger on that .ll file, giving you a new .ll file
-  * Compile that .ll file using two versions of emcc, before the regression and after the regression, using `EMCC_KEEP_INPUTS_RAW=1` in the environment. This makes emcc just compile the .ll directly, without linking in dlmalloc, optimizing, etc., so the two emcc versions will process the exact same code
+  * Compile that .ll file using two versions of emcc, before the regression and after the regression, using `EMCC_LEAVE_INPUTS_RAW=1` in the environment. This makes emcc just compile the .ll directly, without linking in dlmalloc, optimizing, etc., so the two emcc versions will process the exact same code
   * Run both versions, saving their output, then do a diff and investigate that. Any difference is likely the bug (other false positives could be things like the time, if something like `clock()` is called, which differs slightly between runs).
 
 ## Debug Info
