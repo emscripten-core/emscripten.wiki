@@ -7,8 +7,8 @@ Using Emscripten, you can
 
 # Demos
 
- * [Bullet/WebGL](http://www.syntensity.com/static/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) **[updated! 5% faster, 7% smaller, and much faster startup]**
- * [Text-to-Speech](http://syntensity.com/static/espeak.html) - eSpeak, a speech synthesizer, compiled to JavaScript. **[updated! faster, smaller and more responsive by using web workers]**
+ * [Bullet/WebGL](http://www.syntensity.com/static/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) **[updated! now even faster with inlining]**
+ * [Text-to-Speech](http://syntensity.com/static/espeak.html) - eSpeak, a speech synthesizer, compiled to JavaScript.
  * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
  * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript. Python even supports importing modules! [Note: Currently broken on nightly Firefox and Chrome due to sync XHR API changes)
    * [Older Python demo](http://syntensity.com/static/python.html)
