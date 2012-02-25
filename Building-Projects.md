@@ -52,13 +52,27 @@ As a drop-in replacement for gcc, emcc can be used in all the normal ways you wo
 
 For more on emcc's capabilites, do `emcc --help` (it can also optimize, change parameters to how Emscripten generates code, generate HTML instead of JavaScript, etc.).
 
-## Build System Self-Execution
+## Issues
+
+### Build System Self-Execution
 
 Some large projects, as part of their build procedure, generate executables and run them in order to generate input for later parts of the build system (for example, a parser may be built and then run on a grammar, which generates C/C++ code that implements that grammar). This is a problem when cross-compiling, including with Emscripten, since you cannot directly run the code you are generating.
 
 The simplest solution is usually to build the project twice: Once natively, and once to JavaScript. When the JavaScript build procedure then fails on not being able to run a generated executable, you then copy that executable from the native build, and continue to build normally. This works for Python, for example (for more details, see `tests/python/readme.txt`).
 
 Another possible solution that makes sense in some cases is to modify the build scripts so that they build the generated executable natively. For example, this can be done by specifying two compilers in the build scripts, emcc and gcc, and using gcc just for generated executables. However, this can be more complicated than the previous solution because you need to modify the project build scripts, and also you need to work around cases where code is compiled and used both for the final result and for a generated executable (so you need to make sure it is built both natively and for JS).
+
+### Dynamic Linking
+
+Emscripten's goal is to generate the fastest and smallest possible code, and for that reason it focuses on generating a single JavaScript file for an entire project. It is possible to link files at runtime (see [[Dynamic linking]]), but it isn't recommended.
+
+Because of this, emcc treats dynamic linking like static linking. That is, when you dynamically link in a library, it will be statically linked. This lets you have all the necessary code at the end of the build process when you convert to JavaScript.
+
+A potential pitfall however is if you link the same dynamic library in **twice**. For example, if files A and B both dynamically link in library C, and then A and B are linked together statically, you will get an error about multiply-defined symbols because the contents of library C will appear twice. If you encounter this problem, there are two ways to avoid it:
+
+* Modify your build system so it doesn't dynamically link the same library twice. In the example above, you can avoid linking library C to file B.
+* Run emcc with `--ignore-dynamic-linking`. With that flag, dynamically-linked libraries will be ignored (whereas normally emcc would link them statically). In the example above, library C would not actually be linked with either file A or B, so linking A and B together would succeed. You would then need to manually link in library C. Since an additional manual step is often required at the end anyhow (to pick JavaScript-specific options like whether to use closure compiler, stuff you wouldn't see in a normal native build system), this might be preferable to the previous option, which requires changes in the middle of the build system.
+* Another possible option is the approach in https://github.com/krasin/bitlink, a project meant for PNaCl that extends the LLVM linker to support dynamic linking.
 
 ## Alternatives to emcc
 
