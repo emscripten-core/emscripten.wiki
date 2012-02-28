@@ -37,11 +37,9 @@ Note that `SAFE_HEAP`, in this mode, will ignore load-store consistency violatio
 
 ## 64-bit Integer Modes
 
-As mentioned earlier, 64-bit integers cannot be represented directly in JavaScript, whose numbers are doubles, which cannot contain all 64-bit integer values. In `I64_MODE=0`, we implement 64-bit integers as doubles. That works ok for up to 53 bits or so, and is reasonably fast. However, larger numbers will not work, they will be rounded. Imagine that you have a 64-bit bitmask, then rounding would obviously be catastrophic. (It's also bad for mathematical calculations, but less horribly - rounding might not be devastating in all cases.)
+As mentioned earlier, 64-bit integers cannot be represented directly in JavaScript, whose numbers are doubles, which cannot contain all 64-bit integer values. In typed arrays mode 2, we implement 64-bit integers as pairs of 32-bit values, but we do not emulate addition and multiplication, instead we perform that as doubles - which is faster. Bit operations like and and or, however, are done with full precision.
 
-If you have no 64-bit integers in your code, or you have them but they are in practice 53 bits or less (for example, an inode_t is 64 bits, but in practice you don't really need the top bits), then mode 0 here is fine.
-
-If you need 64-bit integers to work with respect to bit operations, then mode 1 (`I64_MODE=1`) does that. This mode is the default. Every load of a 64-bit integer will load two 32-bit halves, and represent them as a tiny array of 2 elements. This is a much heavier representation than just a double, which is the downside. But, bit operations in this mode will work perfectly. Note that mathematical operations (addition, etc.) will still round, the only way to get around that is to emulate addition, which would be extremely slow.
+Note that in modes other than typed arrays mode 2, we implement 64-bit integers entirely as doubles. If you need 64-bit integers to work, use typed arrays mode 2.
 
 ## Double Mode
 
