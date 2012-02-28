@@ -105,3 +105,9 @@
   * **Q.** I get an error trying to access `__tm_struct_layout` (or another C structure used in libc).
 
     **A.** You may need to compile the source code with `emcc -g`. `-g` tells the compiler to include debug info, which includes metadata about structures which is used to access those structures from Emscripten's JS libc implementation. (Adding `-g` is a workaround until we have a proper fix for this.)
+
+  * **Q.** Functions in my C/C++ source code vanish when I compile to JavaScript..?
+
+    **A.** By default Emscripten does dead code elimination to minimize code size. However, it might end up removing functions you want to call yourself, that are not called from the compiled code (so the LLVM optimizer thinks they are unneeded). If there is no `main()` function, then by default unused functions are not removed since there is no way to tell which are which, but if there is a main, you may see some functions removed. If you must for some reason have a `main()` function, you can run emcc with `-s LINKABLE=1` which will disable link-time optimizations. Alternatively, you can prevent specific functions from being eliminated by marking them in the C/C++ source code with ` __attribute__((used))` (that is a gcc extension that clang supports).
+
+    Another issue is that the function may be renamed or removed by the Closure Compiler (with runs in `-O2` and above by default). To avoid that, see the `EXPORTED_FUNCTIONS` option in `src/settings.js` (so running emcc with something like `-s EXPORTED_FUNCTIONS="['_main', '_my_func']"` will prevent my_func from being removed/renamed).
