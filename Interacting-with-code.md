@@ -25,7 +25,7 @@ There is also `ccall`, which is like `cwrap` but receives another parameter with
 Some things to keep in mind with `ccall` and `cwrap`:
 
 * In the example above, we compiled a C function. That's easier than C++ because C++ functions are name-mangled.
-* By default Emscripten does dead code elimination to minimize code size. However, it might end up removing functions you want to call yourself, that are not called from the compiled code (so the LLVM optimizer thinks they are unneeded). If there is no `main()` function, then by default unused functions are not removed since there is no way to tell which are which, but if there is a main, you may see some functions removed. If you must for some reason have a `main()` function, you can run emcc with `-s LINKABLE=1` which will disable link-time optimizations. Alternatively, you can prevent specific functions from being eliminated by marking them in the C/C++ source code with ` __attribute__((used))` (that is a gcc extension that clang supports).
+* By default Emscripten does dead code elimination to minimize code size. See the [[FAQ]] entry on "Functions in my C/C++ source code vanish when I compile to JavaScript..?"
 * In `-O2` and above, closure compiler is run, which minifies function names - which means you won't be able to find your compiled functions. To prevent that, run emcc with `-s EXPORTED_FUNCTIONS="['_main','_other_function']". Exported functions will retain their names even through closure compiler.
 
 ## Accessing Memory
