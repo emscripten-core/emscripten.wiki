@@ -111,3 +111,9 @@
     **A.** By default Emscripten does dead code elimination to minimize code size. However, it might end up removing functions you want to call yourself, that are not called from the compiled code (so the LLVM optimizer thinks they are unneeded). If there is no `main()` function, then by default unused functions are not removed since there is no way to tell which are which, but if there is a main, you may see some functions removed. If you must for some reason have a `main()` function, you can run emcc with `-s LINKABLE=1` which will disable link-time optimizations. Alternatively, you can prevent specific functions from being eliminated by marking them in the C/C++ source code with ` __attribute__((used))` (that is a gcc extension that clang supports).
 
     Another issue is that the function may be renamed or removed by the Closure Compiler (which runs in `-O2` and above by default). To avoid that, see the `EXPORTED_FUNCTIONS` option in `src/settings.js` (so running emcc with something like `-s EXPORTED_FUNCTIONS="['_main', '_my_func']"` will prevent my_func from being removed/renamed).
+
+  * **Q.** My code breaks with `-O2` and above, giving odd errors..?
+
+    **A.** The likely problem is that Closure Compiler (which runs in `-O2` and above by default) minifies variable names. Names like `i,j,xa` can be generated, and if other code has such variables in the global scope, bad things can happen.
+
+    To check if this is the problem, compile with `-O2 --closure 0`. If that works, name minification might be the problem. If so, wrapping the generated code in a closure should fix it. (Or, wrap your other code in a closure, or stop it from using small variable names in the global scope, you might be using such variables by mistake by forgetting a `var` and assigning to a variable - which makes it be in the global scope.)
