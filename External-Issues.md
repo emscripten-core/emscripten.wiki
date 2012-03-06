@@ -4,7 +4,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Firefox/SpiderMonkey
 
-  * [Mozilla Bug 723728](https://bugzilla.mozilla.org/show_bug.cgi?id=723728) - Regression since ArrayBuffer.slice was implemented
+  * [Mozilla Bug 733208](https://bugzilla.mozilla.org/show_bug.cgi?id=733208) - sql.js with inlining is slower than without
   * [Mozilla Bug 716255](https://bugzilla.mozilla.org/show_bug.cgi?id=716255) - Slowdown in large scripts with switches (affects -O0 and -O1, but not -O2)
   * [Mozilla Bug 704387](https://bugzilla.mozilla.org/show_bug.cgi?id=714369) - Removing bitshifts makes code slower
   * [Mozilla Bug 687127](https://bugzilla.mozilla.org/show_bug.cgi?id=687127) - sqlite is slow on TI
