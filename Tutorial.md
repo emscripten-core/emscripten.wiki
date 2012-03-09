@@ -85,7 +85,7 @@ Emscripten will by default generate unoptimized code, just like gcc does. You ca
 
 The "hello world" code here doesn't really need to be optimized, so you won't see a difference in speed when running it. But, you can look at the generated code to see the differences: `-O1` applies several minor optimizations to the code (simple ones that don't increase compilation time), and removes some runtime assertions. For example, `printf` will have been replaced by `puts` in the generated code.
 
-To more properly optimize code, you will need the Closure Compiler, which is a JavaScript to JavaScript optimizing compiler. Emscripten generates code that is designed to be processed correctly in Closure Compiler's **advanced** mode, which can not only minify but also optimize for speed in significant ways (inlining, for example). The Closure Compiler is run automatically by emcc in -O2 and above,
+Note that to fully optimize code, Emscripten uses the Closure Compiler, which is a JavaScript to JavaScript optimizing compiler. Emscripten generates code that is designed to be processed correctly in Closure Compiler's **advanced** mode, which can not only minify but also optimize for speed in significant ways (inlining, for example). The Closure Compiler is run automatically by emcc in -O2 and above,
 
 ````
 ./emcc -O2 tests/hello_world.cpp
