@@ -104,3 +104,10 @@ The `FS` object provides several methods to create files, folders, devices and s
 ## Serializing and Restoring
 
 The whole filesystem can be safely serialized and restored at any time by saving the values of `FS.root` and `FS.nextInode`, and replacing them with previously saved values, respectively. Keep in mind, however, that devices use functions, which are discarded on a normal `JSON.stringify()` call, so you might want to use a custom stringifier.
+
+## Issues
+
+Firefox and Chrome recently disabled synchronous typed array XMLHttpRequests, sadly. Asynchronous ones work, but synchronous code that is compiled needs to run synchronously. There are a few possible solutions to work around this:
+
+* Do not do XHRs at all, instead preload the files. The easiest way to do that is to use `--embed-file` in emcc, it will bundle a file with the code, and prepare it in the filesystem API.
+* If your compiled code can run in a web worker, then it can do synchronous typed array XHRs, browsers allow that.
