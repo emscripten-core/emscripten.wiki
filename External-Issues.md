@@ -4,6 +4,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Firefox/SpiderMonkey
 
+  * [Mozilla Bug 735974](https://bugzilla.mozilla.org/show_bug.cgi?id=735974) - jsmess games hang
   * [Mozilla Bug 733208](https://bugzilla.mozilla.org/show_bug.cgi?id=733208) - sql.js with inlining is slower than without
   * [Mozilla Bug 716255](https://bugzilla.mozilla.org/show_bug.cgi?id=716255) - Slowdown in large scripts with switches (affects -O0 and -O1, but not -O2)
   * [Mozilla Bug 704387](https://bugzilla.mozilla.org/show_bug.cgi?id=714369) - Removing bitshifts makes code slower
