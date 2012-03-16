@@ -67,6 +67,8 @@ node a.out.js
 
 and it should print "hello, world!" as expected.
 
+### Generating HTML
+
 Emscripten can also generate HTML with embedded JavaScript. Try this command:
 
 ````
@@ -74,6 +76,16 @@ Emscripten can also generate HTML with embedded JavaScript. Try this command:
 ````
 
 By specifying that the output is an HTML file, you have told Emscripten to generate a complete HTML page. In this case, the source code uses the SDL API to show a colored cube. Open the web page in your web browser to see it (it should work in any browser that supports the Canvas element.)
+
+### Using Files
+
+Your C/C++ code can access files using the normal libc API (stdio: fopen, etc.). Try this command:
+
+````
+./emcc tests/hello_world_file.cpp -o hello.html --preload-file tests/hello_world_file.txt
+````
+
+You will see the data from a file being written out. Open `tests/hello_world_file.cpp` to see the source code, and `tests/hello_world_file.txt` to see the data. The `--preload-file` option will automatically preload the file before running the compiled code; this is important because loading binary data from the network cannot be done synchronously in browsers, the API is only asynchronous, and because almost all C/C++ code is synchronous, preloading is the simplest solution.
 
 ## Optimizing Code
 
