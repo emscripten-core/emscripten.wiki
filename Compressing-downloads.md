@@ -9,7 +9,7 @@ As an example, let's add compression to the file example from the tutorial. Try 
        --compression third_party/lzma.js/lzma-native,third_party/lzma.js/lzma-decoder.js,LZMA.decompress
 ````
 
-The only change from before is the `--compression` option (we'll explain the syntax in a bit). The result of adding that option is that the generated HTML file, `hello.html`, will contain the JS code to decompress and commands to download the compressed code from a separate file, `hello.js.compress`. The file we asked to be preloaded has been compressed as `tests/hello_world_file.txt.compress` and the compiled code will load it and decompress it. In this example LZMA is used to compress, which reduces code size to one quarter the original, and the data file size is reduced by a small amount (it is a small file to begin with so it is harder to compress).
+The only change from before is the `--compression` option (we'll explain the syntax in a bit). The result of adding that option is that the generated HTML file, `hello.html`, will contain the JS code to decompress and commands to download the compressed code from a separate file, `hello.js.compress` (the original, `hello.js`, should also now exist; you can compare their sizes). The file we asked to be preloaded has been compressed as `tests/hello_world_file.txt.compress` and the compiled code will load it and decompress it. In this example LZMA is used to compress, which reduces code size to one quarter the original, and the data file size is reduced by a small amount (it is a small file to begin with so it is harder to compress).
 
 `--compress` allows you to easily plug in your own compression codecs, with the following syntax:
 
@@ -22,3 +22,8 @@ The only change from before is the `--compression` option (we'll explain the syn
  * **js_name** is the name of the function to call in the JavaScript decoder that decompresses.
 
 In the example above we use [lzma.js](https://github.com/kripken/lzma.js), a compact and high-performing GPL-licensed LZMA implementation based on lzip. You can view the source of `lzma-decoder.js` there to see the implementation of `LZMA.decompress` which is specified as the decoder function to be called.
+
+## Preparing for Production
+
+Running with `--compression` generates files in the current directory tree. To prepare them for us in production, all you need is to copy the HTML file and the files with suffix `.compress`, which are the compressed code (same name as the HTML but with suffix `.js`) and each of the files you preload or embed. You should set those files up in a directory structure that mirrors the current one.
+
