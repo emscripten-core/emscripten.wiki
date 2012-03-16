@@ -157,5 +157,6 @@ After this tutorial, you might be interested in the following pages:
 
 * [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript.
 * [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles etc.
+* [[Compressing Downloads]]: How to compress your compiled code and data to minimize download time.
 * [[FAQ]]: Read this if you have any questions.
 * [[Debugging]]: Check here if things go wrong.
