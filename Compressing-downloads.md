@@ -23,7 +23,9 @@ The only change from before is the `--compression` option (we'll explain the syn
 
 In the example above we use [lzma.js](https://github.com/kripken/lzma.js), a compact and high-performing GPL-licensed LZMA implementation based on lzip. You can view the source of `lzma-decoder.js` there to see the implementation of `LZMA.decompress` which is specified as the decoder function to be called.
 
+ * It is very easy to use any compression scheme you want. As explained above, all you need is a native implementation that compresses and a JavaScript implementation that decompresses, and that's it.
+
 ## Preparing for Production
 
-Running with `--compression` generates files in the current directory tree. To prepare them for us in production, all you need is to copy the HTML file and the files with suffix `.compress`, which are the compressed code (same name as the HTML but with suffix `.js`) and each of the files you preload or embed. You should set those files up in a directory structure that mirrors the current one.
+Running with `--compression` generates files in the current directory tree. To prepare them for use in production, all you need is to copy the HTML file and the files with suffix `.compress`, which are the compressed code (same name as the HTML but with suffix `.js`) and each of the files you preload or embed. You should set those files up in a directory structure that mirrors the current one.
 
