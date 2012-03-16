@@ -1,7 +1,5 @@
 
-**NOTE**: this page describes a feature on the incoming branch. It has not yet been merged to master
-
-# Compressing Downloads
+* **NOTE: this page describes a feature on the incoming branch. It has not yet been merged to master**
 
 Downloading large files is not that great on the web. To help with that Emscripten lets you compress both your compiled code and the data files you use with it.
 
