@@ -1,9 +1,15 @@
-
 * **NOTE: this page describes a feature on the incoming branch. It has not yet been merged to master**
 
 Downloading large files is not that great on the web. To help with that Emscripten lets you compress both your compiled code and the data files you use with it.
 
-As an example, let's add compression to the file example from the tutorial. Try this:
+As an example, let's add compression to the file example from the tutorial. First, build the native encoder for LZMA, with this:
+
+````
+cd third_party/lzma.js
+./doit.sh
+````
+
+Then go back to the emscripten root directory and run this:
 
 ````
 ./emcc tests/hello_world_file.cpp -o hello.html --preload-file tests/hello_world_file.txt \
