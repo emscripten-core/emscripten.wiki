@@ -39,6 +39,6 @@ Running with `--compression` generates files in the current directory tree. To p
 
  * The generated HTML file
  * `decompress.js`, which will contain the decompressor code plus glue to make it work in a web worker
- * Compressed versions of all the preloaded/embedded datafiles. The compressed versions have suffix `.compress`.
+ * Compressed versions of all the preloaded/embedded datafiles. The compressed versions have suffix `.compress`. Note that if compression does not significantly reduce the size of the file, emcc will not use compression (since in that case compression just makes startup slower), and the `.compress` file will not exist.
 
 You should set those files up in a directory structure that mirrors the current one.
