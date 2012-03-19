@@ -29,6 +29,7 @@ The only change from before is the `--compression` option (we'll explain the syn
 In the example above we use [lzma.js](https://github.com/kripken/lzma.js), a compact and high-performing GPL-licensed LZMA implementation based on lzip. You can view the source of `lzma-decoder.js` there to see the implementation of `LZMA.decompress` which is specified as the decoder function to be called.
 
 Notes:
+
  * It is very easy to use any compression scheme you want. As explained above, all you need is a native implementation that compresses and a JavaScript implementation that decompresses, and that's it.
  * Decompressing is done in a web worker. This keeps the main UI thread responsive even while decompressing a large file. (Requiring web workers limits the browsers than can run compressed code, however, in almost all cases you will want typed arrays anyhow and the set of browsers that support those two features is almost identical.)
 
