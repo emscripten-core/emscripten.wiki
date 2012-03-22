@@ -53,6 +53,7 @@ You can affect how code runs by creating an object called `Module` before the co
 * `print`: Called when something is printed to standard output.
 * `preRun`: A function to call right before calling `run`, but after defining and setting up the environment. This is useful, for example, to set up directories and files using the FileSystem API (since that needs the FileSystem API to be defined, but also needs to be done before the program starts to run).
 * `noInitialRun`: If set to true, `run` will not be called (so memory will not be initialized and the compiled code's `main` is not executed), and you should call it yourself later.
+* `noExitRuntime`: If set to true, the runtime is not shut down after `run` is called. Shutting down the runtime calls shutdown callbacks, for example `atexit` calls. If you want to be able to continue to use the code after `run` finishes, it is safer to set this.
 
 For example,
 
