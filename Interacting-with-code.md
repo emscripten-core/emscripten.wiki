@@ -65,3 +65,9 @@ var Module = {
 This will cause all printouts from the program to be calls to `alert`.
 
 **Important**: If you run closure compiler on your code (which is done by default in `-O2` and above), you will need quotation marks around the properties of `Module` as in the example above (and you need to run closure on the compiled code together with the declaration of `Module`).
+
+### Setting Module
+
+When generating just JavaScript, no Module object is created. So you can use emcc's `--pre-js` to add some JS code that defines the Module object with the stuff you need.
+
+When generating HTML, a Module object is created for you and filled with some defaults for printing, etc. (compile a little hello world example to see, or view `src/shell.html`). The simplest thing is to use `--pre-js` to add some JS code that adds properties to that existing Module object.
