@@ -34,6 +34,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## LLVM
 
+  * [Bug 12351](http://llvm.org/bugs/show_bug.cgi?id=12351) - Me&My Shadow breaks with LTO
   * [Bug 10850](http://llvm.org/bugs/show_bug.cgi?id=10850) - LLVM 3.0 (svn) crashes on libc++ test.
   * [Bug 9893](http://llvm.org/bugs/show_bug.cgi?id=9893) - `pvs.cpp` from sauer fails in clang.
 
