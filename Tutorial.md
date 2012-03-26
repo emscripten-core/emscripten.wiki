@@ -106,6 +106,8 @@ Note that to fully optimize code, Emscripten uses the Closure Compiler, which is
 
 If you inspect the generated code now, you will see it looks very different. This is both because of the Closure Compiler and several other optimizations that are in `-O2` and not `-O1`. Note that `-O2` and above can take a long time to complete.
 
+ * Note that Closure Compiler requires Java to be installed.
+
 Finally, there is a higher optimization level, `-O3`. This applies some **speculative** optimizations that are potentially dangerous: Some code compiled with `-O3` will not work, but code that does work will be very fast. For more information, see [[Optimizing-Code]].
 
 ## Running the Emscripten Test Suite and Benchmarks
