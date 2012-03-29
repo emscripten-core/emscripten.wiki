@@ -7,9 +7,10 @@ Using Emscripten, you can
 
 # Demos
 
+ * [Me & My Shadow](http://syntensity.com/static/mams/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/) **new!**
  * [XML schema validation](http://syssgx.github.com/xml.js/) - XML validation in pure JS using compiled libxml. **new!**
  * [Box2D/WebGL](http://www.syntensity.com/static/box2d.html) - The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js))
- * [SQLite](http://syntensity.com/static/sql.html) - SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>) **new!**
+ * [SQLite](http://syntensity.com/static/sql.html) - SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>)
  * [Bullet/WebGL](http://www.syntensity.com/static/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
  * [Text-to-Speech](http://syntensity.com/static/espeak.html) - eSpeak, a speech synthesizer, compiled to JavaScript.
  * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
