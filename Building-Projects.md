@@ -80,7 +80,7 @@ If your project uses `configure`, `cmake` or some other portable configuration m
 
 If configure does checks that help determine important paths etc. for later in the build system, you may need to manually add those paths later and so forth.
 
-Note that in general something like `configure` is not a good match for a cross-compiler like Emscripten. `configure` works very hard to get code to build natively for whatever local setup you have. With a cross-compiler, you are *ignoring* the native build system and the local system headers, and instead targeting a single standard target, so just writing out the values relevant for that target make sense.
+Note that in general something like `configure` is not a good match for a cross-compiler like Emscripten. `configure` works very hard to get code to build natively for whatever local setup you have. With a cross-compiler, you are *ignoring* the native build system and the local system headers, and instead targeting a single standard target, so just writing out the values relevant for that target makes sense.
 
 ## Alternatives to emcc
 
