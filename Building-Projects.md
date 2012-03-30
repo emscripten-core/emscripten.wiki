@@ -74,6 +74,14 @@ A potential pitfall however is if you link the same dynamic library in **twice**
 * Run emcc with `--ignore-dynamic-linking`. With that flag, dynamically-linked libraries will be ignored (whereas normally emcc would link them statically). In the example above, library C would not actually be linked with either file A or B, so linking A and B together would succeed. You would then need to manually link in library C. Since an additional manual step is often required at the end anyhow (to pick JavaScript-specific options like whether to use closure compiler, stuff you wouldn't see in a normal native build system), this might be preferable to the previous option, which requires changes in the middle of the build system.
 * Another possible option is the approach in https://github.com/krasin/bitlink, a project meant for PNaCl that extends the LLVM linker to support dynamic linking.
 
+### Configure
+
+If your project uses `configure`, `cmake` or some other portable configuration method, it may do a lot of checks during the configure phase. `emcc` tries to get those to pass as much as it can, but in general it may not succeed. If you encounter such a case, you may need to disable checks in configure. Often the checks are just to verify that things will work, but things will actually work even though the checks fail.
+
+If configure does checks that help determine important paths etc. for later in the build system, you may need to manually add those paths later and so forth.
+
+Note that in general something like `configure` is not a good match for a cross-compiler like Emscripten. `configure` works very hard to get code to build natively for whatever local setup you have. With a cross-compiler, you are ignoring the native build system and local system headers instead, and targeting a single standard target.
+
 ## Alternatives to emcc
 
 You can in theory call clang, llvm-ld, etc. yourself. However, not using emcc is dangerous. One reason is that emcc will use the Emscripten bundled headers, while using Clang by itself will not, by default. This can lead to various errors. Also, using things like llvm-ld will result in unsafe/unportable LLVM optimizations being done by default. When you use emcc, it automatically handles all of that for you so that things work properly.
