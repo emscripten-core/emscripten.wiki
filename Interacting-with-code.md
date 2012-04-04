@@ -42,7 +42,7 @@ You can directly interact in various other ways with the compiled code:
   * The types of the parameters you pass to functions need to make sense. Integers and floating point values can be passed as is. Aside from those, there are pointers, which are simply integers in the generated code.
   * Strings in JavaScript must be converted to pointers for compiled code, the relevant functions are `Pointer_stringify` which given a pointer returns a JavaScript string, and the other direction can be accomplished by `allocate(intArrayFromString(someString), 'i8', ALLOC_STACK)` which will convert a JavaScript string `someString` to a pointer. Note that conversion to a pointer allocates memory (that's the call to `allocate` there).
 * There are various other convenience functions, see preamble.js (that file will be included with the generated code).
-* The bindings generator can generate convenient JS classes from C++ headers. See the bindings test in the test runner, and the ammo.js project (the main consumer of that tool)
+* The bindings generator can generate convenient JS classes from C++ headers. See the bindings test in the test runner (test_scriptaclass and test_scriptaclass_2), and the ammo.js and box2d.js projects (the main consumers of that tool)
 * For filesystem-related manners, see the [[Filesystem Guide]].
 
 ## Affecting Execution
