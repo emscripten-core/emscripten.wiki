@@ -109,5 +109,5 @@ The whole filesystem can be safely serialized and restored at any time by saving
 
 Firefox and Chrome recently disabled synchronous typed array XMLHttpRequests, sadly. Asynchronous ones work, but synchronous code that is compiled needs to run synchronously. There are a few possible solutions to work around this:
 
-* Do not do XHRs at all, instead preload the files. The easiest way to do that is to use `--embed-file` in emcc, it will bundle a file with the code, and prepare it in the filesystem API.
+* Do not do XHRs at all, instead preload the files. The easiest way to do that is to use `--embed-file` in emcc, it will bundle a file with the code, and prepare it in the filesystem API. For a browser environment, use `--preload-file` instead. Both are documented in `emcc --help`.
 * If your compiled code can run in a web worker, then it can do synchronous typed array XHRs, browsers allow that.
