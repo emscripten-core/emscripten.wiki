@@ -112,7 +112,7 @@
 
     Another issue is that the function may be renamed or removed by the Closure Compiler (which runs in `-O2` and above by default). To avoid that, see the `EXPORTED_FUNCTIONS` option in `src/settings.js` (so running emcc with something like `-s EXPORTED_FUNCTIONS="['_main', '_my_func']"` will prevent my_func from being removed/renamed).
 
-    It can be useful to compile with `EMCC_DEBUG=1`. Then the compilation steps are split up and saved in `/tmp/emscripten_temp`. You can then see at what stage the code vanishes (you will need to do `llvm-dis` on the bitcode stages to read them, or `llvm-nm`, etc.).
+    It can be useful to compile with `EMCC_DEBUG=1` (`EMCC_DEBUG=1 emcc ..`). Then the compilation steps are split up and saved in `/tmp/emscripten_temp`. You can then see at what stage the code vanishes (you will need to do `llvm-dis` on the bitcode stages to read them, or `llvm-nm`, etc.).
 
     One possible cause of vanishing code is an LLVM LTO bug. If that happens, you will see the code vanish in the LTO stage when using `EMCC_DEBUG=1`. You can turn LTO off with `--llvm-lto 0` passed to emcc , or setting LINKABLE to 1 as mentioned before.
 
