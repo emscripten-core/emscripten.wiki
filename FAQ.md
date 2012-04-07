@@ -45,6 +45,10 @@
 
     That's for the compiler, of course, the generated code is valid JavaScript, so it will run anywhere JavaScript can run. By default typed arrays are used (both for code compatibility and speed), however typed arrays are not universally supported yet, so Emscripten lets you also generate code without typed arrays, which will run practically everywhere.
 
+  * **Q.** What APIs/libraries does Emscripten support?
+
+    **A.** libc and stdlibc++ support is very good. SDL support is sufficient to run quite a lot of code. [[OpenGL support]] is in progress.
+
   * **Q.** Is this really a compiler? Isn't it better described as a translator?
 
     **A.** Well, a *compiler* is usually defined as a program that transforms source code written in one programming language into another, which is what Emscripten does. A *translator* is a more specific term that is usually used for compilation between high-level languages, which isn't exactly applicable. On the other hand a *decompiler* is something that translates a low-level language to a higher-level one, so that might technically be a valid description, but it sounds odd since we aren't going back to the original language we compiled from (C/C++, most likely) but into something else (JavaScript).
