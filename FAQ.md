@@ -100,7 +100,13 @@
 
   * **Q.** My SDL app doesn't work.
 
-    **A.** There are several things that could be the problem, see the documentation inside library_sdl.js for the details. Updates are in that file as opposed to the wiki for now. See the SDL automatic test, `tests/hello_world_sdl.cpp`, that should always work so it is a useful starting point (build it with `emcc tests/hello_world_sdl.cpp -o hello.html`, then run `hello.html` in your web browser.)
+    **A.** See the SDL automatic tests for working examples: `python tests/runner.py browser`.
+
+  * **Q.** My SDL app hangs.
+
+    **A.** C++ SDL apps typically have a main loop that is an infinite loop, in which event handling is done, processing and rendering, then SDL_Delay. However, in JS there is no way for SDL_Delay to actually return control to the browser event loop. To do that, you must exist the current code.
+
+    The proper way to do this is make a C function that runs one iteration of the main loop. Then call it from JS at the proper frequency. This is very simple to do manually (just call it from JS, all you need is an underscore at the beginning of the name), but you can also use `emscripten_set_main_loop` (see emscripten.h) for something a little more convenient.
 
   * **Q.** How can my compiled program access files?
 
