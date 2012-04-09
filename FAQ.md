@@ -104,7 +104,7 @@
 
   * **Q.** My SDL app hangs.
 
-    **A.** C++ SDL apps typically have a main loop that is an infinite loop, in which event handling is done, processing and rendering, then SDL_Delay. However, in JS there is no way for SDL_Delay to actually return control to the browser event loop. To do that, you must exist the current code.
+    **A.** C++ SDL apps typically have a main loop that is an infinite loop, in which event handling is done, processing and rendering, then SDL_Delay. However, in JS there is no way for SDL_Delay to actually return control to the browser event loop. To do that, you must exit the current code.
 
     The proper way to do this is make a C function that runs one iteration of the main loop. Then call it from JS at the proper frequency. This is very simple to do manually (just call it from JS, all you need is an underscore at the beginning of the name), but you can also use `emscripten_set_main_loop` (see emscripten.h) for something a little more convenient.
 
