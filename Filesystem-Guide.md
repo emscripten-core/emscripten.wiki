@@ -1,6 +1,6 @@
 # Filesystem Guide
 
-Emscripten allows you to set up a virtual filesystem that points to preloaded data or lazy-loaded URLs, as well as virtual devices that can read and write data. Note that all the configuration should be done before the main `run()` method is executed.
+Emscripten allows you to set up a virtual filesystem that points to preloaded data, as well as virtual devices that can read and write data. Note that all the configuration should be done before the main `run()` method is executed, typically by implementing `Module.preRun`, see [[Interacting-with-code]].
 
 For examples of using the filesystem API, see the automatic tests in `tests/runner.py`. Search for `FS.` for find relevant tests, for example test_files. For specific examples of how to embed files that can be read from compiled C/C++, see for example the OpenJPEG test.
 
@@ -49,7 +49,7 @@ The `FS` object provides several methods to create files, folders, devices and s
         FS.createPath('/', 'home/user1', true, false);
         FS.createPath('/', 'home/user2/Desktop', true, false);
 
-* `FS.createDataFile(parent, name, data, canRead, canWrite)`: Creates a file containing given data and returns a reference to it.
+* `FS.createDataFile(parent, name, data, canRead, canWrite)`: Creates a file containing given data and returns a reference to it. A convenient way to set up a file for you is to call emcc with `--preload-file`. That will do everything necessary, including calling this function.
 
     * `(string|object) parent`: The parent folder, either as a path (e.g. `'/usr/lib'`) or an object previously returned from a `FS.createFolder()` or `FS.createPath()` call.
     * `string name`: The name of the new file.
@@ -62,7 +62,7 @@ The `FS` object provides several methods to create files, folders, devices and s
         FS.createDataFile('/', 'foo', 'abc', true, false);
         FS.createDataFile('/', 'bar', [1, 2, 3], true, true);
 
-* `FS.createLazyFile(parent, name, url, canRead, canWrite)`: Creates a file that will be loaded lazily on first access from a given URL or local filesystem path, and returns a reference to it.
+* `FS.createLazyFile(parent, name, url, canRead, canWrite)`: Creates a file that will be loaded lazily on first access from a given URL or local filesystem path, and returns a reference to it. WARNING: Firefox and Chrome have recently disabled synchronous binary XHRs, which means this cannot work. Instead, use createDataFile.
 
     * `(string|object) parent`: The parent folder, either as a path (e.g. `'/usr/lib'`) or an object previously returned from a `FS.createFolder()` or `FS.createPath()` call.
     * `string name`: The name of the new file.
@@ -107,7 +107,7 @@ The whole filesystem can be safely serialized and restored at any time by saving
 
 ## Issues
 
-Firefox and Chrome recently disabled synchronous typed array XMLHttpRequests, sadly. Asynchronous ones work, but synchronous code that is compiled needs to run synchronously. There are a few possible solutions to work around this:
+As mentioned above, Firefox and Chrome recently disabled synchronous typed array XMLHttpRequests, sadly. Asynchronous ones work, but synchronous code that is compiled needs to run synchronously. There are a few possible solutions to work around this:
 
 * Do not do XHRs at all, instead preload the files. The easiest way to do that is to use `--embed-file` in emcc, it will bundle a file with the code, and prepare it in the filesystem API. For a browser environment, use `--preload-file` instead. Both are documented in `emcc --help`.
 * If your compiled code can run in a web worker, then it can do synchronous typed array XHRs, browsers allow that.
