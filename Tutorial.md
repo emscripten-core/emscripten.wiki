@@ -154,12 +154,15 @@ emcc source.cpp -s TOTAL_STACK=10000000
 
 This invocation of emcc will generate JavaScript that sets aside a lot of space for the stack.
 
-## Next Steps
+## General Tips and Next Steps
 
-After this tutorial, you might be interested in the following pages:
+After finishing this tutorial, here are some general tips for using Emscripten:
 
-* [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript.
-* [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles etc.
-* [[Compressing Downloads]]: How to compress your compiled code and data to minimize download time.
-* [[FAQ]]: Read this if you have any questions.
-* [[Debugging]]: Check here if things go wrong.
+* There is a lot of useful information on this wiki. In particular, you might be interested in the following pages:
+ * [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript.
+ * [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles etc.
+ * [[Compressing Downloads]]: How to compress your compiled code and data to minimize download time.
+ * [[FAQ]]: Read this if you have any questions.
+ * [[Debugging]]: Check here if things go wrong.
+* If the documentation is lacking for something, use the test suite. Emscripten has an extensive test suite, and everything in it works perfectly on our test machines. For example, if you want to better understand how the `--pre-js` option to emcc works, search for `--pre-js` in the test suite (`tests/`, and usually the result will be in `tests/runner.py`).
+* Use the links on the main wiki page to the Emscripten IRC channel and mailing list. When in doubt, get in touch!
