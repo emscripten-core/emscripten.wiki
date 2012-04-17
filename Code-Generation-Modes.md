@@ -47,6 +47,12 @@ In every mode but typed arrays mode 2, doubles work fine in a simple manner. How
 
 It should be possible to modify clang to always align doubles to 64-bit boundaries (gcc has `-malign-double`), this should be investigated - it would mean we no longer need mode 1 here.
 
+## Exceptions
+
+Exceptions can work in code compiled by emscripten, however due to how JS engines work they are typically very slow (all JS engines currently disable most optimizations inside `try {} catch() {}` blocks...). For that reason, in `-O1` and above emscripten disables exception catching by default, because often LLVM generates code that can catch exceptions even when it isn't needed (in C++, exception catching often has zero cost unless an exception actually happens, so there is little downside there, but in JS there is).
+
+To get full exception handling support in `-O1` and above, run emcc with `-s DISABLE_EXCEPTION_CATCHING=0`.
+
 ## Memory Compression (a.k.a QUANTUM_SIZE == 1)
 
 By default, Emscripten sets QUANTUM_SIZE to 4, which means that a 'normal' element - like an int or a pointer - takes 4 'bytes'. That is the normal behavior on 32-bit systems, and allows Emscripten to properly compile a great deal of C/C++ code. However, the downside is that each int or pointer takes 4 places in the HEAP array, which is how Emscripten models the normal C/C++ memory space. This makes HEAP much bigger than it needs to be, which takes more memory, and also slows things down (for example, memset ends up clearing larger areas of memory).
