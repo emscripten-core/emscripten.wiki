@@ -16,6 +16,7 @@ None of the issues here is a showstopper, but they might be slower than you expe
 * 32-bit floats will end up as 64-bit doubles in JS engines. That means they might be a little slower than expected, depending on your CPU.
 * memcpy/memset works, but JS engines don't optimize it very well. Native code will use SIMD on this, JS engines will not - yet.
 * Structures/classes. Unlike simple variables, they are not yet nativized in Emscripten, which adds some overhead. Inner loops that do property accesses, for example, might be rewritten to avoid this.
+* Exceptions. In JS such code generally makes the JS engine turn off various optimizations. For that reason exceptions are turned off by default in `-O1` and above (to re-enable them, run emcc with `-s DISABLE_EXCEPTION_CATCHING=0`).
 
 ## Code that MIGHT be useful to avoid
 
