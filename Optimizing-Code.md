@@ -107,7 +107,7 @@ In `-O3` both of these are optimized to 0.
 
 ## Exception Catching
 
-In `-O3`, exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster. If you can't use `-O3`, it is worth doing `-s DISABLE_EXCEPTION_CATCHING=1` together with `-O2`.
+In `-O1` and above exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster. To re-enable them, run emcc with `-s DISABLE_EXCEPTION_CATCHING=1`.
 
 # Other Topics
 
