@@ -16,4 +16,5 @@ A very useful tool is the `webgl.verbose` option in Firefox. If you compile code
 
 ## What about glBegin/gEnd etc.?
 
-We do not currently support OpenGL aspects present on desktop GL or on OpenGL ES prior to 2.0, like immediate model, GL_QUADS, etc. However we are investigating emulating some of them.
+We are working to support *some* desktop GL features. Currently there is a small amount of support for GL_QUADS for example. However, this is experimental and comes with a performance cost. It is highly recommended **not** to rely on this; instead, target the WebGL-friendly subset.
+
