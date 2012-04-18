@@ -51,7 +51,7 @@ It should be possible to modify clang to always align doubles to 64-bit boundari
 
 Exceptions can work in code compiled by emscripten, however due to how JS engines work they are typically very slow (all JS engines currently disable most optimizations inside `try {} catch() {}` blocks...). For that reason, in `-O1` and above emscripten disables exception catching by default, because often LLVM generates code that can catch exceptions even when it isn't needed (in C++, exception catching often has zero cost unless an exception actually happens, so there is little downside there, but in JS there is).
 
-To get full exception handling support in `-O1` and above, run emcc with `-s DISABLE_EXCEPTION_CATCHING=0`.
+To get full exception handling support in `-O1` and above, run emcc with `-s DISABLE_EXCEPTION_CATCHING=0`. Note that enabling exceptions will make the code larger due to the additional try-catch blocks (which cannot be minified very well).
 
 ## Memory Compression (a.k.a QUANTUM_SIZE == 1)
 
