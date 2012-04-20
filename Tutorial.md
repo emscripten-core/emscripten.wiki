@@ -86,7 +86,7 @@ Your C/C++ code can access files using the normal libc API (stdio: fopen, etc.).
 ./emcc tests/hello_world_file.cpp -o hello.html --preload-file tests/hello_world_file.txt
 ````
 
-Open `hello.html` in a web browser and you will see the data from a file being written out. Open `tests/hello_world_file.cpp` to see the C++ source code, and `tests/hello_world_file.txt` to see the data. The `--preload-file` option will automatically preload the file before running the compiled code; this is important because loading binary data from the network cannot be done synchronously in browsers, the API is only asynchronous, and because almost all C/C++ code is synchronous, preloading is the simplest solution.
+Open `hello.html` in a web browser and you will see the data from a file being written out. (Note: Chrome is unable to do `file://` XHRs, so for `hello.html` to work in that browser you need a webserver, for example `python -m SimpleHTTPServer 8888` and then open `localhost:8888/hello.html`.) Open `tests/hello_world_file.cpp` to see the C++ source code, and `tests/hello_world_file.txt` to see the data. The `--preload-file` option will automatically preload the file before running the compiled code; this is important because loading binary data from the network cannot be done synchronously in browsers, the API is only asynchronous, and because almost all C/C++ code is synchronous, preloading is the simplest solution.
 
 ## Optimizing Code
 
