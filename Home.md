@@ -34,6 +34,7 @@ Note: Most or all of the demos are not optimized or even minified. It may take a
  * [[Roadmap]]
  * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.).
  * [[Talks]] - Talks about Emscripten.
+ * [VM](https://github.com/rhelmer/emscripten-vagrant) for easy emscripten setup (thanks rhelmer!)
 
 # Get in Touch
 
