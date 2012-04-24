@@ -20,6 +20,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Chrome/V8
 
+  * [V8 issue 2097](http://code.google.com/p/v8/issues/detail?id=2097) - sha1 is 10x slower in Chrome than Firefox
   * [V8 issue 1986](http://code.google.com/p/v8/issues/detail?id=1986) - sql.js benchmark fails on out of memory
   * [V8 issue 1895](http://code.google.com/p/v8/issues/detail?id=1895) - Node.js/Uglify issue (see parallel bugs in those projects)
   * [V8 issue 1822](http://code.google.com/p/v8/issues/detail?id=1822) - No .subarray or .set or ArrayBuffer
