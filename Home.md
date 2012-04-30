@@ -32,6 +32,8 @@ Note: Most or all of the demos are not optimized or even minified. It may take a
  * Developer tweets: [@kripken](http://twitter.com/#!/kripken)
  * Developer blog: [kripken/azakai](http://mozakai.blogspot.com/) (also [this](http://syntensity.blogspot.com/))
   * [Blogpost on compiling libraries from C/C++ to JavaScript](http://mozakai.blogspot.com/2012/03/howto-port-cc-library-to-javascript.html), specifically how [xml.js](https://github.com/kripken/xml.js) was ported
+ * Blogs around the web:
+  * [Blogpost on compiling a platform game, Nook, using Emscripten](http://www.toonormal.com/2012/04/27/nook-and-emscripten-a-technical-look-at-c-gamedev-in-the-browser/)
  * [[Roadmap]]
  * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.).
  * [[Talks]] - Talks about Emscripten.
