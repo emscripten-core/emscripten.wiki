@@ -15,3 +15,5 @@ The following are the main planned milestones for Emscripten in 2012:
 
  * autoconf modules
  * IndexedDB integration for local caching of assets
+ * IDE integration (Visual Studio, etc.)
+
