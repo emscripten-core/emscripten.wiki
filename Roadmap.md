@@ -10,3 +10,7 @@ The following are the main planned milestones for Emscripten in 2012:
  * Write the core compiler portion as an LLVM C++ backend and get it upstream (no change to runtime code, library code, toolchain and tools, etc., at least for now)
  * Several new tech demos and useful projects
   * BananaBread https://github.com/kripken/BananaBread
+
+## Miscellaneous TODO
+
+ * 
