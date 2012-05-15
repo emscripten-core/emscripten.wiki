@@ -10,6 +10,10 @@ You can also call `GC_FORCE_COLLECT` which forces a collection. This is useful i
 
 Static allocations are scanned, but the C and JS stacks are not. We can add such scanning at the cost of runtime performance, however, you don't need stack scanning if you compile for browsers and call `GC_MAYBE_COLLECT` from a `setInterval`, since the interval will run when there is no relevant C or JS stack to scan (as mentioned before, such a timer will be run for you automatically if you are compiling to HTML).
 
+## Pitfalls
+
+The main risk with the current implementation is that we do not force a collection directly from allocations. So if you allocate a lot in between collections, you can run out of memory. You can call `GC_FORCE_COLLECT` to prevent this in some cases if you know relevant parts in your code.
+
 ## Relevant Files
 
  * `system/include/gc.h`
