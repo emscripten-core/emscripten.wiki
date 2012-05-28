@@ -28,7 +28,7 @@ Note: Most or all of the demos are not optimized or even minified. It may take a
 
 # Useful Things
 
- * [[Tutorial]] - How to get started with Emscripten
+ * **[[Tutorial]]** - How to get started with Emscripten
  * [[FAQ]] - Goals of this project, what it can be used for, architecture overview, etc.
  * Developer tweets: [@kripken](http://twitter.com/#!/kripken)
  * Developer blog: [kripken/azakai](http://mozakai.blogspot.com/) (also [this](http://syntensity.blogspot.com/))
