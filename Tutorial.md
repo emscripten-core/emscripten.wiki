@@ -18,7 +18,7 @@ If you don't already have those things, get them now. Notes:
 * If you are on OS X, homebrew should be able to get you LLVM and Clang. They will probably show up in `/usr/bin` or `/usr/local/bin`.
  * A complete OS X guide for getting Emscripten and all the dependencies the test suite needs is at https://gist.github.com/1974955 (note that you don't need everything there just to run this tutorial)
 * On Windows, in order to compile the C++ standard library you will need Cygwin, for `make`.
-* Note that Emscripten assumes 32-bit building by LLVM (which makes sense for JavaScript, and is simpler than supporting multiple targets). The easiest thing is to use 32-bit LLVM, however -m32 might work on some platforms with a 64-bit build.
+* Emscripten assumes 32-bit building by LLVM (which makes sense for JavaScript, and is simpler than supporting multiple targets). The easiest thing is to use 32-bit LLVM, however -m32 might work on some platforms with a 64-bit build.
 
 Next, change directory to where you put the Emscripten code, the rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
 
