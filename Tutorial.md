@@ -8,6 +8,7 @@ To use Emscripten and complete this tutorial, you need a few things:
 
 * The Emscripten code, from github (`git clone git://github.com/kripken/emscripten.git`)
 * LLVM with Clang (3.1 is the officially supported version)
+ * Note that Emscripten assumes 32-bit building (which makes sense for JavaScript, and is simpler than supporting multiple targets). The easiest thing is to use 32-bit LLVM, however -m32 might work on some platforms with a 64-bit build.
 * Node.js (0.5.5 or above)
 * Python 2.6
 
