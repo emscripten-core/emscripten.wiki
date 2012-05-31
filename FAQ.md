@@ -126,6 +126,10 @@
 
     One possible cause of vanishing code is an LLVM LTO bug. If that happens, you will see the code vanish in the LTO stage when using `EMCC_DEBUG=1`. You can turn LTO off with `--llvm-lto 0` passed to emcc , or setting LINKABLE to 1 as mentioned before.
 
+  * **Q.** The FS API is not available in `-O2` and above, how can I use it?
+
+    **A.** Closure compiler will minify the FS API code in `-O2` and above. To write code that uses it, it must be optimized **with** the FS API code by closure. To do that, use emcc's `--pre-js` option, see `emcc --help`.
+
   * **Q.** My code breaks with `-O2` and above, giving odd errors..?
 
     **A.** The likely problem is that Closure Compiler (which runs in `-O2` and above by default) minifies variable names. Names like `i,j,xa` can be generated, and if other code has such variables in the global scope, bad things can happen.
