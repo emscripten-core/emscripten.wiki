@@ -98,6 +98,12 @@
 
     Since when no CPU-specific `#define` exists, many projects will not generate CPU specific code. In general though, you will need to find where inline assembly is generated, and how to disable that.
 
+  * **Q.** How do I run an event loop?
+
+    **A.** To run a C function repeatedly, use `emscripten_set_main_loop`, see `system/include/emscripten.h`. The other functions in that file are also useful.
+
+           To respond to browser events and so forth, use the SDL API normally. See the SDL tests for examples (look for SDL in `tests/runner.py`).
+
   * **Q.** My SDL app doesn't work.
 
     **A.** See the SDL automatic tests for working examples: `python tests/runner.py browser`.
