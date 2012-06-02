@@ -1,6 +1,8 @@
 Emscripten supports the WebGL-friendly subset of OpenGL, basically what maps directly to WebGL.
 
-* Online demo [here](http://people.mozilla.org/~eakhgari/es2gears.html).
+* Online demos:
+ * [OpenGL ES 2.0 gears](http://people.mozilla.org/~eakhgari/es2gears.html)
+ * [Sauerbraten OpenGL game engine](http://syntensity.com/static/bb/client.html)
 * Run `python tests/runner.py browser.test_glgears` for an example. For other examples, run just `python tests/runner.py browser`.
 * Code is in `src/library_gl.js`.
 
