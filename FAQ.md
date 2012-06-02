@@ -102,7 +102,7 @@
 
     **A.** To run a C function repeatedly, use `emscripten_set_main_loop`, see `system/include/emscripten.h`. The other functions in that file are also useful.
 
-           To respond to browser events and so forth, use the SDL API normally. See the SDL tests for examples (look for SDL in `tests/runner.py`).
+    To respond to browser events and so forth, use the SDL API normally. See the SDL tests for examples (look for SDL in `tests/runner.py`).
 
   * **Q.** My SDL app doesn't work.
 
