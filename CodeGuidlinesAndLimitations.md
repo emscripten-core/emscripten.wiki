@@ -25,3 +25,8 @@ Avoiding these kinds of code might be nice to do, to prevent warnings and to ena
 * Unions. These will trigger SAFE_HEAP warnings (like valgrind), and make the QUANTUM_SIZE=1 optimization impossible.
 * Bitfields. Also SAFE_HEAP warnings.
 * Reusing memory, that is, using the same allocated block of memory once for one kind of object, later for another. This prevents the QUANTUM_SIZE=1 optimization.
+
+## Code that can behave differently than expected
+
+* 32-bit integer multiplication that exceeds the 53-bit limit. We do such multiplications directly in JS using `*` because that is by far the fastest way. That means the result is an int if small enough, and double if large. But even doubles cannot handle all 64 bits of precision that can result from 32-bit multiplication, they begin to round at about 53 bits. If you encounter this, and rounding is unacceptable, a workaround is to do the multiplication as 64-bit values (convert them to 64-bit ints). We do 64-bit math precisely (and slowly).
+
