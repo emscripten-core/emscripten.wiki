@@ -75,6 +75,8 @@ The `FS` object provides several methods to create files, folders, devices and s
         FS.createLazyFile('/', 'foo', 'other/page.htm', true, false);
         FS.createLazyFile('/', 'bar', '/get_file.php?name=baz', true, true);
 
+* `FS.createPreloaded(parent, name, url, canRead, canWrite)`: Preloads a file asychronously. You should call this in preRun, and then run() will be delayed until all preloaded files are ready. This is how `--preload-file` works in emcc.
+
 * `FS.createLink(parent, name, target, canRead, canWrite)`: Creates a symbolic link and returns a reference to it.
 
     * `(string|object) parent`: The parent folder, either as a path (e.g. `'/usr/lib'`) or an object previously returned from a `FS.createFolder()` or `FS.createPath()` call.
