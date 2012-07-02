@@ -7,9 +7,9 @@ Using Emscripten, you can
 
 # Demos
 
- * [BananaBread](http://syntensity.com/static/bb/client.html) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a> (note: frequent updates, do control-shift-R to make sure you run the latest) **new!**
+ * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a> Click on the "Online demo" link there for the latest version **new!**
  * [Me & My Shadow](http://syntensity.com/static/mams/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/))
- * [PNG Crush](http://richardassar.github.com/pngcrush.js/) - PNG optimizer in a web page **new!**
+ * [PNG Crush](http://richardassar.github.com/pngcrush.js/) - PNG optimizer in a web page
  * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL.
  * [XML schema validation](http://syssgx.github.com/xml.js/) - XML validation in pure JS using compiled libxml.
  * [Box2D/WebGL](http://www.syntensity.com/static/box2d.html) - The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js))
@@ -23,6 +23,7 @@ Using Emscripten, you can
  * [OpenJPEG](http://www.syntensity.com/static/openjpeg.html) - JPEG 2000 decoding in JavaScript, using OpenJPEG (see also [j2k.js](https://github.com/kripken/j2k.js))
  * [FreeType](http://www.syntensity.com/static/freetype.html) - TrueType font rendering in JavaScript, using FreeType
  * [Lua](http://syntensity.com/static/lua.html) - The Lua interpreter
+ * [SuperTux WIP](http://forandom.github.com/WebSupertux/) - Port of SuperTux. Note: Very early, ignore performance!
 
 Note: Most or all of the demos are not optimized or even minified. It may take a short while to download a few MB of source code for each one.
 
