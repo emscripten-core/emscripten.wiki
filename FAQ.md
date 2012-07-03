@@ -126,13 +126,13 @@
 
     **A.** By default Emscripten does dead code elimination to minimize code size. However, it might end up removing functions you want to call yourself, that are not called from the compiled code (so the LLVM optimizer thinks they are unneeded). If there is no `main()` function, then by default unused functions are not removed since there is no way to tell which are which, but if there is a main, you may see some functions removed. If you must for some reason have a `main()` function, you can run emcc with `-s LINKABLE=1` which will disable link-time optimizations. Alternatively, you can prevent specific functions from being eliminated by marking them in the C/C++ source code with ` __attribute__((used))` (that is a gcc extension that clang supports). EMSCRIPTEN_KEEPALIVE is a define that does that.
 
-    Another issue is that the function may be renamed or removed by the Closure Compiler (which runs in `-O2` and above by default). To avoid that, see the `EXPORTED_FUNCTIONS` option in `src/settings.js` (so running emcc with something like `-s EXPORTED_FUNCTIONS="['_main', '_my_func']"` will prevent my_func from being removed/renamed).
+    Another issue is that the function may be renamed or removed by the Closure Compiler (which runs in `-O2` and above by default). To avoid that, see the `EXPORTED_FUNCTIONS` option in `src/settings.js` (so running emcc with something like `-s EXPORTED_FUNCTIONS="['_main', '_my_func']"` will prevent my_func from being removed/renamed (as well as `main()`)).
 
     It can be useful to compile with `EMCC_DEBUG=1` (`EMCC_DEBUG=1 emcc ..`). Then the compilation steps are split up and saved in `/tmp/emscripten_temp`. You can then see at what stage the code vanishes (you will need to do `llvm-dis` on the bitcode stages to read them, or `llvm-nm`, etc.).
 
     One possible cause of vanishing code is an LLVM LTO bug. If that happens, you will see the code vanish in the LTO stage when using `EMCC_DEBUG=1`. You can turn LTO off with `--llvm-lto 0` passed to emcc , or setting LINKABLE to 1 as mentioned before.
 
-    The general procedure for making sure a function is accessible to be called from normal JS later is (1) make a C function interface (to avoid C++ name mangling), (2) mark the function with EMSCRIPTEN_KEEPALIVE to prevent LLVM from eliminating it, (3) run emcc with `-s EXPORTED_FUNCTIONS="['_main', '_yourCfunc']"` to export it through closure compiler.
+    In summary, the general procedure for making sure a function is accessible to be called from normal JS later is (1) make a C function interface (to avoid C++ name mangling), (2) mark the function with EMSCRIPTEN_KEEPALIVE to prevent LLVM from eliminating it, (3) run emcc with `-s EXPORTED_FUNCTIONS="['_main', '_yourCfunc']"` to export it through closure compiler.
 
   * **Q.** The FS API is not available in `-O2` and above, how can I use it?
 
