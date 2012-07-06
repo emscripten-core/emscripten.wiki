@@ -9,7 +9,7 @@ Note: You can also optimize the source code you are compiling into JavaScript, s
 The recommended way to optimize code is with **emcc**. emcc works like gcc, and basic usage is presented in the Emscripten [[Tutorial]]. As mentioned there, you can use emcc to optimize, for example
 
 ````
-  emcc -O3 file.cpp
+  emcc -O2 file.cpp
 ````
 
 To see what the different optimizations levels do, run
