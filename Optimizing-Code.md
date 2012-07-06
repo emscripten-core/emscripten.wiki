@@ -40,9 +40,11 @@ To do these sorts of things, you can use the `--js-transform` flag to emcc. It l
 The following procedure is how you should normally optimize your code:
 
 * First, run emcc on your code without optimization. The default settings are set to be safe. Check that your code works (if not, see the [[Debugging]] page) before continuing.
-* Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great! The only additional optimizations potentially worth investigating are memory compression, altering the typed array mode, and disabling LLVM optimizations; see the sections below.
-* If not, you should try `-O2`. That includes most optimizations, and should always work. If this fails, please file a bug.
-* If `-O2` works, you can stop there, the code is fairly well optimized in most cases. However, `-O3` is significantly faster, so you can investigate what stops it from working. See the "Advanced Optimization Issues" sections below. You can probably use `-O2` with some of the optimizations from those sections, giving you performance in between `-O2` and `-O3`.
+* Build with `-O2`. That uses only safe optimizations, and should give good speed in most cases. If this is fast enough for you, you can stop here. If you must have all possible speed, continue.
+* Try to optimize with `-O3`. This aggressively optimizes in various ways, including dangerous ones. If your code works, great! If not, you might be able to use some of the flags that `-O3` enables, search for `opt_level >= 3` in `tools/shared.py`, that is where we define the `-O3` settings. Some notes on those settings:
+ * INLINING_LIMIT: When set to 0, full inlining and LTO are done. We have found some LLVM LTO bugs, they have been fixed, but this should be considered less stable than the rest of LLVM. Another issue with full inlining is code size can increase. But the speedup might be worth it.
+ * DOUBLE_MODE, PRECISE_I64_MATH: Settings these to 0 implements doubles and i64s in simpler, faster ways. These do not always work, though, so this is dangerous. (The best thing is to remove doubles and i64s from your code, if possible.)
+ * CORRECT_*: Removing these is dangerous, but it does reduce code size. It used to improve speed, but that is not true in modern JS engines. See more notes below.
 
 # Advanced Optimization Issues
 
@@ -98,12 +100,6 @@ Notes:
  * For the first step, you might need `CHECK_SIGNED_OVERFLOWS=1` in rare cases and not just `CHECK_OVERFLOWS=1`.
 
 (Note for manual tweaking of corrections - you can probably ignore this - you don't necessarily need to recompile each time. You can edit the generated source. `unSign`, for example, takes as a third parameter whether to ignore problems, so changing that to true will ignore signing on that line.)
-
-## 64-bit Values
-
-Try changing `I64_MODE` and/or `DOUBLE_MODE` to 0. This may break code in some cases (see [[Code Generation Modes]] for details), but on most code it will work and be much faster.
-
-In `-O3` both of these are optimized to 0.
 
 ## Exception Catching
 
