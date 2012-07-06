@@ -5,3 +5,6 @@ The original emscripten compiler was written in JavaScript, which was very usefu
  * An upstream LLVM backend is easier to use for people than a separate project. Compiling to JS should, as much as possible, be just another backend in a compiler.
 
 The plan is to start work over Summer 2012. We hope to quickly get to something working, since the people planning to work on this have expertise both in LLVM and in compiling to JavaScript.
+
+Notes:
+ * See https://bugzilla.mozilla.org/show_bug.cgi?id=771285 for some optimizations we should implement.
