@@ -13,11 +13,6 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
   * [Mozilla Bug 681062](https://bugzilla.mozilla.org/show_bug.cgi?id=681062) - dlmalloc is slow on SpiderMonkey
   * [Mozilla Bug 610296](https://bugzilla.mozilla.org/show_bug.cgi?id=610296) - Code in a closure is slower.
 
-## node.js
-
-  * [Node Issue 2476](https://github.com/joyent/node/issues/2476) - UglifyJS incorrectness in newer Node (intermittent failures in test_linespecific, and constant failures in speak.js)
-  * [Node Issue 2280](https://github.com/joyent/node/issues/2280) - Creating large typed arrays crashes
-
 ## Chrome/V8
 
   * [V8 issue 2223](http://code.google.com/p/v8/issues/detail?id=2223) - skining is 15x slower in Chrome than Firefox
@@ -30,6 +25,11 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
   * [Chromium Issue 64600](http://code.google.com/p/chromium/issues/detail?id=64600) - Bullet demo has many GC pauses.
   * [Chromium Issue 84521](http://code.google.com/p/chromium/issues/detail?id=84521) - Doom demo crashes.
   * [Chromium Issue 111107](http://code.google.com/p/chromium/issues/detail?id=111107) - Javascript call not made or its side effects are not preserved
+
+## node.js
+
+  * [Node Issue 2476](https://github.com/joyent/node/issues/2476) - UglifyJS incorrectness in newer Node (intermittent failures in test_linespecific, and constant failures in speak.js)
+  * [Node Issue 2280](https://github.com/joyent/node/issues/2280) - Creating large typed arrays crashes
 
 ## Opera
 
