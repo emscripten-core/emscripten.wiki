@@ -20,6 +20,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Chrome/V8
 
+  * [V8 issue 2223](http://code.google.com/p/v8/issues/detail?id=2223) - skining is 15x slower in Chrome than Firefox
   * [Chrome issue 124926](http://code.google.com/p/chromium/issues/detail?id=124926&thanks=124926&ts=1335309948) - Chrome fails to load ogg files through BlobBuilder (so we have no audio in SDL)
   * [V8 issue 2097](http://code.google.com/p/v8/issues/detail?id=2097) - sha1 is 10x slower in Chrome than Firefox
   * [V8 issue 1986](http://code.google.com/p/v8/issues/detail?id=1986) - sql.js benchmark fails on out of memory
