@@ -4,7 +4,13 @@ The original emscripten compiler was written in JavaScript, which was very usefu
  * LLVM backends integrate more closely with LLVM, and can leverage LLVM's internal code analysis and optimization. The original compiler just parses LLVM bitcode externally, so it cannot benefit from internal capabilities of LLVM.
  * An upstream LLVM backend is easier to use for people than a separate project. Compiling to JS should, as much as possible, be just another backend in a compiler.
 
-The plan is to start work over Summer 2012. We hope to quickly get to something working, since the people planning to work on this have expertise both in LLVM and in compiling to JavaScript.
+The plan is to start work over Summer 2012.
 
-Notes:
- * See https://bugzilla.mozilla.org/show_bug.cgi?id=771106 for some optimizations we should implement. Also https://bugzilla.mozilla.org/show_bug.cgi?id=771285#c6
+Guidelines:
+
+ * We will use the C++ Relooper implementation https://github.com/kripken/Relooper
+ * Focus on the C-style memory layout method. Other approaches (no typed arrays, unaliasing typed arrays) will only be done by the original compiler.
+ * When possible, do native JS function calls `f(x,y,z)` and not read/writes from the C stack. Tricky with varargs but perhaps possible even there with internal LLVM changes.
+ * Far better to do `x = (a+b)/z` instead of `t = a+b ; x = t/z`, unclear how easy it is to do that in an LLVM backend.
+ * C++ static analysis should allow removal of a lot of unnecessary address shifting
+  * See https://bugzilla.mozilla.org/show_bug.cgi?id=771106 for some optimizations we should implement. Also https://bugzilla.mozilla.org/show_bug.cgi?id=771285#c6
