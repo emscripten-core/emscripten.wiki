@@ -114,9 +114,3 @@ The following are some additional topics related to optimization. You probably d
 For additional speed, JavaScript optimizers can be run after Emscripten. The best is probably the [Closure Compiler](http://code.google.com/closure/compiler/), which both minifies and optimizes the code. The [YUI Compressor](http://developer.yahoo.com/yui/compressor/) is also useful (tends to optimize less, but runs faster).
 
 The closure compiler is run automatically by emcc with `-O3`.
-
-## Pre-Emscripten Optimization
-
-You can optimize the .ll file that Emscripten receives by running optimizations in the compiler that generates the .ll file. Or you can run llvm-opt on an LLVM bitcode file. However, **these LLVM optimizations are neither safe nor portable**, they are designed in mind for native code and not JavaScript. It is entirely possible they will break Emscripten. There is a safe subset of them, which are applied if you call emscripten.py with `--optimize` or if you tell emcc to optimize your code (any setting greater than 0 will use LLVM safe optimizations).
-
-An additional optimization you can run before Emscripten is the dead function elimination tool, that is in `tools/dead_function_eliminator.py` in Emscripten. This tool will scrub an .ll file and remove all functions that cannot be run, leaving only those functions that can be reached (through some chain of calls) from main() or from a global constant. This is useful in reducing the size of the .ll file, which both leads to smaller code and faster compilation, but make sure it doesn't remove functions that you want left in (if you are compiling a library, for example).
