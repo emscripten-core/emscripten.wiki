@@ -22,3 +22,10 @@ Guidelines and issues:
  * Should we call this+Emscripten Emscripten 2.0?
  * Should we call the LLVM backend itself "JS" or "Emscripten" internally in LLVM?
 
+Setup
+
+ * We track LLVM and Clang svn through their git mirror http://llvm.org/docs/GettingStarted.html#git_mirror
+ * Our repos are
+  * https://github.com/kripken/llvm-js
+  * https://github.com/kripken/clang-js
+ * Updating from svn: Pull from the git mirrors with `--rebase` (as also recommended on the LLVM link above). Then push to our github repos.
