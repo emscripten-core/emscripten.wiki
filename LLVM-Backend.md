@@ -18,6 +18,7 @@ Guidelines and issues:
  * Some initial work by Ehsan on Emscripten support in LLVM and clang are in
   * https://github.com/ehsan/llvm/commit/ad4c8c52f68a1694cbb66fe861f325928ca04d7c
   * https://github.com/ehsan/clang/commit/3a8eff2f5646605d949222032422a12967b34790
+ * LLVM already has a target triple ArchType of le32 with comment `generic little-endian 32-bit CPU (PNaCl / Emscripten)`, we should presumably use that?
  * Should we call this+Emscripten Emscripten 2.0?
  * Should we call the LLVM backend itself "JS" or "Emscripten" internally in LLVM?
 
