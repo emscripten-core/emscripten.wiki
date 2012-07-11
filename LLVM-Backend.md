@@ -6,7 +6,7 @@ The original emscripten compiler was written in JavaScript, which was very usefu
 
 The plan is to start work over Summer 2012.
 
-Guidelines:
+Guidelines and issues:
 
  * We will use the C++ Relooper implementation https://github.com/kripken/Relooper
  * Focus on the C-style memory layout method. Other approaches (no typed arrays, unaliasing typed arrays) will only be done by the original compiler.
@@ -14,3 +14,5 @@ Guidelines:
  * Far better to do `x = (a+b)/z` instead of `t = a+b ; x = t/z`, unclear how easy it is to do that in an LLVM backend.
  * More advanced C++ static analysis than the current compiler should allow removal of a lot of unnecessary address shifting
   * See https://bugzilla.mozilla.org/show_bug.cgi?id=771106 for some optimizations we should implement. Also https://bugzilla.mozilla.org/show_bug.cgi?id=771285#c6
+ * Should we call this Emscripten 2.0?
+
