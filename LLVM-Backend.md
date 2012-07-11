@@ -13,6 +13,6 @@ Guidelines and issues:
  * When possible, do native JS function calls `f(x,y,z)` and not read/writes from the C stack. Tricky with varargs but perhaps possible even there with internal LLVM changes.
  * Far better to do `x = (a+b)/z` instead of `t = a+b ; x = t/z`, unclear how easy it is to do that in an LLVM backend.
  * More advanced C++ static analysis than the current compiler should allow removal of a lot of unnecessary address shifting
-  * See https://bugzilla.mozilla.org/show_bug.cgi?id=771106 for some optimizations we should implement. Also https://bugzilla.mozilla.org/show_bug.cgi?id=771285#c6
+  * See https://bugzilla.mozilla.org/show_bug.cgi?id=771106 for some optimizations we should implement. Also https://bugzilla.mozilla.org/show_bug.cgi?id=771285#c5
  * Should we call this Emscripten 2.0?
 
