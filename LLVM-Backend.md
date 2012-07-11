@@ -14,5 +14,7 @@ Guidelines and issues:
  * Far better to do `x = (a+b)/z` instead of `t = a+b ; x = t/z`, unclear how easy it is to do that in an LLVM backend.
  * More advanced C++ static analysis than the current compiler should allow removal of a lot of unnecessary address shifting
   * See https://bugzilla.mozilla.org/show_bug.cgi?id=771106 for some optimizations we should implement. Also https://bugzilla.mozilla.org/show_bug.cgi?id=771285#c5
- * Should we call this Emscripten 2.0?
+ * To get started we will not create an object format for JavaScript, we can continue to use the emcc wrapper which uses clang in a way that utilizes LLVM bitcode as the intermediate object format. So the initial goal is just to generate JS in the backend directly, that is, from LLVM IR in memory.
+ * Should we call this+Emscripten Emscripten 2.0?
+ * Should we call the LLVM backend itself "JS" or "Emscripten" internally in LLVM?
 
