@@ -15,6 +15,9 @@ Guidelines and issues:
  * More advanced C++ static analysis than the current compiler should allow removal of a lot of unnecessary address shifting
   * See https://bugzilla.mozilla.org/show_bug.cgi?id=771106 for some optimizations we should implement. Also https://bugzilla.mozilla.org/show_bug.cgi?id=771285#c5
  * To get started we will not create an object format for JavaScript, we can continue to use the emcc wrapper which uses clang in a way that utilizes LLVM bitcode as the intermediate object format. So the initial goal is just to generate JS in the backend directly, that is, from LLVM IR in memory.
+ * Some initial work by Ehsan on Emscripten support in LLVM and clang are in
+  * https://github.com/ehsan/llvm/commit/ad4c8c52f68a1694cbb66fe861f325928ca04d7c
+  * https://github.com/ehsan/clang/commit/3a8eff2f5646605d949222032422a12967b34790
  * Should we call this+Emscripten Emscripten 2.0?
  * Should we call the LLVM backend itself "JS" or "Emscripten" internally in LLVM?
 
