@@ -9,7 +9,6 @@ Using Emscripten, you can
 
  * [Transport Tycoon Deluxe](http://play-ttd.com/) port of <a href="http://www.openttd.org/en/">OpenTTD</a> by caiiiycuk **new!**
  * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a> Click on the "Online demo" link there for the latest version **updated!**
-  * [BananaBread Fireworks](http://www.syntensity.com/static/night10/fireworks.html)
  * [Me & My Shadow](http://syntensity.com/static/mams/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/))
  * [PNG Crush](http://richardassar.github.com/pngcrush.js/) - PNG optimizer in a web page
  * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL.
