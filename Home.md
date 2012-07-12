@@ -27,7 +27,9 @@ Using Emscripten, you can
  * [Lua](http://syntensity.com/static/lua.html) - The Lua interpreter
  * [SuperTux WIP](http://forandom.github.com/WebSupertux/) - Port of SuperTux. Note: Very early, ignore performance!
 
-Note: Most or all of the demos are not optimized or even minified. It may take a short while to download a few MB of source code for each one.
+# Other Examples
+
+ * [zpipe](https://github.com/richardassar/zpipe) - zlib compiled to JS
 
 # Useful Things
 
