@@ -30,7 +30,7 @@ Setup
   * https://github.com/kripken/llvm-js
   * https://github.com/kripken/clang-js
  * Updating from svn: Pull from the git mirrors with `--rebase` (as also recommended on the LLVM link above). Then push to our github repos.
- * In emscripten we will use the `llvm-js-backend` branch.
+ * In emscripten we will use the `llvm-js` branch.
 
 First Steps
 
