@@ -34,8 +34,7 @@ Setup
 
 First Steps
 
- * Get emcc to generate code using the sparc backend
- * Modify the sparc backend to generate human-readable assembly
+ * Get emcc to generate human-readable sparc assembly using the sparc backend (done)
  * Modify the sparc backend to generate something resembling JavaScript
 
 
