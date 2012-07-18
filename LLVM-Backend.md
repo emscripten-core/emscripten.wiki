@@ -30,3 +30,12 @@ Setup
   * https://github.com/kripken/llvm-js
   * https://github.com/kripken/clang-js
  * Updating from svn: Pull from the git mirrors with `--rebase` (as also recommended on the LLVM link above). Then push to our github repos.
+ * In emscripten we will use the `llvm-js-backend` branch.
+
+First Steps
+
+ * Get emcc to generate code using the sparc backend
+ * Modify the sparc backend to generate human-readable assembly
+ * Modify the sparc backend to generate something resembling JavaScript
+
+
