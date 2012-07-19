@@ -104,15 +104,19 @@
 
     To respond to browser events and so forth, use the SDL API normally. See the SDL tests for examples (look for SDL in `tests/runner.py`).
 
+    See also the next question.
+
+  * **Q.** My HTML app hangs.
+
+    **A.** Graphical C++ apps typically have a main loop that is an infinite loop, in which event handling is done, processing and rendering, then SDL_Delay. However, in JS there is no way for SDL_Delay to actually return control to the browser event loop. To do that, you must exit the current code.
+
+    The proper way to do this is make a C function that runs one iteration of the main loop. Then call it from JS at the proper frequency. This is very simple to do manually (just call it from JS, all you need is an underscore at the beginning of the name), but you can also use `emscripten_set_main_loop` (see emscripten.h) for something a little more convenient.
+
+    Note also that things like WebGL will only actually render when your JS "turn" is over, that is, when you stop running and return control to the browser event loop. So while a normal C++ GL app would swap buffers manually, in JS you swap buffers when you finish the current event callback. So this is another reason for needing to do an asychronous main loop as described above.
+
   * **Q.** My SDL app doesn't work.
 
     **A.** See the SDL automatic tests for working examples: `python tests/runner.py browser`.
-
-  * **Q.** My SDL app hangs.
-
-    **A.** C++ SDL apps typically have a main loop that is an infinite loop, in which event handling is done, processing and rendering, then SDL_Delay. However, in JS there is no way for SDL_Delay to actually return control to the browser event loop. To do that, you must exit the current code.
-
-    The proper way to do this is make a C function that runs one iteration of the main loop. Then call it from JS at the proper frequency. This is very simple to do manually (just call it from JS, all you need is an underscore at the beginning of the name), but you can also use `emscripten_set_main_loop` (see emscripten.h) for something a little more convenient.
 
   * **Q.** How can my compiled program access files?
 
