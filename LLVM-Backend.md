@@ -66,3 +66,5 @@ Then get emscripten's llvm-js branch
  * git branch llvm-js
 
 You can now try to run emcc, but nothing will fully work yet.
+
+Feel free to get in touch with us through the usual channels (irc, mailing list, see main wiki page) if this interests you.
