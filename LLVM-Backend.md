@@ -23,7 +23,7 @@ Guidelines and issues:
  * Should we call this+Emscripten Emscripten 2.0?
  * Should we call the LLVM backend itself "JS" or "Emscripten" internally in LLVM?
 
-Setup
+Method
 
  * We track LLVM and Clang svn through their git mirror http://llvm.org/docs/GettingStarted.html#git_mirror
  * Our repos are
@@ -37,4 +37,22 @@ First Steps
  * Get emcc to generate human-readable sparc assembly using the sparc backend (done)
  * Modify the sparc backend to generate something resembling JavaScript
 
+Setting up and testing
+
+This is still in a very very very early experimental stage, but if you want to see what the current state is, first get and build LLVM
+
+ * git clone git://github.com/kripken/llvm-js.git
+ * cd llvm-js
+ * cd tools
+ * git clone git://github.com/kripken/clang-js.git clang
+ * cd ..
+ * ./configure --enable-targets=x86,sparc
+ * make
+
+Then get emscripten's llvm-js branch
+
+ * Go to emscripten directory
+ * git branch llvm-js
+
+You can now try to run emcc, but nothing will fully work yet.
 
