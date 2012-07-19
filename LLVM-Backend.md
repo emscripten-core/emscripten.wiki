@@ -4,7 +4,7 @@ The original emscripten compiler was written in JavaScript, which was very usefu
  * LLVM backends integrate more closely with LLVM, and can leverage LLVM's internal code analysis and optimization. The original compiler just parses LLVM bitcode externally, so it cannot benefit from internal capabilities of LLVM.
  * An upstream LLVM backend is easier to use for people than a separate project. Compiling to JS should, as much as possible, be just another backend in a compiler.
 
-The plan is to start work over Summer 2012.
+The plan is to start experimenting with an LLVM backend during Summer 2012.
 
 Guidelines and issues
 ---------------------
