@@ -35,6 +35,12 @@ Method
  * Updating from svn: Pull from the git mirrors with `--rebase` (as also recommended on the LLVM link above). Then push to our github repos.
  * In emscripten we will use the `llvm-js` branch.
 
+FAQ
+---
+
+ * Will this replace Emscripten?
+  * No. If this succeeds, it could be a replacement for the core compiler part of emscripten, but that is actually a small part of the emscripten project (the toolchain, libraries, runtime support etc. are much larger in lines of code). Also, we would not replace the core compiler part, the old compiler would still be useful for testing new ideas quickly.
+
 First Steps
 -----------
 
