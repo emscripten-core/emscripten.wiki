@@ -6,7 +6,8 @@ The original emscripten compiler was written in JavaScript, which was very usefu
 
 The plan is to start work over Summer 2012.
 
-Guidelines and issues:
+Guidelines and issues
+---------------------
 
  * We will use the C++ Relooper implementation https://github.com/kripken/Relooper
  * Focus on the C-style memory layout method. Other approaches (no typed arrays, unaliasing typed arrays) will only be done by the original compiler.
@@ -15,6 +16,7 @@ Guidelines and issues:
  * More advanced C++ static analysis than the current compiler should allow removal of a lot of unnecessary address shifting
   * See https://bugzilla.mozilla.org/show_bug.cgi?id=771106 for some optimizations we should implement. Also https://bugzilla.mozilla.org/show_bug.cgi?id=771285#c5
  * To get started we will not create an object format for JavaScript, we can continue to use the emcc wrapper which uses clang in a way that utilizes LLVM bitcode as the intermediate object format. So the initial goal is just to generate JS in the backend directly, that is, from LLVM IR in memory.
+ * We still need to support linking with JS libraries (src/library*.js in current emscripten). The reason is that JS is unique compared to other backends: No one normally writes system libraries in low-level x86 or ARM, they at most will add some inline assembly for those CPUs to a C library. But for JS, it is actually a high-level language and people *do* want to write system libraries in it (and we have written libc, sdl, etc. in JS in emscripten). So while as per the previous point we do not want to invent a JS object format for linking, we do want to link in symbols in a simple way like the current emscripten compiler does.
  * Some initial work by Ehsan on Emscripten support in LLVM and clang are in
   * https://github.com/ehsan/llvm/commit/ad4c8c52f68a1694cbb66fe861f325928ca04d7c
   * https://github.com/ehsan/clang/commit/3a8eff2f5646605d949222032422a12967b34790
@@ -24,6 +26,7 @@ Guidelines and issues:
  * Should we call the LLVM backend itself "JS" or "Emscripten" internally in LLVM?
 
 Method
+------
 
  * We track LLVM and Clang svn through their git mirror http://llvm.org/docs/GettingStarted.html#git_mirror
  * Our repos are
@@ -33,11 +36,13 @@ Method
  * In emscripten we will use the `llvm-js` branch.
 
 First Steps
+-----------
 
  * Get emcc to generate human-readable sparc assembly using the sparc backend (done)
  * Modify the sparc backend to generate something resembling JavaScript
 
 Setting up and testing
+----------------------
 
 This is still in a very very very early experimental stage, but if you want to see what the current state is, first get and build LLVM
 
@@ -55,4 +60,3 @@ Then get emscripten's llvm-js branch
  * git branch llvm-js
 
 You can now try to run emcc, but nothing will fully work yet.
-
