@@ -6,7 +6,7 @@ The original emscripten compiler was written in JavaScript, which was very usefu
 
 The plan is to start experimenting with an LLVM backend during Summer 2012.
 
-Guidelines and issues
+Guidelines and issuescpp
 ---------------------
 
  * We will use the C++ Relooper implementation https://github.com/kripken/Relooper
@@ -44,8 +44,8 @@ FAQ
 First Steps
 -----------
 
- * Get emcc to generate human-readable sparc assembly using the sparc backend (done)
- * Modify the sparc backend to generate something resembling JavaScript
+ * Get emcc to generate human-readable sparc assembly or cpp using the sparc or cpp backends (done)
+ * Modify the sparc and cpp backends to generate something resembling JavaScript
 
 Setting up and testing
 ----------------------
@@ -57,7 +57,7 @@ This is still in a very very very early experimental stage, but if you want to s
  * cd tools
  * git clone git://github.com/kripken/clang-js.git clang
  * cd ..
- * ./configure --enable-targets=x86,sparc
+ * ./configure --enable-targets=x86,sparc,cpp
  * make
 
 Then get emscripten's llvm-js branch
