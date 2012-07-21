@@ -100,7 +100,7 @@
 
   * **Q.** How do I run an event loop?
 
-    **A.** To run a C function repeatedly, use `emscripten_set_main_loop`, see `system/include/emscripten.h`. The other functions in that file are also useful.
+    **A.** To run a C function repeatedly, use `emscripten_set_main_loop`, see `system/include/emscripten.h`. The other functions in that file are also useful, they let you do things like add events that block the main loop, etc. Documentation for all of those functions is in that header file.
 
     To respond to browser events and so forth, use the SDL API normally. See the SDL tests for examples (look for SDL in `tests/runner.py`).
 
