@@ -7,7 +7,7 @@ The main loop being asynchronous, however, is trickier.
 Browser main loop
 -----------------
 
-Graphical C++ apps typically have a main loop that is an infinite loop, in which event handling is done, processing and rendering, then a wait (SDL_Delay, for example) to keep the frame rate right. However, in JS there is no way for something like SDL_Delay to actually return control to the browser event loop. The reason is that the browser event model is asynchronous - your JavaScript must finish its "turn", by completing execution and returning control to the browser itself. The browser will then asynchronously call your JavaScript later according to how you asked it to do that.
+Graphical C++ apps typically have a main loop that is an infinite loop, in which event handling is done, processing and rendering, then a wait (SDL_Delay, for example) to keep the frame rate right. However, in JS there is no way for something like SDL_Delay to actually return control to the browser event loop, and returning control is important because the browser event model is asynchronous - your JavaScript must finish its "turn", by completing execution and returning control to the browser itself. The browser will then asynchronously call your JavaScript later according to how you asked it to do that.
 
 This is inherent in how browsers work. If you do not finish your turn, the page will 'hang' and the browser will eventually tell the user the page is stuck and offer to halt it or close it. Also, that things like WebGL will only actually render when your JS "turn" is over - so while a normal C++ GL app would swap buffers manually, in JS you just finish your turn and the browser renders and swaps.
 
