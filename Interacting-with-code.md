@@ -1,5 +1,7 @@
 # Interacting with Compiled Code
 
+If you are looking for how compiled code interacts with the browser environment, see [[Emscripten Browser Environment]].
+
 ## Calling Compiled Functions
 
 It's easy to call compiled code from normal JavaScript. For example, run this command in the Emscripten home directory:
