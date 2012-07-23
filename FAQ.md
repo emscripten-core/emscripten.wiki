@@ -108,7 +108,7 @@
 
   * **Q.** My HTML app hangs.
 
-    **A.** Graphical C++ apps typically have a main loop that is an infinite loop, in which event handling is done, processing and rendering, then SDL_Delay. However, in JS there is no way for SDL_Delay to actually return control to the browser event loop. To do that, you must exit the current code. See [Emscripten-Browser-Environment].
+    **A.** Graphical C++ apps typically have a main loop that is an infinite loop, in which event handling is done, processing and rendering, then SDL_Delay. However, in JS there is no way for SDL_Delay to actually return control to the browser event loop. To do that, you must exit the current code. See [[Emscripten-Browser-Environment]].
 
   * **Q.** My SDL app doesn't work.
 
