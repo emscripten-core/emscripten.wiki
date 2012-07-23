@@ -33,8 +33,16 @@ void one_iter() {
   // process input
   // render to screen
 }
-
 ````
 
+`emscripten_set_main_loop` is documented in `emscripten.h` (under `system/include/emscripten/`). There are also several other useful functions there. As mentioned above, we use existing familiar APIs when present, like SDL, so the things in the additional emscripten API in that header are capabilities specific to the JS or the browser environment, that we couldn't find an existing API for. Documentation for the emscripten API is all in that file. Below is a general overview of some important parts.
 
-   
+Execution lifecycle
+-------------------
+
+When an emscripten-compiled application is loaded, it starts by with preparing data in the `preloading` phase. Files you marked for preloading (`emcc --preload-file`, or manually from JS using createPreloadedFile) are set up at this stage. You can add additional operations with `addRunDependency` (remember to call `removeRunDependency`), which is a counter of all dependencies preventing run. When all dependencies are met, we will call `run`, which proceeds to call your `main()` function.
+
+After the application runs, as mentioned above you will typically want to define a main loop. You can affect how the main loop works in several ways:
+
+ * `emscripten_pause_main_loop` pauses the main loop, and `emscripten_resume_main_loop` resumes it. This might be useful if you want to manually freeze the application for some reason. This is fairly low-level, there are more convenient alternatives below for common tasks.
+ * `emscripten_push_main_loop_blocker` adds a function that **blocks** the main loop: The main loop will not run until the blocker completes. For example, if when the user finishes a level in your game you want to load the next one, you can push blockers for each action involved in that (unpack the file, generate the data structures, etc.), and when they are done the main loop will resume (and if things are set up properly, it will run the new level). The blockers are a simple FIFO queue. Basically, blockers are a small simplification of manually pausing and resuming the main loop. They also are useful for marking progress: If you all `emscripten_set_main_loop_expected_blockers(10)` and then push 10 blockers, progress will be shown to the user as the blockers execute.
