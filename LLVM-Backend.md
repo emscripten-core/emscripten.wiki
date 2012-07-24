@@ -6,7 +6,7 @@ The original emscripten compiler was written in JavaScript, which was very usefu
 
 The plan is to start experimenting with an LLVM backend during Summer 2012.
 
-Guidelines and issuescpp
+Guidelines and issues
 ---------------------
 
  * We will use the C++ Relooper implementation https://github.com/kripken/Relooper
