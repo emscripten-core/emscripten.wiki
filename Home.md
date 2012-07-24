@@ -40,6 +40,7 @@ Using Emscripten, you can
  * Developer tweets: [@kripken](http://twitter.com/#!/kripken)
  * Developer blog: [kripken/azakai](http://mozakai.blogspot.com/) (also [this](http://syntensity.blogspot.com/))
   * [Blogpost on compiling libraries from C/C++ to JavaScript](http://mozakai.blogspot.com/2012/03/howto-port-cc-library-to-javascript.html), specifically how [xml.js](https://github.com/kripken/xml.js) was ported
+  * [Blogpost on asynchronous startup in compiled code](http://mozakai.blogspot.com/2012/07/bananabread-or-any-compiled-codebase.html)
  * Blogs around the web:
   * [Blogpost on compiling a platform game, Nook, using Emscripten](http://www.toonormal.com/2012/04/27/nook-and-emscripten-a-technical-look-at-c-gamedev-in-the-browser/)
  * [[Roadmap]]
