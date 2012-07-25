@@ -153,6 +153,12 @@ var CompiledModule = (function() {
 })();
 ````
 
+  * **Q.** I get `undefined is not a function` or `NAME is not a function`..?
+
+    **A.** The likely cause is an undefined function - something that was referred to, but not implemented or linked in. If you get `undefined`, look at the line number to see the function name.
+
+           Emscripten by default does *not* give fatal errors on undefined symbols, so you can get runtime errors like these (because in practice in many codebases it is easiest to get them working without refactoring them to remove all undefined symbol calls). If you prefer compile-time notifications, run emcc with `-s WARN_ON_UNDEFINED_SYMBOLS=1`.
+
   * **Q.** I get an odd python error complaining about libcxx.bc or libcxxabi.bc..?
 
     **A.** Possibly building libcxx or libcxxabi failed. Go to system/lib/libcxx (or libcxxabi) and do `emmake make` to see the actual error.
