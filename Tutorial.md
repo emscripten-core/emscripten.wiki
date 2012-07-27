@@ -19,6 +19,7 @@ If you don't already have those things, get them now. Notes:
  * A complete OS X guide for getting Emscripten and all the dependencies the test suite needs is at https://gist.github.com/1974955 (note that you don't need everything there just to run this tutorial)
 * On Windows, in order to compile the C++ standard library you will need Cygwin, for `make`. You will need to copy `.emscripten` from your home dir where emscripten normally creates it, to the Cygwin home dir.
 * Emscripten assumes 32-bit building by LLVM (which makes sense for JavaScript, and is simpler than supporting multiple targets). The easiest thing is to use 32-bit LLVM, however -m32 might work on some platforms with a 64-bit build.
+* LLVM from svn is not compatible with the version we support.
 
 Next, change directory to where you put the Emscripten code, the rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
 
@@ -52,6 +53,8 @@ If you haven't run Emscripten before, run it now with
 The first time you run emcc (or any other of the Emscripten tools), it will create a settings file at `~/.emscripten` (`~` is your user's home directory) and exit. You should edit that file now, changing the directory locations of LLVM and Node to the right places in your setup (specifically, edit `LLVM_ROOT` and `NODE_JS`). If those paths are not right, Emscripten will not find LLVM, Clang or Node.js and it will fail. Look at the comments in that file that explain what the settings are and which you need to change.
 
 After setting those paths, run `./emcc` again. It should do some sanity checks which test the specified paths in `~/.emscripten`. If they don't all pass, you might have a typo somewhere. When everything is set up properly, running `./emcc` should tell you `emcc: no input files` (since we didn't specify any input files), and you can proceed to the next section in this tutorial.
+
+ * If an error occurs when running emcc, try to run it with `EMCC_DEBUG=1` in the environment, which will print out information that can help pinpoint the problem.
 
 ## Running Emscripten
 
