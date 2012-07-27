@@ -54,8 +54,6 @@ The first time you run emcc (or any other of the Emscripten tools), it will crea
 
 After setting those paths, run `./emcc` again. It should do some sanity checks which test the specified paths in `~/.emscripten`. If they don't all pass, you might have a typo somewhere. When everything is set up properly, running `./emcc` should tell you `emcc: no input files` (since we didn't specify any input files), and you can proceed to the next section in this tutorial.
 
- * If an error occurs when running emcc, try to run it with `EMCC_DEBUG=1` in the environment, which will print out information that can help pinpoint the problem.
-
 ## Running Emscripten
 
 You can now compile your first file! First, let's build the same "hello world" C++ file from before, but this time using Emscripten:
@@ -71,6 +69,8 @@ node a.out.js
 ````
 
 and it should print "hello, world!" as expected.
+
+ * If an error occurs when running emcc, try to run it with `EMCC_DEBUG=1` in the environment, which will print out information that can help pinpoint the problem.
 
 ### Generating HTML
 
