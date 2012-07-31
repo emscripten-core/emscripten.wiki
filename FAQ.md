@@ -161,7 +161,7 @@ var CompiledModule = (function() {
 
   * **Q.** I get an odd python error complaining about libcxx.bc or libcxxabi.bc..?
 
-    **A.** Possibly building libcxx or libcxxabi failed. Go to system/lib/libcxx (or libcxxabi) and do `emmake make` to see the actual error.
+    **A.** Possibly building libcxx or libcxxabi failed. Go to system/lib/libcxx (or libcxxabi) and do `emmake make` to see the actual error. Or, clean the emscripten cache (`~/.emscripten_cache`) and then compile your file with `EMCC_DEBUG=1` in the environment. libcxx will then be built in `/tmp/emscripten_temp/libcxx`, and you can see `configure*,make*` files that are the output of configure and make, etc.
 
     One possible cause of this error is the lack of `make`, which is necessary to build these libraries. If you are on Windows, you need cygwin which supplies `make`.
 
