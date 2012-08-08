@@ -47,6 +47,7 @@ Using Emscripten, you can
  * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.).
  * [[Talks]] - Talks about Emscripten.
  * [VM](https://github.com/rhelmer/emscripten-vagrant) for easy emscripten setup (thanks rhelmer!)
+ * [Experimental visual studio integration](https://github.com/juj/vs-tool) (thanks juj!)
 
 # Get in Touch
 
