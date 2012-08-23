@@ -9,7 +9,7 @@ To use Emscripten and complete this tutorial, you need a few things:
 * The Emscripten code, from github (`git clone git://github.com/kripken/emscripten.git`)
 * LLVM with Clang (3.1 is the officially supported version)
 * Node.js (0.5.5 or above)
-* Python 2.6
+* Python 2.7
 
 If you don't already have those things, get them now. Notes:
 
