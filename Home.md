@@ -8,6 +8,7 @@ Using Emscripten, you can
 # Demos
 
  * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Demo site [here](https://developer.mozilla.org/demos/detail/bananabread). **v1.0 launched!**
+ * [Heriswap](http://soupeaucaillou.com/games/) - Port of a match-3 puzzle game. **new!**
  * [Ceferino](http://marco-c.github.com/ceferinoweb/) - Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)). **new!**
  * [SuperTux WIP](http://forandom.github.com/WebSupertux/) - Port of SuperTux. by forandom. **updated!**
  * [Transport Tycoon Deluxe](http://play-ttd.com/) port of <a href="http://www.openttd.org/en/">OpenTTD</a> by caiiiycuk
