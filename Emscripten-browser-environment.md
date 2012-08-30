@@ -48,3 +48,9 @@ After the application runs, as mentioned above you will typically want to define
  * `emscripten_push_main_loop_blocker` adds a function that **blocks** the main loop: The main loop will not run until the blocker completes. For example, if when the user finishes a level in your game you want to load the next one, you can push blockers for each action involved in that (unpack the file, generate the data structures, etc.), and when they are done the main loop will resume (and if things are set up properly, it will run the new level). The blockers are a simple FIFO queue. Basically, blockers are a small simplification of manually pausing and resuming the main loop. They also are useful for marking progress: If you all `emscripten_set_main_loop_expected_blockers(10)` and then push 10 blockers, progress will be shown to the user as the blockers execute.
  * `emscripten_async_call` lets you call a function after some specific interval (basically a wrapper around `setTimout/requestAnimationFrame`).
  * `emscripten_async_wget` asynchronously loads a file from the network. Synchronous XHRs cannot load binary data, so an asynchronous function is necessary. It will call a callback that you give it when the file arrives. You can use this to fetch the next level in your game, for example (note that it will do the same operation we do on preloaded files, setting them up as image or audio elements as necessary for execution later).
+
+Notes
+-----
+
+ * SDL_QUIT is tricky to implement in browsers. The current emscripten implementation of it will work if you use emscripten_set_main_loop: As the page is shut, it will force a final direct call to the main loop, giving it a chance to notice the SDL_QUIT event. So if you do not use a main loop, you will not notice it - your app will close before your next event handling. Note also that there are limitations on what you can do as the page shuts (in onunload), some actions like showing alerts are banned by browsers.
+
