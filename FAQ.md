@@ -47,7 +47,7 @@
 
   * **Q.** What APIs/libraries does Emscripten support?
 
-    **A.** libc and stdlibc++ support is very good. SDL support is sufficient to run quite a lot of code. [[OpenGL support]] is in progress.
+    **A.** libc and stdlibc++ support is very good. SDL support is sufficient to run quite a lot of code. OpenGL support is in very good shape for OpenGL ES 2.0-type code, and even some other types, see [[OpenGL support]].
 
   * **Q.** Is this really a compiler? Isn't it better described as a translator?
 
