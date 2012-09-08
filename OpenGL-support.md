@@ -20,3 +20,4 @@ A very useful tool is the `webgl.verbose` option in Firefox. If you compile code
 
 We are working to support *some* desktop GL features. Currently there is a small amount of support for GL_QUADS for example. However, this is experimental and comes with a performance cost. It is highly recommended **not** to rely on this; instead, target the WebGL-friendly subset.
 
+* TODO: Investigate the new Regal library that translates OpenGL to OpenGL ES 2.0, https://github.com/p3/regal
