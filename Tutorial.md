@@ -17,7 +17,7 @@ If you don't already have those things, get them now. Notes:
 * Node.js and LLVM should have convenient binaries for your OS, but installing them from source is easy, just compile them in their directories, you don't need to bother with installing them systemwide (you will point Emscripten to them in the next step, where you set up directories).
 * If you are on OS X, homebrew should be able to get you LLVM and Clang. They will probably show up in `/usr/bin` or `/usr/local/bin`.
  * A complete OS X guide for getting Emscripten and all the dependencies the test suite needs is at https://gist.github.com/1974955 (note that you don't need everything there just to run this tutorial)
-* On Windows, in order to compile the C++ standard library you will need Cygwin, for `make`. You will need to copy `.emscripten` from your home dir where emscripten normally creates it, to the Cygwin home dir.
+* On Windows, in order to compile the C++ standard library you will need Cygwin, for `make`. You will need to copy `.emscripten` from your home dir where emscripten normally creates it, to the Cygwin home dir. (cygwin creates a virtual file system. So your normal windows homedir is %USERPROFILE%, but cygwin has its own file system you'll have to copy stuff into. it's usally something like c:\cygwin\cygroot)
 * Emscripten assumes 32-bit building by LLVM (which makes sense for JavaScript, and is simpler than supporting multiple targets). The easiest thing is to use 32-bit LLVM, however -m32 might work on some platforms with a 64-bit build.
 * LLVM from svn is not compatible with the version we support.
 
