@@ -37,7 +37,7 @@ Using Emscripten, you can
 
 # Useful Things
 
- * **[[Tutorial]]** - How to get started with Emscripten
+ * **[[Tutorial]]** - How to get started with Emscripten: Installing and setting up, basic commands, and so forth. Start with this!
  * [[FAQ]] - Goals of this project, what it can be used for, architecture overview, etc.
  * Developer tweets: [@kripken](http://twitter.com/#!/kripken)
  * Developer blog: [kripken/azakai](http://mozakai.blogspot.com/) (also [this](http://syntensity.blogspot.com/))
