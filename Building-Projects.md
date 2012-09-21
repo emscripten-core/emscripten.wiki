@@ -61,6 +61,13 @@ As a drop-in replacement for gcc, emcc can be used in all the normal ways you wo
 
 For more on emcc's capabilites, do `emcc --help` (it can also optimize, change parameters to how Emscripten generates code, generate HTML instead of JavaScript, etc.).
 
+## Using Libraries
+
+If your project needs a standard system library, like for example zlib or glib, then if there is not built-in support in emscripten for it, you will need to link it in manually. Built-in support exists for libc, libc++ and SDL, and for those you do not even need to add `-lSDL` or such - they will just work. But for other libraries, you need to build and link them.
+
+ * To build them, you would build them normally using emcc. Build them into bitcode, not JavaScript - which is easier, basically just run make using emcc as described above, and do not do anything additional to generate JavaScript from the bitcode.
+ * In your main project, as mentioned earlier in this document you need to add a command to go from bitcode to JavaScript. You should tell that command to also link in the library you built into bitcode. For example, if you built `libstuff.bc`, and your final build command was `emcc project.bc -o final.html`, then you should write `emcc project.bc libstuff.bc -o final.html`. (Alternatively, you could use llvm-link to link the library with your other bitcode, etc.)
+
 ## Issues
 
 ### Build System Self-Execution
