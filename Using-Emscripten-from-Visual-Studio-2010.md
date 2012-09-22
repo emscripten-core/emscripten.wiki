@@ -26,10 +26,10 @@
 9. Clone the juj/vs-tool repository from github:
    - git clone https://github.com/juj/vs-tool
  - The vs-tool repository contains a plugin to Visual Studio 2010 (or rather, to MSBuild) that instructs Visual Studio how to use the llvm-clang and emscripten toolchain.
-10. Compile and install 'pythonemcc.exe'.
+10. Compile and install {emcc,em++,emar,emranlib}.exe.
    1. Open and build a Release-x86 build of the solution vs-tool\pythonemcc\pythonemcc.sln.
-   2. Copy the output vs-tool\pythonemcc\bin\Release\pythonemcc.exe to the emscripten\ root folder (the same folder where the file 'emcc' resides in)
- - pythonemcc.exe is a workaround tool to enable Visual Studio/MSBuild to invoke python during its build process. Calling 'python emcc' directly turned out to be a difficult task for VS, which is why this native exe was created. (If someone has a solution that obsoletes this workaround, please let us know!)
+   2. Copy the output vs-tool\pythonemcc\bin\Release\{emcc,em++,emar,emranlib}.exe to the emscripten\ root folder (the same folder where the file 'emcc' resides in)
+ - These executables are a workaround tool to enable Visual Studio/MSBuild to invoke python during its build process. Calling 'python emcc' directly turned out to be a difficult task for VS, which is why these native executables were created. (If someone has a solution that obsoletes this workaround, please let us know!)
 11. Install vs-tool itself.
    1. Navigate to folder vs-tool\
    2. Copy the folders Clang and Emscripten to C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\Platforms\.
@@ -38,7 +38,7 @@
    2. Create a new environment variable 'CLANG_BIN' and set it to point to the folder where you built clang to (path to clang.exe) E.g.
       - SETX CLANG_BIN C:\Projects\llvm-build\bin\Release
 	  - This is how vs-tool locates the folder to your llvm-clang compiler. Alternatively, this path can be set per-project in Visual Studio project property pages.
-   3. Create a new environment variable 'EMCC_BIN' and set it to point to the emscripten git repository root folder (the path where you copied pythonemcc.exe to). E.g.
+   3. Create a new environment variable 'EMCC_BIN' and set it to point to the emscripten git repository root folder (the path where you copied emcc.exe and other exes to). E.g.
       - SETX EMCC_BIN C:\Projects\emscripten
 	  - This is how vs-tool locates the emscripten compiler. This path can also be overridden per-project in VS property pages.
    4. Create a new environment variable 'EMCC_WEBBROWSER_EXE' and set it to point to an executable you want to use to browse emscripten-generated web pages from Visual Studio. This process is spawned when you tap Start (Ctrl-F5) in Visual Studio for a emscripten-targeted project.
