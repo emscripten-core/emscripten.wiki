@@ -17,11 +17,11 @@
 8. Configure paths for emscripten.
    1. In command line, browse to the folder where you cloned emscripten and execute 'python emcc'
      - You should get the 'Welcome to Emscripten!' dialog.
-   2. Edit the file C:\Users\username\.emscripten:
+   2. Edit the file C:\Users\username\\.emscripten:
      1. Replace the line EMSCRIPTEN_ROOT to point to the emscripten root folder, e.g. EMSCRIPTEN_ROOT = 'C:/Projects/emscripten'
 	 2. Replace the line LLVM_ROOT to point directly to the path to where you built clang.exe, e.g. LLVM_ROOT = 'C:/Projects/llvm-build/bin/Release'
    3. Save the file and copy it to your cygwin home folder, e.g.
-     - copy C:\users\username\.emscripten C:\cygwin\home\username\
+     - copy C:\users\username\\.emscripten C:\cygwin\home\username\
 	 - There is a bug in emscripten that it currently looks for the file .emscripten in two places (Win7 user home folder or cygwin user home folder), depending on the environment it is executed in, so as a current workaround these files must be present and identical on Windows. (see [issue #411](https://github.com/kripken/emscripten/issues/411))
 9. Clone the juj/vs-tool repository from github:
    - git clone https://github.com/juj/vs-tool
@@ -32,7 +32,7 @@
  - These executables are a workaround tool to enable Visual Studio/MSBuild to invoke python during its build process. Calling 'python emcc' directly turned out to be a difficult task for VS, which is why these native executables were created. (If someone has a solution that obsoletes this workaround, please let us know!)
 11. Install vs-tool itself.
    1. Navigate to folder vs-tool\
-   2. Copy the folders Clang and Emscripten to C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\Platforms\.
+   2. Copy the folders Clang and Emscripten to C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\Platforms\\.
 12. Set up the required environment variables for vs-tool.
    1. Windows 7: Open Control Panel -- System -- Advanced System Settings -- Environment Variables.
    2. Create a new environment variable 'CLANG_BIN' and set it to point to the folder where you built clang to (path to clang.exe) E.g.
