@@ -8,7 +8,7 @@ This section contains basic instructions on how to start using Emscripten on a c
 2. Install cygwin from http://www.cygwin.com/ Set cygwin bin\ to PATH.
 3. Install node.js from http://nodejs.org/
 4. Install and set up llvm-clang.
- - A good guide for this step is available at http://clang.llvm.org/get_started.html
+ - Follow the steps in this guide to download and build llvm and clang: http://clang.llvm.org/get_started.html
  - **NOTE**: Instead of checking out the trunk as the guide suggests, we recommend checking out the clang 3.1 release, as that is the version
          emscripten is best tested to work with. This can be achieved by replacing the checkout commands in the guide with the following lines:
    - For llvm: svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_31/final llvm
