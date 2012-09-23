@@ -1,20 +1,24 @@
-1. Install Visual Studio 2010.
- - Note: Express version has not been tested, but should be ok. Please drop a line on emscripten IRC channel or mailing list to report your experience with VS2010 Express!
-2. Install Python 2.x (not 3.x) from http://www.python.org/ Set python bin\ to PATH.
-3. Install cygwin from http://www.cygwin.com/ Set cygwin bin\ to PATH.
-4. Install node.js from http://nodejs.org/
-5. Install and set up llvm-clang.
+This page describes how to use Emscripten on Windows.
+
+## Setting up the Emscripten Toolchain on Windows
+
+This section contains basic instructions on how to start using Emscripten on a clean Windows box. After these steps, you can invoke emcc from the command line by calling 'python emcc'.
+
+1. Install Python 2.x (not 3.x) from http://www.python.org/ Set python bin\ to PATH.
+2. Install cygwin from http://www.cygwin.com/ Set cygwin bin\ to PATH.
+3. Install node.js from http://nodejs.org/
+4. Install and set up llvm-clang.
  - A good guide for this step is available at http://clang.llvm.org/get_started.html
  - NOTE: Instead of checking out the trunk as the guide suggests, we recommend checking out the clang 3.1 release, as that is the version
          emscripten is best tested to work with. This can be achieved by using the following svn checkout commands:
    - For llvm: svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_31/final llvm
    - For clang: svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_31/final clang
-6. Install git. We recommend using TortoiseGit on Windows, which is installed in two steps (in the listed order!):
+5. Install git. We recommend using TortoiseGit on Windows, which is installed in two steps (in the listed order!):
    1. Download and install TortoiseGit itself from http://code.google.com/p/tortoisegit/
    2. Download and install msysGit from http://msysgit.github.com/
-7. Clone the kripken/emscripten repository from github. The emscripten repository contains the main compiler tool for compiling C/C++ programs to JavaScript.
+6. Clone the kripken/emscripten repository from github. The emscripten repository contains the main compiler tool for compiling C/C++ programs to JavaScript.
    - git clone https://github.com/kripken/emscripten.git 
-8. Configure paths for emscripten.
+7. Configure paths for emscripten.
    1. In command line, browse to the folder where you cloned emscripten and execute 'python emcc'
      - You should get the 'Welcome to Emscripten!' dialog.
    2. Edit the file C:\Users\username\\.emscripten:
@@ -23,17 +27,24 @@
    3. Save the file and copy it to your cygwin home folder, e.g.
      - copy C:\users\username\\.emscripten C:\cygwin\home\username\
 	 - There is a bug in emscripten that it currently looks for the file .emscripten in two places (Win7 user home folder or cygwin user home folder), depending on the environment it is executed in, so as a current workaround these files must be present and identical on Windows. (see [issue #411](https://github.com/kripken/emscripten/issues/411))
-9. Clone the juj/vs-tool repository from github:
+
+## Integrating Emscripten to Visual Studio 2010
+
+It is possible to integrate the Emscripten compiler directly to Visual Studio. This allows existing VS .sln files to be directly built using emcc. The Microsoft compiler property pages are replaced by Clang and emcc -specific options.
+
+1. Install Visual Studio 2010
+ - Note: Express version has not been tested, but should be ok. Please drop a line on emscripten IRC channel or mailing list to report your experience with VS2010 Express!
+2. Clone the juj/vs-tool repository from github:
    - git clone https://github.com/juj/vs-tool
  - The vs-tool repository contains a plugin to Visual Studio 2010 (or rather, to MSBuild) that instructs Visual Studio how to use the llvm-clang and emscripten toolchain.
-10. Compile and install {emcc,em++,emar,emranlib}.exe.
+3. Compile and install {emcc,em++,emar,emranlib}.exe.
    1. Open and build a Release-x86 build of the solution vs-tool\pythonemcc\pythonemcc.sln.
    2. Copy the output vs-tool\pythonemcc\bin\Release\{emcc,em++,emar,emranlib}.exe to the emscripten\ root folder (the same folder where the file 'emcc' resides in)
  - These executables are a workaround tool to enable Visual Studio/MSBuild to invoke python during its build process. Calling 'python emcc' directly turned out to be a difficult task for VS, which is why these native executables were created. (If someone has a solution that obsoletes this workaround, please let us know!)
-11. Install vs-tool itself.
+4. Install vs-tool itself.
    1. Navigate to folder vs-tool\
    2. Copy the folders Clang and Emscripten to C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\Platforms\\.
-12. Set up the required environment variables for vs-tool.
+5. Set up the required environment variables for vs-tool.
    1. Windows 7: Open Control Panel -- System -- Advanced System Settings -- Environment Variables.
    2. Create a new environment variable 'CLANG_BIN' and set it to point to the folder where you built clang to (path to clang.exe) E.g.
       - SETX CLANG_BIN C:\Projects\llvm-build\bin\Release
@@ -43,7 +54,9 @@
 	  - This is how vs-tool locates the emscripten compiler. This path can also be overridden per-project in VS property pages.
    4. Create a new environment variable 'EMCC_WEBBROWSER_EXE' and set it to point to an executable you want to use to browse emscripten-generated web pages from Visual Studio. This process is spawned when you tap Start (Ctrl-F5) in Visual Studio for a emscripten-targeted project.
       - SETX EMCC_WEBBROWSER_EXE C:\Program Files (x86)\Mozilla Firefox\firefox.exe
-13. Now you are all set to start developing Emscripten-based projects from Visual Studio. To test the installation, open the Visual Studio solution file \emscripten\tests\msvc10\tests_msvc10.sln. 
+6. Now you are all set to start developing Emscripten-based projects from Visual Studio. To test the installation, open the Visual Studio solution file \emscripten\tests\msvc10\tests_msvc10.sln. 
+
+### Tips for using Emscripten from the Visual Studio 2010 IDE
 
 To build a Visual Studio solution using the Emscripten toolchain, select the "Emscripten" configuration from the Configuration Manager dropdown as the active configuration, and choose Build Solution (F7).
 
