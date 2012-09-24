@@ -53,7 +53,7 @@ This is still in a very very very early experimental stage, but if you want to s
 Then get emscripten's llvm-js branch
 
  * Go to emscripten directory
- * git branch llvm-js
+ * git checkout llvm-js
 
 You can now try to run emcc, but nothing will fully work yet.
 
