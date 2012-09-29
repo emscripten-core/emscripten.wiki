@@ -16,6 +16,7 @@ Using Emscripten, you can
  * [PNG Crush](http://richardassar.github.com/pngcrush.js/) - PNG optimizer in a web page
  * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL.
  * [XML schema validation](http://syssgx.github.com/xml.js/) - XML validation in pure JS using compiled libxml.
+ * [hpdf.js](http://manuels.github.com/hpdf.js/) - Create PDF files in pure JS using compiled libharu. **new!**
  * [Box2D/WebGL](http://www.syntensity.com/static/box2d.html) - The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js))
  * [SQLite](http://syntensity.com/static/sql.html) - SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>)
  * [Bullet/WebGL](http://www.syntensity.com/static/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
