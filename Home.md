@@ -8,11 +8,11 @@ Using Emscripten, you can
 # Demos
 
  * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Demo site [here](https://developer.mozilla.org/demos/detail/bananabread). **v1.0 launched!**
- * [Heriswap](http://soupeaucaillou.com/games/) - Port of a match-3 puzzle game. **new!**
- * [Ceferino](http://marco-c.github.com/ceferinoweb/) - Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)). **new!**
- * [SuperTux WIP](http://forandom.github.com/WebSupertux/) - Port of SuperTux. by forandom. **updated!**
+ * [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/)) **optimized!**
+ * [Heriswap](http://soupeaucaillou.com/games/) - Port of a match-3 puzzle game.
+ * [Ceferino](http://marco-c.github.com/ceferinoweb/) - Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)).
+ * [SuperTux WIP](http://forandom.github.com/WebSupertux/) - Port of SuperTux. by forandom
  * [Transport Tycoon Deluxe](http://play-ttd.com/) port of <a href="http://www.openttd.org/en/">OpenTTD</a> by caiiiycuk
- * [Me & My Shadow](http://syntensity.com/static/mams/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/))
  * [PNG Crush](http://richardassar.github.com/pngcrush.js/) - PNG optimizer in a web page
  * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL.
  * [XML schema validation](http://syssgx.github.com/xml.js/) - XML validation in pure JS using compiled libxml.
