@@ -14,4 +14,6 @@ To use runtime linking, like the library or libraries with `BUILD_AS_SHARED_LIB=
 
 You will probably need to run emcc with `-s LINKABLE=1`, for both the main file and libraries, in order to prevent dead code elimination. Otherwise, the functions one file needs in another might be removed because in that file it isn't clear they are needed. An alternative is to mark the functions that are actually needed, see the entry on dead code elimination in the FAQ.
 
-Note: Runtime linking relies on the dynamic aspects of JavaScript to insert new symbols into the global scope from the libraries. For some reason we still need to investigate, it doesn't work in node.js, but does everywhere else.
+You should *not* use closure compiler to optimize and minify the code when using this linking approach, as it renames symbols and prevents each file from finding what it needs in the other. You can still run all other optimizations though, `-O2 --closure 0`.
+
+Note: Runtime linking relies on the dynamic aspects of JavaScript to insert new symbols into the global scope from the libraries. For some reason we still need to investigate, it doesn't work in node.js, but does everywhere else. (We can probably fix this, if necessary - file an issue if you need it.)
