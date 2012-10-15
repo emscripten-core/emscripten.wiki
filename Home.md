@@ -53,6 +53,7 @@ Using Emscripten, you can
  * [[Talks]] - Talks about Emscripten.
  * [VM](https://github.com/rhelmer/emscripten-vagrant) for easy emscripten setup (thanks rhelmer!)
  * [[Using Emscripten from Visual Studio 2010]]
+ * [[EGL support in Emscripten]]
 
 # Get in Touch
 
