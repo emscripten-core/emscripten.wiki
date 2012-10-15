@@ -19,8 +19,9 @@ The benefit of this mode is that memory is implemented as two typed arrays, whic
  * In things like memcpy, where we don't know the types, we must copy **both** arrays.
  * We can take more memory than without typed arrays, since we have two arrays now for memory, one of which uses 32 bits for each memory address, and one of which uses 64.
  * We cannot dynamically resize these arrays in an easy way. If you try to use more memory than was originally set up, we need to create new typed arrays and copy everything into them, which is slow. Setting the total size of memory (`TOTAL_MEMORY`) can avoid this, but only if you know in advance the maximum you will need.
+ * Not all LLVM optimizations are possible, and not all C/C++ code is compatible with this mode.
 
-Still, the speedup from using typed arrays in this mode is usually worth it.
+This mode is generally much faster than mode 0, but often slower then mode 2.
 
 ### Typed Arrays Mode 2
 
