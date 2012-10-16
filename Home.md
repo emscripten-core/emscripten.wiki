@@ -80,6 +80,6 @@ Patches can be submitted either in issues (as a gist is probably most convenient
 
 ## Branches of interest
 
- * **master** - Aalways safe to pull from, the test suite always passes on it
+ * **master** - Always safe to pull from, the test suite always passes on it
  * **incoming** - Where new code lands before tests have been done
  * **llvmsvn** - Where work to support a new version of LLVM lands. Activity typically begins near the end of an LLVM 6-month dev cycle. When LLVM launches the new version, we merge this branch to master and incoming, at which point our support officially moves to that new LLVM version (we only support one at a time)
