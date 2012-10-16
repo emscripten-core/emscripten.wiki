@@ -61,7 +61,7 @@ This section lists all EGL v1.4 functions and describes their current implementa
 
 * **eglChooseConfig**: Implemented as a stub, but this function does not do searching/filtering, and is at the moment identical to eglGetConfigs. ([issue #643](https://github.com/kripken/emscripten/issues/643))
 
-* **eglGetConfigAttrib**: Implemented. Querying for the attributes EGL_BUFFER_SIZE, EGL_ALPHA_SIZE, EGL_BLUE_SIZE, EGL_GREEN_SIZE, EGL_RED_SIZE, EGL_DEPTH_SIZE and EGL_STENCIL_SIZE currently return hardcoded default values. The attributes EGL_MIN_SWAP_INTERVAL and EGL_MAX_SWAP_INTERVAL don't currently have any function. Instead, call emscripten_set_main_loop to specify the main loop update rate.
+* **eglGetConfigAttrib**: Implemented. Querying for the attributes EGL_BUFFER_SIZE, EGL_ALPHA_SIZE, EGL_BLUE_SIZE, EGL_GREEN_SIZE, EGL_RED_SIZE, EGL_DEPTH_SIZE and EGL_STENCIL_SIZE currently return hardcoded default values ([issue #644](https://github.com/kripken/emscripten/issues/644)). The attributes EGL_MIN_SWAP_INTERVAL and EGL_MAX_SWAP_INTERVAL don't currently have any function. Instead, call emscripten_set_main_loop to specify the main loop update rate.
 
 * **eglCreateWindowSurface**: Implemented, except it is not possible to call this function multiple times to create multiple render windows.
 
