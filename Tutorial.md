@@ -8,7 +8,7 @@ To use Emscripten and complete this tutorial, you need a few things:
 
 * The Emscripten code, from github (`git clone git://github.com/kripken/emscripten.git`. The master branch is fine, it is guaranteed to always be stable. We merge to master only after all tests pass.)
 * LLVM with Clang. [Version 3.1](http://llvm.org/releases/download.html) is the officially supported version, others may not work
-* Node.js (0.5.5 or above)
+* Node.js (0.6.8 or above)
 * Python 2.7
 
 If you don't already have those things, get them now.
