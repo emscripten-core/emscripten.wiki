@@ -1,5 +1,3 @@
-<font color="red">Note: This is preliminary documentation related to a yet unmerged branch [EGL](https://github.com/kripken/emscripten/pull/620).</a>
-
 Khronos Group publishes a specification called EGL, which is an API that handles (among other tasks) graphics context creation, rendering surface management, and interop between different Khronos Group graphics APIs (OpenGL, OpenGL ES, OpenVG). For detailed information, see the [Khronos EGL webpage](http://www.khronos.org/egl).
 
 Currently, EGL is not very widely used across operating systems/graphics driver vendors. The most notable adoption is in the Android architecture, where EGL is the primary method for creating rendering contexts for OpenGL ES 1&2 when using the Android NDK. Also, Mesa has an implementation of the EGL specification in its [graphics driver](http://www.mesa3d.org/egl.html).
