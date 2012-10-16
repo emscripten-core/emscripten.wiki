@@ -77,3 +77,9 @@ Patches can be submitted either in issues (as a gist is probably most convenient
  * If you did **not** run all the automatic tests, please make your pull request to **incoming**, not master. Code in incoming will have tests run on it, and will later merge to master when they all pass.
  * If you add any new functionality or fix an existing bug, add an automatic test to tests/runner.py.
  * Please do not include merge commits in pull requests; include only commits with the new relevant code.
+
+## Branches of interest
+
+ * **master** - Aalways safe to pull from, the test suite always passes on it
+ * **incoming** - Where new code lands before tests have been done
+ * **llvmsvn** - Where work to support a new version of LLVM lands. Activity typically begins near the end of an LLVM 6-month dev cycle. When LLVM launches the new version, we merge this branch to master and incoming, at which point our support officially moves to that new LLVM version (we only support one at a time)
