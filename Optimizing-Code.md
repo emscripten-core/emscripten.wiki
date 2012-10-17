@@ -51,6 +51,10 @@ The following procedure is how you should normally optimize your code:
 
 These sections regard some more complex optimizations.
 
+## Closure Compiler
+
+Closure compiler minifies and optimizes code in very useful ways. It is run by default in -O2 and above. You can set it to run or not be run by calling emcc with `--closure 0` or `--closure 1`.
+
 ## Typed Arrays
 
 Typed arrays in JavaScript can be much faster than untyped arrays. However this does not always lead to faster code, so you should check if it does or not. There are also two different typed array modes, see [[Code Generation Modes]].
@@ -106,12 +110,6 @@ Notes:
 
 In `-O1` and above exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster. To re-enable them, run emcc with `-s DISABLE_EXCEPTION_CATCHING=1`.
 
-# Other Topics
+# Optimization Problems
 
-The following are some additional topics related to optimization. You probably don't need them.
-
-## Post-Emscripten Optimization
-
-For additional speed, JavaScript optimizers can be run after Emscripten. The best is probably the [Closure Compiler](http://code.google.com/closure/compiler/), which both minifies and optimizes the code. The [YUI Compressor](http://developer.yahoo.com/yui/compressor/) is also useful (tends to optimize less, but runs faster).
-
-The closure compiler is run automatically by emcc with `-O3`.
+ * If closure compiler hits an out-of-memory, try adjusting JAVA_HEAP_SIZE in the environment (for example, to `4096m` for 4GB).
