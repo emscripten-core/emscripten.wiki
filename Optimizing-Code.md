@@ -53,7 +53,7 @@ These sections regard some more complex optimizations.
 
 ## Closure Compiler
 
-Closure compiler minifies and optimizes code in very useful ways. It is run by default in -O2 and above. You can set it to run or not be run by calling emcc with `--closure 0` or `--closure 1`.
+Closure compiler minifies and optimizes code in very useful ways. It is run by default in -O2 and above. You can set it to run or not be run by calling emcc with `--closure 1` or `--closure 0`.
 
 ## Typed Arrays
 
