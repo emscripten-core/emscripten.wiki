@@ -33,12 +33,18 @@ Aside from these limitations, it's possible you ran into a bug in Emscripten, su
   * Missing functionality. For example, a library function which hasn't yet been implemented in Emscripten. Possible solutions here are to implement the function (see `library.js`) or to compile it from C++.
   * An actual mistake in Emscripten. Please report it!
 
-## Additional Tools
+## Useful Compilation Settings
 
 As already mentioned, some useful settings appear in `src/settings.js`. Change the settings there and then recompile the code to have them take effect. When code isn't running properly, you should compile with `ASSERTIONS`, and if that doesn't clear things up, then `SAFE_HEAP`. `ASSERTIONS` adds various runtime checks, and `SAFE_HEAP` adds even more (slow) memory access checks like dereferencing 0 and memory alignment issues. Additional settings are:
 
   * `EXCEPTION_DEBUG` - Will print out exceptions as they occur. This is useful because if the compiled code catches exceptions, it may catch the wrong ones, and/or not give enough details about those exceptions. It's a good idea to enable this if you have any suspicions about something not running properly.
   * `LABEL_DEBUG` - Will print out each function and each label in each function, as we enter them. This is extremely useful if the generated code enters an infinite loop that it shouldn't: Run it until it hits the loop, then you can see exactly where that is.
+
+## Inspecting the Generated Code
+
+If you compile with `-O2 --closure 0` you get optimized code with native-looking loops, without identifier minifying so function and variable names are almost unchanged. Function names will have C++ name mangling if they are not C functions, and variable names may be slightly modified, but overall it should be easy to look at the generated code and original source and match them up more or less. This can sometimes be very useful for debugging.
+
+Make sure when doing so not to compile with something like `-s INLINING_LIMIT=0`. Without an inlining limit, inlining will make figuring out where code came from very difficult. The default inlining limit is ok to leave as is.
 
 ## The AutoDebugger
 
