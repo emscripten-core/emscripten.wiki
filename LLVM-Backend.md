@@ -6,6 +6,8 @@ The original emscripten compiler was written in JavaScript, which was very usefu
 
 The plan is to start experimenting with an LLVM backend during Summer 2012.
 
+**Status: Investigation and experimentation was overall successful, but this is now lower priority because of (1) a lack of resources, and (2) significant potential improvements in the current compiler that have turned up**
+
 Guidelines and issues
 ---------------------
 
