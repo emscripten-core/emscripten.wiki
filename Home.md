@@ -7,7 +7,7 @@ Using Emscripten, you can
 
 # Demos
 
- * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Demo site [here](https://developer.mozilla.org/demos/detail/bananabread). **additional levels adds!**
+ * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Demo site [here](https://developer.mozilla.org/demos/detail/bananabread). **additional levels added!**
  * [Graphviz](http://mdaines.github.com/viz.js/example.html) - Graph visualization software (port is [here](https://github.com/mdaines/viz.js)) **new!**
  * [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/)) **optimized!**
  * [Heriswap](http://soupeaucaillou.com/games/) - Port of a match-3 puzzle game.
