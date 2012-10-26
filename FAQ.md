@@ -167,6 +167,8 @@ var CompiledModule = (function() {
 
     Emscripten by default does *not* give fatal errors on undefined symbols, so you can get runtime errors like these (because in practice in many codebases it is easiest to get them working without refactoring them to remove all undefined symbol calls). If you prefer compile-time notifications, run emcc with `-s WARN_ON_UNDEFINED_SYMBOLS=1`.
 
+    Aside from just forgetting to link in a necessary object file, one possible cause for this error is inline functions in headers. If you have a header with `inline int my_func() { .. }` then clang may not actually inline the function (since inline is just a hint), and also not generate code for it (since it's in a header), so the generated bitcode and js will not have that function implemented. One solution is to add `static`, that is `static inline int my_func() { .. }` which forces code to be generated in the object file.
+
   * **Q.** I get an odd python error complaining about libcxx.bc or libcxxabi.bc..?
 
     **A.** Possibly building libcxx or libcxxabi failed. Go to system/lib/libcxx (or libcxxabi) and do `emmake make` to see the actual error. Or, clean the emscripten cache (`~/.emscripten_cache`) and then compile your file with `EMCC_DEBUG=1` in the environment. libcxx will then be built in `/tmp/emscripten_temp/libcxx`, and you can see `configure*,make*` files that are the output of configure and make, etc.
