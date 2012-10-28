@@ -176,4 +176,5 @@ After finishing this tutorial, here are some general tips for using Emscripten:
  * [[FAQ]]: Read this if you have any questions.
  * [[Debugging]]: Check here if things go wrong.
 * If the documentation is lacking for something, use the test suite. Emscripten has an extensive test suite, and everything in it works perfectly on our test machines. For example, if you want to better understand how the `--pre-js` option to emcc works, search for `--pre-js` in the test suite (`tests/`, and usually the result will be in `tests/runner.py`).
+* To learn how to use emscripten in advanced ways, read `src/settings.js` which describes the compiler options, and `system/include/emscripten/emscripten.h` which describes JS-specific C APIs that your C/C++ programs can use when compiled with emscripten.
 * Use the links on the main wiki page to the Emscripten IRC channel and mailing list. When in doubt, get in touch!
