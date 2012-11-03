@@ -23,8 +23,9 @@ This section contains basic instructions on how to start using Emscripten on a c
      - You should get the 'Welcome to Emscripten!' dialog. Behind the scenes, emscripten generated a file '.emscripten' to your Windows and cygwin home folders.
    2. Edit the file C:\Users\username\\.emscripten:
      1. Replace the line EMSCRIPTEN_ROOT to point to the emscripten root folder, e.g. EMSCRIPTEN_ROOT = 'C:/Projects/emscripten'
-	 2. Replace the line LLVM_ROOT to point directly to the path to where you built clang.exe, e.g. LLVM_ROOT = 'C:/Projects/llvm-build/bin/Release'
-   3. Save the file and copy it to your cygwin home folder, e.g.
+     2. Replace the line LLVM_ROOT to point directly to the path to where you built clang.exe, e.g. LLVM_ROOT = 'C:/Projects/llvm-build/bin/Release'
+     3. Edit the variable TEMP_DIR to point to a valid Windows path on your local system, specify e.g. TEMP_DIR = 'C:/tmp', and create that folder on the local filesystem if it doesn't exist.
+     4. Save the file and copy it to your cygwin home folder, e.g.
      - copy C:\users\username\\.emscripten C:\cygwin\home\username\
 	 - There is a bug in emscripten that it currently looks for the file .emscripten in two places (Win7 user home folder or cygwin user home folder), depending on the environment it is executed in, so as a current workaround these files must be present and identical on Windows. (see [issue #411](https://github.com/kripken/emscripten/issues/411))
 
