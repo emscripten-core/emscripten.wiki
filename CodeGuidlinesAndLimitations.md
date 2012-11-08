@@ -6,7 +6,7 @@ These issues are fundamental difficulties. We can get around them by emulation i
 
 * Code that is multithreaded and uses shared state. JS has threads - web workers - but they cannot share state, instead they pass messages.
 * Nonportable code that relies on endianness is problematic. It can work with USE_TYPED_ARRAYS=2, but it will not be portable!
-* Nonportable code that relies on x86 alignment behavior. X86 allows unaligned reads and writes (so you can read a 16-bit value from a non-even address, i.e., which is only 8-bit aligned address, for example), but other archs do not: ARM will raise SIGILL, and when emscripten generates JS you will get undefined behavior in this case. (If you build your code with `SAFE_HEAP=1` then you will get a clear runtime exception, see [[Debugging]].)
+* Nonportable code that relies on x86 alignment behavior. X86 allows unaligned reads and writes (so you can read a 16-bit value from a non-even address, i.e., which is only 8-bit aligned address, for example), but other archs do not: ARM will raise SIGILL, and when emscripten generates JS you will get undefined behavior in this case. (If you build your code with `SAFE_HEAP=1` then you will get a clear runtime exception, see [[Debugging]]. Note: There is also a code generation mode, UNALIGNED_MEMORY, which can support unaligned code like this - but it is very slow.)
 * Nonportable code that uses low-level features of the native environment, like native stack manipulation (e.g. in conjunction with setjmp/longjmp. We support normal setjmp/longjmp, but not with stack replacing etc.).
 
 ## Code that DOES compile, but might be slower than expected
