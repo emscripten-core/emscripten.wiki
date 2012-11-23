@@ -81,6 +81,8 @@
 
     Emscripten can run all the big compilation phases in parallel, and will do so automatically, so running on a machine with more cores can give you almost a linear speedup (so doubling the amount of cores can almost halve the amount of time it takes to build and so forth). To see details of how work is parallelized, compile with `EMCC_DEBUG=1` in the environment (note though that in that debug mode compilation takes longer than normal, because we print out a lot of intermediate steps to disk, by default to `/tmp/emscripten_temp`, but it's still useful to see which stages are slowing you down).
 
+    For incremental builds on large codebases (for example, where you compile, then change a few lines and recompile), Emscripten has an option to use caching to greatly speed itself up. Run emcc with `--jcache` to enable the caching. It must be enabled on both the first, full build, and the later incremental build.
+
     Note that optimization can in some cases be noticeably slower than unoptimized code, `-O1` is slower than `-O0`, which in turn is slower than `-O2` (in return, though, they greatly improve the speed of the generated code). It might be useful to use `-O0` (or not specify an optimization level) during quick development iterations and to do fully optimized builds less frequently. You can also specifically disable closure in `-O2` (by doing `-O2 --closure 0`) in order to speed up `-O2` builds, since closure is often the slowest stage.
 
     Currently builds with line-number debug info (where the source code was compiled with `-g`) are slow, see issue #216. Stripping the debug info leads to much faster compile times.
