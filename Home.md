@@ -10,7 +10,7 @@ Using Emscripten, you can
  * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Demo site [here](https://developer.mozilla.org/demos/detail/bananabread). **additional levels added!**
  * [Graphviz](http://mdaines.github.com/viz.js/example.html) - Graph visualization software (port is [here](https://github.com/mdaines/viz.js)) **new!**
  * [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/)) **optimized!**
- * [Heriswap](http://soupeaucaillou.com/games/) - Port of a match-3 puzzle game.
+ * [Heriswap](http://soupeaucaillou.com/games/heriswap.html) - Port of a match-3 puzzle game.
  * [Ceferino](http://marco-c.github.com/ceferinoweb/) - Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)).
  * [SuperTux WIP](http://forandom.github.com/WebSupertux/) - Port of SuperTux. by forandom
  * [JS-VBA-M](http://dl.dropbox.com/u/20328726/vbamjs/index.html) - Port of VBA-M. by ILOVEPIE
