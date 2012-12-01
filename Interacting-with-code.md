@@ -2,7 +2,7 @@
 
 If you are looking for how compiled code interacts with the browser environment, see [[Emscripten Browser Environment]].
 
-## Calling Compiled Functions
+## Calling Compiled Functions From Normal JavaScript
 
 It's easy to call compiled code from normal JavaScript. For example, run this command in the Emscripten home directory:
 
@@ -35,6 +35,33 @@ Some things to keep in mind with `ccall` and `cwrap`:
 You can access memory using `getValue(ptr, type)` and `setValue(ptr, value, type)`. The first argument is a pointer, a number representing a memory address. `type` must be an LLVM IR type, one of `i8,i16,i32,i64,float,double` or a pointer type like `i8*` (or just `*`). Note that the types here are not as in `ccall` and `cwrap` - this is a lower-level operation, and we do need to care what specific integer etc. type is being used.
 
 You can also access memory 'directly' by manipulating the arrays that represent memory. See the compiled code for details, but this is not recommended unless you are sure you know what you are doing, and need the additional speed.
+
+## Calling JavaScript From C/C++
+
+The most direct way is to just use `emscripten_run_script`, which basically runs some JS code from C/C++ using eval. So `emscripten_run_script("alert('hi')");` will show an alert with 'hi'. This is not very fast though.
+
+More generally, our entire libc, SDL etc. implementations are exactly JS code that is called from C/C++ using a C API. You can add your own libraries as well. For example, if you have some C code like this
+
+````
+extern void my_js();
+
+int main() {
+  my_js();
+  return 1;
+}
+````
+
+then you can implement `my_js` in JS by simply adding
+
+````
+   my_js: function() {
+     alert('hi');
+   },
+````
+
+to library.js. How this works is that when there is an external symbol, the compiler looks in the JS libraries and pulls in the relevant symbols. See the library*.js files for more details and examples.
+
+You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside library.js. This lets you be more modular.
 
 ## Other Methods
 
