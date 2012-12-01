@@ -61,7 +61,7 @@ then you can implement `my_js` in JS by simply adding
 
 to library.js. How this works is that when there is an external symbol, the compiler looks in the JS libraries and pulls in the relevant symbols. See the library*.js files for more details and examples.
 
-You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside library.js. This lets you be more modular. See `test_js_libraries` in `tests/runner.py` for a complete working example.
+You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside library.js. This lets you be more modular. See `test_js_libraries` in `tests/runner.py` for a complete working example, including the syntax you should use inside the JS library file.
 
 ## Other Methods
 
