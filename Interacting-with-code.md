@@ -34,7 +34,16 @@ Some things to keep in mind with `ccall` and `cwrap`:
 
 You can access memory using `getValue(ptr, type)` and `setValue(ptr, value, type)`. The first argument is a pointer, a number representing a memory address. `type` must be an LLVM IR type, one of `i8,i16,i32,i64,float,double` or a pointer type like `i8*` (or just `*`). Note that the types here are not as in `ccall` and `cwrap` - this is a lower-level operation, and we do need to care what specific integer etc. type is being used.
 
-You can also access memory 'directly' by manipulating the arrays that represent memory. See the compiled code for details, but this is not recommended unless you are sure you know what you are doing, and need the additional speed.
+You can also access memory 'directly' by manipulating the arrays that represent memory. This is not recommended unless you are sure you know what you are doing, and need the additional speed over `getValue/setValue`. A case where you might need this is if you want to import a large amount of data from JS to be processed by compiled code, then you might do something like this:
+
+````
+var buf = Module._malloc(SIZE);
+Module.HEAPU8.set(myTypedArray, buf);
+Module.ccall('my_function', 'number', ['number'], [buf]);
+Module._free(buf);
+````
+
+That allocates a buffer, copies in some data, then calls a C function to process the data, and finally frees the buffer.
 
 ## Calling JavaScript From C/C++
 
