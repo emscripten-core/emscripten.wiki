@@ -13,7 +13,7 @@ It's easy to call compiled code from normal JavaScript. For example, run this co
 Open the page in a web browser. Nothing will happen because you compiled a function, and there is no `main` so nothing will be run by default. But, open a JavaScript environment (Control-Shift-K on Firefox, Control-Shift-J on Chrome), then type (as three separate commands, pressing Enter after each one):
 
 ````
-int_sqrt = cwrap('int_sqrt', 'number', ['number'])
+int_sqrt = Module.cwrap('int_sqrt', 'number', ['number'])
 int_sqrt(12)
 int_sqrt(28)
 ````
@@ -28,7 +28,7 @@ Some things to keep in mind with `ccall` and `cwrap`:
 
 * In the example above, we compiled a C function. That's easier than C++ because C++ functions are name-mangled.
 * By default Emscripten does dead code elimination to minimize code size. See the [[FAQ]] entry on "Functions in my C/C++ source code vanish when I compile to JavaScript..?"
-* In `-O2` and above, closure compiler is run, which minifies function names - which means you won't be able to find your compiled functions. To prevent that, run emcc with `-s EXPORTED_FUNCTIONS="['_main','_other_function']". Exported functions will retain their names even through closure compiler.
+* In `-O2` and above, closure compiler is run, which minifies function names - which means you won't be able to find your compiled functions. To prevent that, run emcc with `-s EXPORTED_FUNCTIONS="['_main','_other_function']". Exported functions will retain their names even through closure compiler. Note that you need '_' at the beginning of the functions, and note also that you need to use `Module.ccall` and not `ccall` by itself, since closure will minify the function name, leaving only the Module object where we export names.
 
 ## Accessing Memory
 
