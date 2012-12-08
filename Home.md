@@ -60,6 +60,7 @@ Using Emscripten, you can
 
  * IRC: **#emscripten** on *irc.mozilla.org*
  * Mailing list: [emscripten-discuss](http://groups.google.com/group/emscripten-discuss)
+ * [Unofficial Google+ page](https://plus.google.com/100622854474489221138)
 
 ## Bug Reports
 
