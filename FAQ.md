@@ -146,6 +146,8 @@
 
     In summary, the general procedure for making sure a function is accessible to be called from normal JS later is (1) make a C function interface (to avoid C++ name mangling), (2) mark the function with EMSCRIPTEN_KEEPALIVE to prevent LLVM from eliminating it, (3) run emcc with `-s EXPORTED_FUNCTIONS="['_main', '_yourCfunc']"` to export it through closure compiler.
 
+    Note: In LLVM 3.2 dead code elimination is significantly more aggressive. All functions not kept alive through EMSCRIPTEN_KEEPALIVE or being in EXPORTED_FUNCTIONS will be potentially eliminated. Make sure to keep the things you need alive using one or both of those methods.
+
   * **Q.** The FS API is not available in `-O2` and above, how can I use it?
 
     **A.** Closure compiler will minify the FS API code in `-O2` and above. To write code that uses it, it must be optimized **with** the FS API code by closure. To do that, use emcc's `--pre-js` option, see `emcc --help`.
