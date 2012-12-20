@@ -10,6 +10,7 @@ To use Emscripten and complete this tutorial, you need a few things:
 * LLVM with Clang. [Version 3.1](http://llvm.org/releases/download.html) is the officially supported version, others may not work
 * Node.js (0.6.8 or above)
 * Python 2.7
+ * For compatibility with systems that install python 2.x alongside 3.x (increasingly common), we look for python2. If you only have python 2.x installed, make python2 be a link to python.
 
 If you don't already have those things, get them now.
 
