@@ -15,6 +15,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Chrome/V8
 
+  * [V8 issue 2459](http://code.google.com/p/v8/issues/detail?id=2459) - 32767 variables limit
   * [Chromium issue 138454](https://code.google.com/p/chromium/issues/detail?id=138454) - Music pauses and resumes unexpectedly during CPU load
   * [V8 issue 2223](http://code.google.com/p/v8/issues/detail?id=2223) - skinning is 15x slower in Chrome than Firefox
   * [Chromium issue 124926](http://code.google.com/p/chromium/issues/detail?id=124926&thanks=124926&ts=1335309948) - Chrome fails to load ogg files through BlobBuilder (so we have no audio in SDL)
