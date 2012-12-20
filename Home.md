@@ -54,6 +54,7 @@ Using Emscripten, you can
  * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.).
  * [[Talks]] - Talks about Emscripten.
  * [VM](https://github.com/rhelmer/emscripten-vagrant) for easy emscripten setup (thanks rhelmer!)
+ * [EC2 AMI](https://groups.google.com/forum/?fromgroups=#!topic/emscripten-discuss/H8kG0kP1eDE) for emscripten
  * [[Using Emscripten from Visual Studio 2010]]
  * [[EGL support in Emscripten]]
 
