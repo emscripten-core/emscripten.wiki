@@ -10,7 +10,6 @@ To use Emscripten and complete this tutorial, you need a few things:
 * LLVM with Clang. [Version 3.1](http://llvm.org/releases/download.html) is the officially supported version, others may not work
 * Node.js (0.6.8 or above)
 * Python 2.7
- * For compatibility with systems that install python 2.x alongside 3.x (increasingly common), we look for python2. If you only have python 2.x installed, make python2 be a link to python.
 
 If you don't already have those things, get them now.
 
@@ -54,7 +53,7 @@ If you haven't run Emscripten before, run it now with
 ./emcc
 ````
 
-(If you are on Windows, you might need to do "python emcc".)
+If you are on Windows, you will need to do `python emcc` instead. You will also need to do that if `python2` is not defined in your system (`python2` allows python 2 and 3 to be installed together on one system, which is increasingly common; as an alternative to `python emcc`, you can also add a symlink to `python` from `python2`).
 
 "emcc" is the "Emscripten compiler frontend", an easy way to use Emscripten basically as a drop-in replacement for a standard compiler like gcc.
 
