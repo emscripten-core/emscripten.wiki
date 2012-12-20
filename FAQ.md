@@ -63,13 +63,14 @@
 
     **A.** See the [[Tutorial]].
 
-  * **Q.** I get lots of errors building the tests.
+  * **Q.** I get lots of errors building the tests or even simple hello world type stuff?
 
     **A.** Some common problems are:
 
     * Using older versions of Node or JS engines. Use the versions mentioned in the [[Tutorial]].
     * Using older versions of LLVM. The recommended LLVM version is the 3.0 release. Using LLVM trunk might or might not work.
     * Typos in the paths `~/.emscripten`.
+    * Not having `python2` in your system. For compatibility with systems that install python 2.x alongside 3.x (increasingly common), we look for `python2`. If you only have python 2.x installed, make `python2` be a link to `python`.
 
   * **Q.** Can I compile my project using Emscripten? Do I need a new build system?
 
