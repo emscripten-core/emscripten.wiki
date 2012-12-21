@@ -8,10 +8,15 @@ This section contains basic instructions on how to start using Emscripten on a c
 2. Install cygwin from http://www.cygwin.com/ Set cygwin bin\ to PATH.
 3. Install node.js from http://nodejs.org/
 4. Install and set up llvm-clang.
- - Follow the steps in this guide to download and build llvm and clang: http://clang.llvm.org/get_started.html
- - **NOTE**: Instead of checking out the trunk as the guide suggests, check out the latest tagged release of Clang (3.2 at the time of writing). An older version will not most likely work with Emscripten. This can be achieved by replacing the checkout commands in the guide with the following lines:
-   - For llvm: svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_32/final llvm
-   - For clang: svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang
+ -  This can be achieved by running the following commands:
+    1. svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_32/final llvm
+    2. cd llvm\tools
+    3. svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang
+    4. cd ..\..
+    5. mkdir build
+    6. cmake -G "Visual Studio 10" ..\llvm
+    7. msbuild LLVM.sln /p:Configuration=Release
+ - If you have problems with the above, see more help here: http://clang.llvm.org/get_started.html **NOTE**: Instead of checking out the trunk as the guide suggests, check out the latest tagged release of Clang (3.2 at the time of writing). An older version will not most likely work with Emscripten.
 5. Install git. We recommend using TortoiseGit on Windows, which is installed in two steps (in the listed order!):
    1. Download and install TortoiseGit itself from http://code.google.com/p/tortoisegit/
    2. Download and install msysGit from http://msysgit.github.com/
