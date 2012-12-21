@@ -9,10 +9,9 @@ This section contains basic instructions on how to start using Emscripten on a c
 3. Install node.js from http://nodejs.org/
 4. Install and set up llvm-clang.
  - Follow the steps in this guide to download and build llvm and clang: http://clang.llvm.org/get_started.html
- - **NOTE**: Instead of checking out the trunk as the guide suggests, we recommend checking out the clang 3.1 release, as that is the version
-         emscripten is best tested to work with. This can be achieved by replacing the checkout commands in the guide with the following lines:
-   - For llvm: svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_31/final llvm
-   - For clang: svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_31/final clang
+ - **NOTE**: Instead of checking out the trunk as the guide suggests, check out the latest tagged release of Clang (3.2 at the time of writing). An older version will not most likely work with Emscripten. This can be achieved by replacing the checkout commands in the guide with the following lines:
+   - For llvm: svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_32/final llvm
+   - For clang: svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang
 5. Install git. We recommend using TortoiseGit on Windows, which is installed in two steps (in the listed order!):
    1. Download and install TortoiseGit itself from http://code.google.com/p/tortoisegit/
    2. Download and install msysGit from http://msysgit.github.com/
