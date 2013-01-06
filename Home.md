@@ -8,8 +8,9 @@ Using Emscripten, you can
 # Demos
 
  * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Demo site [here](https://developer.mozilla.org/demos/detail/bananabread).
- * [mruby](http://qiezi.me/projects/mruby-web-irb/mruby.html) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language. **new!**
+ * [gnuplot](http://gnuplot.respawned.com/) - Port of [gnuplot](http://www.gnuplot.info/). **new!**
  * [LLVM IR](http://kripken.github.com/llvm.js/demo.html) - Compile and run LLVM IR in JS, using compiled parts of LLVM + emscripten. **new!**
+ * [mruby](http://qiezi.me/projects/mruby-web-irb/mruby.html) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
  * [Dune II](http://play-dune.com/) - Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II.
  * [Graphviz](http://mdaines.github.com/viz.js/example.html) - Graph visualization software (port is [here](https://github.com/mdaines/viz.js))
  * [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/))
