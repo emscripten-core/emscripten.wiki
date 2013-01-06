@@ -108,7 +108,7 @@ Notes:
 
 ## Exception Catching
 
-In `-O1` and above exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster. To re-enable them, run emcc with `-s DISABLE_EXCEPTION_CATCHING=1`.
+In `-O1` and above exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster. To re-enable them, run emcc with `-s DISABLE_EXCEPTION_CATCHING=0`.
 
 # Optimization Problems
 
