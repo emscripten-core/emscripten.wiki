@@ -103,6 +103,13 @@ The `FS` object provides several methods to create files, folders, devices and s
         FS.createDevice('/dev', 'random', function() { return Math.floor(Math.random() * 256); });
         FS.createDevice('/dev/snd', 'pcm', null, playSound);
 
+
+## Deleting Files
+* `FS.deleteFile(path)`: Deletes the file, directory, link, or device.
+
+    * `(string) path`: The absolute path of the file, directory, link, or device to delete (e.g. `'/myDir/myFile'` will delete `myFile`; `myDir` remains, of course).
+
+
 ## Serializing and Restoring
 
 The whole filesystem can be safely serialized and restored at any time by saving the values of `FS.root` and `FS.nextInode`, and replacing them with previously saved values, respectively. Keep in mind, however, that devices use functions, which are discarded on a normal `JSON.stringify()` call, so you might want to use a custom stringifier.
@@ -114,4 +121,3 @@ As mentioned above, Firefox and Chrome recently disabled synchronous typed array
 * Do not do XHRs at all, instead preload the files. The easiest way to do that is to use `--embed-file` in emcc, it will bundle a file with the code, and prepare it in the filesystem API. For a browser environment, use `--preload-file` instead. Both are documented in `emcc --help`.
 * If your compiled code can run in a web worker, then it can do synchronous typed array XHRs, browsers allow that.
 * Closure compiler will minify the FS API code in `-O2` and above. To write code that uses it, it must be optimized **with** the FS API code by closure. To do that, use emcc's `--pre-js` option, see `emcc --help`. There is also a subset of the FS API that is exported through closure, usable by things like `Module['FS_createFolder']` (note `_` instead of `.`), search for `FS_createFolder` in `src/library.js` to see which. If you use that API you do not need to optimize your code together.
-
