@@ -38,7 +38,7 @@ Using Emscripten, you can
  * [FreeType](http://www.syntensity.com/static/freetype.html) - TrueType font rendering in JavaScript, using FreeType
  * [Lua](http://syntensity.com/static/lua.html) - The Lua interpreter
  * [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) - port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue. (Text-based - a rich web UI version is being worked on).
-*  [LaTeX] (https://github.com/manuels/texlive.js/)
+ * [LaTeX] (https://github.com/manuels/texlive.js/) Compile LaTeX to PDF in your browser
 
 # Other Examples
 
