@@ -9,37 +9,50 @@ Using Emscripten, you can
 
 # Demos
 
- * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos. **new!**
+## Games and Game Engines
+
  * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Demo site [here](https://developer.mozilla.org/demos/detail/bananabread).
- * [LaTeX](http://manuels.github.com/texlive.js/website/) - Port of TeX Live's pdflatex tool. **new!**
- * [gnuplot](http://gnuplot.respawned.com/) - Port of [gnuplot](http://www.gnuplot.info/).
- * [LLVM IR](http://kripken.github.com/llvm.js/demo.html) - Compile and run LLVM IR in JS, using compiled parts of LLVM + emscripten.
- * [mruby](http://qiezi.me/projects/mruby-web-irb/mruby.html) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
  * [Dune II](http://play-dune.com/) - Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II.
- * [Graphviz](http://mdaines.github.com/viz.js/example.html) - Graph visualization software (port is [here](https://github.com/mdaines/viz.js))
  * [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/))
  * [Heriswap](http://soupeaucaillou.com/games/heriswap.html) - Port of a match-3 puzzle game.
  * [Ceferino](http://marco-c.github.com/ceferinoweb/) - Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)).
- * [SuperTux WIP](http://forandom.github.com/WebSupertux/) - Port of SuperTux. by forandom
+ * [SuperTux](http://forandom.github.com/WebSupertux/) - Port of SuperTux by @forandom
  * [JS-VBA-M](http://dl.dropbox.com/u/20328726/vbamjs/index.html) - Port of VBA-M. by ILOVEPIE
  * [Transport Tycoon Deluxe](http://play-ttd.com/) port of <a href="http://www.openttd.org/en/">OpenTTD</a> by caiiiycuk
+ * [Box2D](http://www.syntensity.com/static/box2d.html) - The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js))
+ * [Bullet](http://www.syntensity.com/static/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
+ * [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) - port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue. (Text-based - a rich web UI version is being worked on).
+
+## Application Frameworks
+
+ * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos. **new!**
+
+## Utilities
+
+ * [LaTeX](http://manuels.github.com/texlive.js/website/) - Port of TeX Live's pdflatex tool (using [texlive.js] (https://github.com/manuels/texlive.js/)). **new!**
+ * [gnuplot](http://gnuplot.respawned.com/) - Port of [gnuplot](http://www.gnuplot.info/).
+ * [LLVM IR](http://kripken.github.com/llvm.js/demo.html) - Compile and run LLVM IR in JS, using compiled parts of LLVM + emscripten.
+ * [Graphviz](http://mdaines.github.com/viz.js/example.html) - Graph visualization software (port is [here](https://github.com/mdaines/viz.js))
  * [PNG Crush](http://richardassar.github.com/pngcrush.js/) - PNG optimizer in a web page
- * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL.
  * [XML schema validation](http://syssgx.github.com/xml.js/) - XML validation in pure JS using compiled libxml.
- * [hpdf.js](http://manuels.github.com/hpdf.js/) - Create PDF files in pure JS using compiled libharu. **new!**
- * [Box2D/WebGL](http://www.syntensity.com/static/box2d.html) - The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js))
+ * [hpdf.js](http://manuels.github.com/hpdf.js/) - Create PDF files in pure JS using compiled libharu. 
  * [SQLite](http://syntensity.com/static/sql.html) - SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>)
- * [Bullet/WebGL](http://www.syntensity.com/static/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
  * [Text-to-Speech](http://syntensity.com/static/espeak.html) - eSpeak, a speech synthesizer, compiled to JavaScript.
- * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
- * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript.
-   * [Older Python demo](http://syntensity.com/static/python.html)
  * [Poppler](http://syntensity.com/static/poppler.html) - PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download.
  * [OpenJPEG](http://www.syntensity.com/static/openjpeg.html) - JPEG 2000 decoding in JavaScript, using OpenJPEG (see also [j2k.js](https://github.com/kripken/j2k.js))
  * [FreeType](http://www.syntensity.com/static/freetype.html) - TrueType font rendering in JavaScript, using FreeType
+
+## Programming Languages
+
+ * [mruby](http://qiezi.me/projects/mruby-web-irb/mruby.html) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
+ * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript.
+   * [Older Python demo](http://syntensity.com/static/python.html)
  * [Lua](http://syntensity.com/static/lua.html) - The Lua interpreter
- * [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) - port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue. (Text-based - a rich web UI version is being worked on).
- * [LaTeX] (https://github.com/manuels/texlive.js/) Compile LaTeX to PDF in your browser
+
+## Graphics
+
+ * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL.
+ * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
 
 # Other Examples
 
