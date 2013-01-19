@@ -11,7 +11,8 @@ Using Emscripten, you can
 
  * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos. **new!**
  * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Demo site [here](https://developer.mozilla.org/demos/detail/bananabread).
- * [gnuplot](http://gnuplot.respawned.com/) - Port of [gnuplot](http://www.gnuplot.info/). **new!**
+ * [LaTeX](http://manuels.github.com/texlive.js/website/) - Port of TeX Live's pdflatex tool. **new!**
+ * [gnuplot](http://gnuplot.respawned.com/) - Port of [gnuplot](http://www.gnuplot.info/).
  * [LLVM IR](http://kripken.github.com/llvm.js/demo.html) - Compile and run LLVM IR in JS, using compiled parts of LLVM + emscripten.
  * [mruby](http://qiezi.me/projects/mruby-web-irb/mruby.html) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
  * [Dune II](http://play-dune.com/) - Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II.
