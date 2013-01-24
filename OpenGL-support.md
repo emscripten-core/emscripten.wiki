@@ -18,10 +18,6 @@ A very useful tool is the `webgl.verbose` option in Firefox. If you compile code
 
 ## What about glBegin/gEnd etc.?
 
-We are working to support *some* desktop GL features. Currently there is a small amount of support for GL_QUADS for example. However, this is experimental and comes with a performance cost. It is highly recommended **not** to rely on this; instead, target the WebGL-friendly subset.
+We support *some* desktop GL features, including a subset of glBegin/etc. However, this is experimental and comes with a performance cost. It is highly recommended **not** to rely on this; instead, target the WebGL-friendly subset.
 
-* TODO: Investigate the new Regal library that translates OpenGL to OpenGL ES 2.0, https://github.com/p3/regal
-
-## Browser support
-
-Tested and known to work well in Firefox and Chrome. Help with testing on Safari and Opera would be welcome, and for Internet Explorer, help testing with [IEWebGL](http://iewebgl.com/) would be welcome too.
+However, if you do need this kind of support, feel free to file issues with testcases that do not work, and we will look into them.
