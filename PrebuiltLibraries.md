@@ -15,6 +15,7 @@ Provide commonly used libraries.
 * Create a solution, which matches most use cases
 * Handle library license
 * Which version of LLVM to use?
+* How to handle multiple compiler flags?
 
 # Proposal 1
 Format inspired by [deb package format](http://en.wikipedia.org/wiki/Deb_(file_format))
