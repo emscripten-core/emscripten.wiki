@@ -44,6 +44,8 @@ Server file for which libraries are avialable and where from. Includes various v
 	}
 
 ### require.json
+The client side information, what archive to use.
+Might be downloaded at pre-stages of build or at pre-stages of runtime (late binding).
 
 	{
 		package_version: '0.1',
