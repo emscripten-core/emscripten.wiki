@@ -22,30 +22,32 @@ Format inspired by [deb package format](http://en.wikipedia.org/wiki/Deb_(file_f
 ## Configuration files
 
 #### package.json
+Server file for which libraries are avialable and where from. Includes various versions.
 
 	{
-	 package_version: '0.1',
-	 name: 'libarchive'
-	 [ {
-	    version: '3.1.1'
-	    metadata: {
-	    },
-	    repo: 'http://emscripten.org/lib/libarchive',
-	    tag: 'emscripten_built_version_3.1.1'
-	   },
-	   {
-	    version: '3.1.0'
-	    metadata: {
-	    },
-	    repo: 'http://emscripten.org/lib/libarchive',
-	    tag: 'emscripten_built_version_3.1.0'
-	   }
+		package_version: '0.1',
+		name: 'libarchive'
+		[ {
+			version: '3.1.1'
+			metadata: {
+			},
+			repo: 'http://emscripten.org/lib/libarchive',
+			tag: 'emscripten_built_version_3.1.1'
+		},
+		{
+			version: '3.1.0'
+			metadata: {
+			},
+			repo: 'http://emscripten.org/lib/libarchive',
+			tag: 'emscripten_built_version_3.1.0'
+		}
 	}
 
 ### require.json
 
 	{
-	 package_version: '0.1',
-	 name: 'libarchive',
-	 version: '3.1.1'
+		package_version: '0.1',
+		name: 'libarchive',
+		version: '3.1.1',
+		url: 'http://emscripten.org/lib' // where package.json is to be found
 	}
