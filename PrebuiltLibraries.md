@@ -18,32 +18,34 @@ Provide commonly used libraries.
 
 # Proposal 1
 Format inspired by [deb package format](http://en.wikipedia.org/wiki/Deb_(file_format))
-**package.json**:
-`
-{
- package_version: '0.1',
- name: 'libarchive'
- [ {
-    version: '3.1.1'
-    metadata: {
-    },
-    repo: 'http://emscripten.org/lib/libarchive',
-    tag: 'emscripten_built_version_3.1.1'
-   },
-   {
-    version: '3.1.0'
-    metadata: {
-    },
-    repo: 'http://emscripten.org/lib/libarchive',
-    tag: 'emscripten_built_version_3.1.0'
-   }
-}
-`
-**require.json**:
-`
-{
- package_version: '0.1',
- name: 'libarchive',
- version: '3.1.1'
-}
-`
+
+## Configuration files
+
+#### package.json
+
+	{
+	 package_version: '0.1',
+	 name: 'libarchive'
+	 [ {
+	    version: '3.1.1'
+	    metadata: {
+	    },
+	    repo: 'http://emscripten.org/lib/libarchive',
+	    tag: 'emscripten_built_version_3.1.1'
+	   },
+	   {
+	    version: '3.1.0'
+	    metadata: {
+	    },
+	    repo: 'http://emscripten.org/lib/libarchive',
+	    tag: 'emscripten_built_version_3.1.0'
+	   }
+	}
+
+### require.json
+
+	{
+	 package_version: '0.1',
+	 name: 'libarchive',
+	 version: '3.1.1'
+	}
