@@ -78,6 +78,7 @@ Using Emscripten, you can
  * [EC2 AMI](https://groups.google.com/forum/?fromgroups=#!topic/emscripten-discuss/H8kG0kP1eDE) for emscripten
  * [[Using Emscripten from Visual Studio 2010]]
  * [[EGL support in Emscripten]]
+ * DRAFT: [[PrebuiltLibraries]] - A discussion about how to provide common prebuilt libraries.
 
 # Get in Touch
 
