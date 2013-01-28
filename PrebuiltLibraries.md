@@ -27,7 +27,7 @@ Format inspired by [deb package format](http://en.wikipedia.org/wiki/Deb_(file_f
 #### package.json
 Server file for which libraries are available and where from. Includes various versions.
 
-	{
+	[ {
 		package_version: '0.1',
 		name: 'libarchive',
 		license: 'http://opensource.org/licenses/BSD-3-Clause',
@@ -45,7 +45,7 @@ Server file for which libraries are available and where from. Includes various v
 			repo: 'http://emscripten.org/lib/libarchive',
 			tag: 'emscripten_built_version_3.1.0'
 		} ]
-	}
+	} ]
 
 ### require.json
 The client side information, what archive to use.
