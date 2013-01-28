@@ -37,17 +37,19 @@ Server file for which libraries are available and where from. Includes various v
 			depends: [],
 			metadata: {
 			},
-			repo: 'http://emscripten.org/lib/libarchive',
+			repo: 'http://emscripten.org/lib/libarchive.git',
 			tag: 'emscripten_built_version_3.1.1'
 		},
 		{
 			version: '3.1.0'
 			metadata: {
 			},
-			repo: 'http://emscripten.org/lib/libarchive',
+			repo: 'http://emscripten.org/lib/libarchive.git',
 			tag: 'emscripten_built_version_3.1.0'
 		} ]
 	} ]
+
+Every library lies in a git repository (`http://emscripten.org/lib/libarchive.git`), where built Emscripten variants are marked by a tag (`emscripten_built_version_3.1.0`).
 
 ### require.json
 The client side information, what archive to use.
