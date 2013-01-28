@@ -18,6 +18,7 @@ Provide commonly used libraries at a centralized location.
 * Handle library license
 * Which version of LLVM to use?
 * How to handle multiple compiler flags?
+* How to handle dependencies?
 
 # Proposal 1
 Format inspired by [deb package format](http://en.wikipedia.org/wiki/Deb_(file_format))
@@ -33,6 +34,7 @@ Server file for which libraries are available and where from. Includes various v
 		license: 'http://opensource.org/licenses/BSD-3-Clause',
 		versions: [ {
 			version: '3.1.1'
+			depends: [],
 			metadata: {
 			},
 			repo: 'http://emscripten.org/lib/libarchive',
