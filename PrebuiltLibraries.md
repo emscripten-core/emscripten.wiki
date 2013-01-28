@@ -19,6 +19,7 @@ Provide commonly used libraries at a centralized location.
 * Which version of LLVM to use?
 * How to handle multiple compiler flags?
 * How to handle dependencies?
+* Can hardly use build systems making use of ld
 
 # Proposal 1
 Format inspired by [deb package format](http://en.wikipedia.org/wiki/Deb_(file_format))
