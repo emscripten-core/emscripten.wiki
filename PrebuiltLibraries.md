@@ -55,12 +55,12 @@ Every library lies in a git repository (`http://emscripten.org/lib/libarchive.gi
 The client side information, what archive to use.
 Might be downloaded at pre-stages of build or at pre-stages of runtime (late binding).
 
-	{
+	[ {
 		package_version: '0.1',
 		name: 'libarchive',
 		version: '3.1.1',
 		license: 'BSD 3-Clause', 
 		url: 'http://emscripten.org/lib' // where package.json is to be found
-	}
+	} ]
 
 This file is matched against the `package.json`. If a package is available, which matches all criteria of `require.json`, it gets downloaded and used. If not, an exception is thrown.
