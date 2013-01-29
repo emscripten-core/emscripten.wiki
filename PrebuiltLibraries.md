@@ -21,6 +21,7 @@ Provide commonly used libraries at a centralized location.
 * How to handle dependencies?
 * Can hardly use build systems making use of ld
 * How and what changes break API/ABI compatibility?
+* How are headers handled?
 
 # Proposal 1
 Format inspired by [deb package format](http://en.wikipedia.org/wiki/Deb_(file_format)).
@@ -38,7 +39,7 @@ To make life easier for users, the build scripts need to auto-download the neede
 
 `/require.json`: Contains the information, which libraries are needed.
 ### v1
-For a first version, the _git repositories_ for needed libraries are downloaded and then built (via SCons!?). Afterwards the libraries are available.
+For a first version, the _git repositories_ for needed libraries are downloaded and then built (via SCons!?). Afterwards the libraries and headers are available.
 ### v2
 To improve on having to compile the libraries, the already built libraries should be downloaded from the server.
 ## Configuration files
