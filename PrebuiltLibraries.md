@@ -25,7 +25,9 @@ Provide commonly used libraries at a centralized location.
 # Proposal 1
 Format inspired by [deb package format](http://en.wikipedia.org/wiki/Deb_(file_format)).
 ## Server
-On the server, libraries are stored in a publicly available manner (accessible via e.g. `http` or `ftp`). `/package.json`: Contains information about all libraries available in the _library repo_.
+On the server, libraries are stored in a publicly available manner (accessible via e.g. `http` or `ftp`).
+
+`/package.json`: Contains information about all libraries available in the _library repo_.
 ### v1
 For a first version it would be enough to host the sourcecodes and patches for various libraries.
 ### v2
@@ -33,7 +35,8 @@ As a second installment the repos also should contain the built libraries.
 This implicates a rebuilt on every API/ABI change (TODO: Figure out how to handle this properly). Also there needs to be a build server, which is able to handle the task.
 ## Client
 To make life easier for users, the build scripts need to auto-download the needed libraries, so they can be compiled in.
-'/require.json': Contains the information, which libraries are needed.
+
+`/require.json`: Contains the information, which libraries are needed.
 ### v1
 For a first version, the _git repositories_ for needed libraries are downloaded and then built (via SCons!?). Afterwards the libraries are available.
 ### v2
