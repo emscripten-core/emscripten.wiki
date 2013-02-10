@@ -108,4 +108,17 @@ Patches can be submitted either in issues (as a gist is probably most convenient
  * **incoming** - Where new code lands before tests have been done
  * **llvmsvn** - Where work to support a new version of LLVM lands. Activity typically begins near the end of an LLVM 6-month dev cycle. When LLVM launches the new version, we merge this branch to master and incoming, at which point our support officially moves to that new LLVM version (we only support one at a time)
 
-Thanks to juj we have [test results for master and incoming on multiple platforms](http://clb.demon.fi:8112/waterfall).
+## Unit test suite
+
+Emscripten contains a built-in unit testing facility. A server farm performs continuous testing on the codebase on Windows 8, Ubuntu 12.10 and Mac OSX 10.7.4 systems. See the latest build results in real-time at 
+[Emscripten buildbot](http://clb.demon.fi:8112/waterfall) page. The following targets exist:
+
+ * incoming branch: win-emcc-incoming-tests, ubuntu-emcc-incoming-tests, osx-emcc-incoming-tests.
+ * master branch: win-emcc-master-tests, ubuntu-emcc-master-tests, osx-emcc-master-tests.
+ * The target win-emcc-incoming-code-test tests the compilation and deployment of a few simple WebGL applications.
+
+The unit tests are run immediately after a commit occurs on incoming or master branches. Reports are logged live to IRC at #emscripten on the Mozilla network. 
+
+The OSX and Ubuntu buildbots also run the Emscripten benchmarks after the unit tests (The benchmarks are not supported on Windows at the moment, [#729](https://github.com/kripken/emscripten/issues/729)). 
+
+Not all tests necessarily pass on all platforms even if the buildbots report "green" status. Some long-standing failing tests have been disabled to be able to focus on new regressions better. To track the current state of recognized failing tests, see the Emscripten [bug tracker with label tests](https://github.com/kripken/emscripten/issues?labels=tests&state=open).
