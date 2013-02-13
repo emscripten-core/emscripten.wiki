@@ -53,6 +53,7 @@ Using Emscripten, you can
 
  * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL.
  * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
+ * [Rawson.js](http://dev.tag.is/rawson.js/) - An experimental [Camera RAW](http://en.wikipedia.org/wiki/Raw_image_format) viewer in Javascript, based on an emscripten port of [dcraw.c](http://www.cybercom.net/~dcoffin/dcraw/)
 
 # Other Examples
 
