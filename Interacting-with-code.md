@@ -7,7 +7,7 @@ If you are looking for how compiled code interacts with the browser environment,
 It's easy to call compiled code from normal JavaScript. For example, run this command in the Emscripten home directory:
 
 ````
-./emcc tests/hello_function.cpp -o function.html
+./emcc tests/hello_function.cpp -o function.html -s EXPORTED_FUNCTIONS="['_int_sqrt']"
 ````
 
 Open the page in a web browser. Nothing will happen because you compiled a function, and there is no `main` so nothing will be run by default. But, open a JavaScript environment (Control-Shift-K on Firefox, Control-Shift-J on Chrome), then type (as three separate commands, pressing Enter after each one):
