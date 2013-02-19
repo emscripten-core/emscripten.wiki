@@ -39,7 +39,3 @@ The following procedure is how you should normally optimize your code:
 ## Exception Catching
 
 In `-O1` and above exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster. To re-enable them, run emcc with `-s DISABLE_EXCEPTION_CATCHING=0`.
-
-# Optimization Problems
-
- * If closure compiler (run by default in `-O3`) hits an out-of-memory, try adjusting JAVA_HEAP_SIZE in the environment (for example, to `4096m` for 4GB).
