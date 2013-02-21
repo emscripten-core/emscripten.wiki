@@ -39,6 +39,7 @@ As already mentioned, some useful settings appear in `src/settings.js`. Change t
 
   * `EXCEPTION_DEBUG` - Will print out exceptions as they occur. This is useful because if the compiled code catches exceptions, it may catch the wrong ones, and/or not give enough details about those exceptions. It's a good idea to enable this if you have any suspicions about something not running properly.
   * `LABEL_DEBUG` - Will print out each function and each label in each function, as we enter them. This is extremely useful if the generated code enters an infinite loop that it shouldn't: Run it until it hits the loop, then you can see exactly where that is.
+  * `CORRUPTION_CHECK` - Allocates extra memory in each malloc, fills it with canary values. Then later it will check those values, to see if the heap was corrupted. This can help find bugs in cases where the code appears to be behaving incorrectly. See `src/corruptionCheck.js` for more details.
 
 ## Inspecting the Generated Code
 
