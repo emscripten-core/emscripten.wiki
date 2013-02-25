@@ -1,8 +1,31 @@
 # Filesystem Guide
 
-Emscripten allows you to set up a virtual filesystem that points to preloaded data, as well as virtual devices that can read and write data. Note that all the configuration should be done before the main `run()` method is executed, typically by implementing `Module.preRun`, see [[Interacting-with-code]].
+Emscripten allows you to set up a virtual filesystem that points to preloaded data, as well as virtual devices that can read and write data.
 
-For examples of using the filesystem API, see the automatic tests in `tests/runner.py`. Search for `FS.` for find relevant tests, for example test_files. For specific examples of how to embed files that can be read from compiled C/C++, see for example the OpenJPEG test.
+There are two basic ways to use the filesystem:
+
+ * Package some files with your build. You can just tell emcc to package a directory or a set of files, and those files will be accessible from the compiled code normally, using `fopen` etc.
+ * Manually use the FS API from JavaScript. This lets you create, modify etc. files in a more manual manner.
+
+For concrete examples of using the filesystem API, see the automatic tests in `tests/runner.py`. Search for `FS.` for find relevant tests, for example test_files. For specific examples of how to embed files that can be read from compiled C/C++, see for example the OpenJPEG test.
+
+# Packaging files
+
+The simplest thing to do is just tell emcc to package files for you,
+
+    emcc file.cpp -o file.html --preload-file asset_dir
+
+That command will generate file.html, and alongside it file.data which will contain all the files in `asset_dir/`. You can then distribute your application with just those two files.
+
+You can also run the file packager manually, `tools/file_packager.py`. See docs in that file. It generates a `.data` file and `.js` file, which contains the manual commands to utilize the data file (emcc `--preload` just bundles that code in your normal generated output). You can then load that JavaScript before loading your main compiled code.
+
+ * Note that this lets you do the file packaging without running emcc to compile your code, the two processes are separated this way.
+ * Note also that you can load multiple datafiles. Just run the file packager on each and load the `.js` outputs. See BananaBread for an example of this (`cube2/js/game-setup.js`).
+
+
+# Manually using the FS API
+
+Note that all the configuration should be done before the main `run()` method is executed, typically by implementing `Module.preRun`, see [[Interacting-with-code]].
 
 ## Setting up standard I/O devices
 
