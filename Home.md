@@ -58,16 +58,23 @@ Using Emscripten, you can
  * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
  * [Rawson.js](http://dev.tag.is/rawson.js/) - An experimental [Camera RAW](http://en.wikipedia.org/wiki/Raw_image_format) viewer in Javascript, based on an emscripten port of [dcraw.c](http://www.cybercom.net/~dcoffin/dcraw/)
 
-# Other Examples
+## Other Examples
 
  * [zpipe](https://github.com/richardassar/zpipe) - zlib compiled to JS
  * [zee.js](https://github.com/kripken/zee.js) - Another port of zlib to JS (focused on compressing/decompressing of gzip files)
  * [lzma.js](https://github.com/kripken/lzma.js) - LZMA ported to JS
  * [sql.js](https://github.com/kripken/sql.js) - SQLite ported to JS
 
-# Useful Things
+# Getting Started
 
  * **[[Tutorial]]** - How to get started with Emscripten: Installing and setting up, basic commands, and so forth. Start with this!
+ * [VM](https://github.com/rhelmer/emscripten-vagrant) for easy emscripten setup (thanks rhelmer!)
+ * [EC2 AMI](https://groups.google.com/forum/?fromgroups=#!topic/emscripten-discuss/H8kG0kP1eDE) for emscripten
+ * [[Using Emscripten from Visual Studio 2010]]
+ * [[Getting Started on Mac OS X]]
+
+# Technical Documentation
+
  * [[FAQ]] - Goals of this project, what it can be used for, architecture overview, etc.
  * Developer tweets: [@kripken](http://twitter.com/#!/kripken)
  * Developer blog: [kripken/azakai](http://mozakai.blogspot.com/) (also [this](http://syntensity.blogspot.com/))
@@ -78,10 +85,10 @@ Using Emscripten, you can
  * [[Roadmap]]
  * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.).
  * [[Talks]] - Talks about Emscripten.
- * [VM](https://github.com/rhelmer/emscripten-vagrant) for easy emscripten setup (thanks rhelmer!)
- * [EC2 AMI](https://groups.google.com/forum/?fromgroups=#!topic/emscripten-discuss/H8kG0kP1eDE) for emscripten
- * [[Using Emscripten from Visual Studio 2010]]
- * [[Getting Started on Mac OS X]]
+ * [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript.
+ * [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles etc.
+ * [[Compressing Downloads]]: How to compress your compiled code and data to minimize download time.
+ * [[Debugging]]: Check here if things go wrong.
  * [[EGL support in Emscripten]]
  * DRAFT: [[PrebuiltLibraries]] - A discussion about how to provide common prebuilt libraries.
 
