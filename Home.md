@@ -72,6 +72,7 @@ Using Emscripten, you can
  * [EC2 AMI](https://groups.google.com/forum/?fromgroups=#!topic/emscripten-discuss/H8kG0kP1eDE) for emscripten
  * [[Using Emscripten from Visual Studio 2010]]
  * [[Getting Started on Mac OS X]]
+ * [[Getting Started on Ubuntu 12.10]]
 
 # Technical Documentation
 
