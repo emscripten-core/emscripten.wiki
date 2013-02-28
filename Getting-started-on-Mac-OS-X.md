@@ -17,7 +17,7 @@ This guide instructs step-by-step on how to setup emscripten on a clean Mac OS X
 4. Build LLVM+Clang 3.2 from SVN repository:
  - cd ~
  - svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_32/final llvm32
- - cd llvm32\tools
+ - cd llvm32/tools
  - svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang
  - cd ../..
  - mkdir llvm32build
