@@ -2,6 +2,7 @@ This guide instructs step-by-step on how to setup emscripten on a clean Ubuntu 1
 
 1. Install prerequisite software:
  - sudo apt-get install git subversion cmake build-essential default-jre
+ - If you want to use scons with emscripten, and/or successfully run the test other.test_scons, also run sudo apt-get install scons
  
 2. Build LLVM+Clang 3.2 from SVN repository:
  - cd ~
