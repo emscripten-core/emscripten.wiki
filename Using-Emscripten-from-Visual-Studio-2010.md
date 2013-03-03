@@ -5,7 +5,7 @@ This page describes how to use Emscripten on Windows.
 This section contains basic instructions on how to start using Emscripten on a clean Windows box. After these steps, you can invoke emcc from the command line by calling 'python emcc'.
 
 1. Install Python 2.x (not 3.x) from http://www.python.org/ Set python bin\ to PATH.
-2. Install cygwin from http://www.cygwin.com/ Set cygwin bin\ to PATH.
+2. Install cmake from http://www.cmake.org/cmake/resources/software.html . Make sure 'cmake' is in PATH.
 3. Install node.js from http://nodejs.org/
 4. Install and set up llvm-clang.
  -  This can be achieved by running the following commands:
