@@ -23,7 +23,7 @@ This section contains basic instructions on how to start using Emscripten on a c
    - git clone https://github.com/kripken/emscripten.git 
 7. Configure paths for emscripten.
    1. In command line, browse to the folder where you cloned emscripten and execute 'python emcc --help'
-     - You should get the 'Welcome to Emscripten!' dialog. Behind the scenes, emscripten generated a file '.emscripten' to your Windows and cygwin home folders.
+     - You should get the 'Welcome to Emscripten!' dialog. Behind the scenes, emscripten generated a file '.emscripten' to your Windows (and cygwin, if you have that set up) home folders.
    2. Edit the file C:\Users\username\\.emscripten:
      1. Replace the line EMSCRIPTEN_ROOT to point to the emscripten root folder, e.g. EMSCRIPTEN_ROOT = 'C:/Projects/emscripten'
      2. Replace the line LLVM_ROOT to point directly to the path to where you built clang.exe, e.g. LLVM_ROOT = 'C:/Projects/llvm-build/bin/Release'
