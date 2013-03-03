@@ -7,8 +7,7 @@ This section contains basic instructions on how to start using Emscripten on a c
 1. Install Python 2.x (not 3.x) from http://www.python.org/ Set python bin\ to PATH.
 2. Install cmake from http://www.cmake.org/cmake/resources/software.html . Make sure 'cmake' is in PATH.
 3. Install node.js from http://nodejs.org/
-4. Install and set up llvm-clang.
- -  This can be achieved by running the following commands:
+4. Install and set up llvm-clang 3.2. Open a Visual Studio 2010 command prompt and type:
     1. svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_32/final llvm
     2. cd llvm\tools
     3. svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang
