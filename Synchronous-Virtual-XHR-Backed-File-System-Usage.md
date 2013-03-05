@@ -2,7 +2,7 @@ Emscripten supports lazily loading binary data from HTTP servers using XHR's (al
 
 **Restriction: only possible in Web Workers** (due to browser limitations)
 
-It is recommended to have a web server with [byte serving](http://en.wikipedia.org/wiki/Byte_serving) suppert. This will enable Emscripten to only load the parts of the file that are actually read. If it is not available, the runtime will of course be forced to load the whole file, even if you only read a single byte from a 100 MB file.
+It is recommended to use a web server with [byte serving](http://en.wikipedia.org/wiki/Byte_serving) support. This will enable Emscripten to only load the parts of the file that are actually read. If it is not available, the runtime will of course be forced to load the whole file, even if you only read a single byte from a 100 MB file.
 
 Instructions for use
 ---
