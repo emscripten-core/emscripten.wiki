@@ -190,5 +190,5 @@ var CompiledModule = (function() {
 
   * **Q.** I get a stack size error when optimizing (`RangeError: Maximum call stack size exceeded` or similar)?
 
-    **A.** You may need to increase the stack size for node. On linux and mac, you can just do `NODE_JS = ['node', '--stack_size=8192']` or such. On windows, this might not work due to limitations in the node binary itself, you may need to adjust that.
+    **A.** You may need to increase the stack size for node. On linux and mac, you can just do `NODE_JS = ['node', '--stack_size=8192']` or such. On windows, you will also need `--max-stack-size=8192`, and also to run `editbin /stack:33554432 node.exe`.
 
