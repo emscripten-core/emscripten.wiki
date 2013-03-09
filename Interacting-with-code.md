@@ -87,7 +87,7 @@ You can directly interact in various other ways with the compiled code:
 
 You can affect how code runs by creating an object called `Module` before the compiled script. Certain properties on `Module` can then have various effects:
 
-* `arguments`: The commandline arguments (if the compiled code checks `argc`, `argc`, it will be seeing `arguments`)
+* `arguments`: The commandline arguments (if the compiled code checks `argc`, `argv`, it will be seeing `arguments`)
 * `print`: Called when something is printed to standard output.
 * `preInit`: A function (or array of functions) to call before global initializers run, but after basic initialization of the JS runtime (so you can do `FS.*` stuff, but no C++ initializers were called yet).
 * `preRun`: A function (or array of functions) to call right before calling `run`, but after defining and setting up the environment, including global initializers. This is useful, for example, to set up directories and files using the FileSystem API (since that needs the FileSystem API to be defined, but also needs to be done before the program starts to run; if you need to affect global initializers, though, you should use preInit).
