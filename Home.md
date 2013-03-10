@@ -115,6 +115,10 @@ Patches can be submitted either in issues (as a gist is probably most convenient
  * If you add any new functionality or fix an existing bug, add an automatic test to tests/runner.py.
  * Please do not include merge commits in pull requests; include only commits with the new relevant code.
 
+### Active Bounties
+
+Cinder (libcinder.org) - [Forum Post](http://forum.libcinder.org/topic/bounty-cinder-libcinder-org-build-using-emscripten)
+
 ## Branches of interest
 
  * **master** - Always safe to pull from, the test suite always passes on it
