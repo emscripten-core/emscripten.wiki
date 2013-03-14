@@ -4,6 +4,7 @@ Emscripten is on the edge of what JavaScript engines are meant to do, so we ofte
 
 ## Firefox/SpiderMonkey
 
+  * [Mozilla Bug 799524](https://bugzilla.mozilla.org/show_bug.cgi?id=799524) - spidermonkey throws nonexistent function errors for valid functions
   * [Mozilla Bug 738080](https://bugzilla.mozilla.org/show_bug.cgi?id=738080) - oom on MAMS
   * [Mozilla Bug 735974](https://bugzilla.mozilla.org/show_bug.cgi?id=735974) - jsmess games hang
   * [Mozilla Bug 733208](https://bugzilla.mozilla.org/show_bug.cgi?id=733208) - sql.js with inlining is slower than without
