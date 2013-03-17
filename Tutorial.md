@@ -123,11 +123,15 @@ Note that to fully optimize code, Emscripten uses the Closure Compiler, which is
 ./emcc -O2 tests/hello_world.cpp
 ````
 
-If you inspect the generated code now, you will see it looks very different. This is both because of the Closure Compiler and several other optimizations that are in `-O2` and not `-O1`. Note that `-O2` and above can take a long time to complete.
+If you inspect the generated code now, you will see it looks very different.
 
- * Note that Closure Compiler requires Java to be installed.
+You can also try the asm.js code generation mode in emscripten, using
 
-Finally, there is a higher optimization level, `-O3`. This applies some **speculative** optimizations that are potentially dangerous: Some code compiled with `-O3` will not work, but code that does work will be very fast. For more information, see [[Optimizing-Code]].
+````
+./emcc -O2 -s ASM_JS=1 tests/hello_world.cpp
+````
+
+This structures the generated code in a way that allows JavaScript engines to execute it at very high speed (for more see the [asm.js site](http://asmjs.org)).
 
 ## Running the Emscripten Test Suite and Benchmarks
 
