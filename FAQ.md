@@ -9,6 +9,7 @@
       * Compiling C/C++ and other code that can be translated into LLVM, **directly** into JavaScript.
       * Compiling the C/C++ **runtimes** of other languages into JavaScript, and then running code in those other languages in an *indirect* way. This works for languages like Python and Lua.
 
+
   * **Q.** Why are you doing this?
 
     **A.** The web is standards-based, cross-platform, runs everywhere from PCs to iPads, and has numerous independent compatible implementations. It's arguably the best platform to develop for, for those reasons. But it could be even more developer-friendly: While JavaScript (when used well!) is an excellent language, lots of people want to code in other languages. By compiling to JavaScript, everyone is happy.
@@ -21,11 +22,9 @@
 
   * **Q.** How fast will the compiled code be?
 
-    **A.** Right now generated code is around 3-4 times slower than `gcc -O3`, however, note that there are substantial differences between benchmarks, and in some cases JS engine bugs cause significantly poorer performance. See `http://syntensity.com/static/splashpres.pdf` (slides from a SPLASH 2011 presentation) for more details. `docs/paper.pdf` also has some numbers, but they are out of date.
+    **A.** Emscripten can generate JavaScript in [asm.js](http://asmjs.org) format, which is a subset of JavaScript designed to make it possible for JavaScript engines to execute very quickly. With optimizations for asm.js, current results are execution 2X slower than native code (`clang -O2`); without such optimizations in a JS engine, results are around 4X on small benchmarks and 5X-10X on large codebases, see more details in [this presentation](http://kripken.github.com/mloc_emscripten_talk/#/27). The bottom line is that right now, speed is generally 4X-5X slower than native, but JavaScript engine improvements will soon bring that closer to 2X.
 
-    Emscripten-compiled code can run at similar speeds to handwritten JavaScript code in many benchmarks. While hand-crafted code can in theory do everything Emscripten does and more, in practice such code is written for clarity. Compilers, like Emscripten or gcc, emit fast code which is not necessarily easy to read, hence in some cases compiled code can be faster than handwritten code.
-
-    To run the emscripten benchmarks yourself, do `python tests/runner.py benchmark`.
+    To run the emscripten benchmark suite yourself, do `python tests/runner.py benchmark`.
 
   * **Q.** How big will the compiled code be?
 
@@ -86,7 +85,7 @@
 
     For incremental builds on large codebases (for example, where you compile, then change a few lines and recompile), Emscripten has an option to use caching to greatly speed itself up. Run emcc with `--jcache` to enable the caching. It must be enabled on both the first, full build, and the later incremental build.
 
-    Note that optimization can in some cases be noticeably slower than unoptimized code, `-O1` is slower than `-O0`, which in turn is slower than `-O2` (in return, though, they greatly improve the speed of the generated code). It might be useful to use `-O0` (or not specify an optimization level) during quick development iterations and to do fully optimized builds less frequently. You can also specifically disable closure in `-O2` (by doing `-O2 --closure 0`) in order to speed up `-O2` builds, since closure is often the slowest stage.
+    Note that optimization can in some cases be noticeably slower than unoptimized code, `-O1` is slower than `-O0`, which in turn is slower than `-O2` (in return, though, they greatly improve the speed of the generated code). It might be useful to use `-O0` (or not specify an optimization level) during quick development iterations and to do fully optimized builds less frequently.
 
     Currently builds with line-number debug info (where the source code was compiled with `-g`) are slow, see issue #216. Stripping the debug info leads to much faster compile times.
 
@@ -149,9 +148,9 @@
 
     Note: In LLVM 3.2 dead code elimination is significantly more aggressive. All functions not kept alive through EXPORTED_FUNCTIONS will be potentially eliminated. Make sure to keep the things you need alive using one or both of those methods.
 
-  * **Q.** The FS API is not available in `-O2` and above, how can I use it?
+  * **Q.** The FS API is not available when I build with closure?
 
-    **A.** Closure compiler will minify the FS API code in `-O2` and above. To write code that uses it, it must be optimized **with** the FS API code by closure. To do that, use emcc's `--pre-js` option, see `emcc --help`.
+    **A.** Closure compiler will minify the FS API code. To write code that uses it, it must be optimized **with** the FS API code by closure. To do that, use emcc's `--pre-js` option, see `emcc --help`.
 
   * **Q.** My code breaks with `-O2` and above, giving odd errors..?
 
