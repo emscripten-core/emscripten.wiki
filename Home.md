@@ -13,6 +13,7 @@ Using Emscripten, you can
 
 ## Games and Game Engines
 
+ * [Nebula3](http://n3emscripten.appspot.com/) - The [Nebula3](http://flohofwoe.blogspot.com/) engine **new!**
  * [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) **updated/optimized!**
  * [UNIGINE](http://crypt-webgl.unigine.com/) - Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/)
  * [BananaBread](https://github.com/kripken/BananaBread/) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Demo site [here](https://developer.mozilla.org/demos/detail/bananabread).
