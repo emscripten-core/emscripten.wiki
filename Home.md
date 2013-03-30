@@ -9,12 +9,16 @@ Using Emscripten, you can
 
 ### Ready to get started?  Check out the [[Tutorial]]!
 
+# News
+
+ * [**Unreal Engine 3** ported to JavaScript+WebGL](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/) in just 4 days. [Video] (http://www.youtube.com/watch?v=XsyogXtyU9o) (live link to demo will hopefully be available soon).
+
 # Demos
 
 ## Games and Game Engines
 
- * [Nebula3](http://n3emscripten.appspot.com/) - The [Nebula3](http://flohofwoe.blogspot.com/) engine **new!**
- * [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) **updated/optimized!**
+ * [Nebula3](http://n3emscripten.appspot.com/) - The [Nebula3](http://flohofwoe.blogspot.com/) engine
+ * [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
  * [UNIGINE](http://crypt-webgl.unigine.com/) - Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/)
  * [BananaBread](https://developer.mozilla.org/demos/detail/bananabread) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Project page [here](https://github.com/kripken/BananaBread/).
  * [Dune II](http://play-dune.com/) - Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II.
