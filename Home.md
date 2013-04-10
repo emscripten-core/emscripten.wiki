@@ -37,7 +37,8 @@ Using Emscripten, you can
  * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos. **new!**
 
 ## Utilities
- * [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) ExactImage's barcode scanner **new!**
+ * [OpenSCAD](http://www.fabfabbers.com/models/openscad) - Solid 3D CAD Modeller **new!**
+ * [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) - ExactImage's barcode scanner
  * [LaTeX](http://manuels.github.com/texlive.js/website/) and [BibTeX](http://brianmingus.github.com/bibtex.js/website/) - Ports of TeX Live's pdflatex and bibtex tools (using [texlive.js] (https://github.com/manuels/texlive.js/)). **new!**
  * [ctags](http://larsxschneider.github.com/ctags.js/Example/ctags.html) - [Port](https://github.com/larsxschneider/ctags.js) of [ctags](http://ctags.sourceforge.net/). **new!**
  * [gnuplot](http://gnuplot.respawned.com/) - Port of [gnuplot](http://www.gnuplot.info/).
