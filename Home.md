@@ -39,8 +39,8 @@ Using Emscripten, you can
 ## Utilities
  * [OpenSCAD](http://www.fabfabbers.com/models/openscad) - Solid 3D CAD Modeller **new!**
  * [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) - ExactImage's barcode scanner
- * [LaTeX](http://manuels.github.com/texlive.js/website/) and [BibTeX](http://brianmingus.github.com/bibtex.js/website/) - Ports of TeX Live's pdflatex and bibtex tools (using [texlive.js] (https://github.com/manuels/texlive.js/)). **new!**
- * [ctags](http://larsxschneider.github.com/ctags.js/Example/ctags.html) - [Port](https://github.com/larsxschneider/ctags.js) of [ctags](http://ctags.sourceforge.net/). **new!**
+ * [LaTeX](http://manuels.github.com/texlive.js/website/) and [BibTeX](http://brianmingus.github.com/bibtex.js/website/) - Ports of TeX Live's pdflatex and bibtex tools (using [texlive.js] (https://github.com/manuels/texlive.js/)).
+ * [ctags](http://larsxschneider.github.com/ctags.js/Example/ctags.html) - [Port](https://github.com/larsxschneider/ctags.js) of [ctags](http://ctags.sourceforge.net/).
  * [gnuplot](http://gnuplot.respawned.com/) - Port of [gnuplot](http://www.gnuplot.info/).
  * [LLVM IR](http://kripken.github.com/llvm.js/demo.html) - Compile and run LLVM IR in JS, using compiled parts of LLVM + emscripten.
  * [Graphviz](http://mdaines.github.com/viz.js/example.html) - Graph visualization software (port is [here](https://github.com/mdaines/viz.js))
