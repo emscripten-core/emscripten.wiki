@@ -99,7 +99,7 @@ Using Emscripten, you can
  * [[Compressing Downloads]]: How to compress your compiled code and data to minimize download time.
  * [[Debugging]]: Check here if things go wrong.
  * [[EGL support in Emscripten]]
- * DRAFT: [[PrebuiltLibraries]] - A discussion about how to provide common prebuilt libraries.
+ * DRAFT: [[Library Support]] - A discussion about how to provide common prebuilt libraries.
 
 # Get in Touch
 
