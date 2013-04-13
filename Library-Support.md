@@ -26,6 +26,7 @@ A new script `empkg-config` would do the following:
 
 ##### Format `of versions`:
 The `versions` file is a _JSON_ version of the _pkg-config_ format with additional source information.
+Entries in the upper section are derived by the version sections. This way `src` and `build` do not have to be specified multiple times.
 
     { "name"       : "zlib",
       "description": "zlib compression library",
