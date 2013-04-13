@@ -25,6 +25,7 @@ A new script `empkg-config` would do the following:
 6. Return failure or success depending whether build did work.
 
 ##### Format `of versions`:
+The `versions` file is a _JSON_ version of the _pkg-config_ format with additional source information.
     { "name"       : "zlib",
       "description": "zlib compression library",
       "src"        : { "git": { "repo": "git://github.com/madler/zlib.git" }
