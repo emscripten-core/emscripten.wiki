@@ -19,9 +19,9 @@ A new script `empkg-config` would do the following:
 
 1. Download the `<package name>/versions` file from https://github.com/abergmeier/emscripten-libs or fail if no package directory is available.
 2. Find the highest (latest) version in `versions` file.
-3. Check in `EM_CACHE/build/<package name><latestversion>` whether there is a valid build-timestamp file. If there is go to 5.
+3. Check in `EM_CACHE/build/<package name><latestversion>` whether there is a valid build-timestamp file. If there is go to 6.
 4. Download the latest version from the `src` in `versions`.
-5. Attempt to execute the `build` command from the configuration.
+5. Attempt to execute the `build` command from the configuration and create build-timestamp file on success.
 6. Return failure or success depending whether build did work.
 
 ##### Format `of versions`:
