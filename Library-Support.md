@@ -26,24 +26,20 @@ A new script `empkg-config` would do the following:
 
 ##### Format `of versions`:
 The `versions` file is a _JSON_ version of the _pkg-config_ format with additional source information.
-Entries in the upper section are derived by the version sections. This way `src` and `build` do not have to be specified multiple times.
+Entries in the upper section are derived by the version sections. This way `build` does not have to be specified multiple times.
 
     { "name"       : "zlib",
       "description": "zlib compression library",
-      "src"        : { "git": { "repo": "git://github.com/madler/zlib.git" }
-      },
       "build"      : "make EMSCRIPTEN=1",
       "versions"   : [ { "version": "1.2.7",
                          "libs"   : "somestring",
                          "cflags" : "somestring",
-                         "src"    : { "git": { "tag": "1.2.7" }
-                         }
+                         "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
                        },
                        { "version": "1.2.6.1",
                          "libs"   : "somestring",
                          "cflags" : "somestring",
-                         "src"    : { "git": { "tag": "1.2.6.1" }
-                         }
+                         "src"    : "https://github.com/madler/zlib/archive/v1.2.6.1.zip"
                        }
       ]
     }
