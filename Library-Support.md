@@ -5,44 +5,44 @@ Provide commonly used libraries at a centralized location, so additional externa
 
 ### Prototype
 Since _Emscripten_ has not support for dynamic libraries and/or their file format a solution should not rely on the dynamic library infrastructure.
-Building for Unix systems it is common for packages to provide the means to link to them via `pkg-config` files. Similarly this mechanism could be adopted for _Emscripten_.
-#### Introducing `empkg-config`
-An example for building and linking with _zlib_ in a `Makefile`:
+On Debian systems installing a library usually is done via `dpkg` or `apt` tools. Arguments necessary for linking with a library are commonly provided by invoking `pkg-config`.
 
-    CFLAGS := $(shell pkg-config --cflags zlib)
-    # Some build command
-    LDFLAGS := $(shell pkg-config --libs zlib)
-    # Some link command
+These mechanism could be adopted for _Emscripten_ in a simplified manner.
 
-Utilizing this way of retrieving necessary information for _zlib_ we could provide _zlib_ to the user.
-A new script `empkg-config` would do the following:
+#### `empkg-get` - a tool for downloading libraries working with _Emscripten_
+    empkg-get <package name> <package name> ...
 
-1. Download the `<package name>/versions` file from https://github.com/abergmeier/emscripten-libs or fail if no package directory is available.
-2. Find the highest (latest) version in `versions` file.
-3. Check in `EM_CACHE/build/<package name><latestversion>` whether there is a valid build-timestamp file. If there is go to 6.
-4. Download the latest version from the `src` in `versions`.
-5. Attempt to execute the `build` command from the configuration and create build-timestamp file on success.
-6. Return failure or success depending whether build did work.
+1. Downloads the `<package name>/versions` file from https://github.com/abergmeier/emscripten-libs for every package.
+2. Finds the highest/latest version.
+3. Checks whether the directory `EM_CACHE/build/<package name>/<version>` is available and warns for overwrite if it is.
+4. On success downloads (and overwrites) the version to `EM_CACHE/build/<package name>/<version>`.
+
+#### `empkg-build` - a tool to build downloaded library sources
+    empkg-build [--ensure] <package name> [--ensure] <package name>
+
+1. If `--ensure` argument is directly in front of a package name, try to invoke `empkg-get` first and fail if it fails.
+2. If a valid build timestamp is found return successfully.
+3. Invoke `EM_CACHE/build/<package name>/<version>/.emscripten/build` for building.
+4. If building succeeds, create new build timestamp file.
+
+#### `empkg-config` - a tool for getting building/linking configuration of library
+    empkg-config [--cflags] [--libs] [--ensure] <package name> [--ensure] <package name>
+
+1. If `--ensure` argument is directly in front of a `package name`, try to invoke `empkg-build` first and fail if it fails.
+2. Returns the contents of `EM_CACHE/build/<package name>/<version>/.emscripten/cflags` or `EM_CACHE/build/<package name>/<version>/.emscripten/libs`
+
 
 ##### Format `of versions`:
 The `versions` file is a _JSON_ version of the _pkg-config_ format with additional source information.
-Entries in the upper section are derived by the version sections. This way `build` does not have to be specified multiple times.
+Entries in the upper section are derived by the version sections.
 
-    { "name"       : "zlib",
-      "description": "zlib compression library",
-      "build"      : "make EMSCRIPTEN=1",
-      "versions"   : [ { "version": "1.2.7",
-                         "libs"   : "somestring",
-                         "cflags" : "somestring",
-                         "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
-                       },
-                       { "version": "1.2.6.1",
-                         "libs"   : "somestring",
-                         "cflags" : "somestring",
-                         "src"    : "https://github.com/madler/zlib/archive/v1.2.6.1.zip"
-                       }
-      ]
-    }
+    [ { "version": "1.2.7",
+        "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
+      },
+      { "version": "1.2.6.1",
+        "src"    : "https://github.com/madler/zlib/archive/v1.2.6.1.zip"
+      }
+    ]
 
 ### Pro
 * Less to no work for users
