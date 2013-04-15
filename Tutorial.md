@@ -59,7 +59,7 @@ If you are on Windows, you will need to do
 python emcc
 ````
 
-instead. You will also need to do that if `python2` is not defined in your system (`python2` allows python 2 and 3 to be installed together on one system, which is increasingly common; as an alternative to `python emcc`, you can also add a symlink to `python` from `python2`).
+instead. You will also need to do that if `python2` is not defined in your system (`python2` allows python 2 and 3 to be installed together on one system, which is increasingly common; as an alternative to `python emcc`, you can also add a symlink to `python` from `python2`). In that case you should also update PYTHON in `~/.emscripten`, see below about that file.
 
 "emcc" is the "Emscripten compiler frontend", an easy way to use Emscripten basically as a drop-in replacement for a standard compiler like gcc.
 
