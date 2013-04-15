@@ -29,7 +29,7 @@ These mechanism could be adopted for _Emscripten_ in a simplified manner.
     empkg-config [--cflags] [--libs] [--ensure] <package name> <package name>
 
 1. If `--ensure` argument is present, tries to invoke `empkg-build` first and fail if it fails.
-2. Returns the contents of `EM_CACHE/build/<package name>/<version>/.emscripten/cflags` or `EM_CACHE/build/<package name>/<version>/.emscripten/libs`
+2. Returns the contents of `config` section in `versions`.
 
 
 ##### Format `of versions`:
