@@ -34,15 +34,25 @@ These mechanism could be adopted for _Emscripten_ in a simplified manner.
 
 ##### Format `of versions`:
 The `versions` file is a _JSON_ version of the _pkg-config_ format with additional source information.
-Entries in the upper section are derived by the version sections.
+Entries in the upper section are derived by the version sections. Properties in `config` are substituted with the current Environment and `prefix` is set to build directory.
 
-    [ { "version": "1.2.7",
-        "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
-      },
-      { "version": "1.2.6.1",
-        "src"    : "https://github.com/madler/zlib/archive/v1.2.6.1.zip"
-      }
-    ]
+    { "name"       : "zlib",
+      "description": "zlib compression library",
+      "maintainers": [ { "name" : "Alon Zakai",
+                         "email": "azakai@mozilla.org"
+                       }
+      ],
+      "config"     : { "cflags": "-I${prefix}/include",
+                       "libs"  : "-L${prefix}"
+      },  
+      "versions"   : [ { "version": "1.2.7",
+                         "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
+                       },
+                       { "version": "1.2.5",
+                         "src"    : "https://raw.github.com/kripken/emscripten/master/tests/zlib/1.2.5.zip"
+                       }
+      ]
+    }
 
 ### Pro
 * Less to no work for users
