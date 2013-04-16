@@ -45,7 +45,7 @@ Entries in the upper section are derived by the version sections.
                                }
       ],
       "build"              : [ "emconfigure ./configure", "emmake make" ],
-      "pc_path"            : "."
+      "pc_path"            : ".",
       "ignore_archive_root": true,
       "versions"           : [ { "version": "1.2.7",
                                  "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
