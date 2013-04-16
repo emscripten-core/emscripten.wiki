@@ -33,24 +33,19 @@ These mechanism could be adopted for _Emscripten_ in a simplified manner.
 
 
 ##### Format `of versions`:
-The `versions` file is a _JSON_ version of the _pkg-config_ format with additional source information.
-Entries in the upper section are derived by the version sections. Properties in `config` are substituted with the current Environment and `prefix` is set to build directory.
+The `versions` file is a _JSON_ version of the data needed to download and build the sources.
+Entries in the upper section are derived by the version sections.
+`ignore_archive_root` may be set when an archive does not contain the source directly (but contains an intermediate root folder).
 
-    { "name"       : "zlib",
-      "description": "zlib compression library",
-      "maintainers": [ { "name" : "Alon Zakai",
-                         "email": "azakai@mozilla.org"
-                       }
+    { "maintainers"        : [ { "name" : "Alon Zakai",
+                                 "email": "azakai@mozilla.org"
+                               }
       ],
-      "config"     : { "cflags": "-I${prefix}/include",
-                       "libs"  : "-L${prefix}"
-      },  
-      "versions"   : [ { "version": "1.2.7",
-                         "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
-                       },
-                       { "version": "1.2.5",
-                         "src"    : "https://raw.github.com/kripken/emscripten/master/tests/zlib/1.2.5.zip"
-                       }
+      "build"              : [ "emconfigure ./configure", "emmake make" ],
+      "ignore_archive_root": true,
+      "versions"           : [ { "version": "1.2.7",
+                                 "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
+                               }
       ]
     }
 
