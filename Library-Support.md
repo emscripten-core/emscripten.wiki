@@ -35,6 +35,9 @@ These mechanism could be adopted for _Emscripten_ in a simplified manner.
 ##### Format `of versions`:
 The `versions` file is a _JSON_ version of the data needed to download and build the sources.
 Entries in the upper section are derived by the version sections.
+
+`pc_path` contains the path the `.pc`-file can be found in (defaults to `.`)
+
 `ignore_archive_root` may be set when an archive does not contain the source directly (but contains an intermediate root folder).
 
     { "maintainers"        : [ { "name" : "Alon Zakai",
@@ -42,6 +45,7 @@ Entries in the upper section are derived by the version sections.
                                }
       ],
       "build"              : [ "emconfigure ./configure", "emmake make" ],
+      "pc_path"            : "."
       "ignore_archive_root": true,
       "versions"           : [ { "version": "1.2.7",
                                  "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
