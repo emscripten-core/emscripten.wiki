@@ -22,8 +22,9 @@ These mechanism could be adopted for _Emscripten_ in a simplified manner.
 
 1. If `--ensure` argument is present, tries to invoke `empkg-get` first and fail if it fails.
 2. If a valid build timestamp is found return successfully.
-3. Invoke `EM_LIBS/sources/<package name>/<version>/.emscripten/build` for building.
-4. If building succeeds, create new build timestamp file.
+3. Invoke build commands in `build` attribute of `versions` file.
+4. Ensure that a `<package name>.pc` is present in `config` after building.
+5. If building succeeds, create new build timestamp file.
 
 #### `empkg-config` - a tool for getting building/linking configuration of library
     empkg-config [--cflags] [--libs] [--ensure] <package name> <package name>
