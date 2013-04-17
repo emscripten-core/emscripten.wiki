@@ -14,7 +14,7 @@ These mechanism could be adopted for _Emscripten_ in a simplified manner.
 
 1. Downloads the `<package name>/versions` file from https://github.com/abergmeier/emscripten-libs for every package.
 2. Finds the highest/latest version.
-3. Checks whether the directory `EM_CACHE/build/<package name>/<version>` is available and warns for overwrite if it is.
+3. Checks whether the directory `EM_LIBS/sources/<package name>/<version>` is available and warns for overwrite if it is.
 4. On success downloads (and overwrites) the version to `EM_CACHE/build/<package name>/<version>`.
 
 #### `empkg-build` - a tool to build downloaded library sources
@@ -22,7 +22,7 @@ These mechanism could be adopted for _Emscripten_ in a simplified manner.
 
 1. If `--ensure` argument is present, tries to invoke `empkg-get` first and fail if it fails.
 2. If a valid build timestamp is found return successfully.
-3. Invoke `EM_CACHE/build/<package name>/<version>/.emscripten/build` for building.
+3. Invoke `EM_LIBS/sources/<package name>/<version>/.emscripten/build` for building.
 4. If building succeeds, create new build timestamp file.
 
 #### `empkg-config` - a tool for getting building/linking configuration of library
