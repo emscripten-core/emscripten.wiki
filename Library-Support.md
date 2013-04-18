@@ -8,6 +8,7 @@ Since _Emscripten_ has not support for dynamic libraries and/or their file forma
 On Debian systems installing a library usually is done via `dpkg` or `apt` tools. Arguments necessary for linking with a library are commonly provided by invoking `pkg-config`.
 
 These mechanism could be adopted for _Emscripten_ in a simplified manner.
+In contrast to common *nix systems, _empkg-tools_ can work with multiple versions of a package in parallel.
 
 #### `empkg-get` - a tool for downloading libraries working with _Emscripten_
     empkg-get <package name> <package name> ...
