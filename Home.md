@@ -116,13 +116,21 @@ You can file issues here on GitHub. If relevant, please supply the original sour
 
 Anyone is welcome to join us in developing Emscripten. Feel free to contact us on IRC or on the mailing list (links above), or through issues here on GitHub.
 
-Patches can be submitted either in issues (as a gist is probably most convenient), or as pull requests, either is fine. When submitting patches, please:
+Patches should be submitted as pull requests. When submitting patches, please:
 
  * Add yourself to the AUTHORS file (if you aren't already there). By adding yourself, you agree to license your code under the project's open source licenses (MIT/LLVM).
  * You should run all the automatic tests and make sure they pass (python tests/runner.py). Patches that are simple enough (for example, just add library functions that were not used before) might not need this, but most will. Please mention in the pull request or issue which tests you ran.
  * Please make your pull request to **incoming**, not master. Code in incoming will have tests run on it, and will later merge to master when they all pass.
  * If you add any new functionality or fix an existing bug, add an automatic test to tests/runner.py.
  * Please do not include merge commits in pull requests; include only commits with the new relevant code.
+
+### Code Reviews
+
+Current status: In general, kripken should review pull requests before merging. Exceptions are subprojects that are 'owned' by other people (so they should just push to incoming directly):
+
+ * OpenAL and audio in general: @ehsan
+ * embind: @imvu
+ * Windows stuff: @juj
 
 ### Active Bounties
 
