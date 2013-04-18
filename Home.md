@@ -1,6 +1,6 @@
 ![logo](http://dl.dropbox.com/u/80664946/emscripten_logo.jpg)
 
-Emscripten is an **LLVM** to **JavaScript** compiler. It takes LLVM bitcode (which can be generated from C/C++ using Clang, or any other language that can be converted into LLVM bitcode) and compiles that into JavaScript, which can be run on the web (or anywhere else JavaScript can run).
+Emscripten is an **LLVM** to **avaScript** compiler. It takes LLVM bitcode (which can be generated from C/C++ using Clang, or any other language that can be converted into LLVM bitcode) and compiles that into JavaScript, which can be run on the web (or anywhere else JavaScript can run).
 
 Using Emscripten, you can
 
