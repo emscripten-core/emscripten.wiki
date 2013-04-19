@@ -19,12 +19,12 @@ In contrast to common *nix systems, _empkg-tools_ can work with multiple version
 4. On success downloads (and overwrites) the version to `EM_CACHE/build/<package name>/<version>`.
 
 #### `empkg-build` - a tool to build downloaded library sources
-    empkg-build [--ensure] <package name> <package name>
+    empkg-build [--download] <package name> <package name>
 
-1. If `--ensure` argument is present, tries to invoke `empkg-get` first and fail if it fails.
+1. If `--download` argument is present, tries to invoke `empkg-get` first and fail if it fails.
 2. If a valid build timestamp is found return successfully.
-3. Invoke build commands in `build` attribute of `versions` file.
-4. Ensure that a `<package name>.pc` is present in `config` after building.
+3. Invoke build commands in `build` attribute of `versions` file. A full build cycle has to take place (consisting e.g. of `configure`, `make`, `make install`).
+The installation directory to use is set as the environment variable `EMSCRIPTEN_SYSTEM_ROOT`.
 5. If building succeeds, create new build timestamp file.
 
 #### `empkg-config` - a tool for getting building/linking configuration of library
