@@ -62,8 +62,9 @@ The build environment emulates a default *nix environment. Notable differences:
 ### Pro
 * Less to no work for users
 * Higher chances for pushing patches upstream
-* Maintainance necessary
+* Handles multiple versions of same library
 
 ### Contra
 * Might not fit every usage scenario
 * Library has to be available via sourcecode
+* Maintainance necessary
