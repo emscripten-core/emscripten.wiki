@@ -28,17 +28,14 @@ In contrast to common *nix systems, _empkg-tools_ can work with multiple version
 5. If building succeeds, create new build timestamp file.
 
 #### `empkg-config` - a tool for getting building/linking configuration of library
-    empkg-config [--cflags] [--libs] [--ensure] <package name> <package name>
+    empkg-config [--cflags] [--libs] <package name> <package name>
 
-1. If `--ensure` argument is present, tries to invoke `empkg-build` first and fail if it fails.
-2. Returns the contents of `config` section in `versions`.
-
+1. Limits `pkg-config` to searching in `EM_LIBS/system` directory.
+2. Passes all arguments to `pkg-config` and returns its output.
 
 ##### Format `of versions`:
 The `versions` file is a _JSON_ version of the data needed to download and build the sources.
 Entries in the upper section are derived by the version sections.
-
-`config` contains the path or url to the `.pc`-file (defaults to `.`)
 
 `ignore_archive_root` may be set when an archive does not contain the source directly (but contains an intermediate root folder).
 
@@ -47,7 +44,6 @@ Entries in the upper section are derived by the version sections.
                                }
       ],
       "build"              : [ "emconfigure ./configure", "emmake make" ],
-      "config"             : ".",
       "ignore_archive_root": true,
       "versions"           : [ { "version": "1.2.7",
                                  "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
