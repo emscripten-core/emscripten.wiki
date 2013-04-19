@@ -33,7 +33,7 @@ The installation directory to use is set as the environment variable `EMSCRIPTEN
 1. Limits `pkg-config` to searching in `EM_LIBS/system` directory.
 2. Passes all arguments to `pkg-config` and returns its output.
 
-##### Format `of versions`:
+##### Format of `versions`
 The `versions` file is a _JSON_ version of the data needed to download and build the sources.
 Entries in the upper section are derived by the version sections.
 
@@ -52,6 +52,12 @@ Entries in the upper section are derived by the version sections.
                                }
       ]
     }
+
+##### Build environment
+The build environment emulates a default *nix environment. Notable differences:
+- Current _Emscripten_ path is added to `PATH` environment variable. Thus all `em*`-commands can be called unprefixed.
+- All libraries have an isolated build and installation directory. This way multiple versions of libraries can coexist. The installation path (AKA `prefix`) can be found in `EMSCRIPTEN_SYSTEM_ROOT` environment variable.
+- Search path for `pkg-config` is limited to paths of _Emscripten_ libraries only (via setting `PKG_CONFIG_LIBDIR`). This way it should be save to use `pkg-config`, as long as the environment is not disregarded or `PKG_CONFIG_LIBDIR` overwritten.
 
 ### Pro
 * Less to no work for users
