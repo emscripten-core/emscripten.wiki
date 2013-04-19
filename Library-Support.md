@@ -16,7 +16,7 @@ In contrast to common *nix systems, _empkg-tools_ can work with multiple version
 1. Downloads the `<package name>/versions` file from https://github.com/abergmeier/emscripten-libs for every package.
 2. Finds the highest/latest version.
 3. Checks whether the directory `EM_LIBS/sources/<package name>/<version>` is available and warns for overwrite if it is.
-4. On success downloads (and overwrites) the version to `EM_CACHE/build/<package name>/<version>`.
+4. On success downloads (and overwrites) the version to `EM_LIBS/sources/<package name>/<version>`.
 
 #### `empkg-build` - a tool to build downloaded library sources
     empkg-build [--download] <package name> <package name>
