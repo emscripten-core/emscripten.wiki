@@ -43,7 +43,9 @@ Entries in the upper section are derived by the version sections.
                                  "email": "azakai@mozilla.org"
                                }
       ],
-      "build"              : [ "emconfigure ./configure", "emmake make" ],
+      "build"              : [ "emconfigure ./configure",
+                               "emmake make",
+                               "emmake make install" ],
       "ignore_archive_root": true,
       "versions"           : [ { "version": "1.2.7",
                                  "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
