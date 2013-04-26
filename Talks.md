@@ -1,5 +1,7 @@
 This is a list of talks given at public conferences about Emscripten, what is is, and how it works.
 
-* [Slides from GDC 2013](http://kripken.github.io/mloc_emscripten_talk/gindex.html#/)
-* [Slides from mloc.js](http://kripken.github.io/mloc_emscripten_talk/index#/)
-* [Emscripten, JSConf.eu 2011 by Alon Zakai](http://jsconf.eu/2011/emscripten.html)
+* [Slides from Quo Vadis 2013](http://de.slideshare.net/andreweissflog3/quovadis2013-cpp-ontheweb) (floh)
+* [Slides from GDC 2013 (b)](http://www.slideshare.net/chadaustin/multiplatform-c-on-the-web-with-emscripten-18258801) (chadaustin)
+* [Slides from GDC 2013 (a)](http://kripken.github.io/mloc_emscripten_talk/gindex.html#/) (kripken)
+* [Slides from mloc.js](http://kripken.github.io/mloc_emscripten_talk/index#/) (kripken)
+* [Emscripten, JSConf.eu 2011](http://jsconf.eu/2011/emscripten.html) (kripken)
