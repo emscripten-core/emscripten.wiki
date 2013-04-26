@@ -11,7 +11,7 @@ This section contains basic instructions on how to start using Emscripten on a c
     1. svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_32/final llvm
     2. cd llvm\tools
     3. svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang
-    4. cd ..\..
+    4. cd ..\\..
     5. mkdir build
     6. cmake -G "Visual Studio 10" ..\llvm
     7. msbuild LLVM.sln /p:Configuration=Release
