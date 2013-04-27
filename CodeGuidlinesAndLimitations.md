@@ -10,6 +10,13 @@ These issues are fundamental difficulties. We can get around them by emulation i
 * Nonportable code that uses low-level features of the native environment, like native stack manipulation (e.g. in conjunction with setjmp/longjmp. We support normal setjmp/longjmp, but not with stack replacing etc.).
 * Nonstandard struct packing (using things like `#pragma pack`) might work, but have not really been tested. We know that running a fuzzer that uses them can find problems.
 
+### Function pointer issues
+
+There are two general issues with function pointers:
+
+* clang generates different code for C and C++ calls when a structure is passed **by value**. The two formats are incompatible in how we generate code in emscripten, but each is compatible with itself. You should see a warning during compilation about this, and the workaround is to either not mix C and C++ in that location (just renaming a `.c` file to `.cpp` for example) or to pass the structure by reference. (More specifically, one convention is `struct byval` and the other is `field a, field b`.)
+* In asm.js mode, there is an additional concern, with function tables. Without asm.js, all function pointers use a single table, but in asm.js each function pointer type has its own table (this allows the JS engine to know the exact type of each function pointer call, and optimize those calls much better than normally). As a consequence though, if you have a function that is say `int (int)` (return int, receive int) and you cast it to `void (int)` (no return, receive int), then the function pointer call will fail because we are looking in the wrong table. This is undefined behavior in C in any case, so it is recommended to refactor code to avoid this type of situation. You should see compilation warnings about these things.
+
 ## Code that DOES compile, but might be slower than expected
 
 None of the issues here is a showstopper, but they might be slower than you expect. You probably don't need to worry about this stuff, but it might be useful to know about it.
