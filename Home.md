@@ -11,7 +11,7 @@ Using Emscripten, you can
 
 # News
 
- * [**Unreal Engine 3** ported to JavaScript+WebGL](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/) in just 4 days. [Video] (http://www.youtube.com/watch?v=XsyogXtyU9o) (live link to demo will hopefully be available soon).
+ * [**Unreal Engine 3** ported to JavaScript+WebGL](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/) in just 4 days. [Video] (http://youtu.be/BV32Cs_CMqo) (live link to demo will hopefully be available soon).
 
 # Demos
 
