@@ -9,15 +9,13 @@ Using Emscripten, you can
 
 ### Ready to get started?  Check out the [[Tutorial]]!
 
-# News
-
- * [**Unreal Engine 3** ported to JavaScript+WebGL](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/) in just 4 days. [Video] (http://youtu.be/BV32Cs_CMqo) (live link to demo will hopefully be available soon).
-
 # Demos
 
 ## Games and Game Engines
 
- * [Unreal Engine 3](http://www.unrealengine.com) - link to actual demo coming soon.
+ * [Unreal Engine 3](http://www.unrealengine.com/html5/) - The full [Unreal Engine 3](http://www.unrealengine.com/), ported in 4 days
+  * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
+  * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
  * [Nebula3](http://www.flohofwoe.net/demos.html) - The [Nebula3](http://flohofwoe.blogspot.com/) engine
  * [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
  * [UNIGINE](http://crypt-webgl.unigine.com/) - Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/)
