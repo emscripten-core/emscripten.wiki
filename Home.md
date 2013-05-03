@@ -55,7 +55,7 @@ Using Emscripten, you can
 ## Programming Languages
 
  * [Dao](http://daovm.net/demo.html) - Port of the [Dao](http://daovm.net/) language **new!**
- * [mruby](http://qiezi.me/projects/mruby-web-irb/mruby.html) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
+ * [mruby](http://joshnuss.github.io/mruby-web-irb/) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
  * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript.
    * [Older Python demo](http://syntensity.com/static/python.html)
  * [Lua](http://syntensity.com/static/lua.html) - The Lua interpreter
