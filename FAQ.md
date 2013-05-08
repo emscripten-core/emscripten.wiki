@@ -191,3 +191,6 @@ var CompiledModule = (function() {
 
     **A.** You may need to increase the stack size for node. On linux and mac, you can just do `NODE_JS = ['node', '--stack_size=8192']` or such. On windows, you will also need `--max-stack-size=8192`, and also to run `editbin /stack:33554432 node.exe`.
 
+  * **Q.** I get `error: cannot compile this aggregate va_arg expression yet` and it says `compiler frontend failed to generate LLVM bitcode, halting` afterwards.
+
+    **A.** This is a limitation of the le32 frontend in clang. You can use the x86 frontend instead by compiling with `EMCC_LLVM_TARGET=i386-pc-linux-gnu` in the environment (however you will lose the advantages of le32 which includes better alignment of doubles).
