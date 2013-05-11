@@ -31,6 +31,10 @@ Using Emscripten, you can
  * [Box2D](http://kripken.github.io/box2d.js/webgl_demo/box2d.html) - The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js))
  * [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) - port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue. (Text-based - a rich web UI version is being worked on).
 
+### WIP
+
+ * [Cocos2D-X](http://www.cocos2d-x.org/projects/cocos2d-x/wiki/Emscripten_usage)
+
 ## Application Frameworks
 
  * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos. **new!**
