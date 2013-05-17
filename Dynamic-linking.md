@@ -19,4 +19,5 @@ This is an outline of a plan for dynamic linking of emscripten-generated code.
 ## Questions
 
 * Separate stacks or shared stacks? Shared is more efficient, but means passing around the stack pointer.
-* Serialize all the module state at inter-module calls? __THREW__, tempRetX, etc. - stuff we put in globals in the closure for speed purposes?
+* Serialize all the module state at inter-module calls? `__THREW__`, tempRetX, etc. - stuff we put in globals in the closure for speed purposes?
+* Share a single copy of the entire JS library in the main module, as in the past?
