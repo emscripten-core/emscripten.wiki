@@ -101,7 +101,7 @@ Using Emscripten, you can
  * [[Talks]] - Talks about Emscripten.
  * [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript.
  * [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles etc.
- * [[Compressing Downloads]]: How to compress your compiled code and data to minimize download time.
+ * [embind](https://github.com/imvu/emscripten/wiki/embind): Docs for embind, a convenient way to use compiled C++ code from normal JavaScript
  * [[Debugging]]: Check here if things go wrong.
  * [[EGL support in Emscripten]]
  * DRAFT: [[Library Support]] - A discussion about how to provide common prebuilt libraries.
