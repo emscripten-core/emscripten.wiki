@@ -14,7 +14,7 @@ This is an outline of a plan for dynamic linking of emscripten-generated code.
 ## Assumptions
 
 * Modules will share a single arrayBuffer. If they do not do that, every interaction involves copying which is expensive.
- * Consequently, modules will need to be built with compatible memory types. We will always assume TA2 (C-style memory layout).
+ * Consequently, modules will need to be built with compatible memory types. We will always assume TA2 (C-style memory layout). But otherwise they can differ in optimization level, inlining or not, asm.js or not, minified or not, etc.
 
 ## Questions
 
