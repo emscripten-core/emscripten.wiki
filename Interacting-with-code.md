@@ -111,3 +111,11 @@ This will cause all printouts from the program to be calls to `alert`.
 When generating just JavaScript, no Module object is created. So you can use emcc's `--pre-js` to add some JS code that defines the Module object with the stuff you need.
 
 When generating HTML, a Module object is created for you and filled with some defaults for printing, etc. (compile a little hello world example to see, or view `src/shell.html`). The simplest thing is to use `--pre-js` to add some JS code that adds properties to that existing Module object.
+
+### Environment variables
+
+Sometimes, the code you are compiling will want to access environment variables (for instance, in C, by calling the `getenv()` function). Just as with the filesystem, emscripten generated javascript cannot access the computer's environment variables so a virtualised environment is provided. The javascript object `ENV` contains these virtualised environment variables, and by modifying it you can pass variables to your compiled code. Care must be taken to ensure that the `ENV` variable has been initialised by emscripten before it is modified - using Module.preRun is a convenient way to do this. For example to set an environment variable `MY_FILE_ROOT` to be `"/usr/lib/test/"` you could add
+````javascript
+Module.preRun.push(function() {ENV.MY_FILE_ROOT = "/usr/lib/test"})
+```` 
+to your setup code, as described above.
