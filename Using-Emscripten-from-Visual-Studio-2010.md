@@ -1,1 +1,1 @@
-This page was moved to [Using Emscripten on Windows](https://github.com/kripken/emscripten/wiki/Using-Emscripten-on-Windows)
+This page was moved to [[Using Emscripten on Windows]]
