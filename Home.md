@@ -13,7 +13,7 @@ Using Emscripten, you can
 
 ## Games and Game Engines
 
- * [Unreal Engine 3](http://www.unrealengine.com/html5/) - Epic Citadel, using the full [Unreal Engine 3](http://www.unrealengine.com/) which was ported in 4 days. **new!**
+ * [Unreal Engine 3](http://www.unrealengine.com/html5/) - Epic Citadel, using the full [Unreal Engine 3](http://www.unrealengine.com/) which was ported in 4 days.
   * ![logo](http://cdn.unrealengine.com/html5-1b388a6/images/Epic_logoFullColorTransparent.png)
   * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
   * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
@@ -37,11 +37,11 @@ Using Emscripten, you can
 
 ## Application Frameworks
 
- * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos. **new!**
+ * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos.
 
 ## Utilities
- * [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) - The GNU Privacy Guard suite **new!**
- * [OpenSCAD](http://www.fabfabbers.com/openscad) - Solid 3D CAD Modeller **new!**
+ * [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) - The GNU Privacy Guard suite
+ * [OpenSCAD](http://www.fabfabbers.com/openscad) - Solid 3D CAD Modeller
  * [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) - ExactImage's barcode scanner
  * [LaTeX](http://manuels.github.com/texlive.js/website/) and [BibTeX](http://brianmingus.github.com/bibtex.js/website/) - Ports of TeX Live's pdflatex and bibtex tools (using [texlive.js] (https://github.com/manuels/texlive.js/)).
  * [ctags](http://larsxschneider.github.com/ctags.js/Example/ctags.html) - [Port](https://github.com/larsxschneider/ctags.js) of [ctags](http://ctags.sourceforge.net/).
@@ -59,11 +59,11 @@ Using Emscripten, you can
 
 ## Programming Languages
 
- * [Dao](http://daovm.net/demo.html) - Port of the [Dao](http://daovm.net/) language **new!**
+ * [Lua](http://kripken.github.io/lua.vm.js/repl.html) - The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) **new!**
+ * [Dao](http://daovm.net/demo.html) - Port of the [Dao](http://daovm.net/) language
  * [mruby](http://joshnuss.github.io/mruby-web-irb/) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
  * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript.
    * [Older Python demo](http://syntensity.com/static/python.html)
- * [Lua](http://syntensity.com/static/lua.html) - The Lua interpreter
 
 ## Graphics
 
