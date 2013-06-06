@@ -18,7 +18,7 @@
 
     **A.** Emscripten is mature and has been used to port a very long list of real-world codebases to JavaScript, including large projects like CPython, Poppler and Bullet. You can see some demos [here](https://github.com/kripken/emscripten/wiki).
 
-    However, there are some unavoidable limitations, since JavaScript is not native code: [[CodeGuidlinesAndLimitations]]
+    However, there are some unavoidable limitations, since JavaScript is not native code: [[CodeGuidelinesAndLimitations]]
 
   * **Q.** How fast will the compiled code be?
 
