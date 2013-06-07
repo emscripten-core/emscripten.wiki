@@ -1,5 +1,7 @@
 # Dynamic Linking / Separate Compilation
 
+**This page is outdated. See [Linking].**
+
 This is an outline of a plan for dynamic linking of emscripten-generated code.
 
 ## Goals
