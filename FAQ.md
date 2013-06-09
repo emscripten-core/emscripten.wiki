@@ -146,6 +146,8 @@
 
     In summary, the general procedure for making sure a function is accessible to be called from normal JS later is (1) make a C function interface (to avoid C++ name mangling), (2) run emcc with `-s EXPORTED_FUNCTIONS="['_main', '_yourCfunc']"` to make sure it is kept alive during optimization.
 
+    Another possible issue here is linking of `.a` files. `.a` files link only the internal object files needed by previous files on the command line, so the order of files matters, and this can be surprising. If you are linking `.a` files, make sure they are at the end of the list of files, and in the right order amongst themselves, or just use `.so` files instead in your project.
+
     Note: In LLVM 3.2 dead code elimination is significantly more aggressive. All functions not kept alive through EXPORTED_FUNCTIONS will be potentially eliminated. Make sure to keep the things you need alive using one or both of those methods.
 
   * **Q.** The FS API is not available when I build with closure?
