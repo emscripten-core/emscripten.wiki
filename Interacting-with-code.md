@@ -60,6 +60,13 @@ int main() {
 }
 ````
 
+**Note:** when using C++ you should encapsulate `extern void my_js();` in `extern "C" {}` block:
+````
+extern "C" {
+  extern void my_js();
+}
+````
+
 then you can implement `my_js` in JS by simply adding
 
 ````
