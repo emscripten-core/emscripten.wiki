@@ -8,7 +8,7 @@ This section contains basic instructions on how to start using Emscripten on a c
 
 1. Install Python 2.x (not 3.x) from http://www.python.org/.
    * e.g. [python-2.7.5.amd64.msi](http://python.org/ftp/python/2.7.5/python-2.7.5.amd64.msi) for a 64-bit install.
-   * Add the Python bin\ directory to your PATH.  (Open up System Settings, Advanced system properties, click Environment Variables.  Add "C:\Python27\bin" to the PATH, separated by a semicolon.)
+   * Add the Python bin\ directory to your PATH.  (Open up System Settings, Advanced system properties, click Environment Variables.  Add "C:\Python27\bin" to the PATH, separated by a semicolon.) If on the other hand `python.exe` appears in "C:\Python27" and not under bin\, just add "C:\Python27".
 2. Install node.js from http://nodejs.org/
    * e.g. [node-v0.10.8-x64.msi](http://nodejs.org/dist/v0.10.8/x64/node-v0.10.8-x64.msi)
 3. Download gcc 4.6 and llvm-clang 3.2, or see below for how to build LLVM/Clang from source.
