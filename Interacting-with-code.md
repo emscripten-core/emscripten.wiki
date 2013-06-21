@@ -81,6 +81,10 @@ to library.js. How this works is that when there is an external symbol, the comp
 
 You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside library.js. This lets you be more modular. See `test_js_libraries` in `tests/runner.py` for a complete working example, including the syntax you should use inside the JS library file.
 
+## Embind
+
+Embind is a method to communicate from JS to C++ and C++ to JS, in a C++-like manner (whereas JS libraries are using C APIs, and just one direction). The only downside is that it is not as lightweight as JS libraries. Docs: [[embind]].
+
 ## Other Methods
 
 You can directly interact in various other ways with the compiled code:
