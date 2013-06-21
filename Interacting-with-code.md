@@ -1,6 +1,8 @@
 # Interacting with Compiled Code
 
-If you are looking for how compiled code interacts with the browser environment, see [[Emscripten Browser Environment]].
+(If you are looking for how compiled code interacts with the browser environment, see [[Emscripten Browser Environment]].)
+
+There are various ways to connect and interact between JS and compiled C++ in JS. An overview appears in the second half of these slides: http://kripken.github.io/mloc_emscripten_talk/qcon.html
 
 ## Calling Compiled Functions From Normal JavaScript
 
