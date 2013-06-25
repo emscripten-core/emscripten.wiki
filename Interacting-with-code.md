@@ -81,6 +81,10 @@ to library.js. How this works is that when there is an external symbol, the comp
 
 You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside library.js. This lets you be more modular. See `test_js_libraries` in `tests/runner.py` for a complete working example, including the syntax you should use inside the JS library file.
 
+### Calling JS functions as function pointers from C
+
+You can use Runtime.addFunction to return an integer value that represents a function pointer. Passing that integer to C code then lets it call that value as a function pointer, and the JS function you sent to Runtime.addFunction will be called. See `test_add_function` in tests/runner.py for an example.
+
 ## Embind
 
 Embind is a method to communicate from JS to C++ and C++ to JS, in a C++-like manner (whereas JS libraries are using C APIs, and just one direction). The only downside is that it is not as lightweight as JS libraries. Docs: [[embind]].
