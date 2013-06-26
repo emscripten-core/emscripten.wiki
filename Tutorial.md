@@ -7,7 +7,7 @@ Emscripten is an open source LLVM to JavaScript compiler. With it, you can compi
 To use Emscripten and complete this tutorial, you need a few things:
 
 * The Emscripten code, from github (`git clone git://github.com/kripken/emscripten.git`. The master branch is fine, it is guaranteed to always be stable. We merge to master only after all tests pass.)
-* LLVM with Clang. [Version 3.2](http://llvm.org/releases/download.html) is the officially supported version, others may not work.  Note that the source for LLVM and Clang are separate downloads, and both are required.
+* LLVM with Clang. [Version 3.2](http://llvm.org/releases/download.html) is the officially supported version, others may not work. There are official clang binaries that include LLVM for some platforms, if yours is not there then you should get the LLVM and Clang sources and build them.
 * Node.js (0.8 or above)
 * Python 2.7.3
 
@@ -133,14 +133,6 @@ Further optimizations are done in `-O2`,
 
 If you inspect the generated code now, you will see it looks very different.
 
-You can also try the asm.js code generation mode in emscripten, using
-
-````
-./emcc -O2 -s ASM_JS=1 tests/hello_world.cpp
-````
-
-This structures the generated code in a way that allows JavaScript engines to execute it at very high speed (for more see the [asm.js site](http://asmjs.org)).
-
 ## Running the Emscripten Test Suite and Benchmarks
 
 Emscripten has an extensive test suite. You can run it with
@@ -149,7 +141,7 @@ Emscripten has an extensive test suite. You can run it with
 python tests/runner.py
 ````
 
-This will take a long time, perhaps several hours - there are many many tests! (You can make it faster by parallelizing the tests using nose, see the comment at the top of `runner.py`.) You can run an individual test as follows:
+This will take a long time, perhaps several hours - there are many many tests! You can run an individual test as follows:
 
 ````
 python tests/runner.py test_hello_world
