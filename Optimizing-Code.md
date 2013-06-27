@@ -20,7 +20,7 @@ To see what the different optimizations levels do, run
 
  * Optimization only makes sense when generating JavaScript, not when compiling to intermediate bitcode, and for that reason optimization flags are ignored unless the command will generate JavaScript. For more details see [[Building Projects]].
  * The meaning of `-O1, -O2` etc. in emcc are not identical to gcc, even though they have been chosen to be as familiar as possible! They can't be, because optimizing JavaScript is very different than optimizing native code. See the `--help` as mentioned before for details.
- * If you compile several files into a single JavaScript output, be sure to specify optimization during the last emcc invocation, where you transform the code into JavaScript. See [[Building Projects]] for details.
+ * If you compile several files into a single JavaScript output, be sure to specify the same optimization flags during all invocations of emcc - both when compiling sources into objects, and objects into JavaScript or HTML. See [[Building Projects]] for more details.
 
 ## Viewing code optimization passes
 
