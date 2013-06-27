@@ -56,6 +56,8 @@ emcc -O2 a.bc b.bc -o project.js
 
 By passing the same optimization flags during all stages, code will be properly optimized. Note that this goes not just for `-O2` and `-O1` but also for things like `-s OPTION=VALUE` which can affect optimization. Again, just pass the same flags during all compilation stages.
 
+ * You can control whether LLVM optimizations are run using `--llvm-opts N` where N is in 0-3. Sending `-O2 --llvm-opts 0` to emcc during all compilation stages will disable LLVM optimizations but utilize JS optimizations. This can be useful when debugging a build failure.
+
 ### Notes
 
  * It is better to generate .so files and not .a. Archives (.a) have some odd behaviors when linked with other files, the linker tries to be 'clever' and discard stuff it thinks is not needed. Shared libraries (.so) are simpler, and we do elimination of unneeded code later anyhow, so they are recommended. This is generally a simple change in your project's build system.
