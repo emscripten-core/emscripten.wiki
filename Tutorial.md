@@ -2,9 +2,10 @@
 
 Emscripten is an open source LLVM to JavaScript compiler. With it, you can compile C and C++ code into JavaScript and run it on the web. And it's easy! This tutorial will show you how to use it.
 
-## Super-Short Version
+## Super-Short Versions
 
-On OS X, [this gist](https://gist.github.com/dweekly/5873953) should get you straight to getting everything working (with small variations it should work on Linux too).
+* On OS X, [this gist](https://gist.github.com/dweekly/5873953) should get you straight to getting everything working (with small variations it should work on Linux too).
+* [Linux setup](https://earthserver.com/Setting_up_emscripten_development_environment_on_Linux)
 
 ## Requirements
 
