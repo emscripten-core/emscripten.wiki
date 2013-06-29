@@ -5,7 +5,7 @@ Emscripten is an open source LLVM to JavaScript compiler. With it, you can compi
 ## Super-Short Versions
 
 * On OS X, [this gist](https://gist.github.com/dweekly/5873953) should get you straight to getting everything working (with small variations it should work on Linux too).
-* [Linux setup](https://earthserver.com/Setting_up_emscripten_development_environment_on_Linux)
+* A [Linux setup](https://earthserver.com/Setting_up_emscripten_development_environment_on_Linux) by EarthServer
 
 ## Requirements
 
