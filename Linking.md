@@ -38,7 +38,7 @@ This approach gives us one final merged asm.js module, which can then run at max
 
 We can do something similar to the old approach we had, that is still in the codebase (but deprecated - see old_shared_libs for where it still works). Basically, make shared libs slower in that they have named globals, relocation offsets in each function pointer use.
 
-Perhaps instead of named globals, we could move some of the linker responsibility to the runtime - output the indexed globals structure and rewrite the module after patching the offsets at load.
+Perhaps instead of named globals, we could move some of the linker responsibility to the runtime - output the indexed globals structure and rewrite the module after patching the offsets at load. Or if rewriting is too taxing, perhaps all shared library global references could be outputted to reference a base offset that's passed into the shared library's closure.
 
 We would need to add logic to call a function pointer from another asm.js module, through trampolines.
 
