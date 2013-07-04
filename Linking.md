@@ -30,9 +30,17 @@ A good use case for static linking is a large codebase that you are working on, 
 * Run `emlink.py main.js side.js all.js`, which links the modules and generates all.js.
 * Use all.js in the same way as you would use a full rebuild of the whole project.
 
-## Issues
+(Note that we could reverse the roles of the main and side modules, and it should still work. However, it is a good idea to make the main module the one that changes less, since as mentioned above the standard libraries are linked in and compiled to JS in that one.)
 
-force stdlibs
+## Usage notes
+
+* The main module includes all the JS library code (and the side module includes none of it); this approach makes linking of JS library code trivial, and the downside of code size is not that big in a large project anyhow. However, it does mean we include GL emulation code, which can confuse some types of GL-using code. It is recommended to build the main module with `-s DISABLE_GL_EMULATION=1` unless you specifically know that you need emulation of older GL features.
+* Side modules do not link in standard libraries like libc and libc++, as mentioned above. As a consequence, if for example you use libc++ in the side module but not in the main module, neither will link in libc++ and the linked code will fail. To get around this, you can build the main module with `EMCC_FORCE_STDLIBS=1` to force inclusion of all standard libs; a more refined approach is to build the side module with `-v` in order to see which system libs are actually needed - look for `including lib[...]` messages - and building the main module with something like `EMCC_FORCE_STDLIBS=libcxxabi` (if you need libcxxabi). Note that you only need the first library mentioned, as each depends on the ones after it so they will be auto-included anyhow.
+
+## Limitations
+
+* Minification of function names is not done on linkable modules (neither main modules nor side modules), which increases code size. We could in principle do minification after linking of all modules, but this is not implemented yet.
+* The static linker links asm.js modules, and does not have all the rich metadata available to a normal linker. As a consequence, we duplicate some code and globals that a more optimal linker could coalesce. As mentioned above, the only way to get the best results is to build all the code together and not do static linking of JS.
 
 # Other use cases (not yet implemented)
 
@@ -40,7 +48,7 @@ force stdlibs
 
 This allows caching of libraries on the client, and linking them with code that is sent from the server that updates less frequently (and the result is then cached too).
 
-We can almost do this using the current static linking code. But we would need to convert a little python code to JS, and would need to consider what to do with minification.
+We can almost do this using the current static linking code. But we would need to convert a little python code to JS, figure out how to do reasonable dead code elimination despite linking, and would need to consider what to do with minification.
 
 ## Dynamic code loading on the client
 
