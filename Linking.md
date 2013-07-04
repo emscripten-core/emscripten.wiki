@@ -14,7 +14,7 @@ Code that is intended to be linked is called a "linkable module". There are two 
 
 ### Main modules
 
-Main modules are code that is runnable. If it still has missing symbols (that will be linked in), then it will fail when it tries to use them, of course, but otherwise it is usable. Main modules do not have any special relocation information embedded in them, they are very similar to normal Emscripten-generated code. The main difference is that some optimizations are disabled when building them, for example full dead-code elimination (which could remove things the other code to be linked would need) and function name minification (which would prevent linking from identifying which functions to link to what).
+Main modules are code that is runnable. If it still has missing symbols (that should be linked in later), then it will fail when it tries to use them, of course, but otherwise it is usable. Main modules do not have any special relocation information embedded in them, they are very similar to normal Emscripten-generated code. The main difference is that some optimizations are disabled when building them, for example full dead-code elimination (which could remove things the other code to be linked would need) and function name minification (which would prevent linking from identifying which functions to link to what).
 
 ### Side modules
 
@@ -26,12 +26,12 @@ A good use case for static linking is a large codebase that you are working on, 
 
 * Put the bulk of the project, that is not changing all the time, into the main module. That means compiling the bitcode for those files into JS using `-s MAIN_MODULE=1 -o main.js`. This generates a JS file that you will later link against.
 * Put the rest of the project, the small part you are compiling a lot, into the side module. That means compiling the bitcode for its files into JS using `-s SIDE_MODULE=1 -o side.js`.
-* Every time you do an iteration after changing some of those files, you rebuild the side module sources into a new build of the side module.
+* Every time you do an iteration after changing some of those files, you rebuild the side module sources into a new build of the side module, as just described.
 * Run `emlink.py main.js side.js all.js`, which links the modules and generates all.js.
 * Use all.js in the same way as you would use a full rebuild of the whole project.
 * When, less frequently, you want to see a fully-optimized build of minimal size, build all the code together into one big bitcode file and compile that into JS (not as a main module or a side module).
 
-(Note that we could reverse the roles of the main and side modules, and it should still work. However, it is a good idea to make the main module the one that changes less, since as mentioned above the standard libraries are linked in and compiled to JS in that one.)
+(Note that we could reverse the roles of the main and side modules, and it should still work; however, it is a good idea to make the main module the one that changes less, since as mentioned above the standard libraries are linked in and compiled to JS in that one. Note also that the `main()` function can be either in the main module or the side module, don't be confused by the term "main module".)
 
 ## Usage notes
 
