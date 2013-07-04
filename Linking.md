@@ -31,7 +31,11 @@ A good use case for static linking is a large codebase that you are working on, 
 * Use all.js in the same way as you would use a full rebuild of the whole project.
 * When, less frequently, you want to see a fully-optimized build of minimal size, build all the code together into one big bitcode file and compile that into JS (not as a main module or a side module).
 
-(Note that we could reverse the roles of the main and side modules, and it should still work; however, it is a good idea to make the main module the one that changes less, since as mentioned above the standard libraries are linked in and compiled to JS in that one. Note also that the `main()` function can be either in the main module or the side module, don't be confused by the term "main module".)
+### Clarifications
+
+Note that we could reverse the roles of the main and side modules in the above workflow, and it would still work. However, it is a good idea to make the main module the one that changes less, since as mentioned above the standard libraries are linked in and compiled to JS in that one.
+
+Note also that the `main()` function can be either in the main module or the side module, don't be confused by the term "main module" (it is the "main" module in that the other will be relocated "against" it, and that the system libs are in it.).
 
 ## Usage notes
 
