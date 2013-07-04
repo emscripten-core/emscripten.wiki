@@ -1,6 +1,6 @@
 # Static Linking
 
-Emscripten currently has support for static linking, using `emlink.py`. emlink takes two compiled codebases and generates a combined codebase. This is very similar to static linking in general, but different in some ways, because we are linking JavaScript here, and specifically asm.js modules of code. A general overview of using emlink is as follows:
+Emscripten has support for static linking, using `emlink.py`. emlink takes two compiled codebases and generates a combined codebase. This is very similar to static linking in general, but different in some ways, because we are linking JavaScript here, and specifically asm.js modules of code. A general overview of using emlink is as follows:
 
 * Compile one codebase using `-s MAIN_MODULE=1`, this is the "main module" (see below).
 * Compile another codebase using `-s SIDE_MODULE=1`, this is the "side module".
