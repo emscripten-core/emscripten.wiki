@@ -138,9 +138,9 @@
 
     **A.** You may need to compile the source code with `emcc -g`. `-g` tells the compiler to include debug info, which includes metadata about structures which is used to access those structures from Emscripten's JS libc implementation. (Adding `-g` is a workaround until we have a proper fix for this.)
 
-  * **Q.** Functions in my C/C++ source code vanish when I compile to JavaScript..?
+  * **Q.** Functions in my C/C++ source code vanish when I compile to JavaScript, and/or I get `No functions to process`..?
 
-    **A.** By default Emscripten does dead code elimination to minimize code size. However, it might end up removing functions you want to call yourself, that are not called from the compiled code (so the LLVM optimizer thinks they are unneeded). You can run emcc with `-s LINKABLE=1` which will disable link-time optimizations and dead code elimination, but this makes the code larger and less optimized than it could be. Instead, you should prevent specific functions from being eliminated by adding them to EXPORTED_FUNCTIONS (see `src/settings.js`), for example, run emcc with something like `-s EXPORTED_FUNCTIONS="['_main', '_my_func']"` in order to keep my_func from being removed/renamed (as well as `main()`)).
+    **A.** By default Emscripten does dead code elimination to minimize code size. However, it might end up removing functions you want to call yourself, that are not called from the compiled code (so the LLVM optimizer thinks they are unneeded). You can run emcc with `-s LINKABLE=1` which will disable link-time optimizations and dead code elimination, but this makes the code larger and less optimized than it could be. Instead, you should prevent specific functions from being eliminated by adding them to EXPORTED_FUNCTIONS (see `src/settings.js`), for example, run emcc with something like `-s EXPORTED_FUNCTIONS="['_main', '_my_func']"` in order to keep my_func from being removed/renamed (as well as `main()`)). Note that this assumes my_func is a C function, otherwise you would need to write out the C++ name mangling.
 
     It can be useful to compile with `EMCC_DEBUG=1` (`EMCC_DEBUG=1 emcc ..`). Then the compilation steps are split up and saved in `/tmp/emscripten_temp`. You can then see at what stage the code vanishes (you will need to do `llvm-dis` on the bitcode stages to read them, or `llvm-nm`, etc.).
 
