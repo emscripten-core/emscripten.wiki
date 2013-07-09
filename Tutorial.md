@@ -21,7 +21,6 @@ If you don't already have those things, get them now.
 Operating system notes:
 
 * If you are on windows, see [[Using Emscripten on Windows]] for detailed instructions for setting up Emscripten and all dependencies.
- * There is also an experimental automatic setup [here](https://github.com/prenaux/ham/wiki/Toolset:-Emscripten).
 * If you are on OS X, homebrew should be able to get you LLVM and Clang. They will probably show up in `/usr/bin` or `/usr/local/bin`.
  * A complete OS X guide for getting Emscripten and all the dependencies the test suite needs is at https://gist.github.com/1974955 (note that you don't need everything there just to run this tutorial)
 * If you are on Linux, things should be very simple for you and there is no need for any additional guide.
