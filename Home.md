@@ -33,6 +33,7 @@ Using Emscripten, you can
  * [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) - port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue. (Text-based - a rich web UI version is being worked on).
  * [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) - Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser!
  * [drahtkern tech demo](http://www.made-apps.biz/Media/Documents/html5/techdemo/drahtkern.html) - A cross-platform 3D engine techdemo developed by [MADE](http://www.made-apps.biz)
+ * [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) - A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/)
 
 ### WIP
 
