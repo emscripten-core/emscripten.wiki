@@ -17,6 +17,20 @@ The simplest thing to do is just tell emcc to package files for you,
 
 That command will generate file.html, and alongside it file.data which will contain all the files in `asset_dir/`. You can then distribute your application with just those two files.
 
+Assets can also be embedded directly into the html file:
+
+    emcc file.cpp -o file.html --embed-file asset_dir
+
+When this is done with a relative path, the prefixes will remain the same in the file system. For example:
+
+    emcc file.cpp -o file.html --embed-file ../../asset_dir
+
+Files will all be prefixed with ../../asset_dir/. To change this behavior, call emcc as follows:
+
+    emcc file.cpp -o file.html --embed-file ../../assets@/
+
+This will package the files at the root of the file system.
+
 You can also run the file packager manually, `tools/file_packager.py`. See docs in that file. It generates a `.data` file and `.js` file, which contains the manual commands to utilize the data file (emcc `--preload` just bundles that code in your normal generated output). You can then load that JavaScript before loading your main compiled code.
 
  * Note that this lets you do the file packaging without running emcc to compile your code, the two processes are separated this way.
