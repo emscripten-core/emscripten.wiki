@@ -33,6 +33,10 @@ Aside from these limitations, it's possible you ran into a bug in Emscripten, su
   * Missing functionality. For example, a library function which hasn't yet been implemented in Emscripten. Possible solutions here are to implement the function (see `library.js`) or to compile it from C++.
   * An actual mistake in Emscripten. Please report it!
 
+## Optimizations
+
+Try to build without optimizations (no `-O1` etc.). If that has an effect, you can try to disable LLVM optimizations specifically using `--llvm-opts`, see `emcc --help`.
+
 ## Useful Compilation Settings
 
 As already mentioned, some useful settings appear in `src/settings.js`. Change the settings there and then recompile the code to have them take effect. When code isn't running properly, you should compile with `ASSERTIONS`, and if that doesn't clear things up, then `SAFE_HEAP`. `ASSERTIONS` adds various runtime checks, and `SAFE_HEAP` adds even more (slow) memory access checks like dereferencing 0 and memory alignment issues. Additional settings are:
