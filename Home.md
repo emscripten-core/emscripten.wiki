@@ -108,6 +108,7 @@ Using Emscripten, you can
  * [[Talks]] - Talks about Emscripten.
  * [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript.
  * [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles etc.
+ * [[Filesystem Guide]]: How to preload and embed resources with Emscripten.
  * [[embind]]: Docs for embind, a convenient way to use compiled C++ code from normal JavaScript
  * [[Debugging]]: Check here if things go wrong.
  * [[EGL support in Emscripten]]
