@@ -225,7 +225,7 @@ val Array10_get(Array10& arr, size_t index) {
 
 EMSCRIPTEN_BINDINGS(non_member_functions) {
     class_<Array10>("Array10")
-        .function("get", &Array10_peek)
+        .function("get", &Array10_get)
         ;
 }
 ```
