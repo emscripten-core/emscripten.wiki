@@ -6,6 +6,8 @@ Emscripten has support for static linking, using `emlink.py`. emlink takes two c
 * Compile another codebase using `-s SIDE_MODULE=1`, this is the "side module".
 * Link them using `emlink.py main.js side.js output.js`
 
+While this example talks about two modules being linked, it is possible to link several. The result of linking a main module with a side module is a main module, which can then be linked with another side module.
+
 It is important to note that static linking of JS using emlink generates **suboptimal** results. The best results will always be achieved when building all the code into one big bitcode file and compiling that as a whole into JavaScript, because that allows whole-program optimizations that can be very important. Static linking can be useful during development, however: if you just modify a small part of your project and want to rebuild it, linking the changed part (that you just compiled again) with the rest of the code (that is unchanged) will be far faster than rebuilding the whole thing. For example, building Bullet from bitcode to JS takes over 10 seconds, but linking Bullet statically takes less than half a second.
 
 ## Linkable modules
