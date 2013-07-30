@@ -28,7 +28,7 @@ To compile the above example, run `emcc --bind -o quick_example.js quick_example
 <html>
   <script src="quick_example.js"></script>
   <script>
-    document.write('lerp result: ' + Module.lerp(1, 2, 3));
+    document.write('lerp result: ' + Module.lerp(1, 2, 0.5));
   </script>
 </html>
 ```
