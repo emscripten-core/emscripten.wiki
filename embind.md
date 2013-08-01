@@ -99,7 +99,7 @@ y.delete();
 
 # Value Types
 
-Imagine a common, small data type, like Point2f. Because manual memory management for basic types is onerous, embind provides support for value types.  Value tuples are converted to and from JavaScript Arrays and value structs are converted to and from JavaScript Objects.
+Imagine a common, small data type, like Point2f. Because manual memory management for basic types is onerous, embind provides support for value types.  Value arrays are converted to and from JavaScript Arrays and value objects are converted to and from JavaScript Objects.
 
 ```c++
 
@@ -116,12 +116,12 @@ struct PersonRecord {
 PersonRecord findPersonAtLocation(Point2f);
 
 EMSCRIPTEN_BINDINGS(my_value_example) {
-    value_tuple<Point2f>("Point2f")
+    value_array<Point2f>("Point2f")
         .element(&Point2f::x)
         .element(&Point2f::y)
         ;
 
-    value_struct<PersonRecord>("PersonRecord")
+    value_object<PersonRecord>("PersonRecord")
         .field("name", &PersonRecord::name)
         .field("age", &PersonRecord::age)
         ;
