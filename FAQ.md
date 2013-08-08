@@ -22,7 +22,7 @@
 
   * **Q.** How fast will the compiled code be?
 
-    **A.** Emscripten can generate JavaScript in [asm.js](http://asmjs.org) format, which is a subset of JavaScript designed to make it possible for JavaScript engines to execute very quickly (compile with `-s ASM_JS=1` to get asm.js-style output). With optimizations for asm.js, current results are execution 2X slower than native code (`clang -O2`); without such optimizations in a JS engine, results are around 4X on small benchmarks and 5X-10X on large codebases, see more details in [this presentation](http://kripken.github.com/mloc_emscripten_talk/#/27). The bottom line is that right now, speed is generally 4X-5X slower than native, but JavaScript engine improvements will soon bring that closer to 2X.
+    **A.** Emscripten's default code generation mode is in [asm.js](http://asmjs.org) format, which is a subset of JavaScript designed to make it possible for JavaScript engines to execute very quickly. See [here](http://arewefastyet.com/#machine=11&view=breakdown&suite=asmjs-ubench) for up-to-date benchmark results.
 
     To run the emscripten benchmark suite yourself, do `python tests/runner.py benchmark`.
 
