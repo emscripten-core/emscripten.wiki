@@ -47,9 +47,9 @@ As already mentioned, some useful settings appear in `src/settings.js`. Change t
 
 ## Inspecting the Generated Code
 
-If you compile with `-O2 --closure 0` you get optimized code with native-looking loops, without identifier minifying so function and variable names are almost unchanged. Function names will have C++ name mangling if they are not C functions, and variable names may be slightly modified, but overall it should be easy to look at the generated code and original source and match them up more or less. This can sometimes be very useful for debugging.
+If you compile with `-g` the code should be fairly debuggable: Function names are preserved (except for C++ name mangling, use c++filt for those) and to some degree variable names as well. It should be possible to look at the generated code and original source and match them up more or less. This can sometimes be very useful for debugging.
 
-Make sure when doing so not to compile with something like `-s INLINING_LIMIT=0`. Without an inlining limit, inlining will make figuring out where code came from very difficult. The default inlining limit is ok to leave as is.
+`-g` is the same as `-g3`. See `emcc --help` for more details on the various debugging levels. Another useful one is `-g4` which will preserve LLVM debug info, showing filenames and line numbers inline in the generated code (so you can match it up to the original C/C++), and also create a SourceMaps file so that you can see the original sources in the browser debugger.
 
 ## The AutoDebugger
 
