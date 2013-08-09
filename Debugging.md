@@ -54,10 +54,10 @@ If you compile with `-g` the code should be fairly debuggable: Function names ar
 JS optimizations can strip out debug info or make it less readable. You can try something like
 
 ````
-./emcc -g4 tests/hello_world.c -s RELOOP=1 --llvm-opts 2
+/emcc -O2 --js-opts 0 -g4 tests/hello_world_loop.cpp
 ````
 
-which applies only LLVM opts, the JS relooper, and keeps debug info, giving
+which applies only LLVM opts, and basic JS opts but not the JS optimizer, which retains debug info, giving
 
 ````
 function _main() {
