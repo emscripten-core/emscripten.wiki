@@ -51,6 +51,22 @@ If you compile with `-g` the code should be fairly debuggable: Function names ar
 
 `-g` is the same as `-g3`. See `emcc --help` for more details on the various debugging levels. Another useful one is `-g4` which will preserve LLVM debug info, showing filenames and line numbers inline in the generated code (so you can match it up to the original C/C++), and also create a SourceMaps file so that you can see the original sources in the browser debugger.
 
+JS optimizations can strip out debug info or make it less readable. You can try something like
+
+````
+./emcc -g4 tests/hello_world.c -s RELOOP=1 --llvm-opts 2
+````
+
+which applies only LLVM opts, the JS relooper, and keeps debug info, giving
+
+````
+function _main() {
+ var label = 0;
+ var $puts=_puts(((8)|0)); //@line 4 "tests/hello_world.c"
+ return 1; //@line 5 "tests/hello_world.c"
+}
+````
+
 ## The AutoDebugger
 
 The 'nuclear option' when debugging is to use the **autodebugger tool**. The autodebugger will rewrite the LLVM bitcode so it prints out each store to memory. You can then run the exact same LLVM bitcode in the LLVM interpreter (lli) and JavaScript, and compare the output (`diff` is useful if the output is large). For how to use the autodebugger tool, see the `autodebug` test.
