@@ -112,6 +112,7 @@ Using Emscripten, you can
  * [[embind]]: Docs for embind, a convenient way to use compiled C++ code from normal JavaScript
  * [[Debugging]]: Check here if things go wrong.
  * [[EGL support in Emscripten]]
+ * [[Browser limitations]]: Describes hard limits and unsupported features on different browsers that Emscripten cannot workaround.
  * DRAFT: [[Library Support]] - A discussion about how to provide common prebuilt libraries.
 
 # Get in Touch
