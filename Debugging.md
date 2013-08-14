@@ -37,6 +37,8 @@ Aside from these limitations, it's possible you ran into a bug in Emscripten, su
 
 Try to build without optimizations (no `-O1` etc.). If that has an effect, you can try to disable LLVM optimizations specifically using `--llvm-opts`, see `emcc --help`.
 
+Build with `EMCC_DEBUG=2` to get intermediate files for the js optimization phases (output to `/tmp/emscripten_temp`).
+
 ## Useful Compilation Settings
 
 As already mentioned, some useful settings appear in `src/settings.js`. Change the settings there and then recompile the code to have them take effect. When code isn't running properly, you should compile with `ASSERTIONS`, and if that doesn't clear things up, then `SAFE_HEAP`. `ASSERTIONS` adds various runtime checks, and `SAFE_HEAP` adds even more (slow) memory access checks like dereferencing 0 and memory alignment issues. Additional settings are:
