@@ -12,9 +12,11 @@ This section contains basic instructions on how to start using Emscripten on a c
    * Add the Python bin\ directory to your PATH.  (Open up System Settings, Advanced system properties, click Environment Variables.  Add "C:\Python27\bin" to the PATH, separated by a semicolon.) If on the other hand `python.exe` appears in "C:\Python27" and not under bin\, just add "C:\Python27".
 2. Install node.js from http://nodejs.org/
    * e.g. [node-v0.10.8-x64.msi](http://nodejs.org/dist/v0.10.8/x64/node-v0.10.8-x64.msi)
-3. Download gcc 4.6 and llvm-clang 3.2, or see below for how to build LLVM/Clang from source.
-   * [x86_64-w64-mingw32-gcc-4.6.3-2-release-win64_rubenvb.7z](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/gcc-4.6-release/x86_64-w64-mingw32-gcc-4.6.3-2-release-win64_rubenvb.7z/download)
-   * [x86_64-w64-mingw32-clang-3.2-release-win64_rubenvb.7z](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/clang-3.2-release/x86_64-w64-mingw32-clang-3.2-release-win64_rubenvb.7z/download)
+3. Setup gcc 4.6 and llvm-clang 3.2.
+   * If you like building the tools yourself or plan to use the Visual Studio integration (for which you need 32-bit versions of the tools) see below for how to build LLVM/Clang from source.
+   * Otherwise download the following 64-bit builds
+   *   *   * [x86_64-w64-mingw32-gcc-4.6.3-2-release-win64_rubenvb.7z](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/gcc-4.6-release/x86_64-w64-mingw32-gcc-4.6.3-2-release-win64_rubenvb.7z/download)
+   *   *   * [x86_64-w64-mingw32-clang-3.2-release-win64_rubenvb.7z](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/clang-3.2-release/x86_64-w64-mingw32-clang-3.2-release-win64_rubenvb.7z/download)
    * Extract both of them using [7zip](http://7-zip.org) to the same location, e.g. C:\mingw64
 4. If you do not already have a git client, Install [Github for Windows](http://windows.github.com/).
 5. Clone the `kripken/emscripten` repository from github.  The emscripten repository contains the main compiler tool for compiling C/C++ programs to JavaScript.
