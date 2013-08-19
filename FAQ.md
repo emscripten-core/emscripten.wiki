@@ -144,9 +144,9 @@
 
     It can be useful to compile with `EMCC_DEBUG=1` (`EMCC_DEBUG=1 emcc ..`). Then the compilation steps are split up and saved in `/tmp/emscripten_temp`. You can then see at what stage the code vanishes (you will need to do `llvm-dis` on the bitcode stages to read them, or `llvm-nm`, etc.).
 
-    One possible cause of vanishing code is an LLVM LTO bug. If that happens, you will see the code vanish in the LTO stage when using `EMCC_DEBUG=1`. You can turn LTO off with `--llvm-lto 0` passed to emcc , or setting LINKABLE to 1 as mentioned before.
-
     In summary, the general procedure for making sure a function is accessible to be called from normal JS later is (1) make a C function interface (to avoid C++ name mangling), (2) run emcc with `-s EXPORTED_FUNCTIONS="['_main', '_yourCfunc']"` to make sure it is kept alive during optimization.
+
+    If your function is used in other functions, LLVM may inline it and it will not show up. In this case you can define it with `void EMSCRIPTEN_KEEPALIVE yourCfunc() {..}` which will preserve it (along with EXPORTED_FUNCTIONS).
 
     Another possible issue here is linking of `.a` files. `.a` files link only the internal object files needed by previous files on the command line, so the order of files matters, and this can be surprising. If you are linking `.a` files, make sure they are at the end of the list of files, and in the right order amongst themselves, or just use `.so` files instead in your project.
 
