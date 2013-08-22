@@ -11,7 +11,8 @@ This section contains basic instructions on how to start using Emscripten on a c
    * If you plan to use the Visual Studio integration, do NOT install the 64-bit version. Get the 32-bit version of python from [python-2.7.5.msi](http://python.org/ftp/python/2.7.5/python-2.7.5.msi).
    * Add the Python bin\ directory to your PATH.  (Open up System Settings, Advanced system properties, click Environment Variables.  Add "C:\Python27\bin" to the PATH, separated by a semicolon.) If on the other hand `python.exe` appears in "C:\Python27" and not under bin\, just add "C:\Python27".
 2. Install node.js from http://nodejs.org/
-   * e.g. [node-v0.10.8-x64.msi](http://nodejs.org/dist/v0.10.8/x64/node-v0.10.8-x64.msi)
+   * e.g. [node-v0.10.17-x64.msi](http://nodejs.org/dist/v0.10.17/x64/node-v0.10.17-x64.msi)
+   * If you plan to use the Visual Studio integration, do NOT install the 64-bit version. Get the 32-bit version of node.js from [node-v0.10.17-x86.msi](http://nodejs.org/dist/v0.10.17/node-v0.10.17-x86.msi).
 3. Setup gcc 4.6 and llvm-clang 3.2.
    * If you like building the tools yourself or plan to use the Visual Studio integration (for which you need 32-bit versions of the tools) see below for how to build LLVM/Clang from source.
    * Otherwise download the following 64-bit builds
