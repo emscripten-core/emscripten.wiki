@@ -53,7 +53,7 @@ Note also that the `main()` function can be either in the main module or the sid
 
 # Dynamic linking using dlopen()
 
-Initial dynamic linking support using `dlopen()` is present for asm.js. Similarly to static linking as discussed above, create a main module and a side module. The main module is the main program, and the side module is the shared library. You should build both with the additional flag `-s DLOPEN_SUPPORT=1`. The main module should then be able to dlopen the child, which should be accessible to it as a file (so you should preload or embed it etc.).
+Initial dynamic linking support using `dlopen()` is present for asm.js. Similarly to static linking as discussed above, create a main module and a side module. The main module is the main program, and the side module is the shared library. You should build both with the additional flag `-s DLOPEN_SUPPORT=1`. The main module should then be able to dlopen the shared library, which should be accessible to it as a file (so you should preload or embed it etc.).
 
 There are some limitations of dlopen support for asm.js:
 
