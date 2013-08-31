@@ -79,12 +79,3 @@ Note: In non-asm code, there is an older option of `BUILD_AS_SHARED_LIB` which h
 This allows caching of libraries on the client, and linking them with code that is sent from the server that updates less frequently (and the result is then cached too).
 
 We can almost do this using the current static linking code. But we would need to convert a little python code to JS, figure out how to do reasonable dead code elimination despite linking, and would need to consider what to do with minification.
-
-# Approaches
-## Dynamic linking
-
-We can do something similar to the old approach we had, that is still in the codebase (but deprecated - see old_shared_libs for where it still works). Basically, make shared libs slower in that they have named globals, relocation offsets in each function pointer use.
-
-Perhaps instead of named globals, we could move some of the linker responsibility to the runtime - output the indexed globals structure and rewrite the module after patching the offsets at load.
-
-We would need to add logic to call a function pointer from another asm.js module, through trampolines.
