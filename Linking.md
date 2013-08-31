@@ -1,5 +1,7 @@
 This page describes how asm.js emitted by emscripten can be linked. asm.js format is very structured, and hence easier to link, so we have focused on that. Note though that asm.js code generation is off in unoptimized code (-O0 or no -Ox specified), so you will not be able to link unoptimized code. (However there is also some linking support for non-asm.js code, which is older and less recommended, see notes below for dlopen.)
 
+Two forms of linking are supported, static linking and dynamic linking/dlopen, both of which are described below.
+
 # Static Linking
 
 Emscripten has support for static linking of asm.js code, using `emlink.py`. emlink takes two compiled codebases and generates a combined codebase. This is very similar to static linking in general, but different in some ways, because we are linking JavaScript here, and specifically asm.js modules of code. A general overview of using emlink is as follows:
