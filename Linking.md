@@ -1,3 +1,6 @@
+
+This page describes how asm.js emitted by emscripten can be linked. asm.js format is very structured, and hence easier to link, so we have focused on that. Note though that asm.js code generation is off in unoptimized code (-O0 or no -Ox specified), so you will not be able to link unoptimized code. There is also some linking support for non-asm.js code, which is older and less recommended, see notes below for dlopen.
+
 # Static Linking
 
 Emscripten has support for static linking of asm.js code, using `emlink.py`. emlink takes two compiled codebases and generates a combined codebase. This is very similar to static linking in general, but different in some ways, because we are linking JavaScript here, and specifically asm.js modules of code. A general overview of using emlink is as follows:
@@ -9,8 +12,6 @@ Emscripten has support for static linking of asm.js code, using `emlink.py`. eml
 While this example talks about two modules being linked, it is possible to link several. The result of linking a main module with a side module is a main module, which can then be linked with another side module.
 
 It is important to note that static linking of JS using emlink generates **suboptimal** results. The best results will always be achieved when building all the code into one big bitcode file and compiling that as a whole into JavaScript, because that allows whole-program optimizations that can be very important. Static linking can be useful during development, however: if you just modify a small part of your project and want to rebuild it, linking the changed part (that you just compiled again) with the rest of the code (that is unchanged) will be far faster than rebuilding the whole thing. For example, building Bullet from bitcode to JS takes over 10 seconds, but linking Bullet statically takes less than half a second.
-
-Note that all this is for asm.js format (which is very structured and hence easier to link). asm.js code generation is off in unoptimized code (-O0 or no -Ox specified), so you will not be able to link unoptimized code.
 
 ## Linkable modules
 
