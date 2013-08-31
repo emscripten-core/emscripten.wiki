@@ -53,7 +53,7 @@ Note also that the `main()` function can be either in the main module or the sid
 
 # Dynamic linking using dlopen()
 
-Initial dynamic linking support using `dlopen()` is present for asm.js. Similarly to static linking as discussed above, create a main module and a side module. You should build both with the additional flag `-s DLOPEN_SUPPORT=1`. The main module should then be able to dlopen the child, which should be accessible to it as a file (so you should preload or embed it etc.).
+Initial dynamic linking support using `dlopen()` is present for asm.js. Similarly to static linking as discussed above, create a main module and a side module. The main module is the main program, and the side module is the shared library. You should build both with the additional flag `-s DLOPEN_SUPPORT=1`. The main module should then be able to dlopen the child, which should be accessible to it as a file (so you should preload or embed it etc.).
 
 There are some limitations of dlopen support for asm.js:
 
@@ -65,6 +65,7 @@ Some things to take into account when using dlopen with asm.js:
 
 * More stack space is used than normal: each module has its own stack.
 * You need to export (EXPORTED_FUNCTIONS) things in the main module that the side module (the one dlopened) will use, like say malloc (which is already in EXPORTED_FUNCTIONS by default, need to leave it there and add other stuff you might need).
+* You need to make sure LLVM does not eliminate stuff you want to access through `dlsym()`. Use `EMSCRIPTEN_KEEPALIVE` from `emscripten.h` on the functions and globals you want to export from the shared library.
 * Function pointer calls become slower with `DLOPEN_SUPPORT`, because they need to be able to cross modules. This is not much optimized yet.
 
 As always, a good source of example code is in the test suite, search for DLOPEN_SUPPORT, MAIN_MODULE, etc. Code in the test suite is always guaranteed to work.
