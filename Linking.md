@@ -1,6 +1,6 @@
 # Static Linking
 
-Emscripten has support for static linking, using `emlink.py`. emlink takes two compiled codebases and generates a combined codebase. This is very similar to static linking in general, but different in some ways, because we are linking JavaScript here, and specifically asm.js modules of code. A general overview of using emlink is as follows:
+Emscripten has support for static linking of asm.js code, using `emlink.py`. emlink takes two compiled codebases and generates a combined codebase. This is very similar to static linking in general, but different in some ways, because we are linking JavaScript here, and specifically asm.js modules of code. A general overview of using emlink is as follows:
 
 * Compile one codebase using `-s MAIN_MODULE=1`, this is the "main module" (see below).
 * Compile another codebase using `-s SIDE_MODULE=1`, this is the "side module".
@@ -9,6 +9,8 @@ Emscripten has support for static linking, using `emlink.py`. emlink takes two c
 While this example talks about two modules being linked, it is possible to link several. The result of linking a main module with a side module is a main module, which can then be linked with another side module.
 
 It is important to note that static linking of JS using emlink generates **suboptimal** results. The best results will always be achieved when building all the code into one big bitcode file and compiling that as a whole into JavaScript, because that allows whole-program optimizations that can be very important. Static linking can be useful during development, however: if you just modify a small part of your project and want to rebuild it, linking the changed part (that you just compiled again) with the rest of the code (that is unchanged) will be far faster than rebuilding the whole thing. For example, building Bullet from bitcode to JS takes over 10 seconds, but linking Bullet statically takes less than half a second.
+
+Note that all this is for asm.js format (which is very structured and hence easier to link). asm.js code generation is off in unoptimized code (-O0 or no -Ox specified), so you will not be able to link unoptimized code.
 
 ## Linkable modules
 
@@ -49,6 +51,26 @@ Note also that the `main()` function can be either in the main module or the sid
 * Minification of function names is not done on linkable modules (neither main modules nor side modules), which increases code size. We could in principle do minification after linking of all modules, but this is not implemented yet.
 * The static linker links asm.js modules, and does not have all the rich metadata available to a normal linker. As a consequence, we duplicate some code and globals that a more optimal linker could coalesce. As mentioned above, the only way to get the best results is to build all the code together and not do static linking of JS.
 
+# Dynamic linking using dlopen()
+
+Initial dynamic linking support using `dlopen()` is present for asm.js. Similarly to static linking as discussed above, create a main module and a side module. You should build both with the additional flag `-s DLOPEN_SUPPORT=1`. The main module should then be able to dlopen the child, which should be accessible to it as a file (so you should preload or embed it etc.).
+
+There are some limitations of dlopen support for asm.js:
+
+* C++ exceptions thrown in one module cannot be caught in another module.
+* longjmp performed in one module cannot return to another module.
+* Functions returning 64-bit values will break (return incorrect values) when called across modules.
+
+Some things to take into account when using dlopen with asm.js:
+
+* More stack space is used than normal: each module has its own stack.
+* You need to export (EXPORTED_FUNCTIONS) things in the main module that the side module (the one dlopened) will use, like say malloc (which is already in EXPORTED_FUNCTIONS by default, need to leave it there and add other stuff you might need).
+* Function pointer calls become slower with `DLOPEN_SUPPORT`, because they need to be able to cross modules. This is not much optimized yet.
+
+As always, a good source of example code is in the test suite, search for DLOPEN_SUPPORT, MAIN_MODULE, etc. Code in the test suite is always guaranteed to work.
+
+Note: In non-asm code, there is an older option of `BUILD_AS_SHARED_LIB` which has fewer limitations. See the test runner for examples.
+
 # Other use cases (not yet implemented)
 
 ## Static linking on the client
@@ -56,10 +78,6 @@ Note also that the `main()` function can be either in the main module or the sid
 This allows caching of libraries on the client, and linking them with code that is sent from the server that updates less frequently (and the result is then cached too).
 
 We can almost do this using the current static linking code. But we would need to convert a little python code to JS, figure out how to do reasonable dead code elimination despite linking, and would need to consider what to do with minification.
-
-## Dynamic code loading on the client
-
-dlopen, dlsym, etc. This is needed for things like Python loading modules are runtime, etc.
 
 # Approaches
 ## Dynamic linking
