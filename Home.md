@@ -93,6 +93,7 @@ Using Emscripten, you can
  * [[Using Emscripten from Visual Studio 2010]]
  * [[Getting Started on Mac OS X]]
  * [[Getting Started on Ubuntu 12.10]]
+ * [[Emscripten SDK]]
 
 # Technical Documentation
 
