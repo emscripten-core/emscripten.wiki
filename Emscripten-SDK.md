@@ -1,6 +1,7 @@
-To make it quick to set up and maintain an Emscripten development environment, the Emscripten toolchain is available as a standalone Emscripten SDK. The SDK provides all the required tools, such as Clang, Python, Node.js and Visual Studio integration along with an update mechanism that makes it simple to migrate to newer Emscripten versions as they are released.
+Emscripten SDK
+==============
 
-The SDK also allows hooking onto the two main git branches 'incoming' and 'master', in case one wants to follow or participate in the latest development.
+To make it quick and easy to set up and maintain an Emscripten development environment, the whole Emscripten toolchain is available as a standalone Emscripten SDK. The SDK provides all the required tools, such as Clang, python node.js and Visual Studio integration along with an update mechanism that makes it simple to migrate to newer Emscripten versions as they are released.
 
 Get the SDK
 -----------
@@ -12,13 +13,21 @@ Windows:
 * [emsdk-1.5.6-full.exe](http://clb.demon.fi/emscripten/releases/emsdk-1.5.6-full.exe): Emscripten SDK 1.5.6 Offline Installer is a NSIS installer that bundles together the Emscripten 1.5.6 toolchain as an offline-installable package.
 * [emsdk-portable.zip](http://clb.demon.fi/emscripten/releases/emsdk-portable.zip): Portable Emscripten SDK is a portable version of the Emscripten SDK that does not require system installation privileges.
 
-Note: Currently the Emscripten SDK is Windows-only, but it is being developed with the goal in mind of extending it to OSX and possibly Linux as well.
+Mac OS X:
 
-##### Installing using the NSIS Installer
+1. Download [emsdk](http://clb.demon.fi/emscripten/emsdk) (.py script) and place it to a directory you want to locate the Emscripten SDK into.
+2. In command line, make the emsdk script executable by typing `chmod +x emsdk` in the directory you placed the script into.
+3. Run `./emsdk update`. This will fetch the latest registry of available tools.
+4. Run `./emsdk install latest`. This will download and install the latest SDK tools.
+5. Run `./emsdk activate latest`. This will set up ~/.emscripten to point to the SDK.
+
+Windows: Installing using the NSIS Installer
+-----------------------------------
 
 The NSIS installers register the Emscripten SDK as a 'standard' Windows application. To install the SDK, download a NSIS .exe file above, double-click on it, and run through the installer to perform the installation. After the installer finishes, the full Emscripten toolchain will be available in the directory that was chosen during the installation, and no other steps are necessary. If your system has Visual Studio 2010 installed, the vs-tool MSBuild plugin will be automatically installed as well.
 
-##### Installing the Portable SDK
+Windows: Installing the Portable SDK
+---------------------------
 
 The Portable Emscripten SDK is a no-installer version of the SDK package. It is identical to the NSIS installer, except that it does not interact with the Windows registry, which allows Emscripten to be used on a computer without administrative privileges, and the ability to migrate the installation from one location (directory or computer) to another by just copying/zipping up the directory contents.
 
@@ -91,13 +100,27 @@ The command `emsdk update` will fetch package information for all new tools and 
 
 You can toggle between different tools and SDK versions by running `emsdk activate <tool/sdk name>`.
 
-##### How do I use the git branches 'incoming' and 'master' instead of a fixed release?
-
-The kripken/emscripten/incoming and kripken/emscripten/master branches are presented as two tools emscripten-incoming and emscripten-master, respectively. For example, to use the latest incoming branch, run `emsdk install sdk-incoming-32bit` followed by `emsdk activate sdk-incoming-32bit`.
-
 Uninstalling the Emscripten SDK
 -------------------------------
 
 If you installed the SDK using a NSIS installer, launch 'Control Panel' -> 'Uninstall a program' -> 'Emscripten SDK'.
 
-If you want to remove a Portable SDK, just delete the directory where you unzipped the Portable SDK into.
+If you want to remove a Portable SDK, just delete the directory where you put the Portable SDK into.
+
+Platform-Specific Notes
+-----------------------
+
+##### Mac OS X
+
+* On OSX, the git tool will not be installed automatically. Git is not a required core component, and is only needed if you want to use one of the development branches emscripten-incoming or emscripten-master directly, instead of the fixed releases. To install git on OSX, you can
+
+	1. Install XCode, and in XCode, install XCode Command Line Tools. This will provide git to the system PATH. For more help on this step, see http://stackoverflow.com/questions/9329243/xcode-4-4-command-line-tools
+	2. Install git directly from http://git-scm.com/
+
+* Also, on OSX, java is not bundled with the Emscripten SDK. After installing emscripten via emsdk, typing 'emcc --help' should pop up a OSX dialog "Java is not installed. To open java, you need a Java SE 6 runtime. Would you like to install one now?" that will automatically download a Java runtime to the system.
+
+* Emscripten requires the command line tool 'python2' to be present on OSX. On default OSX installations, this does not exist. To manually work around this issue, see step 10 at https://github.com/kripken/emscripten/wiki/Getting-started-on-Mac-OS-X
+
+##### Windows
+
+* Whereas OSX and Linux tools only ship 64-bit executables of the toolchain, on Windows the 32-bit version of the toolchain is available. This is due to a detected incompatibility with Visual Studio 2010 and 64-bit tools.
