@@ -1,6 +1,6 @@
 This page describes how asm.js emitted by emscripten can be linked. asm.js format is very structured, and hence easier to link, so we have focused on that. Note though that asm.js code generation is off in unoptimized code (-O0 or no -Ox specified), so you will not be able to link unoptimized code. (However there is also some linking support for non-asm.js code, which is older and less recommended, see notes below for dlopen.)
 
-Two forms of linking are supported, static linking and dynamic linking/dlopen, both of which are described below.
+Two forms of linking are supported, **static** linking and **dynamic code loading (dlopen)**, both of which are described below.
 
 # Static Linking
 
@@ -53,7 +53,7 @@ Note also that the `main()` function can be either in the main module or the sid
 * Minification of function names is not done on linkable modules (neither main modules nor side modules), which increases code size. We could in principle do minification after linking of all modules, but this is not implemented yet.
 * The static linker links asm.js modules, and does not have all the rich metadata available to a normal linker. As a consequence, we duplicate some code and globals that a more optimal linker could coalesce. As mentioned above, the only way to get the best results is to build all the code together and not do static linking of JS.
 
-# Dynamic linking using dlopen()
+# Dynamic code loading / dlopen()
 
 Initial dynamic linking support using `dlopen()` is present for asm.js. Similarly to static linking as discussed above, create a main module and a side module. The main module is the main program, and the side module is the shared library. You should build both with the additional flag `-s DLOPEN_SUPPORT=1`. The main module should then be able to dlopen the shared library, which should be accessible to it as a file (so you should preload or embed it etc.).
 
