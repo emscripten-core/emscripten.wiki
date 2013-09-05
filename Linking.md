@@ -59,7 +59,7 @@ Initial dynamic linking support using `dlopen()` is present for asm.js. Similarl
 
 There are some current limitations of dlopen support for asm.js:
 
-* C++ exceptions and longjmp will not work in many cases.
+* C++ exceptions are not supported
 * Functions returning 64-bit values will break (return incorrect values) when called across modules.
 
 Some things to take into account when using dlopen with asm.js:
