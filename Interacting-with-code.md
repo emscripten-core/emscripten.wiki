@@ -49,7 +49,20 @@ That allocates a buffer, copies in some data, then calls a C function to process
 
 ## Calling JavaScript From C/C++
 
-The most direct way is to just use `emscripten_run_script`, which basically runs some JS code from C/C++ using eval. So `emscripten_run_script("alert('hi')");` will show an alert with 'hi'. This is not very fast though.
+The most direct way is to just use `emscripten_run_script`, which basically runs some JS code from C/C++ using eval. So `emscripten_run_script("alert('hi')");` will show an alert with 'hi'. This is not very fast though. A faster alternative is to write "inline JavaScript", basically the same as inline assembly would be used, for example
+
+````
+#include <emscripten.h>
+int main() {
+  EM_ASM(
+    alert('hello world!');
+    throw 'all done';
+  );
+  return 0;
+}
+````
+
+If you compile that C file, emscripten will output those two lines of JavaScript directly in the generated code, so that when the compiled program is run you will see an alert and then an exception thrown. You can also use the more general `asm()` syntax to read and write to local variables, just like normal inline assembly.
 
 More generally, our entire libc, SDL etc. implementations are exactly JS code that is called from C/C++ using a C API. You can add your own libraries as well. For example, if you have some C code like this
 
