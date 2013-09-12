@@ -150,7 +150,7 @@ The `FS` object provides several methods to create files, folders, devices and s
 
 It is important to only preload the files your app actually needs, to reduce download size and improve startup speed. There is an option to log all the actually used files during runtime, which you can use to figure out which files your app actually needs. To use it, define `logReadFiles` on the Module object. `Module.printErr` will then be called on each file that is read from, so you can define that function to log to a convenient place.
 
-You can also look at `FS.readFiles`, which will be an object whose keys are all the files that were read from. This might be easier to use than logging.
+You can also look at `FS.readFiles`, which will be an object whose keys are all the files that were read from. This might be easier to use than logging. Note that you can also modify the object, even remove it entirely. This can be useful in order to see which files are read between two points in time in your app, for example.
 
 ## Serializing and Restoring
 
