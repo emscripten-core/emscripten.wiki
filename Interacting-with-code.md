@@ -62,7 +62,9 @@ int main() {
 }
 ````
 
-If you compile that C file, emscripten will output those two lines of JavaScript directly in the generated code, so that when the compiled program is run you will see an alert and then an exception thrown. You can also use the more general `asm()` syntax to read and write to local variables, just like normal inline assembly.
+If you compile that C file, emscripten will output those two lines of JavaScript directly in the generated code, so that when the compiled program is run you will see an alert and then an exception thrown. You can also use the more general `asm()` syntax to read and write to local variables, just like normal inline assembly. 
+
+**Note:** When using the EM_ASM macro, ensure that you only use single quotes('). Double quotes(") will cause a syntax error that is not detected by the compiler and is only shown when looking at a javascript console while running the offending code. 
 
 More generally, our entire libc, SDL etc. implementations are exactly JS code that is called from C/C++ using a C API. You can add your own libraries as well. For example, if you have some C code like this
 
