@@ -30,7 +30,7 @@ Side modules are code that is only intended to be linked to a main module, it ca
 
 A good use case for static linking is a large codebase that you are working on, but only modifying a small number of files, and want to rapidly iterate and not wait for entire builds. A recommended workflow for that is as follows:
 
-* Put the bulk of the project, that is not changing all the time, into the main module. That means compiling the bitcode for those files into JS using `-s MAIN_MODULE=1 -o main.js`. This generates a JS file that you will later link against.
+* Put the bulk of the project, that is not changing all the time, into the main module. That means compiling the bitcode for those files into JS using `-s MAIN_MODULE=1 -o main.js`. In addition, the main module is where you put all your pre-written javascript (that you specify with `--js-library` and `--pre-run`, etc...). This generates a JS file that you will later link against.
 * Put the rest of the project, the small part you are compiling a lot, into the side module. That means compiling the bitcode for its files into JS using `-s SIDE_MODULE=1 -o side.js`.
 * Every time you do an iteration after changing some of those files, you rebuild the side module sources into a new build of the side module, as just described.
 * Run `emlink.py main.js side.js all.js`, which links the modules and generates all.js.
