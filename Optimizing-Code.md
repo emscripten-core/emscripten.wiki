@@ -48,6 +48,6 @@ If you run emcc with `EMCC_DEBUG=1` (so, something like `EMCC_DEBUG=1 emcc`), th
 
 ## Inlining
 
-Inlining often generates large functions. These allow the compiler's optimizations to be more effective, but have downsides for JS engines: They often do not try to optimize big functions for fear or long JIT times, or they do JIT them and it causes noticeable pauses.
+Inlining often generates large functions. These allow the compiler's optimizations to be more effective, but have downsides for JS engines: They often do not try to optimize big functions for fear or long JIT times, or they do JIT them and it causes noticeable pauses. So ironically (or paradoxically) using -O1 or -O2, which inline by default, can actually decrease performance in some cases.
 
-You can try to avoid this issue by disabling inlining in specific files, or by using the outliner feature, see [this blog post](http://mozakai.blogspot.com/2013/08/outlining-workaround-for-jits-and-big.html).
+You can try to avoid this issue by disabling inlining (in specific files or everywhere), or by using the outliner feature, see [this blog post](http://mozakai.blogspot.com/2013/08/outlining-workaround-for-jits-and-big.html).
