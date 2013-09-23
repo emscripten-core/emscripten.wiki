@@ -45,3 +45,9 @@ In `-O1` and above exception catching is disabled. This prevents the generation 
 ## Viewing code optimization passes
 
 If you run emcc with `EMCC_DEBUG=1` (so, something like `EMCC_DEBUG=1 emcc`), then it will output all the intermediate steps after each optimization pass. The output will be in `TEMP_DIR/emscripten_temp`, where `TEMP_DIR` is by default `/tmp` (and can be modified in `~/.emscripten`). `EMCC_DEBUG=2` will output even more information, a separate file will be saved for each JS optimization pass.
+
+## Inlining
+
+Inlining often generates large functions. These allow the compiler's optimizations to be more effective, but have downsides for JS engines: They often do not try to optimize big functions for fear or long JIT times, or they do JIT them and it causes noticeable pauses.
+
+You can try to avoid this issue by disabling inlining in specific files, or by using the outliner feature, see (http://mozakai.blogspot.com/2013/08/outlining-workaround-for-jits-and-big.html)[this blog post].
