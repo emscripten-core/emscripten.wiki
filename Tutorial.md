@@ -15,6 +15,7 @@ To use Emscripten and complete this tutorial, you need a few things:
 * LLVM with Clang. [Version 3.2](http://llvm.org/releases/download.html) is the officially supported version, others may not work. There are official clang binaries that include LLVM for some platforms, if yours is not there then you should get the LLVM and Clang sources and build them.
 * Node.js (0.8 or above; 0.10.17 or above to run websocket-using servers in node)
 * Python 2.7.3
+* Optionally, if you want to use Closure Compiler to minify your code as much as possible, you will also need Java.
 
 If you don't already have those things, get them now.
 
