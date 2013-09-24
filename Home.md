@@ -63,6 +63,8 @@ Using Emscripten, you can
  * [FreeType](http://www.syntensity.com/static/freetype.html) - TrueType font rendering in JavaScript, using FreeType
  * [Pocketsphinx.js](https://github.com/syl22-00/pocketsphinx.js) - Speech recognition in JavaScript, using [PocketSphinx](http://cmusphinx.sourceforge.net/) and the Web Audio API.
  * [ogg.js](https://github.com/devongovett/ogg.js) libogg, libvorbis, and libopus compiled to JavaScript for [Aurora.js](https://github.com/audiocogs/aurora.js).
+ * [MiniSat](https://github.com/jgalenson/research.js/tree/master/minisat) - Port of the [MiniSat](http://minisat.se/) SAT solver.
+ * [Boolector](https://github.com/jgalenson/research.js/tree/master/boolector) - Port of the [Boolector](http://fmv.jku.at/boolector/) SMT solver.
 
 ## Programming Languages
 
