@@ -88,16 +88,6 @@ Using Emscripten, you can
  * [lzma.js](https://github.com/kripken/lzma.js) - LZMA ported to JS
  * [sql.js](https://github.com/kripken/sql.js) - SQLite ported to JS
 
-# Getting Started
-
- * **[[Tutorial]]** - How to get started with Emscripten: Installing and setting up, basic commands, and so forth. Start with this!
- * [VM](https://github.com/rhelmer/emscripten-vagrant) for easy emscripten setup (thanks rhelmer!)
- * [EC2 AMI](https://groups.google.com/forum/?fromgroups=#!topic/emscripten-discuss/H8kG0kP1eDE) for emscripten
- * [[Using Emscripten from Visual Studio 2010]]
- * [[Getting Started on Mac OS X]]
- * [[Getting Started on Ubuntu 12.10]]
- * [[Emscripten SDK]]
-
 # Technical Documentation
 
  * [[FAQ]] - Goals of this project, what it can be used for, architecture overview, etc.
