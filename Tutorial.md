@@ -2,40 +2,13 @@
 
 Emscripten is an open source LLVM to JavaScript compiler. With it, you can compile C and C++ code into JavaScript and run it on the web. And it's easy! This tutorial will show you how to use it.
 
-## Super-Short Versions
-
-* On OS X, [this gist](https://gist.github.com/dweekly/5873953) should get you straight to getting everything working (with small variations it should work on Linux too).
-* A [Linux setup](https://earthserver.com/Setting_up_emscripten_development_environment_on_Linux) by EarthServer
-
 ## Requirements
 
-To use Emscripten and complete this tutorial, you need a few things:
+To use Emscripten and complete this tutorial, first [Get Emscripten](https://github.com/kripken/emscripten/wiki/Emscripten-SDK)!
 
-* The Emscripten code, from github (`git clone git://github.com/kripken/emscripten.git`. The master branch is fine, it is guaranteed to always be stable. We merge to master only after all tests pass.)
-* LLVM with Clang. [Version 3.2](http://llvm.org/releases/download.html) is the officially supported version, others may not work. There are official clang binaries that include LLVM for some platforms, if yours is not there then you should get the LLVM and Clang sources and build them.
-* Node.js (0.8 or above; 0.10.17 or above to run websocket-using servers in node)
-* Python 2.7.3
-* Optionally, if you want to use Closure Compiler to minify your code as much as possible, you will also need Java.
+Before continuing, it's a good idea to make sure the requirements work.
 
-If you don't already have those things, get them now.
-
-Operating system notes:
-
-* If you are on windows, see [[Using Emscripten on Windows]] for detailed instructions for setting up Emscripten and all dependencies.
-* If you are on OS X, homebrew should be able to get you LLVM and Clang. They will probably show up in `/usr/bin` or `/usr/local/bin`.
- * A complete OS X guide for getting Emscripten and all the dependencies the test suite needs is at https://gist.github.com/1974955 (note that you don't need everything there just to run this tutorial)
-* If you are on Linux, things should be very simple for you and there is no need for any additional guide.
-
-Additional Notes:
-
-* Python is probably already installed if you are on Linux or OS X.
-* Node.js and LLVM should have convenient binaries for your OS, but installing them from source is easy, just compile them in their directories, you don't need to bother with installing them systemwide (you will point Emscripten to them in the next step, where you set up directories).
-* Emscripten assumes 32-bit building by LLVM (which makes sense for JavaScript, and is simpler than supporting multiple targets). The easiest thing is to use 32-bit LLVM, however -m32 might work on some platforms with a 64-bit build.
-* LLVM from svn is not compatible with the version we support.
-
-Next, change directory to where you put the Emscripten code, the rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer).
-
-Before continuing, it's a good idea to make sure the requirements work. Try
+First, change directory to where Emscripten is located, the rest of this tutorial will assume that that is where you are running commands (or, add a path to another location if you prefer). Then try
 
 ````
 clang tests/hello_world.cpp
@@ -58,13 +31,19 @@ If you haven't run Emscripten before, run it now with
 ./emcc
 ````
 
-If you are on Windows, you will need to do
+If you are on Windows, you will call
+
+````
+emcc
+````
+
+instead. If you are having trouble with python versions, you can also explicitly invoke
 
 ````
 python emcc
 ````
 
-instead. You will also need to do that if `python2` is not defined in your system (`python2` allows python 2 and 3 to be installed together on one system, which is increasingly common; as an alternative to `python emcc`, you can also add a symlink to `python` from `python2`). In that case you should also update PYTHON in `~/.emscripten`, see below about that file.
+especially if `python2` is not defined in your system (`python2` allows python 2 and 3 to be installed together on one system, which is increasingly common; as an alternative to `python emcc`, you can also add a symlink to `python` from `python2`). In that case you should also update PYTHON in `~/.emscripten`, see below about that file.
 
 "emcc" is the "Emscripten compiler frontend", an easy way to use Emscripten basically as a drop-in replacement for a standard compiler like gcc.
 
