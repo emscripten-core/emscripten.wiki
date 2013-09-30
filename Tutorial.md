@@ -4,7 +4,7 @@ Emscripten is an open source LLVM to JavaScript compiler. With it, you can compi
 
 ## Requirements
 
-To use Emscripten and complete this tutorial, first [Get Emscripten](https://github.com/kripken/emscripten/wiki/Emscripten-SDK)!
+To use Emscripten and complete this tutorial, first [get the Emscripten SDK](https://github.com/kripken/emscripten/wiki/Emscripten-SDK)!
 
 Before continuing, it's a good idea to make sure the requirements work.
 
