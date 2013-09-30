@@ -7,7 +7,7 @@ Using Emscripten, you can
  * Compile C and C++ code into JavaScript and run that on the web
  * Run code in languages like Python as well, by compiling CPython from C to JavaScript and interpreting code in that on the web
 
-### Ready to get started? [Download the SDK](https://github.com/kripken/emscripten/wiki/Emscripten-SDK) and proceed to the [[Tutorial]]!
+### Ready to get started? [Download the SDK](https://github.com/kripken/emscripten/wiki/Emscripten-SDK) and then proceed to the [[Tutorial]]!
 
 # Demos
 
