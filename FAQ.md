@@ -95,6 +95,12 @@
 
     **A.** Make sure you are using the Emscripten bundled system headers. Using `emcc` will do so by default, but if you compile into LLVM bitcode yourself, or you use your local system headers even with `emcc`, problems can happen.
 
+  * **Q.** My large codebase runs ok, but the time it takes to start up is significant. What can I do to improve that?
+
+    **A.** First, make sure you are running an optimized build (which will be much smaller and faster to start up). Then, if the sheer code size is causing the slow startup, you can try the [outlining option in emscripten](http://mozakai.blogspot.com/2013/08/outlining-workaround-for-jits-and-big.html).
+
+    Another possible factor is network latency. If you load data off the network and also have a big codebase, try to put the file loading code in a separate script element - that is, run the file packager (`tools/file_packager.py`) and put its code in one script element, and in another script element after it put the generated codebase. That will allow the browser to start the network download immediately, so it can run in parallel to the browser parsing the starting up the codebase.
+
   * **Q.** My code fails to compile, the error includes something about inline assembly (or `{"text":"asm"}`).
 
     **A.** Emscripten cannot compile inline assembly code, which is CPU specific, because Emscripten is not a CPU emulator.
