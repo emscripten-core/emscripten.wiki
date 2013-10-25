@@ -1,7 +1,5 @@
 # Roadmap
 
-The following are the main planned milestones for Emscripten in 2013:
-
  * Upgrade to latest LLVM
  * Benefit from emerging features in JavaScript, like [SIMD](https://github.com/johnmccutchan/ecmascript_simd)
  * Compilation speed improvements in LLVM:
