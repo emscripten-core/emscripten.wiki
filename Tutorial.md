@@ -89,10 +89,10 @@ Your C/C++ code can access files using the normal libc API (stdio: fopen, etc.).
 
 Open `hello.html` in a web browser and you will see the data from a file being written out. (Note: Chrome is unable to do `file://` XHRs, so for `hello.html` to work in that browser you need a webserver, for example `python -m SimpleHTTPServer 8888` and then open `localhost:8888/hello.html`.) Open `tests/hello_world_file.cpp` to see the C++ source code, and `tests/hello_world_file.txt` to see the data. The `--preload-file` option will automatically preload the file before running the compiled code. This is useful because loading data from the network cannot be done synchronously in browsers outside Web Workers. Almost all C/C++ code is synchronous, so preloading is the simplest solution.
 
-For an example of files with SDL, go to tests/ and run
+For an example of files with SDL, change to the `tests/` directory and run
 
 ````
-./emcc sdl_image.c --preload-file screenshot.jpg -o a.html
+../emcc sdl_image.c --preload-file screenshot.jpg -o a.html
 ````
 
 Then browse to a.html. Note that we must run the command from tests/, since file preloading will generate files in the virtual filesystem that correspond to the current filesystem as it is seen at compile time. When we run the command in tests/, then the file is accessible as `screenshot.jpg` and not `tests/screenshot.jpg`, and the former is what the code expects.
