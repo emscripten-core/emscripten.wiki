@@ -92,7 +92,7 @@ Open `hello.html` in a web browser and you will see the data from a file being w
 For an example of files with SDL, go to tests/ and run
 
 ````
-../emcc sdl_image.c --preload-file screenshot.jpg -o a.html
+./emcc sdl_image.c --preload-file screenshot.jpg -o a.html
 ````
 
 Then browse to a.html. Note that we must run the command from tests/, since file preloading will generate files in the virtual filesystem that correspond to the current filesystem as it is seen at compile time. When we run the command in tests/, then the file is accessible as `screenshot.jpg` and not `tests/screenshot.jpg`, and the former is what the code expects.
