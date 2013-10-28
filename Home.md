@@ -11,6 +11,11 @@ Using Emscripten, you can
 
 # Demos
 
+## Emulators
+
+ * [JSMESS](http://jsmess.textfiles.com/) - JavaScript port of the [MESS](http://www.mess.org/) emulator **new!**
+ * [Classic Mac OS](http://jamesfriend.com.au/pce-js/) - Mac Plus emulator using [PCE](http://www.hampa.ch/pce/) **new!**
+
 ## Games and Game Engines
 
  * [Unreal Engine 3](http://www.unrealengine.com/html5/) - Epic Citadel, using the full [Unreal Engine 3](http://www.unrealengine.com/) which was ported in 4 days.
