@@ -17,6 +17,8 @@ cmake -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" ../llvm32
 make
 ```
 
+[NOTE: I had problems when running these command both this way and using configure instead. http://linuxdeveloper.blogspot.co.uk/2012/12/building-llvm-32-from-source.html worked though.]
+
  After these steps, Clang 3.2 will be built into `~/llvm32build/bin`. The source tree `~/llvm32` is not needed anymore, if you want to conserve disk space.
   
 3. Set up Clang 3.2 in PATH:
