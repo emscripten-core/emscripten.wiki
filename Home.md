@@ -97,6 +97,7 @@ Using Emscripten, you can
  * [zee.js](https://github.com/kripken/zee.js) - Another port of zlib to JS (focused on compressing/decompressing of gzip files)
  * [lzma.js](https://github.com/kripken/lzma.js) - LZMA ported to JS
  * [sql.js](https://github.com/kripken/sql.js) - SQLite ported to JS
+ * [libtess2.js](https://github.com/claus/libtess2.js) - libtess2 compiled to JavaScript
 
 # Technical Documentation
 
