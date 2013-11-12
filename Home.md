@@ -75,6 +75,7 @@ Using Emscripten, you can
  * [ogg.js](https://github.com/devongovett/ogg.js) libogg, libvorbis, and libopus compiled to JavaScript for [Aurora.js](https://github.com/audiocogs/aurora.js).
  * [MiniSat](https://github.com/jgalenson/research.js/tree/master/minisat) - Port of the [MiniSat](http://minisat.se/) SAT solver.
  * [Boolector](https://github.com/jgalenson/research.js/tree/master/boolector) - Port of the [Boolector](http://fmv.jku.at/boolector/) SMT solver.
+ * [FFmpeg](https://github.com/bgrins/videoconverter.js) - A port of the [FFmpeg](http://ffmpeg.org/) video utilities.
 
 ## Programming Languages
 
