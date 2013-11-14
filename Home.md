@@ -16,6 +16,11 @@ Using Emscripten, you can
  * [JSMESS](http://jsmess.textfiles.com/) - JavaScript port of the [MESS](http://www.mess.org/) emulator **new!**
  * [Classic Mac OS](http://jamesfriend.com.au/pce-js/) - Mac Plus emulator using [PCE](http://www.hampa.ch/pce/) **new!**
 
+## Application Frameworks
+
+ * [pepper.js](http://trypepperjs.appspot.com/examples.html) - Ports of miscellaneous PNaCl apps (earth, voronoi, bullet, etc.) **new!**
+ * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos.
+
 ## Games and Game Engines
 
  * [Unreal Engine 3](http://www.unrealengine.com/html5/) - Epic Citadel, using the full [Unreal Engine 3](http://www.unrealengine.com/) which was ported in 4 days.
@@ -49,10 +54,6 @@ Using Emscripten, you can
 ### WIP
 
  * [Cocos2D-X](http://www.cocos2d-x.org/projects/cocos2d-x/wiki/Emscripten_usage)
-
-## Application Frameworks
-
- * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos.
 
 ## Utilities
  * [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) - The GNU Privacy Guard suite
