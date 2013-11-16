@@ -16,17 +16,17 @@ Using Emscripten, you can
   * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
   * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
 
-## Emulators
+### Emulators
 
  * [JSMESS](http://jsmess.textfiles.com/) - JavaScript port of the [MESS](http://www.mess.org/) emulator **new!**
  * [Classic Mac OS](http://jamesfriend.com.au/pce-js/) - Mac Plus emulator using [PCE](http://www.hampa.ch/pce/) **new!**
 
-## Application Frameworks
+### Application Frameworks
 
  * [pepper.js](http://trypepperjs.appspot.com/examples.html) - Ports of miscellaneous PNaCl apps (earth, voronoi, bullet, etc.) **new!**
  * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos.
 
-## Programming Languages
+### Programming Languages
 
  * [C/C++](http://kripken.github.io/clangor/demo.html) - Clang and LLVM **new!**
  * [Lua](http://kripken.github.io/lua.vm.js/repl.html) - The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) **updated!**
@@ -36,7 +36,7 @@ Using Emscripten, you can
    * [Older Python demo](http://syntensity.com/static/python.html)
  * [Perl](http://themucker.github.io/plu/) - Port of (micro)perl-5.16.3.
 
-## Games and Game Engines
+### Games and Game Engines
 
  * [Doom](http://kripken.github.io/boon/boon.html) - The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code
  * [Nebula3](http://www.flohofwoe.net/demos.html) - The [Nebula3](http://flohofwoe.blogspot.com/) engine
@@ -59,14 +59,16 @@ Using Emscripten, you can
  * [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) - A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/)
  * [VICE.js](http://vice.janicek.co/) - Versatile Commodore Emulator for JavaScript
 
-## Tutorials
+### Tutorials
+
  * [Developing a Simple Game of Air Hockey Using C and OpenGL ES 2 for Android, iOS, and the Web](http://www.learnopengles.com/developing-a-simple-game-of-air-hockey-using-c-and-opengl-es-2-for-android-ios-and-the-web/) - This is a set of tutorials that takes a look at a very simple game developed for Android and ports it to the web by using emscripten.
 
-### WIP
+#### WIP
 
  * [Cocos2D-X](http://www.cocos2d-x.org/projects/cocos2d-x/wiki/Emscripten_usage)
 
-## Utilities
+### Utilities
+
  * [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) - The GNU Privacy Guard suite
  * [OpenSCAD](http://www.fabfabbers.com/openscad) - Solid 3D CAD Modeller
  * [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) - ExactImage's barcode scanner
@@ -89,13 +91,13 @@ Using Emscripten, you can
  * [Boolector](https://github.com/jgalenson/research.js/tree/master/boolector) - Port of the [Boolector](http://fmv.jku.at/boolector/) SMT solver.
  * [videoconverter.js](https://github.com/bgrins/videoconverter.js) - A port of the [FFmpeg](http://ffmpeg.org/) video utilities.
 
-## Graphics
+### Graphics
 
  * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL.
  * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
  * [Rawson.js](http://dev.tag.is/rawson.js/) - An experimental [Camera RAW](http://en.wikipedia.org/wiki/Raw_image_format) viewer in Javascript, based on an emscripten port of [dcraw.c](http://www.cybercom.net/~dcoffin/dcraw/)
 
-## Other Examples
+### Other Examples
 
  * [zpipe](https://github.com/richardassar/zpipe) - zlib compiled to JS
  * [zee.js](https://github.com/kripken/zee.js) - Another port of zlib to JS (focused on compressing/decompressing of gzip files)
