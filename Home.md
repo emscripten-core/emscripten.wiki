@@ -11,6 +11,11 @@ Using Emscripten, you can
 
 # Demos
 
+ * [Unreal Engine 3](http://www.unrealengine.com/html5/) - Epic Citadel, using the full [Unreal Engine 3](http://www.unrealengine.com/) which was ported in 4 days.
+  * ![logo](http://cdn.unrealengine.com/html5-1b388a6/images/Epic_logoFullColorTransparent.png)
+  * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
+  * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
+
 ## Emulators
 
  * [JSMESS](http://jsmess.textfiles.com/) - JavaScript port of the [MESS](http://www.mess.org/) emulator **new!**
@@ -21,12 +26,18 @@ Using Emscripten, you can
  * [pepper.js](http://trypepperjs.appspot.com/examples.html) - Ports of miscellaneous PNaCl apps (earth, voronoi, bullet, etc.) **new!**
  * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos.
 
+## Programming Languages
+
+ * [C/C++](http://kripken.github.io/clangor/demo.html) - Clang and LLVM **new!**
+ * [Lua](http://kripken.github.io/lua.vm.js/repl.html) - The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) **updated!**
+ * [Dao](http://daovm.net/demo.html) - Port of the [Dao](http://daovm.net/) language
+ * [mruby](http://joshnuss.github.io/mruby-web-irb/) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
+ * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript.
+   * [Older Python demo](http://syntensity.com/static/python.html)
+ * [Perl](http://themucker.github.io/plu/) - Port of (micro)perl-5.16.3.
+
 ## Games and Game Engines
 
- * [Unreal Engine 3](http://www.unrealengine.com/html5/) - Epic Citadel, using the full [Unreal Engine 3](http://www.unrealengine.com/) which was ported in 4 days.
-  * ![logo](http://cdn.unrealengine.com/html5-1b388a6/images/Epic_logoFullColorTransparent.png)
-  * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
-  * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
  * [Doom](http://kripken.github.io/boon/boon.html) - The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code
  * [Nebula3](http://www.flohofwoe.net/demos.html) - The [Nebula3](http://flohofwoe.blogspot.com/) engine
  * [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
@@ -77,15 +88,6 @@ Using Emscripten, you can
  * [MiniSat](https://github.com/jgalenson/research.js/tree/master/minisat) - Port of the [MiniSat](http://minisat.se/) SAT solver.
  * [Boolector](https://github.com/jgalenson/research.js/tree/master/boolector) - Port of the [Boolector](http://fmv.jku.at/boolector/) SMT solver.
  * [videoconverter.js](https://github.com/bgrins/videoconverter.js) - A port of the [FFmpeg](http://ffmpeg.org/) video utilities.
-
-## Programming Languages
-
- * [Lua](http://kripken.github.io/lua.vm.js/repl.html) - The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) **updated!**
- * [Dao](http://daovm.net/demo.html) - Port of the [Dao](http://daovm.net/) language
- * [mruby](http://joshnuss.github.io/mruby-web-irb/) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
- * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript.
-   * [Older Python demo](http://syntensity.com/static/python.html)
- * [Perl](http://themucker.github.io/plu/) - Port of (micro)perl-5.16.3.
 
 ## Graphics
 
