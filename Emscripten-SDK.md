@@ -1,5 +1,7 @@
 The whole Emscripten toolchain is distributed as a standalone Emscripten SDK. The SDK provides all the required tools, such as Clang, Python, Node.js and Visual Studio integration along with an update mechanism that enables migrating to newer Emscripten versions as they are released.
 
+You can also set up Emscripten from source, without the pre-built SDK, see "Installing from Source" below.
+
 ## Downloads
 
 To get started with Emscripten development, grab one of the packages below:
