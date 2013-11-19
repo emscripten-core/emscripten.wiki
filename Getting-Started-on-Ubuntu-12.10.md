@@ -15,7 +15,7 @@ svn co http://llvm.org/svn/llvm-project/compiler-rt/tags/RELEASE_32/final compil
 cd ../..
 mkdir llvm32build
 cd llvm32build
-cmake -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" ../llvm32
+cmake -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" -DLLVM_BUILD_EXAMPLES=OFF -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_BUILD_TESTS=OFF -DLLVM_INCLUDE_TESTS=OFF ../llvm32
 make
 ```
 
