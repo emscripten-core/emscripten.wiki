@@ -10,6 +10,8 @@ cd ~
 svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_32/final llvm32
 cd llvm32/tools
 svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang
+cd ../projects
+svn co http://llvm.org/svn/llvm-project/compiler-rt/tags/RELEASE_32/final compiler-rt
 cd ../..
 mkdir llvm32build
 cd llvm32build
