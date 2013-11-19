@@ -155,10 +155,6 @@ Current status: In general, kripken should review pull requests before merging. 
  * embind: @imvu
  * Windows stuff: @juj
 
-### Active Bounties
-
-Cinder (libcinder.org) - [Forum Post](http://forum.libcinder.org/topic/bounty-cinder-libcinder-org-build-using-emscripten)
-
 ## Branches of interest
 
  * **master** - Always safe to pull from, the test suite always passes on it
