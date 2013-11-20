@@ -30,7 +30,7 @@ Side modules are code that is only intended to be linked to a main module, it ca
 
 A good use case for static linking is a large codebase that you are working on, but only modifying a small number of files, and want to rapidly iterate and not wait for entire builds. A recommended workflow for that is as follows:
 
-* Put the bulk of the project, that is not changing all the time, into the main module. That means compiling the bitcode for those files into JS using `-s MAIN_MODULE=1 -o main.js`. In addition, the main module is where you put all your pre-written javascript (that you specify with `--js-library` and `--pre-run`, etc...). This generates a JS file that you will later link against.
+* Put the bulk of the project, that is not changing all the time, into the main module. That means compiling the bitcode for those files into JS using `-s MAIN_MODULE=1 -o main.js`.
 * Put the rest of the project, the small part you are compiling a lot, into the side module. That means compiling the bitcode for its files into JS using `-s SIDE_MODULE=1 -o side.js`.
 * Every time you do an iteration after changing some of those files, you rebuild the side module sources into a new build of the side module, as just described.
 * Run `emlink.py main.js side.js all.js`, which links the modules and generates all.js.
@@ -42,6 +42,8 @@ A good use case for static linking is a large codebase that you are working on, 
 Note that we could reverse the roles of the main and side modules in the above workflow, and it would still work. However, it is a good idea to make the main module the one that changes less, since as mentioned above the standard libraries are linked in and compiled to JS in that one.
 
 Note also that the `main()` function can be either in the main module or the side module, don't be confused by the term "main module" (it is the "main" module in that the other will be relocated "against" it, and that the system libs are in it.).
+
+It is important to use the same build flags on both the main and the side module. For example, if you build with `--js-library x.js` then that should be applied when building all modules (while the actual code will only show up in the main module, it is needed during compile time to generate proper calls into those functions, so the side module needs to know about it as well). Likewise if you build with assertions for example (`-s ASSERTIONS=1`), or any other flag, then you should do so on both the main and side modules.
 
 ## Possible problems
 
