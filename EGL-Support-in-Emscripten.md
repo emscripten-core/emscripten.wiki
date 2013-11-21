@@ -51,7 +51,7 @@ This section lists all EGL v1.4 functions and describes their current implementa
 
 ### Fully Implemented
 
-* **eglInitialize, eglGetConfigs, eglQueryContext, eglQueryString**: Implemented and should work according to the EGL v1.4 specification.
+* **eglInitialize, eglGetConfigs, eglQueryContext, eglQueryString, eglGetCurrentContext, glGetCurrentSurface, eglGetCurrentDisplay**: Implemented and should work according to the EGL v1.4 specification.
 
 * **eglGetDisplay**: Implemented according to the spec. Emscripten does not utilize multiple EGLNativeDisplayType objects, so pass in EGL_DEFAULT_DISPLAY here. Emscripten currently actually ignores any value passed in here for linux emulation purposes, but you should not rely on this in the future.
 
@@ -79,15 +79,17 @@ This section lists all EGL v1.4 functions and describes their current implementa
 
 * **eglSwapBuffers**: Implemented as a no-op stub. This function cannot control the presentation, but it occurs via the browser environment.
 
-* **eglDestroyContext**: Implemented as a no-op stub. Multiple EGL context support is not implemented for Emscripten, and therefore this function does not really do anything.
+* **eglDestroySurface, eglDestroyContext**: Implemented.
 
 * **eglTerminate**: Implemented as a no-op function stub. JS apps are not often shut down manually, but when closing the browser or switching the web page, the browser manages all teardown automatically. Therefore this function does not have a critical importance in emscripten.
+
+* **eglGetProcAddress**: Implemented, experimental.
 
 ### Missing Functionality
 
 The following functions are currently completely unimplemented. <font color="red">**Do not call**</font> these functions in Emscripten code, or the application will halt on trying to execute an undefined function:
 
-* **eglCreatePbufferSurface, eglCreatePixmapSurface, eglDestroySurface, eglReleaseThread, eglCreatePbufferFromClientBuffer, eglSurfaceAttrib, eglBindTexImage, eglReleaseTexImage, eglGetCurrentContext, eglGetCurrentSurface, eglGetCurrentDisplay, eglWaitGL, eglCopyBuffers, eglGetProcAddress**.
+* **eglCreatePbufferSurface, eglCreatePixmapSurface, eglReleaseThread, eglCreatePbufferFromClientBuffer, eglSurfaceAttrib, eglBindTexImage, eglReleaseTexImage, eglWaitGL, eglCopyBuffers**.
 
 ### EGL Extensions
 Currently, Emscripten does not implement any extensions in the [EGL Extension Registry](http://www.khronos.org/registry/egl/).
