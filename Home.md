@@ -89,6 +89,7 @@ Using Emscripten, you can
  * [MiniSat](https://github.com/jgalenson/research.js/tree/master/minisat) - Port of the [MiniSat](http://minisat.se/) SAT solver.
  * [Boolector](https://github.com/jgalenson/research.js/tree/master/boolector) - Port of the [Boolector](http://fmv.jku.at/boolector/) SMT solver.
  * [videoconverter.js](https://github.com/bgrins/videoconverter.js) - A port of the [FFmpeg](http://ffmpeg.org/) video utilities.
+ * [audioconverter.js](https://github.com/sopel39/audioconverter.js) - The [FFmpeg](http://ffmpeg.org/) port with lame, vorbis, fdk-aac libraries for audio transcoding.
 
 ### Graphics
 
