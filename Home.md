@@ -11,7 +11,7 @@ Using Emscripten, you can
 
 # Demos
 
- * [Epic Citadel](http://www.unrealengine.com/html5/) - The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days.
+ * [Epic Citadel](http://www.unrealengine.com/html5/) - The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days
   * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
   * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
 
@@ -19,21 +19,24 @@ Using Emscripten, you can
 
  * [JSMESS](http://jsmess.textfiles.com/) - JavaScript port of the [MESS](http://www.mess.org/) emulator **new!**
  * [Classic Mac OS](http://jamesfriend.com.au/pce-js/) - Mac Plus emulator using [PCE](http://www.hampa.ch/pce/) **new!**
+ * [Moonjs] (http://svtsim.com/moonjs/agc.html) - Simulator for the [Apollo Guidance Computer] (http://www.ibiblio.org/apollo/) (AGC) used in the Apollo Program's lunar missions
+ * [JS-VBA-M](http://dl.dropbox.com/u/20328726/vbamjs/index.html) - Port of VBA-M by ILOVEPIE
+ * [VICE.js](http://vice.janicek.co/) - Versatile Commodore Emulator for JavaScript
 
 ### Application Frameworks
 
  * [pepper.js](http://trypepperjs.appspot.com/examples.html) - Ports of miscellaneous PNaCl apps (earth, voronoi, bullet, etc.) **new!**
- * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos.
+ * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos
 
 ### Programming Languages
 
  * [C/C++](http://kripken.github.io/clangor/demo.html) - Clang and LLVM **new!**
  * [Lua](http://kripken.github.io/lua.vm.js/repl.html) - The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) **updated!**
  * [Dao](http://daovm.net/demo.html) - Port of the [Dao](http://daovm.net/) language
- * [mruby](http://joshnuss.github.io/mruby-web-irb/) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language.
- * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript.
+ * [mruby](http://joshnuss.github.io/mruby-web-irb/) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language
+ * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript
    * [Older Python demo](http://syntensity.com/static/python.html)
- * [Perl](http://themucker.github.io/plu/) - Port of (micro)perl-5.16.3.
+ * [Perl](http://themucker.github.io/plu/) - Port of (micro)perl-5.16.3
 
 ### Games and Game Engines
 
@@ -44,19 +47,17 @@ Using Emscripten, you can
  * [BananaBread](https://developer.mozilla.org/demos/detail/bananabread) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Project page [here](https://github.com/kripken/BananaBread/).
  * [Nextris] (http://cheez.lt3.us/) - [Blogpost] (http://forums.tigsource.com/index.php?PHPSESSID=ac8b82fe4fe042851a596440998648c5&topic=33268.msg885283)
  * [Voxel Invaders](http://noctua-software.com/voxel-invaders/play) - [Blogpost](http://charlie137-2.blogspot.com/2013/01/voxel-invaders-ported-to-javascript.html)
- * [Dune II](http://play-dune.com/) - Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II.
+ * [Dune II](http://play-dune.com/) - Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II
  * [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/))
- * [Heriswap](http://soupeaucaillou.com/games/heriswap.html) - Port of a match-3 puzzle game.
- * [Ceferino](http://marco-c.github.com/ceferinoweb/) - Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)).
+ * [Heriswap](http://soupeaucaillou.com/games/heriswap.html) - Port of a match-3 puzzle game
+ * [Ceferino](http://marco-c.github.com/ceferinoweb/) - Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/))
  * [SuperTux](http://forandom.github.com/WebSupertux/) - Port of SuperTux by @forandom
- * [JS-VBA-M](http://dl.dropbox.com/u/20328726/vbamjs/index.html) - Port of VBA-M. by ILOVEPIE
  * [Transport Tycoon Deluxe](http://play-ttd.com/) port of <a href="http://www.openttd.org/en/">OpenTTD</a> by caiiiycuk
  * [Box2D](http://kripken.github.io/box2d.js/webgl_demo/box2d.html) - The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js))
- * [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) - port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue. (Text-based - a rich web UI version is being worked on).
+ * [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) - port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue
  * [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) - Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser!
  * [drahtkern tech demo](http://www.made-apps.biz/Media/Documents/html5/techdemo/drahtkern.html) - A cross-platform 3D engine techdemo developed by [MADE](http://www.made-apps.biz)
  * [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) - A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/)
- * [VICE.js](http://vice.janicek.co/) - Versatile Commodore Emulator for JavaScript
 
 ### Tutorials
 
@@ -71,29 +72,29 @@ Using Emscripten, you can
  * [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) - The GNU Privacy Guard suite
  * [OpenSCAD](http://www.fabfabbers.com/openscad) - Solid 3D CAD Modeller
  * [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) - ExactImage's barcode scanner
- * [LaTeX](http://manuels.github.com/texlive.js/website/) and [BibTeX](http://brianmingus.github.com/bibtex.js/website/) - Ports of TeX Live's pdflatex and bibtex tools (using [texlive.js] (https://github.com/manuels/texlive.js/)).
- * [ctags](http://larsxschneider.github.com/ctags.js/Example/ctags.html) - [Port](https://github.com/larsxschneider/ctags.js) of [ctags](http://ctags.sourceforge.net/).
- * [gnuplot](http://gnuplot.respawned.com/) - Port of [gnuplot](http://www.gnuplot.info/).
- * [LLVM IR](http://kripken.github.com/llvm.js/demo.html) - Compile and run LLVM IR in JS, using compiled parts of LLVM + emscripten.
+ * [LaTeX](http://manuels.github.com/texlive.js/website/) and [BibTeX](http://brianmingus.github.com/bibtex.js/website/) - Ports of TeX Live's pdflatex and bibtex tools (using [texlive.js] (https://github.com/manuels/texlive.js/))
+ * [ctags](http://larsxschneider.github.com/ctags.js/Example/ctags.html) - [Port](https://github.com/larsxschneider/ctags.js) of [ctags](http://ctags.sourceforge.net/)
+ * [gnuplot](http://gnuplot.respawned.com/) - Port of [gnuplot](http://www.gnuplot.info/)
+ * [LLVM IR](http://kripken.github.com/llvm.js/demo.html) - Compile and run LLVM IR in JS, using compiled parts of LLVM + emscripten
  * [Graphviz](http://mdaines.github.com/viz.js/example.html) - Graph visualization software (port is [here](https://github.com/mdaines/viz.js))
  * [PNG Crush](http://richardassar.github.com/pngcrush.js/) - PNG optimizer in a web page
- * [XML schema validation](http://syssgx.github.com/xml.js/) - XML validation in pure JS using compiled libxml.
- * [hpdf.js](http://manuels.github.com/hpdf.js/) - Create PDF files in pure JS using compiled libharu. 
+ * [XML schema validation](http://syssgx.github.com/xml.js/) - XML validation in pure JS using compiled libxml
+ * [hpdf.js](http://manuels.github.com/hpdf.js/) - Create PDF files in pure JS using compiled libharu
  * [SQLite](http://syntensity.com/static/sql.html) - SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>)
  * [Text-to-Speech](http://syntensity.com/static/espeak.html) - eSpeak, a speech synthesizer, compiled to JavaScript.
  * [Poppler](http://syntensity.com/static/poppler.html) - PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download.
  * [OpenJPEG](http://www.syntensity.com/static/openjpeg.html) - JPEG 2000 decoding in JavaScript, using OpenJPEG (see also [j2k.js](https://github.com/kripken/j2k.js))
  * [FreeType](http://www.syntensity.com/static/freetype.html) - TrueType font rendering in JavaScript, using FreeType
- * [Pocketsphinx.js](https://github.com/syl22-00/pocketsphinx.js) - Speech recognition in JavaScript, using [PocketSphinx](http://cmusphinx.sourceforge.net/) and the Web Audio API.
- * [ogg.js](https://github.com/devongovett/ogg.js) libogg, libvorbis, and libopus compiled to JavaScript for [Aurora.js](https://github.com/audiocogs/aurora.js).
- * [MiniSat](https://github.com/jgalenson/research.js/tree/master/minisat) - Port of the [MiniSat](http://minisat.se/) SAT solver.
- * [Boolector](https://github.com/jgalenson/research.js/tree/master/boolector) - Port of the [Boolector](http://fmv.jku.at/boolector/) SMT solver.
- * [videoconverter.js](https://github.com/bgrins/videoconverter.js) - A port of the [FFmpeg](http://ffmpeg.org/) video utilities.
- * [audioconverter.js](https://github.com/sopel39/audioconverter.js) - The [FFmpeg](http://ffmpeg.org/) port with lame, vorbis and fdk-aac libraries for audio transcoding.
+ * [Pocketsphinx.js](https://github.com/syl22-00/pocketsphinx.js) - Speech recognition in JavaScript, using [PocketSphinx](http://cmusphinx.sourceforge.net/) and the Web Audio API
+ * [ogg.js](https://github.com/devongovett/ogg.js) libogg, libvorbis, and libopus compiled to JavaScript for [Aurora.js](https://github.com/audiocogs/aurora.js)
+ * [MiniSat](https://github.com/jgalenson/research.js/tree/master/minisat) - Port of the [MiniSat](http://minisat.se/) SAT solver
+ * [Boolector](https://github.com/jgalenson/research.js/tree/master/boolector) - Port of the [Boolector](http://fmv.jku.at/boolector/) SMT solver
+ * [videoconverter.js](https://github.com/bgrins/videoconverter.js) - A port of the [FFmpeg](http://ffmpeg.org/) video utilities
+ * [audioconverter.js](https://github.com/sopel39/audioconverter.js) - The [FFmpeg](http://ffmpeg.org/) port with lame, vorbis and fdk-aac libraries for audio transcoding
 
 ### Graphics
 
- * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL.
+ * [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html) - OpenGL ES 2.0 rendering compiled to WebGL
  * [Ray tracing](http://www.syntensity.com/static/raytrace.html) - A simple C++ ray tracer, rendering to a canvas element
  * [Rawson.js](http://dev.tag.is/rawson.js/) - An experimental [Camera RAW](http://en.wikipedia.org/wiki/Raw_image_format) viewer in Javascript, based on an emscripten port of [dcraw.c](http://www.cybercom.net/~dcoffin/dcraw/)
  * [Crunch DXT1 Texture Compression] (http://www-cs-students.stanford.edu/~eparker/files/crunch/more_info.html) - Using [Crunch] (https://code.google.com/p/crunch/) to compress DXT1 textures for use in browsers supporting [compressed textures] (http://www.khronos.org/registry/webgl/extensions/WEBGL_compressed_texture_s3tc/). Online [demo page] (http://www-cs-students.stanford.edu/~eparker/files/crunch/decode_test.html) using library.
@@ -116,16 +117,16 @@ Using Emscripten, you can
  * Blogs around the web:
   * [Blogpost on compiling a platform game, Nook, using Emscripten](http://www.toonormal.com/2012/04/27/nook-and-emscripten-a-technical-look-at-c-gamedev-in-the-browser/)
  * [[Roadmap]]
- * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.).
- * [[Talks]] - Talks about Emscripten.
- * [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript.
- * [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles etc.
- * [[Filesystem Guide]]: How to preload and embed resources with Emscripten.
+ * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.)
+ * [[Talks]] - Talks about Emscripten
+ * [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript
+ * [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles, etc.
+ * [[Filesystem Guide]]: How to preload and embed resources with Emscripten
  * [[embind]]: Docs for embind, a convenient way to use compiled C++ code from normal JavaScript
- * [[Debugging]]: Check here if things go wrong.
+ * [[Debugging]]: Check here if things go wrong
  * [[EGL support in Emscripten]]
- * [[Browser limitations]]: Describes hard limits and unsupported features on different browsers that Emscripten cannot workaround.
- * DRAFT: [[Library Support]] - A discussion about how to provide common prebuilt libraries.
+ * [[Browser limitations]]: Describes hard limits and unsupported features on different browsers that Emscripten cannot workaround
+ * DRAFT: [[Library Support]] - A discussion about how to provide common prebuilt libraries
 
 # Get in Touch
 
