@@ -18,7 +18,7 @@ clang tests/hello_world.cpp
 (Add the path to clang if it isn't installed systemwide.) That uses Clang and LLVM to compile a "hello world" app and run it. The second command there should print "hello, world!". Then, test Node.js with
 
 ````
-node tests/hello_world.js
+nodejs tests/hello_world.js
 ````
 
 which should also print out "hello, world!". (As before, add the path to node if it isn't installed systemwide.)
@@ -62,7 +62,7 @@ You can now compile your first file! First, let's build the same "hello world" C
 There should now be an `a.out.js` file in the current directory. Run it with
 
 ````
-node a.out.js
+nodejs a.out.js
 ````
 
 and it should print "hello, world!" as expected.
