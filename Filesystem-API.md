@@ -145,6 +145,11 @@ NOTE: Currently, only the [IDBFS](Files#idbfs) filesystem implements the interfa
 
 Creates a new directory node in the filesystem.
 
+##### Example
+```javascript
+FS.mkdir('/data');
+```
+
 #### FS.mkdev(path, mode, dev)
 
  * path `string`
@@ -153,25 +158,49 @@ Creates a new directory node in the filesystem.
 
 Creates a new device node in the filesystem referencing the device driver registered for `dev`.
 
+##### Example
+```javascript
+var id = FS.makedev(64, 0);
+FS.registerDevice(id, {});
+FS.mkdev('/dummy', id);
+```
 #### FS.symlink(oldpath, newpath)
 
  * oldpath `string`
  * newpath `string`
 
- Creates a symlink node at `newpath` linking to `oldpath`.
+Creates a symlink node at `newpath` linking to `oldpath`.
+
+##### Example
+```javascript
+FS.writeFile('file', 'foobar');
+FS.symlink('file', 'link');
+```
 
 #### FS.rename(oldpath, newpath)
 
  * oldpath `string`
  * newpath `string`
 
- Renames the node at `oldpath` to `newpath`.
+Renames the node at `oldpath` to `newpath`.
+
+##### Example
+```javascript
+FS.writeFile('file', 'foobar');
+FS.rename('file', 'newfile');
+```
 
 #### FS.rmdir(path)
 
  * path `string`
 
 Removes an empty directory located at `path`.
+
+##### Example
+```javascript
+FS.mkdir('data');
+FS.rmdir('data');
+```
 
 #### FS.unlink(path)
 
@@ -181,8 +210,8 @@ Unlink the node at `path`.
 
 ##### Example
 ```javascript
-  FS.writeFile('/foobar.txt', 'Hello, world');
-  FS.unlink('/foobar.txt');
+FS.writeFile('/foobar.txt', 'Hello, world');
+FS.unlink('/foobar.txt');
 ```
 
 #### FS.readlink(path)
@@ -190,6 +219,26 @@ Unlink the node at `path`.
 * path `string`
 
 Returns the string value stored in the symbolic link at `path`.
+
+##### Example
+
+```c
+#include <stdio.h>
+#include <emscripten.h>
+
+int main() {
+  EM_ASM(
+    FS.writeFile('file', 'foobar');
+    FS.symlink('file', 'link');
+    console.log(FS.readlink('link'));
+  );
+  return 0;
+}
+```
+
+outputs
+
+    file
 
 #### FS.stat(path)
 
