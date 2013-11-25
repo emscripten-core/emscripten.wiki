@@ -245,19 +245,36 @@ outputs
 
 Returns a JavaScript object of stats for the node at `path`.
 
+##### Example
+```c
+#include <stdio.h>
+#include <emscripten.h>
+
+int main() {
+  EM_ASM(
+    FS.writeFile('file', 'foobar');
+    console.log(FS.stat('file'));
+  );
+  return 0;
+}
+```
+
+outputs
+
     {
-        dev: 1
-        ino: 10,
-        mode: 511
-        nlink: 1,
-        uid: 0,
-        gid: 0,
-        rdev: 0,
-        size: 123,
-        atime: 1384273843541,
-        mtime: 1384273843541,
-        ctime: 1384273843541,
-        blksize: 4096
+      dev: 1,
+      ino: 13,
+      mode: 33206,
+      nlink: 1,
+      uid: 0,
+      gid: 0,
+      rdev: 0,
+      size: 6,
+      atime: Mon Nov 25 2013 00:37:27 GMT-0800 (PST),
+      mtime: Mon Nov 25 2013 00:37:27 GMT-0800 (PST),
+      ctime: Mon Nov 25 2013 00:37:27 GMT-0800 (PST),
+      blksize: 4096,
+      blocks: 1
     }
 
 #### FS.lstat(path)
@@ -272,6 +289,12 @@ Identical to `FS.stat`, However, if `path` is a symbolic link then the returned 
 * mode `int`
 
 Change the mode flags for `path` to `mode`.
+
+##### Example
+```javascript
+FS.writeFile('forbidden', 'can\'t touch this');
+FS.chmod('forbidden', 0000);
+```
 
 #### FS.lchmod(path, mode)
 
@@ -316,7 +339,26 @@ Identical to `FS.chown`. However, a raw file decriptor is supplied as `fd`.
 * path `string`
 * len `int`
 
-Truncates a file to the specified length.SEEK_CUR
+Truncates a file to the specified length.
+
+##### Example
+```c
+#include <stdio.h>
+#include <emscripten.h>
+
+int main() {
+  EM_ASM(
+    FS.writeFile('file', 'foobar');
+    FS.truncate('file', 3);
+    console.log(FS.readFile('file', { encoding: 'utf8' }));
+  );
+  return 0;
+}
+```
+
+outputs
+
+    foo
 
 #### FS.ftruncate(fd, len)
 
