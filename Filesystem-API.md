@@ -119,18 +119,18 @@ The `populate` flag is used to control the intended direction of the underlying 
 ```javascript
 function myAppStartup(callback) {
   FS.mkdir('/data');
-    FS.mount(IDBFS, {}, '/data');
+  FS.mount(IDBFS, {}, '/data');
 
-    FS.syncfs(true, function (err) {
-      // handle callback
-    });
-  }
+  FS.syncfs(true, function (err) {
+    // handle callback
+  });
+}
 
-  function myAppShutdown(callback) {
-    FS.syncfs(function (err) {
-      // handle callback
-    });
-  }
+function myAppShutdown(callback) {
+  FS.syncfs(function (err) {
+    // handle callback
+  });
+}
 ```
 
 An actual test implementing this functionality can be seen at https://github.com/kripken/emscripten/blob/master/tests/fs/test_idbfs_sync.c.
