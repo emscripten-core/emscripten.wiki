@@ -27,63 +27,6 @@ This filesystem is only for use when running inside of node. It uses node's sync
 
 This filesystem is only for use when running inside of the browser. Due to the browser not offering any synchronous APIs for persistent storage, by default all writes exist only temporarily in-memory. However, the IDBFS filesystem implements the [FS.syncfs](Files#fssyncfspopulate-callback) interface, which once called will persist any operations to a backing IndexedDB instance.
 
-## File types
-
-Emscripten's filesystem supports regular files, directories, symlinks, character devices, block devices and sockets. In a similar manner to most Unix systems, all of these file types are able to be operated on with the higher-level FS operations such as [FS.read](#fsreadstream-buffer-offset-length-position) and [FS.write](#fswritestream-buffer-offset-length-position-canown).
-
-#### FS.isFile(node || mode)
-
-Returns true if the mode bitmask represents a file.
-
-#### FS.isDir(node || mode)
-
-Returns true if the mode bitmask represents a directory.
-
-#### FS.isLink(node || mode)
-
-Returns true if the mode bitmask represents a symlink.
-
-#### FS.isChrdev(node || mode)
-
-Returns true if the mode bitmask represents a character device.
-
-#### FS.isBlkdev(node || mode)
-
-Returns true if the mode bitmask represents a block device.
-
-#### FS.isSocket(node || mode)
-
-Returns true if the mode bitmask represents a socket.
-
-
-## Paths
-
-#### FS.cwd()
-
-Return the current working directory.
-
-#### FS.lookupPath(path, opts)
-
- * path `string`
- * opts `object`
-  * parent `bool` default = false
-  * follow `bool` default = false
-
-Lookups up the incoming path and returns an object of the format:
-
-    {
-      path: resolved_path,
-      node: resolved_node
-    }
-
-The `parent` option says to stop resolving the path once the next to the last component is reached. For example, for the path `/foo/bar` with `{ parent: true }`, would return receive back an object representing `/foo`.
-
-The `follow` option says whether to follow the last component in the case that is is a symlink. To illustrate, let's say there exists a symlink `/foo/symlink` that links to `/foo/notes.txt`. If `/foo/symlink` is looked up with `{ follow: false }` an object representing the symlink file itself would be returned. However if `{ follow: true }` is passed, an object representing `/foo/notes.txt` would be returned.
-
-#### FS.getPath(node)
-
-Takes in a node object and return the absolute path to it, accounting for mounts.
-
 
 ## Devices
 
@@ -495,3 +438,60 @@ var contents = FS.readFile('file', { encoding: 'utf8' });
 #### FS.createPreloadedFile(parent, name, url, canRead, canWrite)
 
 Preloads a file asychronously. You should call this in preRun, and then run() will be delayed until all preloaded files are ready. This is how `--preload-file` works in emcc.
+
+## File types
+
+Emscripten's filesystem supports regular files, directories, symlinks, character devices, block devices and sockets. In a similar manner to most Unix systems, all of these file types are able to be operated on with the higher-level FS operations such as [FS.read](#fsreadstream-buffer-offset-length-position) and [FS.write](#fswritestream-buffer-offset-length-position-canown).
+
+#### FS.isFile(node || mode)
+
+Returns true if the mode bitmask represents a file.
+
+#### FS.isDir(node || mode)
+
+Returns true if the mode bitmask represents a directory.
+
+#### FS.isLink(node || mode)
+
+Returns true if the mode bitmask represents a symlink.
+
+#### FS.isChrdev(node || mode)
+
+Returns true if the mode bitmask represents a character device.
+
+#### FS.isBlkdev(node || mode)
+
+Returns true if the mode bitmask represents a block device.
+
+#### FS.isSocket(node || mode)
+
+Returns true if the mode bitmask represents a socket.
+
+
+## Paths
+
+#### FS.cwd()
+
+Return the current working directory.
+
+#### FS.lookupPath(path, opts)
+
+ * path `string`
+ * opts `object`
+  * parent `bool` default = false
+  * follow `bool` default = false
+
+Lookups up the incoming path and returns an object of the format:
+
+    {
+      path: resolved_path,
+      node: resolved_node
+    }
+
+The `parent` option says to stop resolving the path once the next to the last component is reached. For example, for the path `/foo/bar` with `{ parent: true }`, would return receive back an object representing `/foo`.
+
+The `follow` option says whether to follow the last component in the case that is is a symlink. To illustrate, let's say there exists a symlink `/foo/symlink` that links to `/foo/notes.txt`. If `/foo/symlink` is looked up with `{ follow: false }` an object representing the symlink file itself would be returned. However if `{ follow: true }` is passed, an object representing `/foo/notes.txt` would be returned.
+
+#### FS.getPath(node)
+
+Takes in a node object and return the absolute path to it, accounting for mounts.
