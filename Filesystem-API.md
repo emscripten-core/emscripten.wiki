@@ -424,6 +424,14 @@ When can be SEEK_SET (0), SEEK_CUR(1) or SEEK_END(2);
 
 Read `length` bytes from the stream, storing them into `buffer` starting at `offset`. By default, reading starts from the stream's current offset, however, a specific offset can be specified with the `position` argument.
 
+##### Example
+```javascript
+var stream = FS.open('abinaryfile', 'r');
+var buf = new Uint8Array(4);
+FS.read(stream, buf, 0, 4, 0);
+FS.close(stream);
+```
+
 #### FS.write(stream, buffer, offset, length, position)
 
 * stream `object`
@@ -433,6 +441,14 @@ Read `length` bytes from the stream, storing them into `buffer` starting at `off
 * position `int`
 
 Write `length` bytes from `buffer`, starting at `offset`. By default, writing starts from the stream's current offset, however, a specific offset can be specified with the `position` argument.
+
+##### Example
+```javascript
+var data = new Uint8Array(32);
+var stream = FS.open('dummy', 'w+');
+FS.write(stream, data, 0, data.length, 0);
+FS.close(stream);
+```
 
 #### FS.readFile(path, opts)
 
