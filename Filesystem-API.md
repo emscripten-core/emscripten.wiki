@@ -474,3 +474,7 @@ Writes the entire contents of `data` to the file at `path`. `data` is treated ei
 FS.writeFile('file', 'foobar');
 var contents = FS.readFile('file', { encoding: 'utf8' });
 ```
+
+#### FS.createPreloadedFile(parent, name, url, canRead, canWrite)
+
+Preloads a file asychronously. You should call this in preRun, and then run() will be delayed until all preloaded files are ready. This is how `--preload-file` works in emcc.
