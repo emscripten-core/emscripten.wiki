@@ -179,6 +179,12 @@ Removes an empty directory located at `path`.
 
 Unlink the node at `path`.
 
+##### Example
+```javascript
+  FS.writeFile('/foobar.txt', 'Hello, world');
+  FS.unlink('/foobar.txt');
+```
+
 #### FS.readlink(path)
 
 * path `string`
