@@ -97,6 +97,23 @@ Converts a major and minor number into a single unique integer.
 
 Registers a device driver for the specified id / callbacks.
 
+### Setting up standard I/O devices
+
+Emscripten standard I/O works by going though the virtual `/dev/stdin`, `/dev/stdout` and `/dev/stderr` devices. You can set them up using your own I/O functions by calling `FS.init(input_callback, output_callback, error_callback)` (all arguments optional). Note that all the configuration should be done before the main `run()` method is executed, typically by implementing `Module.preRun`, see [[Interacting-with-code]].
+
+* The input callback will be called with no parameters whenever the program attempts to read from `stdin`. It should return an ASCII character code when data is available, or `null` when it isn't.
+* The output callback will be called with an ASCII character code whenever the program writes to `stdout`. It may also be called with `null` to flush the output.
+* The error callback is similar to the output one, except it is called when data is written to `stderr`.
+
+If any of the callbacks throws an exception, it will be caught and handled as if the device malfunctioned.
+
+By default:
+
+* `stdin` will read from the terminal in command line engines and use `window.prompt()` in browsers (in both cases, with line buffering).
+* `stdout` will use a `print` function if one such is defined, printing to the terminal in command line engines and to the browser console in browsers that have a console (again, line-buffered).
+* `stderr` will use the same output function as `stdout`.
+
+
 ## Filesystem
 
 #### FS.mount(type, opts, mountpoint)
