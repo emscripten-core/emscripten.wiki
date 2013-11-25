@@ -434,6 +434,21 @@ Writes the entire contents of `data` to the file at `path`. `data` is treated ei
 FS.writeFile('file', 'foobar');
 var contents = FS.readFile('file', { encoding: 'utf8' });
 ```
+#### FS.createLazyFile(parent, name, url, canRead, canWrite)
+
+Creates a file that will be loaded lazily on first access from a given URL or local filesystem path, and returns a reference to it. WARNING: Firefox and Chrome have recently disabled synchronous binary XHRs, which means this cannot work for Javascript in regular HTML pages (but it works within WebWorkers). Instead, use createDataFile.
+
+    * `(string|object) parent`: The parent folder, either as a path (e.g. `'/usr/lib'`) or an object previously returned from a `FS.createFolder()` or `FS.createPath()` call.
+    * `string name`: The name of the new file.
+    * `string url`: In the browser, this is the URL whose contents will be returned when this file is accessed. In a command line engine, this will be the local (real) filesystem path from where the contents will be loaded. Note that writes to this file are virtual.
+    * `bool canRead`: Whether the file should have read permissions set from the program's point of view.
+    * `bool canWrite`: Whether the file should have write permissions set from the program's point of view.
+
+##### Example
+```javascript
+FS.createLazyFile('/', 'foo', 'other/page.htm', true, false);
+FS.createLazyFile('/', 'bar', '/get_file.php?name=baz', true, true);
+```
 
 #### FS.createPreloadedFile(parent, name, url, canRead, canWrite)
 
