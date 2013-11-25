@@ -115,23 +115,22 @@ Responsible for iterating and synchronizing all mounted filesystems in an asynch
 
 The `populate` flag is used to control the intended direction of the underlying synchronization between emscripten's internal data, and the filesystem's persistent data. `populate=true` is used for initializing emscripten's filesystem data with the data from the filesystem's persistent source, and `populate=false` is used to save emscripten's filesystem data to the filesystem's persistent source.
 
-As an example:
-
+##### Example
 ```javascript
-    function myAppStartup(callback) {
-      FS.mkdir('/data');
-      FS.mount(IDBFS, {}, '/data');
+function myAppStartup(callback) {
+  FS.mkdir('/data');
+    FS.mount(IDBFS, {}, '/data');
 
-      FS.syncfs(true, function (err) {
-        // handle callback
-      });
-    }
+    FS.syncfs(true, function (err) {
+      // handle callback
+    });
+  }
 
-    function myAppShutdown(callback) {
-      FS.syncfs(function (err) {
-        // handle callback
-      });
-    }
+  function myAppShutdown(callback) {
+    FS.syncfs(function (err) {
+      // handle callback
+    });
+  }
 ```
 
 An actual test implementing this functionality can be seen at https://github.com/kripken/emscripten/blob/master/tests/fs/test_idbfs_sync.c.
