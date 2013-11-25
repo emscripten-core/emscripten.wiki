@@ -36,9 +36,11 @@ Emscripten supports registering arbitrary device drivers composed of a device id
 
 Converts a major and minor number into a single unique integer.
 
+
 #### FS.registerDevice(dev, ops)
 
 Registers a device driver for the specified id / callbacks.
+
 
 ### Setting up standard I/O devices
 
@@ -66,6 +68,7 @@ By default:
  * mountpoint `string`
 
 Mounts the FS object specified by `type` to the directory specified by `mountpoint`. The `opts` objects is specific to each filesystem type.
+
 
 #### FS.syncfs(populate, callback)
 
@@ -97,6 +100,7 @@ An actual test implementing this functionality can be seen at https://github.com
 
 NOTE: Currently, only the [IDBFS](Files#idbfs) filesystem implements the interfaces needed by this. All other filesystems are completely synchronous and don't require synchronization.
 
+
 #### FS.mkdir(path, mode)
 
  * path `string`
@@ -123,6 +127,8 @@ var id = FS.makedev(64, 0);
 FS.registerDevice(id, {});
 FS.mkdev('/dummy', id);
 ```
+
+
 #### FS.symlink(oldpath, newpath)
 
  * oldpath `string`
@@ -135,6 +141,7 @@ Creates a symlink node at `newpath` linking to `oldpath`.
 FS.writeFile('file', 'foobar');
 FS.symlink('file', 'link');
 ```
+
 
 #### FS.rename(oldpath, newpath)
 
@@ -149,6 +156,7 @@ FS.writeFile('file', 'foobar');
 FS.rename('file', 'newfile');
 ```
 
+
 #### FS.rmdir(path)
 
  * path `string`
@@ -160,6 +168,7 @@ Removes an empty directory located at `path`.
 FS.mkdir('data');
 FS.rmdir('data');
 ```
+
 
 #### FS.unlink(path)
 
@@ -173,6 +182,7 @@ FS.writeFile('/foobar.txt', 'Hello, world');
 FS.unlink('/foobar.txt');
 ```
 
+
 #### FS.readlink(path)
 
 * path `string`
@@ -180,7 +190,6 @@ FS.unlink('/foobar.txt');
 Returns the string value stored in the symbolic link at `path`.
 
 ##### Example
-
 ```c
 #include <stdio.h>
 #include <emscripten.h>
@@ -198,6 +207,7 @@ int main() {
 outputs
 
     file
+
 
 #### FS.stat(path)
 
@@ -237,11 +247,13 @@ outputs
       blocks: 1
     }
 
+
 #### FS.lstat(path)
 
 * path `string`
 
 Identical to `FS.stat`, However, if `path` is a symbolic link then the returned stats will be for the link itself, not the file that it links to.
+
 
 #### FS.chmod(path, mode)
 
@@ -256,6 +268,7 @@ FS.writeFile('forbidden', 'can\'t touch this');
 FS.chmod('forbidden', 0000);
 ```
 
+
 #### FS.lchmod(path, mode)
 
 * path `string`
@@ -263,12 +276,14 @@ FS.chmod('forbidden', 0000);
 
 Identical to `FS.chmod`. However, if `path` is a symbolic link then the mode will be set on the link itself, not the file that it links to.
 
+
 #### FS.fchmod(fd, mode)
 
 * fd `int`
 * mode `int`
 
 Identical to `FS.chmod`. However, a raw file decriptor is supplied as `fd`.
+
 
 #### FS.chown(path, uid, gid)
 
@@ -278,6 +293,7 @@ Identical to `FS.chmod`. However, a raw file decriptor is supplied as `fd`.
 
 Set `uid` and `gid` properties of the node at `path`.
 
+
 #### FS.lchown(path, uid, gid)
 
 * path `string`
@@ -286,6 +302,7 @@ Set `uid` and `gid` properties of the node at `path`.
 
 Identical to `FS.chown`. However, if path is a symbolic link then the properties will be set on the link itself, not the file that it links to.
 
+
 #### FS.fchown(fd, uid, gid)
 
 * fd `int`
@@ -293,6 +310,7 @@ Identical to `FS.chown`. However, if path is a symbolic link then the properties
 * gid `int`
 
 Identical to `FS.chown`. However, a raw file decriptor is supplied as `fd`.
+
 
 #### FS.truncate(path, len)
 
@@ -320,12 +338,14 @@ outputs
 
     foo
 
+
 #### FS.ftruncate(fd, len)
 
 * fd `int`
 * len `int`
 
 Truncates the file identified by the file descriptor to the specified length.
+
 
 #### FS.utime(path, atime, mtime)
 
@@ -334,6 +354,7 @@ Truncates the file identified by the file descriptor to the specified length.
 * mtime `int`
 
 Change the timestamps of the file located at `path`.
+
 
 #### FS.open(path, flags, [mode])
 
@@ -358,11 +379,13 @@ Opens a file with the specified flags. `flags` can be:
 
 Returns a stream object.
 
+
 #### FS.close(stream)
 
 * stream `object`
 
 Closes the file stream.
+
 
 #### FS.llseek(stream, offset, whence)
 
@@ -373,6 +396,7 @@ Closes the file stream.
 Repositions the offset of the stream `offset` bytes, relative to the `whence` parameter.
 
 When can be SEEK_SET (0), SEEK_CUR(1) or SEEK_END(2);
+
 
 #### FS.read(stream, buffer, offset, length, position)
 
@@ -392,6 +416,7 @@ FS.read(stream, buf, 0, 4, 0);
 FS.close(stream);
 ```
 
+
 #### FS.write(stream, buffer, offset, length, position)
 
 * stream `object`
@@ -410,6 +435,7 @@ FS.write(stream, data, 0, data.length, 0);
 FS.close(stream);
 ```
 
+
 #### FS.readFile(path, opts)
 
 * path `string`
@@ -418,6 +444,7 @@ FS.close(stream);
   * encoding `string` default = 'binary'
 
 Slurps the entire file at `path` and returns it either as a string, or a new Uint8Array buffer (`encoding` = 'binary').
+
 
 #### FS.writeFile(path, data, opts)
 
@@ -434,6 +461,8 @@ Writes the entire contents of `data` to the file at `path`. `data` is treated ei
 FS.writeFile('file', 'foobar');
 var contents = FS.readFile('file', { encoding: 'utf8' });
 ```
+
+
 #### FS.createLazyFile(parent, name, url, canRead, canWrite)
 
 Creates a file that will be loaded lazily on first access from a given URL or local filesystem path, and returns a reference to it. WARNING: Firefox and Chrome have recently disabled synchronous binary XHRs, which means this cannot work for Javascript in regular HTML pages (but it works within WebWorkers). Instead, use createDataFile.
@@ -450,9 +479,11 @@ FS.createLazyFile('/', 'foo', 'other/page.htm', true, false);
 FS.createLazyFile('/', 'bar', '/get_file.php?name=baz', true, true);
 ```
 
+
 #### FS.createPreloadedFile(parent, name, url, canRead, canWrite)
 
 Preloads a file asychronously. You should call this in preRun, and then run() will be delayed until all preloaded files are ready. This is how `--preload-file` works in emcc.
+
 
 ## File types
 
@@ -489,6 +520,7 @@ Returns true if the mode bitmask represents a socket.
 
 Return the current working directory.
 
+
 #### FS.lookupPath(path, opts)
 
  * path `string`
@@ -506,6 +538,7 @@ Lookups up the incoming path and returns an object of the format:
 The `parent` option says to stop resolving the path once the next to the last component is reached. For example, for the path `/foo/bar` with `{ parent: true }`, would return receive back an object representing `/foo`.
 
 The `follow` option says whether to follow the last component in the case that is is a symlink. To illustrate, let's say there exists a symlink `/foo/symlink` that links to `/foo/notes.txt`. If `/foo/symlink` is looked up with `{ follow: false }` an object representing the symlink file itself would be returned. However if `{ follow: true }` is passed, an object representing `/foo/notes.txt` would be returned.
+
 
 #### FS.getPath(node)
 
