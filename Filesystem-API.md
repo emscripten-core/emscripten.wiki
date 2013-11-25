@@ -452,3 +452,9 @@ Slurps the entire file at `path` and returns it either as a string, or a new Uin
   * encoding `string` default = 'utf8'
 
 Writes the entire contents of `data` to the file at `path`. `data` is treated either as a string (`encoding` = 'utf8'), or as an ArrayBufferView (`encoding` = 'binary').
+
+##### Example
+```javascript
+FS.writeFile('file', 'foobar');
+var contents = FS.readFile('file', { encoding: 'utf8' });
+```
