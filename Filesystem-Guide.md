@@ -41,6 +41,8 @@ You can also run the file packager manually, `tools/file_packager.py`. See docs 
 
 Note that all the configuration should be done before the main `run()` method is executed, typically by implementing `Module.preRun`, see [[Interacting-with-code]].
 
+For a more comprehensive list of the available Filesystem API methods, checkout out the [Filesystem API docs](https://github.com/kripken/emscripten/wiki/Filesystem-API).
+
 ## Setting up standard I/O devices
 
 Emscripten standard I/O works by going though the virtual `/dev/stdin`, `/dev/stdout` and `/dev/stderr` devices. You can set them up using your own I/O functions by calling `FS.init(input_callback, output_callback, error_callback)` (all arguments optional).
