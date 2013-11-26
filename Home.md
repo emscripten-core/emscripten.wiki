@@ -106,6 +106,7 @@ Using Emscripten, you can
  * [lzma.js](https://github.com/kripken/lzma.js) - LZMA ported to JS
  * [sql.js](https://github.com/kripken/sql.js) - SQLite ported to JS
  * [libtess2.js](https://github.com/claus/libtess2.js) - libtess2 compiled to JavaScript
+ * see also [Projects using asm.js](https://github.com/dherman/asm.js/wiki/Projects-using-asm.js)
 
 # Technical Documentation
 
