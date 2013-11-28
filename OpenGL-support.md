@@ -12,6 +12,16 @@ By default we assume the WebGL-friendly subset. If you want ES2 emulation, use `
 
 The desktop GL emulation can be enabled with `-s LEGACY_GL_EMULATION=1`.
 
+### Settings for optimizing emulation code
+
+When specifying `-s LEGACY_GL_EMULATION=1`, there are a few extra flags that can be used to tune the performance of the GL emulation layer.
+
+ * Setting `-s GL_UNSAFE_OPTS=1` tries to simplify the emulation by skipping GL work and cleanup that should be redundant. This is not guaranteed to be correct, so is not enabled by default.
+
+ * Passing the option `-s GL_FFP_ONLY=1` tells the GL emulation layer that your code will not use the programmable pipeline/shaders at all. This allows the GL emulation code to perform extra optimizations when it knows that it is safe to do so.
+
+ * You can add an int parameter `Module.GL_MAX_TEXTURE_IMAGE_UNITS` to your shell .html file to signal the GL emulation layer how many texture units your code is using at maximum. This avoids wasting clock cycles on iterating over unused texture units when examining which FFP emulation shader to run.
+ 
 ## What is the "WebGL-friendly subset of OpenGL"?
 
 The WebGL-friendly subset of OpenGL is basically what maps directly to WebGL, call to call. That includes almost all of OpenGL ES 2.0, except for client-side arrays. The reason they are missing from WebGL is because they are less efficient than properly using GPU-side data. Similarly, if we emulated client-side arrays here, we would end up with very bad performance, since we would need to upload the data on each call to glDrawArrays etc. (Even if there are two calls one after the other, we can't know the data did not change!) So in practical terms full OpenGL ES 2.0 emulation would be convenient, but lead to bad performance so in practice you would need to properly rewrite your code to a WebGL-friendly subset anyhow.
