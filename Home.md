@@ -91,6 +91,7 @@ Using Emscripten, you can
  * [Boolector](https://github.com/jgalenson/research.js/tree/master/boolector) - Port of the [Boolector](http://fmv.jku.at/boolector/) SMT solver
  * [videoconverter.js](https://github.com/bgrins/videoconverter.js) - A port of the [FFmpeg](http://ffmpeg.org/) video utilities
  * [audioconverter.js](https://github.com/sopel39/audioconverter.js) - The [FFmpeg](http://ffmpeg.org/) port with lame, vorbis and fdk-aac libraries for audio transcoding
+ * [PDCurses](https://github.com/coolwanglu/PDCurses-emscripten) - Port of [PDCurses](http://pdcurses.sourceforge.net/)
 
 ### Graphics
 
