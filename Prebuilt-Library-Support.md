@@ -68,3 +68,10 @@ The build environment emulates a default *nix environment. Notable differences:
 * Might not fit every usage scenario
 * Library has to be available via sourcecode
 * Maintainance necessary
+
+# Builders
+## Shell
+Executes a command in shell
+
+## Pkgconfig
+Builds a valid pkg-config file
