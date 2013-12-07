@@ -21,7 +21,7 @@ Using Emscripten, you can
  * [Classic Mac OS](http://jamesfriend.com.au/pce-js/) - Mac Plus emulator using [PCE](http://www.hampa.ch/pce/) **new!**
  * [Moonjs] (http://svtsim.com/moonjs/agc.html) - Simulator for the [Apollo Guidance Computer] (http://www.ibiblio.org/apollo/) (AGC) used in the Apollo Program's lunar missions
  * [JS-VBA-M](http://dl.dropbox.com/u/20328726/vbamjs/index.html) - Port of VBA-M by ILOVEPIE
- * [VICE.js](http://vice.janicek.co/) - Versatile Commodore Emulator for JavaScript
+ * [VICE.js](https://github.com/rjanicek/vice.js) - Versatile Commodore Emulator for JavaScript
 
 ### Application Frameworks
 
