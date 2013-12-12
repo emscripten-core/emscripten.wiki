@@ -76,14 +76,18 @@ When you want to create a new Visual Studio project for Emscripten, we recommend
 
 ### Building LLVM/Clang from Source
 
-In case the above-referenced prebuilt binaries do not work for you, you can build LLVM and Clang from source:
+In case the above-referenced prebuilt binaries do not work for you, you can build LLVM and Clang from source.
 
-*. Install and set up llvm-clang 3.2. Open a Visual Studio 2010 command prompt and type:
-    1. svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_32/final llvm
-    2. cd llvm\tools
-    3. svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang
-    4. cd ..\\..
-    5. mkdir build
-    6. cmake -G "Visual Studio 10" ..\llvm
-    7. msbuild LLVM.sln /p:Configuration=Release
- - If you have problems with the above, see more help here: http://clang.llvm.org/get_started.html **NOTE**: Instead of checking out the trunk as the guide suggests, check out the latest tagged release of Clang (3.2 at the time of writing). An older version will not most likely work with Emscripten.
+To install and set up `llvm-clang 3.2`, open a Visual Studio 2010 command prompt and type:
+
+  1. `svn co http://llvm.org/svn/llvm-project/llvm/tags/RELEASE_32/final llvm`
+  2. `cd llvm\tools`
+  3. `svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang`
+  4. `cd ..\\..`
+  5. `mkdir build`
+  6. `cmake -G "Visual Studio 10" ..\llvm`
+  7. `msbuild LLVM.sln /p:Configuration=Release`
+
+If you have problems with the above, see more help here: http://clang.llvm.org/get_started.html 
+
+**NOTE**: Instead of checking out the trunk as the guide suggests, check out the latest tagged release of Clang (3.2 at the time of writing). An older version will not most likely work with Emscripten.
