@@ -69,6 +69,7 @@ Using Emscripten, you can
 
 ### Utilities
 
+ * [Vim.js](http://coolwanglu.github.io/vim.js/web/vim.html) - Vi IMproved **new!**
  * [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) - The GNU Privacy Guard suite
  * [OpenSCAD](http://www.fabfabbers.com/openscad) - Solid 3D CAD Modeller
  * [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) - ExactImage's barcode scanner
@@ -92,7 +93,6 @@ Using Emscripten, you can
  * [videoconverter.js](https://github.com/bgrins/videoconverter.js) - A port of the [FFmpeg](http://ffmpeg.org/) video utilities
  * [audioconverter.js](https://github.com/sopel39/audioconverter.js) - The [FFmpeg](http://ffmpeg.org/) port with lame, vorbis and fdk-aac libraries for audio transcoding
  * [PDCurses](https://github.com/coolwanglu/PDCurses-emscripten) - Port of [PDCurses](http://pdcurses.sourceforge.net/)
- * [Vim.js](http://coolwanglu.github.io/vim.js/web/vim.html) - Vi IMproved
 
 ### Graphics
 
