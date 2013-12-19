@@ -130,6 +130,7 @@ Using Emscripten, you can
  * [[Debugging]]: Check here if things go wrong
  * [[EGL support in Emscripten]]
  * [[Browser limitations]]: Describes hard limits and unsupported features on different browsers that Emscripten cannot workaround
+ * [[Running html files with emrun]]: How to use the `emrun` command line tool
  * DRAFT: [[Library Support]] - A discussion about how to provide common prebuilt libraries
 
 # Get in Touch
