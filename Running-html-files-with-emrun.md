@@ -61,7 +61,7 @@ The following command line flags control how `emrun` spawns the web server:
  - `--serve_after_close`: Does not quit `emrun` after the user was detected to close the web browser, but keeps serving. Use this flag for example when you want to visit the page multiple times or with different browsers during the same run.
  - `--serve_after_exit`: Does not quit `emrun` after the page finishes with a call to `exit(returncode);`, but keeps serving.
  - `--serve_root <path>`: Chooses a custom directory to use as the root directory for the spawned web server. By default, the directory where the .html file resides in is used.
- - `--port`: Chooses the TCP port where the web server listens to. The default port is `6931`.
+ - `--port <number>`: Chooses the TCP port where the web server listens to. The default port is `6931`.
  - `--silence_timeout <seconds>`: If the application does not print anything to stdout or stderr in this many seconds, the page/browser is assumed to be hung, and `emrun` will quit. Disabled by default.
  - `--timeout <seconds>`: If the whole page run lasts longer than this many seconds, the page/browser is assumed to be hung, and `emrun` will quit. Disabled by default.
  - `--timeout_returncode <code>`: Specifies the process return code that `emrun` quits with if a page run timeout occurs. By default `99999`.
