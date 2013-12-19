@@ -39,7 +39,9 @@ That's all!
     - iexplore: Microsoft Internet Explorer 11.0.9600.16384
     - opera: Opera 18.0.1284.63
 
-    You can pass the --browser <id> option to launch with the given browser above. Even if your browser was not detected, you can use --browser /path/to/browser/executable to launch with that browser.
+    You can pass the --browser <id> option to launch with the given browser above.
+    Even if your browser was not detected, you can use --browser /path/to/browser/executable
+    to launch with that browser.
 
 For your browser to be detected, it should be installed in a default install location on the system (`%ProgramFiles%` on Windows and `/Applications/` on OSX) or by adding it to the `PATH` for current user.
 
