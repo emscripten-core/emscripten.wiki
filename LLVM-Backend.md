@@ -19,7 +19,7 @@ To try this out:
 
 # Status
 
-As of Dec 19th 2013, basic functionality works, which includes things like bullet, python, etc. and most of the test suite. However, anything not basic likely does not work, for example:
+As of Dec 19th 2013, basic functionality works, so much that the backend can properly build things like bullet, python, etc. and all of the test suite that should pass, passes. However, anything not basic likely does not work, for example:
 
  * No setjmp/longjmp
  * No C++ exceptions
