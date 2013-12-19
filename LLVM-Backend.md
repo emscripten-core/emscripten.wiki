@@ -19,4 +19,12 @@ To try this out:
 
 # Status
 
-Many small programs run, but several core features are still missing. This is not ready for serious use yet (as of Dec 3 2013).
+As of Dec 19th 2013, basic functionality works, which includes things like bullet, python, etc. and most of the test suite. However, anything not basic likely does not work, for example:
+
+ * No setjmp/longjmp
+ * No C++ exceptions
+ * No debug info
+ * Most of the settings.js options (e.g. SAFE_HEAP, RESERVED_FUNCTION_POINTERS, FORCE_ALIGNMENT, etc.) have no effect, but some do - if they are mostly toolchain or optimizer options and not compiler options (e.g. OUTLINING_LIMIT).
+
+The new backend is also a work in progress, and focused on correctness for now, not speed. It still beats the old compiler easily, but is written very inefficiently at the moment (for example, passing around lots of std::strings all the time). Once it is more complete and stable, we can move into code cleanups and optimizations. For now, it's too early to say how fast it will end up being (and to set expectations realistically, note that the compiler is not always the slowdown when building - if you link many small files, for example, llvm-link could be the bottleneck, etc.).
+
