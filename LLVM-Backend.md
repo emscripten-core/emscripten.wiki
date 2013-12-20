@@ -15,7 +15,12 @@ To try this out:
  * Check out https://chromium.googlesource.com/native_client/pnacl-clang **into "clang"** (that is clang, which we use unchanged from PNaCl).
  * Build it (go to root, mkdir build, cd build, configure and make)
  * Set it up in ~/.emscripten (as LLVM_ROOT)
- * To use the new compiler, build with `EMCC_FAST_COMPILER=1` in the env.
+ * To use the new compiler, build with `EMCC_FAST_COMPILER=1` in the env, for example
+
+````
+   EMCC_FAST_COMPILER=1 ./emcc -O2 tests/hello_world.cpp
+````
+
 
 # Status
 
