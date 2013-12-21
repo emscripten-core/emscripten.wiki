@@ -36,4 +36,10 @@ The new backend is also a work in progress, and focused on correctness for now, 
 
 The new backend also does not generate optimal code. Right now, its output will be slower than the original compiler. However, over time it should get better than the original one, because we can use LLVM features more directly, for example we should be able to fix some pessimistic alignment decisions the old compiler makes on function pointers, the stack and the heap.
 
+# Testing
 
+The part of the test suite expected to pass should pass 100%. To run it, do
+
+````
+EMCC_FAST_COMPILER=1 ./tests/runner.py default asm1 asm2
+````
