@@ -62,7 +62,7 @@ You can now compile your first file! First, let's build the same "hello world" C
 There should now be an `a.out.js` file in the current directory. Run it with
 
 ````
-nodejs a.out.js
+node a.out.js
 ````
 
 and it should print "hello, world!" as expected.
