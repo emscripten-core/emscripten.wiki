@@ -119,15 +119,13 @@ Another possible solution that makes sense in some cases is to modify the build 
 
 ### Dynamic Linking
 
-Emscripten's goal is to generate the fastest and smallest possible code, and for that reason it focuses on generating a single JavaScript file for an entire project. It is possible to link files at runtime (see [[Dynamic linking]]), but it isn't recommended.
+Emscripten's goal is to generate the fastest and smallest possible code, and for that reason it focuses on generating a single JavaScript file for an entire project. It is possible to link files at runtime (see [[Linking]]), but it isn't recommended.
 
-Because of this, emcc treats dynamic linking like static linking. That is, when you dynamically link in a library, it will be statically linked. This lets you have all the necessary code at the end of the build process when you convert to JavaScript.
+### Linking in libraries
 
-A potential pitfall however is if you link the same dynamic library in **twice**. For example, if files A and B both dynamically link in library C, and then A and B are linked together statically, you will get an error about multiply-defined symbols because the contents of library C will appear twice. If you encounter this problem, there are two ways to avoid it:
+Since emscripten does not have true dynamic linking - we won't link in code from some system location as we load an app - we approximate it to the best of our abilities. When you specify a dynamic library in a call to `emcc`, then it will be linked in as a static library, when you are building the final "executable", that is, JS or HTML file. However, if you are linking together to bitcode, then dynamic libraries are **ignored**. The reason is you could link them twice to two libraries, then link those together. This works natively since actual linking will occur during startup, but for us, we use static linking, so had we linked them in, we would get an error on duplicate symbols.
 
-* Modify your build system so it doesn't dynamically link the same library twice. In the example above, you can avoid linking library C to file B.
-* Run emcc with `--ignore-dynamic-linking`. With that flag, dynamically-linked libraries will be ignored (whereas normally emcc would link them statically). In the example above, library C would not actually be linked with either file A or B, so linking A and B together would succeed. You would then need to manually link in library C. Since an additional manual step is often required at the end anyhow (to pick JavaScript-specific options like whether to use closure compiler, stuff you wouldn't see in a normal native build system), this might be preferable to the previous option, which requires changes in the middle of the build system.
-* Another possible option is the approach in https://github.com/krasin/bitlink, a project meant for PNaCl that extends the LLVM linker to support dynamic linking.
+The solution is to specify dynamic libraries once, in the command that builds to JS or HTML. It's ok if you specify them elsewhere as well, but they will be ignored; the important thing is to not forget them during the final build stage.
 
 ### Configure
 
