@@ -13,7 +13,10 @@ To try this out:
  * Check out https://github.com/kripken/emscripten-fastcomp, which is based off of PNaCl's LLVM fork (https://chromium.googlesource.com/native_client/pnacl-llvm)
  * cd tools/
  * Check out https://chromium.googlesource.com/native_client/pnacl-clang **into "clang"** (that is clang, which we use unchanged from PNaCl).
- * Build it (go to root, mkdir build, cd build, configure and make)
+ * Build it:
+  * Go to root, mkdir build cd build
+  * `../configure --enable-optimized --disable-debug` (note: debug builds might not work, use only release for now)
+  * `make`
  * Set it up in ~/.emscripten (as LLVM_ROOT)
  * Use emscripten's **incoming** branch, not master!
  * To use the new compiler, build with `EMCC_FAST_COMPILER=1` in the env, for example
