@@ -42,7 +42,7 @@ The new backend also does not generate optimal code. Right now, its output will 
 
 # Contributing
 
-See the [https://github.com/kripken/emscripten/issues?direction=desc&labels=fastcomp&page=1&sort=created&state=open](**fastcomp**) label on the issue tracker. Help is welcome!
+See the [**fastcomp**](https://github.com/kripken/emscripten/issues?direction=desc&labels=fastcomp&page=1&sort=created&state=open) label on the issue tracker. Help is welcome!
 
 # Testing
 
