@@ -15,7 +15,7 @@ To try this out:
  * Check out https://chromium.googlesource.com/native_client/pnacl-clang **into "clang"** (that is clang, which we use unchanged from PNaCl).
  * Build it:
   * Go to root, mkdir build cd build
-  * `../configure --enable-optimized --disable-assertions` (note: debug builds might not work, use only release for now)
+  * `./configure --enable-optimized --disable-assertions --enable-targets=host,cpp` (note: debug builds might not work, use only release for now, as in this build command) (note: eventually `cpp` will be replaced with `js`)
   * `make`
  * Set it up in ~/.emscripten (as LLVM_ROOT)
  * Use emscripten's **incoming** branch, not master!
