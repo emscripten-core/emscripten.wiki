@@ -16,7 +16,7 @@ To try this out:
  * Build it:
   * Go to the root of the llvm checkout, do `mkdir build` and then `cd build`
   * `./configure --enable-optimized --disable-assertions --enable-targets=host,js` (note: debug builds might not work, use only release for now, as in this build command)
-  * `make`
+  * `make -j 4` (or whatever number of cores you want to use)
  * Set it up in ~/.emscripten (set the path to the llvm checkout + `/build/Release/bin` as LLVM_ROOT)
  * Use emscripten's **incoming** branch, not master! And pull the very latest incoming.
  * To use the new compiler, build with `EMCC_FAST_COMPILER=1` in the env, for example
