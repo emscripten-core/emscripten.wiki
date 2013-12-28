@@ -14,11 +14,11 @@ To try this out:
  * cd tools/
  * Check out https://chromium.googlesource.com/native_client/pnacl-clang **into "clang"** (that is clang, which we use unchanged from PNaCl).
  * Build it:
-  * Go to root, mkdir build cd build
-  * `./configure --enable-optimized --disable-assertions --enable-targets=host,cpp` (note: debug builds might not work, use only release for now, as in this build command) (note: eventually `cpp` will be replaced with `js`)
+  * Go to the root of the llvm checkout, do `mkdir build` and then `cd build`
+  * `./configure --enable-optimized --disable-assertions --enable-targets=host,js` (note: debug builds might not work, use only release for now, as in this build command)
   * `make`
- * Set it up in ~/.emscripten (as LLVM_ROOT)
- * Use emscripten's **incoming** branch, not master!
+ * Set it up in ~/.emscripten (set the path to the llvm checkout + `/build/Release/bin` as LLVM_ROOT)
+ * Use emscripten's **incoming** branch, not master! And pull the very latest incoming.
  * To use the new compiler, build with `EMCC_FAST_COMPILER=1` in the env, for example
 
 ````
