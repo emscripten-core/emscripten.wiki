@@ -41,7 +41,7 @@ The new backend also does not generate optimal code. Right now, its output can b
 
 # Contributing
 
-Please test fastcomp on your code! Everything should work if it is not mentioned in the list of limitations above.
+Please test fastcomp on your code! Everything should work if it is not mentioned in the list of limitations above. If you see a problem, file a bug.
 
 If you feel like writing code, see the [**fastcomp**](https://github.com/kripken/emscripten/issues?direction=desc&labels=fastcomp&page=1&sort=created&state=open) label on the issue tracker, to find stuff that needs to be done.
 
