@@ -6,7 +6,7 @@ The original emscripten compiler was written in JavaScript, which was very usefu
 
 An intern, @int3, experimented with LLVM backends during Summer 2013. Recently that work has been picked up, and the current plan is to replace the core compiler with an LLVM IR backend (same type as the CppBackend), and to rely on the PNaCl legalization passes from their ABI simplification code.
 
-Work is going on in https://github.com/kripken/emscripten-fastcomp
+Work is going on in https://github.com/kripken/emscripten-fastcomp , the project name is **fastcomp**.
 
 To try this out:
 
@@ -41,9 +41,11 @@ The new backend also does not generate optimal code. Right now, its output can b
 
 # Contributing
 
-See the [**fastcomp**](https://github.com/kripken/emscripten/issues?direction=desc&labels=fastcomp&page=1&sort=created&state=open) label on the issue tracker, to find stuff that needs to be done. Help is welcome!
+Please test fastcomp on your code! Everything should work if it is not mentioned in the list of limitations above.
 
-Also helpful is to grep for EMCC_FAST_COMPILER in the test suite, to find tests not yet passing.
+If you feel like writing code, see the [**fastcomp**](https://github.com/kripken/emscripten/issues?direction=desc&labels=fastcomp&page=1&sort=created&state=open) label on the issue tracker, to find stuff that needs to be done.
+
+Also helpful is to grep for EMCC_FAST_COMPILER in the test suite, to find tests not yet passing and see what can be done for them.
 
 # Testing
 
