@@ -36,6 +36,14 @@ You can also run the file packager manually, `tools/file_packager.py`. See docs 
  * Note that this lets you do the file packaging without running emcc to compile your code, the two processes are separated this way.
  * Note also that you can load multiple datafiles. Just run the file packager on each and load the `.js` outputs. See BananaBread for an example of this (`cube2/js/game-setup.js`).
 
+## @ Mapping
+
+In general the usage of `@` in a path (`preload-file` or `embed-file`) significates a mapping of a resource path (at build time) to the JS filesystem path (at run time). In the above example the path `../../assets` is mapped to `/`. Other examples would be:
+
+    emcc file.cpp -o file.html --embed-file ../res/gen123.png@main.png
+
+This will make `../res/gen123.png` available as `/main.png` in Javascript.
+
 ## Monitoring Read Files
 
 It is important to only preload the files your app actually needs, to reduce download size and improve startup speed. There is an option to log all the actually used files during runtime, which you can use to figure out which files your app actually needs. To use it, define `logReadFiles` on the Module object. `Module.printErr` will then be called on each file that is read from, so you can define that function to log to a convenient place.
