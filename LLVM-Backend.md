@@ -17,7 +17,7 @@ To try this out:
   * `cd ..` to get back to the root of the llvm checkout
   * `mkdir build` and then `cd build`
   * `./configure --enable-optimized --disable-assertions --enable-targets=host,js` (note: debug builds might not work, use only release for now, as in this build command)
-   * Alternatively, you can use CMake, `cmake .. -DCMAKE_BUILD_TYPE:STRING=Release -DLLVM_TARGETS_TO_BUILD:STRING="X86;JSBackend"` (replace X86 with AArch64 if you are on x86_64)
+   * (Alternatively, you can use CMake instead of configure: `cmake .. -DCMAKE_BUILD_TYPE:STRING=Release -DLLVM_TARGETS_TO_BUILD:STRING="X86;JSBackend"`, replace X86 with AArch64 if you are on x86_64.)
   * `make -j 4` (or whatever number of cores you want to use)
  * Set it up in ~/.emscripten (set the path to the llvm checkout + `/build/Release/bin` as LLVM_ROOT)
  * Use emscripten's **incoming** branch, not master! And pull the very latest incoming.
