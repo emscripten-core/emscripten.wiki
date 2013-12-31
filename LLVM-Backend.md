@@ -10,12 +10,14 @@ Work is going on in https://github.com/kripken/emscripten-fastcomp , the project
 
 To try this out:
 
- * Check out https://github.com/kripken/emscripten-fastcomp, which is based off of PNaCl's LLVM fork (https://chromium.googlesource.com/native_client/pnacl-llvm)
- * cd tools/
- * Check out https://chromium.googlesource.com/native_client/pnacl-clang **into "clang"** (that is clang, which we use unchanged from PNaCl).
+ * `git clone https://github.com/kripken/emscripten-fastcomp`, which is based off of PNaCl's LLVM fork (https://chromium.googlesource.com/native_client/pnacl-llvm)
+ * `cd tools/`
+ * `git clone https://chromium.googlesource.com/native_client/pnacl-clang clang` (Note: **into a dir named "clang"**) (that is clang, which we use unchanged from PNaCl).
  * Build it:
-  * Go to the root of the llvm checkout, do `mkdir build` and then `cd build`
+  * `cd ..` to get back to the root of the llvm checkout
+  * `mkdir build` and then `cd build`
   * `./configure --enable-optimized --disable-assertions --enable-targets=host,js` (note: debug builds might not work, use only release for now, as in this build command)
+   * Alternatively, you can use CMake, `cmake .. -DCMAKE_BUILD_TYPE:STRING=Release -DLLVM_TARGETS_TO_BUILD:STRING="X86;JSBackend"` (replace X86 with AArch64 if you are on x86_64)
   * `make -j 4` (or whatever number of cores you want to use)
  * Set it up in ~/.emscripten (set the path to the llvm checkout + `/build/Release/bin` as LLVM_ROOT)
  * Use emscripten's **incoming** branch, not master! And pull the very latest incoming.
