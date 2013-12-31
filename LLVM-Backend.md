@@ -47,6 +47,12 @@ If you feel like writing code, see the [**fastcomp**](https://github.com/kripken
 
 Also helpful is to grep for EMCC_FAST_COMPILER in the test suite, to find tests not yet passing and see what can be done for them.
 
+## Backend code structure
+
+The backend is in the repo linked to above, and code is in `lib/Target/JSBackend/`. The main file is `JSBackend.cpp` but the the other files in that directory are important too.
+
+There is also the I64 simplification pass, which is currently in `lib/Transforms/NaCl/ExpandI64.cpp`, but which should move to another directory probably.
+
 # Testing
 
 The part of the test suite expected to pass should pass 100%. To run it, do
