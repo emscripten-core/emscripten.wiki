@@ -93,6 +93,10 @@
 
     Emscripten will soon move to a proper LLVM backend, which should improve build times considerably. You can test it [right now](https://github.com/kripken/emscripten/wiki/LLVM-Backend).
 
+  * **Q.** My code runs slowly.
+
+    **A.** Make sure you build with `-O2` so code is optimized. **This is necessary both for each source file, and for the final stage of linking and compiling to JS**, see more details [here](https://github.com/kripken/emscripten/wiki/Building-Projects).
+
   * **Q.** When I compile code that should work, I get odd errors in Emscripten about various things. I get different errors (or it works) on another machine.
 
     **A.** Make sure you are using the Emscripten bundled system headers. Using `emcc` will do so by default, but if you compile into LLVM bitcode yourself, or you use your local system headers even with `emcc`, problems can happen.
