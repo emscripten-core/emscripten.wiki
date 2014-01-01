@@ -162,11 +162,11 @@
 
     **A.** Closure compiler will minify the FS API code. To write code that uses it, it must be optimized **with** the FS API code by closure. To do that, use emcc's `--pre-js` option, see `emcc --help`.
 
-  * **Q.** My code breaks with `-O2` and above, giving odd errors..?
+  * **Q.** My code breaks with `-O2 --closure 1`, giving odd errors..?
 
-    **A.** The likely problem is that Closure Compiler (which runs in `-O2` and above by default) minifies variable names. Names like `i,j,xa` can be generated, and if other code has such variables in the global scope, bad things can happen.
+    **A.** The likely problem is that Closure Compiler minifies variable names. Names like `i,j,xa` can be generated, and if other code has such variables in the global scope, bad things can happen.
 
-    To check if this is the problem, compile with `-O2 --closure 0`. If that works, name minification might be the problem. If so, wrapping the generated code in a closure should fix it. (Or, wrap your other code in a closure, or stop it from using small variable names in the global scope, you might be using such variables by mistake by forgetting a `var` and assigning to a variable - which makes it be in the global scope.)
+    To check if this is the problem, compile with `-O2` (without `--closure 1`). If that works, name minification might be the problem. If so, wrapping the generated code in a closure should fix it. (Or, wrap your other code in a closure, or stop it from using small variable names in the global scope, you might be using such variables by mistake by forgetting a `var` and assigning to a variable - which makes it be in the global scope.)
 
     To 'wrap' code in a closure, do something like this:
 
