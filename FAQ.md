@@ -91,6 +91,8 @@
 
     Currently builds with line-number debug info (where the source code was compiled with `-g`) are slow, see issue #216. Stripping the debug info leads to much faster compile times.
 
+    Emscripten will soon move to a proper LLVM backend, which should improve build times considerably. You can test it [right now](https://github.com/kripken/emscripten/wiki/LLVM-Backend).
+
   * **Q.** When I compile code that should work, I get odd errors in Emscripten about various things. I get different errors (or it works) on another machine.
 
     **A.** Make sure you are using the Emscripten bundled system headers. Using `emcc` will do so by default, but if you compile into LLVM bitcode yourself, or you use your local system headers even with `emcc`, problems can happen.
