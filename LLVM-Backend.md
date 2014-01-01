@@ -57,6 +57,12 @@ The backend is in the repo linked to above, and code is in `lib/Target/JSBackend
 
 There is also the I64 simplification pass, which is currently in `lib/Transforms/NaCl/ExpandI64.cpp`, but which should move to another directory probably.
 
+## Design
+
+We should keep the backend as small and focused as possible. Whereas the old compiler included support for 1,000 various options, in the new backend it should be as straightforward as possible. Various options should be implemented modularly as separate optional JS passes. See for example the outliner pass in the JS optimizer, and the asm linker (emlink.py) which uses asm_module.py to parse and modify compiler output.
+
+For example, the SAFE_HEAP and CHECK_HEAP_ALIGN options check for segmentation faults and misaligned reads and writes. The old compiler included code in the core compiler itself to emit special hooks for those options as needed. In the new one, we should write a modular standalone pass to process the output and add those hooks. This is both simpler and more maintainable.
+
 # Testing
 
 The part of the test suite expected to pass should pass 100%. To run it, do
