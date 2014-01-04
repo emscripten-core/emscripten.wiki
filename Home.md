@@ -104,6 +104,7 @@ Using Emscripten, you can
 
 ### Other Examples
 
+ * [zopfli.js](http://imaya.github.io/zopfli.js/) - [Zopfli](https://code.google.com/p/zopfli/), slow but smaller zlib/gzip compression 
  * [zpipe](https://github.com/richardassar/zpipe) - zlib compiled to JS
  * [zee.js](https://github.com/kripken/zee.js) - Another port of zlib to JS (focused on compressing/decompressing of gzip files)
  * [lzma.js](https://github.com/kripken/lzma.js) - LZMA ported to JS
