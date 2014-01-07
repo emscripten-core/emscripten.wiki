@@ -71,3 +71,8 @@ The part of the test suite expected to pass should pass 100%. To run it, do
 ````
 EMCC_FAST_COMPILER=1 ./tests/runner.py default asm1 asm2
 ````
+
+# Status of the original compiler
+
+The new LLVM backend will eventually become the default used by emscripten. However, the original compiler will remain supported for quite some time, as it provides some features the new compiler is not intended to provide, like support for non-typed arrays output, etc. (such things are not recommended in general - whatever is commonly recommended will be supported in the new compiler - but there can be rare situations where they make sense).
+
