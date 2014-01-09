@@ -9,6 +9,10 @@ Using Emscripten, you can
 
 ### Ready to get started? [Download the SDK (or build from source)](https://github.com/kripken/emscripten/wiki/Emscripten-SDK) and then proceed to the [[Tutorial]]!
 
+# News
+
+ * [[LLVM Backend]] - Please try out the new LLVM backend being developed for emscripten. Much faster build times and various other improvements in the works. See details in that link.
+
 # Demos
 
  * [Epic Citadel](http://www.unrealengine.com/html5/) - The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days
