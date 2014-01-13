@@ -35,7 +35,6 @@ To try this out:
 As of Dec 19th 2013, basic functionality works, so much that the backend can properly build things like bullet, python, etc. and all of the test suite that should pass, passes. However, anything not basic likely does not work, for example:
 
  * No setjmp/longjmp
- * No C++ exceptions
  * No legacy GL emulation
  * No indirectbr (branch to an unknown-at-compile-time basic block, done using e.g. gcc extensions to get the address of a block of code in C)
  * Most of the settings.js options (e.g. SAFE_HEAP, RESERVED_FUNCTION_POINTERS, FORCE_ALIGNMENT, etc.) have no effect, but some do - if they are mostly toolchain or optimizer options and not compiler options (e.g. OUTLINING_LIMIT). You should receive a compile-time error if you use a setting which is not yet supported, if it has not been missed.
