@@ -34,7 +34,17 @@ The following procedure is how you should normally optimize your code:
 
 There are several flags you can pass to the compiler to affect code generation, many of which can affect performance. Look in `src/settings.js` for which options are available and what they mean (and if you want to look under the hood, see `apply_opt_level` in `tools/shared.py` for how -O1,2,3 affect them), as well as `emcc --help`.
 
-Some important ones that are not turned on by default in any optimization level are the following:
+# Very large projects
+
+Very large projects can hit some issues that smaller ones will never see:
+
+## Memory initialization
+
+By default emscripten emits the static memory initialization inside the js file, for simplicity. If it is very large, it can slow down startup, or even cause issues in JS engines with limits on array sizes. To avoid that, use a binary file on the side by running emcc with
+
+`--memory-init-file 1`
+
+A file with suffix `.mem` should appear, and it will be loaded by the JS. See `emcc --help` for more details.
 
 ## Outlining
 
