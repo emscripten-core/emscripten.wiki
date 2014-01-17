@@ -98,6 +98,7 @@ Using Emscripten, you can
  * [videoconverter.js](https://github.com/bgrins/videoconverter.js) - A port of the [FFmpeg](http://ffmpeg.org/) video utilities
  * [audioconverter.js](https://github.com/sopel39/audioconverter.js) - The [FFmpeg](http://ffmpeg.org/) port with lame, vorbis and fdk-aac libraries for audio transcoding
  * [PDCurses](https://github.com/coolwanglu/PDCurses-emscripten) - Port of [PDCurses](http://pdcurses.sourceforge.net/)
+ * [astyle.js](https://github.com/tzikis/astyle.js) - Port of [Artistic Style](http://astyle.sourceforge.net/)
 
 ### Graphics
 
