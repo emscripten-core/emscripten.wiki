@@ -99,6 +99,7 @@ Using Emscripten, you can
  * [audioconverter.js](https://github.com/sopel39/audioconverter.js) - The [FFmpeg](http://ffmpeg.org/) port with lame, vorbis and fdk-aac libraries for audio transcoding
  * [PDCurses](https://github.com/coolwanglu/PDCurses-emscripten) - Port of [PDCurses](http://pdcurses.sourceforge.net/)
  * [astyle.js](https://github.com/tzikis/astyle.js) - Port of [Artistic Style](http://astyle.sourceforge.net/)
+ * [sass.js](https://github.com/medialize/sass.js) - Port of [libsass](https://github.com/hcatlin/libsass)
 
 ### Graphics
 
