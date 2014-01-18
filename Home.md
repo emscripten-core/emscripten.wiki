@@ -100,6 +100,7 @@ Using Emscripten, you can
  * [PDCurses](https://github.com/coolwanglu/PDCurses-emscripten) - Port of [PDCurses](http://pdcurses.sourceforge.net/)
  * [astyle.js](https://github.com/tzikis/astyle.js) - Port of [Artistic Style](http://astyle.sourceforge.net/)
  * [sass.js](https://github.com/medialize/sass.js) - Port of [libsass](https://github.com/hcatlin/libsass)
+ * [epanet.js](http://epanet.de/js/) - Hydraulic analysis of water supply networks
 
 ### Graphics
 
