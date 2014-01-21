@@ -38,8 +38,10 @@ There are several flags you can pass to the compiler to affect code generation, 
 
 A few **UNSAFE** optimizations you might want to try are:
 
- * `FORCE_ALIGNED_MEMORY`: Makes all memory accesses fully aligned. This can break on code that actually requires unaligned accesses.
- * `PRECISE_I64_MATH`: When disabled, does shortcuts when implementing 64-bit addition etc., using doubles instead of full emulation. This will break on code that uses the full range of 64-bit numbers.
+ * `-s FORCE_ALIGNED_MEMORY=1`: Makes all memory accesses fully aligned. This can break on code that actually requires unaligned accesses.
+ * `-s PRECISE_I64_MATH=1`: When disabled, does shortcuts when implementing 64-bit addition etc., using doubles instead of full emulation. This will break on code that uses the full range of 64-bit numbers.
+ * `--llvm-lto 1`: This enables LLVM's link-time opts, which can help in some cases but there are known issues with them as well, so use at your own risk. (There are btw a few modes aside from `1`, see `emcc --help`.)
+ * `--closure 1`: This can help with reducing the size of the non-generated (support/glue) code, and with startup. However it can break if you do not do proper closure compiler annotations and exports.
 
 # Very large projects
 
