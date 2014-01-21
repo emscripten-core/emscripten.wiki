@@ -38,7 +38,6 @@ As of Dec 19th 2013, basic functionality works, so much that the backend can pro
  * No indirectbr (branch to an unknown-at-compile-time basic block, done using e.g. gcc extensions to get the address of a block of code in C)
  * Most of the settings.js options (e.g. SAFE_HEAP, RESERVED_FUNCTION_POINTERS, FORCE_ALIGNMENT, etc.) have no effect, but some do - if they are mostly toolchain or optimizer options and not compiler options (e.g. OUTLINING_LIMIT). You should receive a compile-time error if you use a setting which is not yet supported, if it has not been missed.
  * [[Linking]] of asm.js shared modules (note that normal static linking as used by almost all projects works fine, it is just specifically the options MAIN_MODULE and SIDE_MODULE that do not work)
- * Combining C++ exceptions and setjmp/longjmp **together** will not work (each works separately)
 
 The new backend is also a work in progress, and focused on correctness for now, not speed. It still beats the old compiler easily on build times, but is written very inefficiently at the moment (for example, passing around lots of std::strings all the time). Once it is more complete and stable, we can move into code cleanups and optimizations. For now, it's too early to say how fast it will end up being (and to set expectations realistically, note that the compiler is not always the slowdown when building - if you link many small files, for example, llvm-link could be the bottleneck, etc.).
 
