@@ -34,6 +34,13 @@ The following procedure is how you should normally optimize your code:
 
 There are several flags you can pass to the compiler to affect code generation, many of which can affect performance. Look in `src/settings.js` for which options are available and what they mean (and if you want to look under the hood, see `apply_opt_level` in `tools/shared.py` for how -O1,2,3 affect them), as well as `emcc --help`.
 
+## Unsafe optimizations
+
+A few **UNSAFE** optimizations you might want to try are:
+
+ * `FORCE_ALIGNED_MEMORY`: Makes all memory accesses fully aligned. This can break on code that actually requires unaligned accesses.
+ * `PRECISE_I64_MATH`: When disabled, does shortcuts when implementing 64-bit addition etc., using doubles instead of full emulation. This will break on code that uses the full range of 64-bit numbers.
+
 # Very large projects
 
 Very large projects can hit some issues that smaller ones will never see:
