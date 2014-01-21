@@ -24,11 +24,12 @@ To see what the different optimizations levels do, run
 
 # How to optimize code
 
-The following procedure is how you should normally optimize your code:
+The following procedure is how you should normally optimize your code. Note that all the flags here are for the link stage (when compiling bitcode to JS), not to optimizing source files.
 
 * First, run emcc on your code without optimization. The default settings are set to be safe. Check that your code works (if not, see the [[Debugging]] page) before continuing.
-* Build with `-O2`. That uses only safe optimizations, and should give good speed in most cases. If this is fast enough for you, you can stop here. If you must have all possible speed, continue.
-* Optionally, try `-O3`. If that works, great, but generally it will not, since it does some unsafe optimizations that can break code. If the code breaks, look in `emcc --help` under -O3 for the settings it changes, you can try to compile with `-O2` plus each of those separately to see which will work. See also the next section on advanced compiler settings.
+* Build with `-O2` to get an optimized build.
+* Build with `-O0` or `-O1` if you want faster iteration times, 0 is the fastest to build but slowest to run, while 1 is in the middle.
+* If you want an even more optimized build than `-O2`, see the rest of this page.
 
 # Advanced compiler settings
 
