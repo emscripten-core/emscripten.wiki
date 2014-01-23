@@ -71,7 +71,9 @@
 
   * **Q.** My code compiles slowly.
 
-    **A.** Emscripten makes some tradeoffs that make the generated code faster and smaller, at the cost of longer compilation times. For example, we build parts of the standard library along with your code which enables some additional optimizations, but takes a little longer to compile.
+    **A.** Emscripten will soon move to a proper LLVM backend, which should improve build times considerably. You can test it [right now](https://github.com/kripken/emscripten/wiki/LLVM-Backend).
+
+    Emscripten makes some tradeoffs that make the generated code faster and smaller, at the cost of longer compilation times. For example, we build parts of the standard library along with your code which enables some additional optimizations, but takes a little longer to compile.
 
     If you are building a large project, then static linking can much faster than normal builds, see [[Linking]].
 
@@ -83,11 +85,15 @@
 
     Currently builds with line-number debug info (where the source code was compiled with `-g`) are slow, see issue #216. Stripping the debug info leads to much faster compile times.
 
-    Emscripten will soon move to a proper LLVM backend, which should improve build times considerably. You can test it [right now](https://github.com/kripken/emscripten/wiki/LLVM-Backend).
-
   * **Q.** My code runs slowly.
 
     **A.** Make sure you build with `-O2` so code is optimized. **This is necessary both for each source file, and for the final stage of linking and compiling to JS**, see more details [here](https://github.com/kripken/emscripten/wiki/Building-Projects).
+
+  * **Q.** My code is large.
+
+    **A.** Make sure you build with `-O2` so code is optimized, which includes minification to reduce size. You should also set up gzip compression on your webserver, which all browsers now support.
+
+    You can use closure compile to reduce code size even more with `--closure 1`, however that will require that your code with with closure compiler advanced optimizations, including proper exports and so forth. It is usually not worth the effort over an optimized build+server gzip.
 
   * **Q.** When I compile code that should work, I get odd errors in Emscripten about various things. I get different errors (or it works) on another machine.
 
