@@ -16,13 +16,11 @@
 
   * **Q.** What is the status of Emscripten?
 
-    **A.** Emscripten is mature and has been used to port a very long list of real-world codebases to JavaScript, including large projects like CPython, Poppler and Bullet. You can see some demos [here](https://github.com/kripken/emscripten/wiki).
-
-    However, there are some unavoidable limitations, since JavaScript is not native code: [[CodeGuidelinesAndLimitations]]
+    **A.** Emscripten is mature and has been used to port a very long list of real-world codebases to JavaScript, including large projects like CPython, Poppler and Bullet, as well as commercial projects like the Unreal Engine 3, Nebula 3 engine, etc.. You can see some examples [here](https://github.com/kripken/emscripten/wiki).
 
   * **Q.** How fast will the compiled code be?
 
-    **A.** Emscripten's default code generation mode is in [asm.js](http://asmjs.org) format, which is a subset of JavaScript designed to make it possible for JavaScript engines to execute very quickly. See [here](http://arewefastyet.com/#machine=11&view=breakdown&suite=asmjs-ubench) for up-to-date benchmark results.
+    **A.** Emscripten's default code generation mode is in [asm.js](http://asmjs.org) format, which is a subset of JavaScript designed to make it possible for JavaScript engines to execute very quickly. See [here](http://arewefastyet.com/#machine=11&view=breakdown&suite=asmjs-ubench) for up-to-date benchmark results. In many cases, asm.js can get quite close to native speed.
 
     To run the emscripten benchmark suite yourself, do `python tests/runner.py benchmark`.
 
@@ -30,19 +28,13 @@
 
     **A.** The effective size of the code will be about the same as native code. That is, if you gzip your code, it will be about the same size as gzipped native code. For more, see [this blog post](http://mozakai.blogspot.com/2011/11/code-size-when-compiling-to-javascript.html).
 
-  * **Q.** What is the compiler written in?
-
-    **A.** JavaScript. Paralleling the language we are generating code for has various benefits. For example, if we determine some expression can be known at compile time, we can do evaluate it immediately in the compiler; otherwise we can simply `JSON.stringify()` it for the generated code to solve at runtime. Also, (nice) JavaScript is cool.
-
-  * **Q.** Isn't it better just to write JavaScript code? Why compile LLVM into JavaScript?
-
-    **A.** By all means write new JavaScript code. Emscripten is just another option to have, and will hopefully be useful if you have a lot of C/C++ code that you don't want to rewrite from scratch. You can still write web applications normally, but Emscripten lets you integrate existing C/C++ code when useful.
+           Note that **unoptimized** builds can be quite large. While in native code unoptimized and optimized builds can be much the same size, in JS unoptimized builds are much larger because optimization is required to cut down the size (using things like minification). So if you build your project at `-O0` and see a surprisingly large file, check the size when building with `-O2`. Also, remember that you can run gzip on your webserver, so the amount actually transferred over the network is much smaller than even that.
 
   * **Q.** Where does Emscripten itself run?
 
-    **A.** Emscripten is known to work on Windows, OS X and Linux. Note however that currently the automatic tests are run mainly on Linux, which means it is the most stable platform for Emscripten. Help with supporting other platforms would be very welcome.
+    **A.** Emscripten is known to work on Windows, OS X and Linux. (There is a tendency to focus a little more on Linux since that's what one of the main devs uses, so that one might be slightly more stable.)
 
-    That's for the compiler, of course, the generated code is valid JavaScript, so it will run anywhere JavaScript can run. By default typed arrays are used (both for code compatibility and speed), however typed arrays are not universally supported yet, so Emscripten lets you also generate code without typed arrays, which will run practically everywhere.
+    That's for the compiler, of course, the generated code is valid JavaScript, so it will run anywhere JavaScript can run.
 
   * **Q.** What APIs/libraries does Emscripten support?
 
