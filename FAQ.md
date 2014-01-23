@@ -28,7 +28,7 @@
 
     **A.** The effective size of the code will be about the same as native code. That is, if you gzip your code, it will be about the same size as gzipped native code. For more, see [this blog post](http://mozakai.blogspot.com/2011/11/code-size-when-compiling-to-javascript.html).
 
-           Note that **unoptimized** builds can be quite large. While in native code unoptimized and optimized builds can be much the same size, in JS unoptimized builds are much larger because optimization is required to cut down the size (using things like minification). So if you build your project at `-O0` and see a surprisingly large file, check the size when building with `-O2`. Also, remember that you can run gzip on your webserver, so the amount actually transferred over the network is much smaller than even that.
+    Note that **unoptimized** builds can be quite large. While in native code unoptimized and optimized builds can be much the same size, in JS unoptimized builds are much larger because optimization is required to cut down the size (using things like minification). So if you build your project at `-O0` and see a surprisingly large file, check the size when building with `-O2`. Also, remember that you can run gzip on your webserver, so the amount actually transferred over the network is much smaller than even that.
 
   * **Q.** Where does Emscripten itself run?
 
