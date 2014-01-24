@@ -36,6 +36,10 @@ You can also run the file packager manually, `tools/file_packager.py`. See docs 
  * Note that this lets you do the file packaging without running emcc to compile your code, the two processes are separated this way.
  * Note also that you can load multiple datafiles. Just run the file packager on each and load the `.js` outputs. See BananaBread for an example of this (`cube2/js/game-setup.js`).
 
+## Customizing the data URL
+
+By default the data file (containing all the preloaded files) will be loaded from the same URL as the current file, with suffix `.data`. You may want to put it somewhere else in some cases, e.g., if your html and js change a lot and sit on one server, while the data file is on a fast CDN somewhere else. To handle that, in your html file (or in a script tag before the one that loads the data file), change `Module.filePackagePrefixURL` to be the URL to the CDN. (This is a prefix, so the full filename will still be the basename with suffix `.data`.)
+
 ## @ Mapping
 
 In general the usage of `@` in a path (`preload-file` or `embed-file`) significates a mapping of a resource path (at build time) to the JS filesystem path (at run time). In the above example the path `../../assets` is mapped to `/`. Other examples would be:
