@@ -64,7 +64,7 @@ A file with suffix `.mem` should appear, and it will be loaded by the JS. See `e
 
 ## Exception Catching
 
-In `-O1` and above exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster. To re-enable them, run emcc with `-s DISABLE_EXCEPTION_CATCHING=0`.
+In `-O1` and above exception catching is disabled. This prevents the generation of try-catch blocks, which lets the code run much faster, and also makes the code smaller. To re-enable them, run emcc with `-s DISABLE_EXCEPTION_CATCHING=0`.
 
 ## Viewing code optimization passes
 
