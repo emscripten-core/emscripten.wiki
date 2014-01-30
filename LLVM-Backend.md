@@ -13,7 +13,7 @@ Work is going on in https://github.com/kripken/emscripten-fastcomp , the project
 To try this out:
 
  * `git clone https://github.com/kripken/emscripten-fastcomp`, which is based off of PNaCl's LLVM fork (https://chromium.googlesource.com/native_client/pnacl-llvm)
- * `cd tools/`
+ * `cd emscripten-fastcomp/tools/`
  * `git clone https://chromium.googlesource.com/native_client/pnacl-clang clang` (Note: **into a dir named "clang"**) (that is clang, which we use unchanged from PNaCl).
  * Build it:
   * `cd ..` to get back to the root of the llvm checkout
