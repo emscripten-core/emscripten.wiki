@@ -4,7 +4,7 @@ Two forms of linking are supported, **static** linking and **dynamic code loadin
 
 **NOTE**: Static linking has some known issues, such as issue #2073, and may not work on complex code. dlopen support is more trustworthy, but also is fairly new and relatively untested.
 
-**NOTE**: If you consider static linking to reduce compilation time, please try [fastcomp](LLVM-Backend) instead
+**NOTE**: If you consider static linking to reduce compilation time, please try [fastcomp](LLVM-Backend) instead - it provides a very large compilation speedup and does not involve the complexity of linking.
 
 # Static Linking
 
