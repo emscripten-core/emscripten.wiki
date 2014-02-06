@@ -20,7 +20,8 @@ The standard way to do this is make a C function that runs one iteration of your
 int main() {
   ...
 #ifdef EMSCRIPTEN
-  emscripten_set_main_loop(one_iter);
+  //void emscripten_set_main_loop(void (*func)(), int fps, int simulate_infinite_loop);
+  emscripten_set_main_loop(one_iter, 0, 1);
 #else
   while (1) {
     one_iter();
