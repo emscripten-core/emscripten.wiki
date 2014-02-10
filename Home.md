@@ -11,7 +11,7 @@ Using Emscripten, you can
 
 # News
 
- * [[LLVM Backend]] - Please try out the new LLVM backend being developed for emscripten. Much faster build times and various other improvements in the works. See details in that link.
+ * [[LLVM Backend]] - Please try out the new LLVM backend ('**fastcomp**') being developed for emscripten. Much faster build times and various other improvements in the works. See details in that link.
 
 # Demos
 
