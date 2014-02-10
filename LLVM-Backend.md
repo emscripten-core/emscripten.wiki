@@ -22,13 +22,13 @@ To try this out:
    * (Alternatively, you can use CMake instead of configure: `cmake .. -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="X86;JSBackend" -DLLVM_INCLUDE_EXAMPLES=OFF` `-DLLVM_INCLUDE_TESTS=OFF`, replace X86 if you are on something else.)
   * `make -j 4` (or whatever number of cores you want to use)
  * Set it up in ~/.emscripten (set the path to the llvm checkout + `/build/Release/bin` as LLVM_ROOT)
- * Use emscripten's **incoming** branch, not master! And pull the very latest incoming. (Also make sure to pull the latest master from the fastcomp repo.)
  * To use the new compiler, build with `EMCC_FAST_COMPILER=1` in the env, for example
 
 ````
    EMCC_FAST_COMPILER=1 ./emcc -O2 tests/hello_world.cpp
 ````
 
+To get a stable snapshot of emscripten development, use the **master** branch in both emscripten and emscripten-fastcomp. You can also use the **incoming** branch in both if you want the very latest changes, but those branches can sometimes have breakage. (Note that we have not modified clang, so which branch you use there does not matter.)
 
 # Status
 
