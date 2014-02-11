@@ -2,16 +2,6 @@
 
 If you compile code and things don't go right, you may have run into a bug in Emscripten, or a limitation of it. This page gives some ideas of how to figure out what is going wrong.
 
-## Compilation Failures
-
-If the code doesn't compile at all, it should provide some info in the .js file it creates. To see what line number in the .ll file caused the problem, compile with `frameworkLines` in `settings.js` (add it to `DEBUG_TAGS_SHOWING`), that will print each .ll line as we start to process it.
-
-Also useful is to add `framework` in `settings.js`. This lets you know exactly which actor was running during the crash, so you can tell which part of the .ll line was responsible. Search for that actor in the .js files in `src/`.
-
-Also worth mentioning is that compiling with SpiderMonkey gives slightly more useful crash information than V8.
-
-From here on out, we assume the problem is with running the code, not compiling it.
-
 ## First Things First
 
 It's a good idea to compare the emscriptened code with how that code behaves when compiled normally. More specifically, compare the following:
