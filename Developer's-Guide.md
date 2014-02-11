@@ -38,12 +38,12 @@ will make emcc emit debug output, and also store its temp files in `/tmp/emscrip
 
 # General compiler overview
 
-* emcc is a python script that manages the entire compilation process.
- * emcc will call clang to convert C++ to bitcode, llvm opt to optimize it, llvm-link to link, etc. etc.
- * emcc calls emscripten.py which does the LLVM IR to JS conversion process.
-  * emscripten.py is a python script that runs the core compiler, either src/compiler.js (old compiler) or the LLVM backend (new fastcomp).
-  * emscripten.py receives the core compiler output, modifies it slightly (some regexps) and then adds some necessary code around it, generating the basic emitted JS. This is called emcc-2-original when running EMCC_DEBUG=1 and saving the temp files.
- * emcc will run tools/js_optimizer.py to further process and optimize the generated JS.
-  * js_optimizer.py is a python script that breaks up a JS file into the relevant parts for optimization (the generated code, as opposed to glue code) and calls js-optimizer.js to actually optimize it.
-   * js-optimizer.js is a node script using UglifyJS which parses and transforms JS into better JS.
+ * emcc is a python script that manages the entire compilation process.
+  * emcc will call clang to convert C++ to bitcode, llvm opt to optimize it, llvm-link to link, etc. etc.
+  * emcc calls emscripten.py which does the LLVM IR to JS conversion process.
+    * emscripten.py is a python script that runs the core compiler, either src/compiler.js (old compiler) or the LLVM backend (new fastcomp).
+    * emscripten.py receives the core compiler output, modifies it slightly (some regexps) and then adds some necessary code around it, generating the basic emitted JS. This is called emcc-2-original when running EMCC_DEBUG=1 and saving the temp files.
+  * emcc will run tools/js_optimizer.py to further process and optimize the generated JS.
+    * js_optimizer.py is a python script that breaks up a JS file into the relevant parts for optimization (the generated code, as opposed to glue code) and calls js-optimizer.js to actually optimize it.
+      * js-optimizer.js is a node script using UglifyJS which parses and transforms JS into better JS.
 
