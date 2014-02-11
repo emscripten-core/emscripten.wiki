@@ -23,3 +23,16 @@ python tests/runner.py sanity                   # run sanity tests. sanity.test_
 
 python tests/runner.py benchmark                # run benchmarks. benchmark.test_... works too
 ````
+
+# Test failures
+
+To debug a test failure, the following might help:
+
+````
+EMCC_DEBUG=1 ./tests/runner.py test_hello_world
+````
+
+will make emcc emit debug output, and also store its temp files in `/tmp/emscripten_temp/`. emcc-* will contain, in order, the files it emits. `EMCC_DEBUG=2` will emit even more files. Note that `EMCC_DEBUG` works on emcc in general, not just in the test suite.
+
+`EM_SAVE_DIR=1` is a test suite specific command that uses `/tmp/emscripten_temp/` as the test dir, so that all the files created by the test are retained (note that the dir is not cleaned out beforehand).
+
