@@ -158,6 +158,8 @@ Anyone is welcome to help with Emscripten development. Feel free to get in touch
 
 If you find Emscripten useful and want to help out, a good starting point is to look through the issue tracker here: many issues can be resolved without an in-depth knowledge of compiler internals. And when you help out with those, it leaves more time for the developers that do work on compiler internals to do compiler internal-ey stuff :) so everyone benefits. Also, helping out with issues is a good way to learn more about the project.
 
+If you work on Emscripten itself, check out the [[Developer's Guide]].
+
 Patches should be submitted as pull requests. When submitting patches, please:
 
  * Add yourself to the AUTHORS file (if you aren't already there). By adding yourself, you agree to license your code under the project's open source licenses (MIT/LLVM).
