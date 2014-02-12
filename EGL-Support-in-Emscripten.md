@@ -51,7 +51,7 @@ This section lists all EGL v1.4 functions and describes their current implementa
 
 ### Fully Implemented
 
-* **eglInitialize, eglGetConfigs, eglQueryContext, eglQueryString, eglGetCurrentContext, glGetCurrentSurface, eglGetCurrentDisplay**: Implemented and should work according to the EGL v1.4 specification.
+* **eglInitialize, eglGetConfigs, eglQueryContext, eglQueryString, eglQuerySurface, eglGetCurrentContext, glGetCurrentSurface, eglGetCurrentDisplay**: Implemented and should work according to the EGL v1.4 specification.
 
 * **eglGetDisplay**: Implemented according to the spec. Emscripten does not utilize multiple EGLNativeDisplayType objects, so pass in EGL_DEFAULT_DISPLAY here. Emscripten currently actually ignores any value passed in here for linux emulation purposes, but you should not rely on this in the future.
 
@@ -66,8 +66,6 @@ This section lists all EGL v1.4 functions and describes their current implementa
 * **eglCreateWindowSurface**: Implemented, except it is not possible to call this function multiple times to create multiple render windows.
 
 * **eglCreateContext**: Implemented as a stub. It is not possible to call this function multiple times to create multiple contexts.
-
-* **eglQuerySurface**: Implemented. Querying for the attributes EGL_WIDTH and EGL_HEIGHT does not yet work ([issue #645](https://github.com/kripken/emscripten/issues/645)).
 
 * **eglBindAPI, eglQueryAPI**: Implemented, although these functions have little utility on Emscripten, since only the GLES2 client API is supported.
 
