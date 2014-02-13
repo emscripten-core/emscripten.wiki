@@ -47,3 +47,7 @@ will make emcc emit debug output, and also store its temp files in `/tmp/emscrip
     * js_optimizer.py is a python script that breaks up a JS file into the relevant parts for optimization (the generated code, as opposed to glue code) and calls js-optimizer.js to actually optimize it.
       * js-optimizer.js is a node script using UglifyJS which parses and transforms JS into better JS.
 
+# Wiki pages you should read
+
+ * [[Debugging]]
+ * [[Building Projects]]
