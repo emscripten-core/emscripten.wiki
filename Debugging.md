@@ -4,11 +4,11 @@ If you compile code and things don't go right, you may have run into a bug in Em
 
 ## First Things First
 
-It's a good idea to compare the emscriptened code with how that code behaves when compiled normally. More specifically, compare the following:
+It's a good idea to compare the emscriptened code with how that code behaves when compiled normally. More specifically, compare the output of the following:
 
-  * The emscriptened code.
-  * The same source code, compiled into a binary directly, using gcc or clang.
-  * The same .bc or .ll file that was emscriptened, run in the LLVM interpreter (`lli`). .ll files should first be compiled into binary using `llvm-as`.
+  * The emscripten-generated JS code.
+  * The same source code, compiled into a native binary directly, using gcc or clang.
+  * Optionally, you can run the same .bc or .ll file that was emscriptened in the LLVM interpreter (`lli`). This does not always work, and you should probably only try this if you know low-level LLVM and C stuff well. If you want to try it, use `tools/llvm-nativizier.py`.
 
 If the first gives different results than the other two, then you are hitting either a limitation of Emscripten or a bug. Whereas if the last two don't agree, then something may be wrong with the generation of the .ll, or perhaps a bug in LLVM.
 
@@ -25,13 +25,13 @@ Aside from these limitations, it's possible you ran into a bug in Emscripten, su
 
 ## Optimizations
 
-Try to build without optimizations (no `-O1` etc.). If that has an effect, you can try to disable LLVM optimizations specifically using `--llvm-opts`, see `emcc --help`.
+Try to build without optimizations (no `-O1` etc.). If that has an effect, you can try to disable LLVM optimizations specifically using `--llvm-opts 0`, see `emcc --help`.
 
 Build with `EMCC_DEBUG=2` to get intermediate files for the js optimization phases (output to `/tmp/emscripten_temp`).
 
 ## Useful Compilation Settings
 
-As already mentioned, some useful settings appear in `src/settings.js`. Change the settings there and then recompile the code to have them take effect. When code isn't running properly, you should compile with `ASSERTIONS`, and if that doesn't clear things up, then `SAFE_HEAP`. `ASSERTIONS` adds various runtime checks, and `SAFE_HEAP` adds even more (slow) memory access checks like dereferencing 0 and memory alignment issues. Additional settings are:
+As already mentioned, some useful settings appear in `src/settings.js`. Change the settings there and then recompile the code to have them take effect. When code isn't running properly, you should compile with `ASSERTIONS`, and if that doesn't clear things up, then `SAFE_HEAP`. `ASSERTIONS` adds various runtime checks, and `SAFE_HEAP` adds even more (slow) memory access checks like dereferencing 0 and memory alignment issues. Additional settings that might help are:
 
   * `EXCEPTION_DEBUG` - Will print out exceptions as they occur. This is useful because if the compiled code catches exceptions, it may catch the wrong ones, and/or not give enough details about those exceptions. It's a good idea to enable this if you have any suspicions about something not running properly.
   * `LABEL_DEBUG` - Will print out each function and each label in each function, as we enter them. This is extremely useful if the generated code enters an infinite loop that it shouldn't: Run it until it hits the loop, then you can see exactly where that is.
@@ -66,16 +66,19 @@ The 'nuclear option' when debugging is to use the **autodebugger tool**. The aut
 The autodebugger can potentially find **any** problem in the generated code, so it is strictly more powerful than the `CHECK_*` settings and `SAFE_HEAP`. However, it has some limitations:
 
   * The autodebugger generates a lot of output. Using `diff` can be very helpful here.
-  * The autodebugger doesn't print out pointer values, just simple numerical values. The reason is that pointer values change from run to run, so you can't compare them. However, on the one hand this may miss potential problems, and on the other, a pointer may be converted into an integer and stored, in which case it would be shown but it should be ignored.
+  * The autodebugger doesn't print out pointer values, just simple numerical values. The reason is that pointer values change from run to run, so you can't compare them. However, on the one hand this may miss potential problems, and on the other, a pointer may be converted into an integer and stored, in which case it would be shown but it should be ignored. (You can modify this, look in `tools/autodebugger.py`.)
+
+One use of the autodebugger is to quickly emit lots of logging output. You can then take a look and see if something weird pops up. Another use is for regressions, see below.
 
 ### AutoDebugger Regression Workflow
 
 Fixing regressions is pretty easy with the autodebugger, using the following workflow:
 
-  * Compile the code using `EMCC_DEBUG=1` in the environment. Get the .ll file
-  * Run the autodebugger on that .ll file, giving you a new .ll file
-  * Compile that .ll file using two versions of emcc, before the regression and after the regression, using `EMCC_LEAVE_INPUTS_RAW=1` in the environment. This makes emcc just compile the .ll directly, without linking in dlmalloc, optimizing, etc., so the two emcc versions will process the exact same code
+  * Compile the code using `EMCC_AUTODEBUG=1` in the environment.
+  * Compile the code using `EMCC_AUTODEBUG=1` in the environment, again, but with a difference emcc setting etc., so that you now have one build before the regression and one after. 
   * Run both versions, saving their output, then do a diff and investigate that. Any difference is likely the bug (other false positives could be things like the time, if something like `clock()` is called, which differs slightly between runs).
+
+(You can also make the second build a native one using the llvm nativizer tool mentioned above - run it on the autodebugged .ll file, which EMCC_DEBUG=1 will emit in `/tmp/emscripten_temp`. This helps find bugs in general and not just regressions, but has the same issues with the nativizer tool mentioned earlier.)
 
 ## Debug Info
 
@@ -85,7 +88,7 @@ It can be very useful to compile the C/C++ files with `-g` flag to get debugging
 
 You can also do something similar to what the autodebugger does, manually - modify the original source code with some `printf()`s, then compile and run that, to investigate issues.
 
-Another useful tip is if you have a good idea of what line is problematic in generated .js, you can add `print(new Error().stack)` to get a stack trace there.
+Another useful tip is if you have a good idea of what line is problematic in generated .js, you can add `print(new Error().stack)` to get a stack trace there. There is also `stackTrace()` which emits a stack trace and also tries to demangle C++ function names.
 
 ## Additional Help
 
