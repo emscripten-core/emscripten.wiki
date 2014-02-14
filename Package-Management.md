@@ -1,18 +1,28 @@
 This page outlines the idea of making (common) libraries available to _Emscripten_ users.
 
-### Idea
+# Idea
 Provide commonly used libraries at a centralized location, so additional external libraries might be build without having to patch their build system for _Emscripten_.
 
-### Prototype
+# Implementation
 Since _Emscripten_ has not support for dynamic libraries and/or their file format a solution should not rely on the dynamic library infrastructure.
 On Debian systems installing a library usually is done via `dpkg` or `apt` tools. Arguments necessary for linking with a library are commonly provided by invoking `pkg-config`.
 
 These mechanism could be adopted for _Emscripten_ in a simplified manner.
 In contrast to common *nix systems, _empkg-tools_ can work with multiple versions of a package in parallel.
 
-#### `empkg-get` - a tool for downloading libraries working with _Emscripten_
-    empkg-get <package name> <package name> ...
+## empkg - Emscripten package management tool
+Should no explicit version be stated, the latest found is used.
 
+### Downloading package sources
+    empkg get <package_name>[=version] <package_name>[=version] ...
+
+### Building package sources
+    empkg build <package_name>[=version] <package_name>[=version] ...
+
+### Installing package
+    empkg install <package_name>[=version] <package_name>[=version] ...  
+
+## Internas
 1. Downloads the `<package name>/versions` file from https://github.com/abergmeier/emscripten-libs for every package.
 2. Finds the highest/latest version.
 3. Checks whether the directory `EM_LIBS/sources/<package name>/<version>` is available and warns for overwrite if it is.
