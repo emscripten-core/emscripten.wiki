@@ -9,24 +9,30 @@ For the front end handling with packages, there is a new commandline tool called
 empkg has a strict separation of package versions. This enables the coexistence of multiple versions of a package. It also constraints the installation of such packages. For this coexistence to work they have to be installed separately and thus are not available via a global path.
 In general, if no explicit package version is stated, empkg uses the highest found.
 
-### Commandline usage
-*  Downloading package sources
+Similar to tools like `git` and `apt-get`, `empkg` has several commands:
+
+    empkg command [pkg]
+
+### Commands
+
+* `get` (Downloading package sources)
 
         empkg get <package_name>[=version] <package_name>[=version] ...
 
-* Building package sources
+* `build` (Building package sources)
 
         empkg build <package_name>[=version] <package_name>[=version] ...
 
-* Installing package
+* `install` (Installing package)
 
         empkg install <package_name>[=version] <package_name>[=version] ...
 
-* Removing an installation
+* `remove` (Removing an installation)
 
         empkg remove <package_name>[=version] <package_name>[=version] ...
 
-* Remove the package sources
+* `purge` (Remove the package sources)
+        empkg purge <package_name>[=version] <package_name>[=version] ...
 
 ## Internas
 ### Package repository
