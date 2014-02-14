@@ -11,7 +11,8 @@ These mechanism could be adopted for _Emscripten_ in a simplified manner.
 In contrast to common *nix systems, _empkg-tools_ can work with multiple versions of a package in parallel.
 
 ## empkg - Emscripten package management tool
-Should no explicit version be stated, the latest found is used.
+empkg has a strict separation of package versions. This enables the coexistence of multiple versions of a package. It also constraints the installation of such packages. For this coexistence to work they have to be installed separately and thus are not available via a global path.
+In general, if no explicit package version is stated, empkg uses the latest found.
 
 ### Downloading package sources
     empkg get <package_name>[=version] <package_name>[=version] ...
@@ -23,8 +24,17 @@ Should no explicit version be stated, the latest found is used.
     empkg install <package_name>[=version] <package_name>[=version] ...  
 
 ## Internas
-1. Downloads the `<package name>/versions` file from https://github.com/abergmeier/emscripten-libs for every package.
-2. Finds the highest/latest version.
+### Package repository
+All package metadata currently exists in https://github.com/abergmeier/emscripten-libs. New packages or changes to already existing ones should be applied via Pull-Requests on that repository.
+
+### Package metadata
+The Package metadata is stored in `package.json` files and as a format very similar to [NPM](http://package.json.nodejitsu.com/). The main difference is that empkg introduces inheritance within the JSON configurations. As such, there are 2 files processed:
+1. A `<package_name>/package.json` file, which defines common properties for the package
+2. A `<package_name>/<version>/package.json` file, which overrides properties from the former file. This leads to much smaller version specific files.
+
+Also to enable a package version in `<package_name>/<version>/package.json`, the `version` has to be added to a `<package_name>/versions` file.
+
+
 3. Checks whether the directory `EM_LIBS/sources/<package name>/<version>` is available and warns for overwrite if it is.
 4. On success downloads (and overwrites) the version to `EM_LIBS/sources/<package name>/<version>`.
 
