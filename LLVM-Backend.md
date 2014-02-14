@@ -30,6 +30,10 @@ To try this out:
 
 To get a stable snapshot of emscripten development, use the **master** branch in both emscripten and emscripten-fastcomp. You can also use the **incoming** branch in both if you want the very latest changes, but those branches can sometimes have breakage. (Note that we have not modified clang, so which branch you use there does not matter.)
 
+Notes:
+
+ * If you are building a large project, you will need a 64-bit build of llvm+clang, as compiling and optimizing can take more memory than a 32-bit build can use.
+
 # Status
 
 As of Dec 19th 2013, basic functionality works, so much that the backend can properly build things like bullet, python, etc. and all of the test suite that should pass, passes. However, anything not basic likely does not work, for example:
