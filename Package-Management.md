@@ -46,31 +46,21 @@ The package metadata is stored in `package.json` files and as a format very simi
 
 Also to enable a package version file `<package_name>/<version>/package.json`, the `version` has to be added to a `<package_name>/versions` file.
 
-#### `empkg-config` - a tool for getting building/linking configuration of library
+#### Extensions to `package.json`
+While the metadata is very similar to NPM, there are some extensions.
+
+* `ignore_archive_root`
+
+  With this _boolean_ property, the root directory of archives may be ignored.
+* `engines`
+
+  The `engines` property works similar to NPM, with the exception, that as an engine for now only `emscripten` is set to the current emscripten version.
+
+## `empkg-config` - a tool for getting building/linking configuration of library
     empkg-config [--cflags] [--libs] <package name> <package name>
 
 1. Limits `pkg-config` to searching in `EM_LIBS/system` directory.
 2. Passes all arguments to `pkg-config` and returns its output.
-
-##### Format of `versions`
-The `versions` file is a _JSON_ version of the data needed to download and build the sources.
-Entries in the upper section are derived by the version sections.
-
-`ignore_archive_root` may be set when an archive does not contain the source directly (but contains an intermediate root folder).
-
-    { "maintainers"        : [ { "name" : "Alon Zakai",
-                                 "email": "azakai@mozilla.org"
-                               }
-      ],
-      "build"              : [ "emconfigure ./configure",
-                               "emmake make",
-                               "emmake make install" ],
-      "ignore_archive_root": true,
-      "versions"           : [ { "version": "1.2.7",
-                                 "src"    : "https://github.com/madler/zlib/archive/v1.2.7.zip"
-                               }
-      ]
-    }
 
 ##### Build environment
 The build environment emulates a default *nix environment. Notable differences:
