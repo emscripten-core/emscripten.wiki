@@ -29,6 +29,7 @@ All package metadata currently exists in https://github.com/abergmeier/emscripte
 
 ### Package metadata
 The Package metadata is stored in `package.json` files and as a format very similar to [NPM](http://package.json.nodejitsu.com/). The main difference is that empkg introduces inheritance within the JSON configurations. As such, there are 2 files processed:
+
 1. A `<package_name>/package.json` file, which defines common properties for the package
 2. A `<package_name>/<version>/package.json` file, which overrides properties from the former file. This leads to much smaller version specific files.
 
