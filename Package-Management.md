@@ -34,30 +34,17 @@ Similar to tools like `git` and `apt-get`, `empkg` has several commands:
 * `purge` (Remove the package sources)
         empkg purge <package_name>[=version] <package_name>[=version] ...
 
-## Internas
-### Package repository
+### Internas
+#### Package repository
 All package metadata currently exists in https://github.com/abergmeier/emscripten-libs. New packages or changes to already existing ones should be applied via Pull-Requests on that repository.
 
-### Package metadata
-The Package metadata is stored in `package.json` files and as a format very similar to [NPM](http://package.json.nodejitsu.com/). The main difference is that empkg introduces inheritance within the JSON configurations. As such, there are 2 files processed:
+#### Package metadata
+The package metadata is stored in `package.json` files and as a format very similar to [NPM](http://package.json.nodejitsu.com/). The main difference is that empkg introduces inheritance within the JSON configurations. As such, there are 2 files processed:
 
 1. A `<package_name>/package.json` file, which defines common properties for the package
 2. A `<package_name>/<version>/package.json` file, which overrides properties from the former file. This leads to much smaller version specific files.
 
-Also to enable a package version in `<package_name>/<version>/package.json`, the `version` has to be added to a `<package_name>/versions` file.
-
-
-3. Checks whether the directory `EM_LIBS/sources/<package name>/<version>` is available and warns for overwrite if it is.
-4. On success downloads (and overwrites) the version to `EM_LIBS/sources/<package name>/<version>`.
-
-#### `empkg-build` - a tool to build downloaded library sources
-    empkg-build [--download] <package name> <package name>
-
-1. If `--download` argument is present, tries to invoke `empkg-get` first and fail if it fails.
-2. If a valid build timestamp is found return successfully.
-3. Invoke build commands in `build` attribute of `versions` file. A full build cycle has to take place (consisting e.g. of `configure`, `make`, `make install`).
-The installation directory to use is set as the environment variable `EMSCRIPTEN_SYSTEM_ROOT`.
-5. If building succeeds, create new build timestamp file.
+Also to enable a package version file `<package_name>/<version>/package.json`, the `version` has to be added to a `<package_name>/versions` file.
 
 #### `empkg-config` - a tool for getting building/linking configuration of library
     empkg-config [--cflags] [--libs] <package name> <package name>
