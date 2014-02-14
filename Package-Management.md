@@ -1,4 +1,4 @@
-This page should outline the idea of making (common) libraries available to _Emscripten_ users.
+This page outlines the idea of making (common) libraries available to _Emscripten_ users.
 
 ### Idea
 Provide commonly used libraries at a centralized location, so additional external libraries might be build without having to patch their build system for _Emscripten_.
