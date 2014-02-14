@@ -56,6 +56,10 @@ While the metadata is very similar to NPM, there are some extensions.
 
   The `engines` property works similar to NPM, with the exception, that as an engine for now only `emscripten` is set to the current emscripten version.
 
+* `scripts/build`
+
+  The additional list property is added to the scripts, so that _builders_ can be added for executing. The commands get executed when building the package from source.
+
 ## `empkg-config` - a tool for getting building/linking configuration of library
     empkg-config [--cflags] [--libs] <package name> <package name>
 
