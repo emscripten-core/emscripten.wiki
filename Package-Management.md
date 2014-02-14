@@ -19,13 +19,9 @@ Similar to tools like `git` and `apt-get`, `empkg` has several commands:
 
         empkg get <package_name>[=version] <package_name>[=version] ...
 
-* `build` (Building package sources)
+* `build` (Building and installing package sources)
 
         empkg build <package_name>[=version] <package_name>[=version] ...
-
-* `install` (Installing package)
-
-        empkg install <package_name>[=version] <package_name>[=version] ...
 
 * `remove` (Removing an installation)
 
