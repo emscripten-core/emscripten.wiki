@@ -60,6 +60,11 @@ While the metadata is very similar to NPM, there are some extensions.
 
   The additional list property is added to the scripts, so that _builders_ can be added for executing. The commands get executed when building the package from source.
 
+* `src`
+
+  The property describes the location of the source archive available for download
+
+
 ## `empkg-config` - a tool for getting building/linking configuration of library
     empkg-config [--cflags] [--libs] <package name> <package name>
 
