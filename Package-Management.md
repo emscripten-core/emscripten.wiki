@@ -65,7 +65,9 @@ While the metadata is very similar to NPM, there are some extensions.
   The property describes the location of the source archive available for download
 
 
-## `empkg-config` - a tool for getting building/linking configuration of library
+## `empkg-config`
+A tool for getting building/linking configuration of library
+
     empkg-config [--cflags] [--libs] <package name> <package name>
 
 1. Limits `pkg-config` to searching in `EM_LIBS/system` directory.
