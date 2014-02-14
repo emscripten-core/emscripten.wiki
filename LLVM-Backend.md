@@ -33,6 +33,11 @@ To get a stable snapshot of emscripten development, use the **master** branch in
 Notes:
 
  * If you are building a large project, you will need a 64-bit build of llvm+clang, as compiling and optimizing can take more memory than a 32-bit build can use.
+  
+ * To build 64 bit using cmake and visual studio, use the -G "Visual Studio 10 Win64" directive. Note: VS 11/12 don't work yet. 
+
+ * If you want to build with MinGW instead and have that in path, replace -G directive in above with "-G MinGW Makefiles", and run mingw32-make to build (not tested yet).
+ 
 
 # Status
 
