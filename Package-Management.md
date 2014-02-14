@@ -1,27 +1,28 @@
-This page outlines the idea of making (common) libraries available to _Emscripten_ users.
+This page outlines the package management proposed for Emscripten.
 
 # Idea
-Provide commonly used libraries at a centralized location, so additional external libraries might be build without having to patch their build system for _Emscripten_.
+Provide commonly used libraries at a centralized location, so these libraries are need to be ported only once and to easy the hurdle to Emscripten. The usage should hereby be familiar to already present package management systems like apt, npm. Arguments necessary for linking with a library are commonly provided by invoking `pkg-config`.
 
 # Implementation
-Since _Emscripten_ has not support for dynamic libraries and/or their file format a solution should not rely on the dynamic library infrastructure.
-On Debian systems installing a library usually is done via `dpkg` or `apt` tools. Arguments necessary for linking with a library are commonly provided by invoking `pkg-config`.
-
-These mechanism could be adopted for _Emscripten_ in a simplified manner.
-In contrast to common *nix systems, _empkg-tools_ can work with multiple versions of a package in parallel.
-
 ## empkg - Emscripten package management tool
+For the front end handling with packages, there is a new commandline tool called `empkg`.
 empkg has a strict separation of package versions. This enables the coexistence of multiple versions of a package. It also constraints the installation of such packages. For this coexistence to work they have to be installed separately and thus are not available via a global path.
-In general, if no explicit package version is stated, empkg uses the latest found.
+In general, if no explicit package version is stated, empkg uses the highest found.
 
-### Downloading package sources
+### Commandline usage
+*  Downloading package sources
     empkg get <package_name>[=version] <package_name>[=version] ...
 
-### Building package sources
+* Building package sources
     empkg build <package_name>[=version] <package_name>[=version] ...
 
-### Installing package
-    empkg install <package_name>[=version] <package_name>[=version] ...  
+* Installing package
+    empkg install <package_name>[=version] <package_name>[=version] ...
+
+* Removing an installation
+    empkg remove <package_name>[=version] <package_name>[=version] ...
+
+* Remove the package sources
 
 ## Internas
 ### Package repository
@@ -93,6 +94,8 @@ The build environment emulates a default *nix environment. Notable differences:
 # Builders
 ## Shell
 Executes a command in shell
+
+# Future
 
 ## Pkgconfig
 Builds a valid pkg-config file
