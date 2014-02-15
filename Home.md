@@ -22,20 +22,20 @@ Using Emscripten, you can
 
 ### Emulators
 
- * [JSMESS](http://jsmess.textfiles.com/) - JavaScript port of the [MESS](http://www.mess.org/) emulator **new!**
- * [Classic Mac OS](http://jamesfriend.com.au/pce-js/) - Mac Plus emulator using [PCE](http://www.hampa.ch/pce/) **new!**
+ * [JSMESS](http://jsmess.textfiles.com/) - JavaScript port of the [MESS](http://www.mess.org/) emulator
+ * [Classic Mac OS](http://jamesfriend.com.au/pce-js/) - Mac Plus emulator using [PCE](http://www.hampa.ch/pce/)
  * [Moonjs] (http://svtsim.com/moonjs/agc.html) - Simulator for the [Apollo Guidance Computer] (http://www.ibiblio.org/apollo/) (AGC) used in the Apollo Program's lunar missions
  * [JS-VBA-M](http://dl.dropbox.com/u/20328726/vbamjs/index.html) - Port of VBA-M by ILOVEPIE
  * [VICE.js](https://github.com/rjanicek/vice.js) - Versatile Commodore Emulator for JavaScript
 
 ### Application Frameworks
 
- * [pepper.js](http://trypepperjs.appspot.com/examples.html) - Ports of miscellaneous PNaCl apps (earth, voronoi, bullet, etc.) **new!**
+ * [pepper.js](http://trypepperjs.appspot.com/examples.html) - Ports of miscellaneous PNaCl apps (earth, voronoi, bullet, etc.)
  * [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) - Ports of various Qt demos
 
 ### Programming Languages
 
- * [C/C++](http://kripken.github.io/clangor/demo.html) - Clang and LLVM **new!**
+ * [C/C++](http://kripken.github.io/clangor/demo.html) - Clang and LLVM
  * [Lua](http://kripken.github.io/lua.vm.js/repl.html) - The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) **updated!**
  * [Dao](http://daovm.net/demo.html) - Port of the [Dao](http://daovm.net/) language
  * [mruby](http://joshnuss.github.io/mruby-web-irb/) - Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language
@@ -45,6 +45,7 @@ Using Emscripten, you can
 
 ### Games and Game Engines
 
+ * [Quake 3](http://www.quakejs.com/) - QuakeJS, a port of ioquake3 **new!**
  * [Doom](http://kripken.github.io/boon/boon.html) - The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code
  * [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
  * [UNIGINE](http://crypt-webgl.unigine.com/) - Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/)
@@ -74,7 +75,7 @@ Using Emscripten, you can
 
 ### Utilities
 
- * [Vim.js](http://coolwanglu.github.io/vim.js/web/vim.html) - Vi IMproved **new!**
+ * [Vim.js](http://coolwanglu.github.io/vim.js/web/vim.html) - Vi IMproved
  * [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) - The GNU Privacy Guard suite
  * [OpenSCAD](http://www.fabfabbers.com/openscad) - Solid 3D CAD Modeller
  * [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) - ExactImage's barcode scanner
