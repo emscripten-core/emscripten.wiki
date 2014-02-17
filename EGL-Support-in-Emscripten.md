@@ -87,10 +87,6 @@ The following functions are currently completely unimplemented. <font color="red
 
 * **eglCreatePbufferSurface, eglCreatePixmapSurface, eglReleaseThread, eglCreatePbufferFromClientBuffer, eglSurfaceAttrib, eglBindTexImage, eglReleaseTexImage, eglWaitGL, eglCopyBuffers**.
 
-### Functional Differences
-
-The following features will function differently 
-
 ### EGL Extensions
 Currently, Emscripten does not implement any extensions in the [EGL Extension Registry](http://www.khronos.org/registry/egl/).
 
