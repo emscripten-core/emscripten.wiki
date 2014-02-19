@@ -2,7 +2,7 @@ This page describes how asm.js emitted by emscripten can be linked. asm.js forma
 
 Two forms of linking are supported, **static** linking and **dynamic code loading (dlopen)**, both of which are described below.
 
-**NOTE**: Static linking has some known issues, such as issue #2073, and may not work on complex code. dlopen support is more trustworthy, but also is fairly new and relatively untested.
+**NOTE**: Static linking has some known issues, such as issue #2073, and may not work on complex code. dlopen support is more trustworthy, but also is fairly new and relatively untested. Basically, things should work for C code, but more complex linking aspects that can come up with C++ code might not work.
 
 **NOTE**: If you consider static linking to reduce compilation time, please try [fastcomp](LLVM-Backend) instead - it provides a very large compilation speedup and does not involve the complexity of linking.
 
