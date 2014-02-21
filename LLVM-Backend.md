@@ -1,26 +1,16 @@
 # LLVM Backend, aka "fastcomp"
 
-## Background
+**Fastcomp** is a new compiler core for emscripten, replacing much of the original compiler core in `src/*.js`. This replaces **only** the JS compiler itself, not the toolchain code nor library code (`src/library*.js`) nor JS optimizer code. For context, the core compiler is a few thousand lines of code, to be replaced with a few other thousand lines of code, whereas all the other stuff not being replaced is far larger.
 
-The original emscripten compiler was written in JavaScript, which was very useful for quickly prototyping new ideas during development of the various new methods needed for effective compilation to JavaScript (the relooper, longjmp tricks, C++ exceptions in JS, etc.). It is also quite stable at this point and generates very good code. However, it has a few downsides:
-
- * Compiler speed. The generated code is fast, but generating the code is not so fast. Especially with full optimizations on, builds can be quite slow. This is not an issue for tens of thousands of lines of code, and is annoying but not horrible for hundreds of thousands, but it a serious problems for millions.
- * LLVM backends integrate more closely with LLVM, and can leverage LLVM's internal code analysis and optimization. The original compiler just parses LLVM bitcode externally, so it cannot benefit from internal capabilities of LLVM.
- * An upstream LLVM backend is easier to use for people than a separate project. Compiling to JS should, as much as possible, be just another backend in a compiler.
-
-**Fastcomp** addresses those issues: It is a new compiler core for emscripten, written as an LLVM backend in C++.
-
-## Fastcomp Details
-
-Fastcomp is a new compiler core, replacing much of the original compiler core in `src/*.js`. This replaces **only** the JS compiler itself, not the toolchain code nor library code (`src/library*.js`) nor JS optimizer code. For context, the core compiler is a few thousand lines of code, to be replaced with a few other thousand lines of code, whereas all the other stuff not being replaced is far larger.
+## Why is this change happening?
 
 Fastcomp is much more streamlined than the original compiler - the original compiler supports dozens of various code generation modes (no typed arrays, typed arrays in various modes, asm.js vs non-asm.js, etc.). Fastcomp on the other hand is directly focused on asm.js code generation, which has proven to give the best results.
 
-## Benefits
+Fastcomp, as a C++ LLVM backend, is much faster than the original JS compiler, often 4x faster or more.
 
-Fastcomp is far faster than the original compiler, often 4x or so. Perhaps more importantly, it avoids pathological cases of compiler slowness. Finally, it already emits better code in many cases, and has more potential for improvements there.
+Fastcomp also generates better code - by being an LLVM backend, it can integrate more tightly with LLVM.
 
-## Status of Original Compiler
+## Status of Original Compiler (and how to disable fastcomp)
 
 The original compiler is still present, and you may want to use it if you need a feature not present in fastcomp. There should be very few such features, as everything not deprecated or planned to be rewritten has already been ported. However, if you do need one of those features, you can use the old compiler, by building with
 
