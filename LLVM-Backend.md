@@ -14,6 +14,8 @@ The original emscripten compiler was written in JavaScript, which was very usefu
 
 Fastcomp is a new compiler core, replacing much of the original compiler core in `src/*.js`. This replaces **only** the JS compiler itself, not the toolchain code nor library code (`src/library*.js`) nor JS optimizer code. For context, the core compiler is a few thousand lines of code, to be replaced with a few other thousand lines of code, whereas all the other stuff not being replaced is far larger.
 
+Fastcomp is much more streamlined than the original compiler, which supports dozens of various code generation modes (no typed arrays, typed arrays in various modes, asm.js vs non-asm.js, etc.). Fastcomp is directly focused on asm.js code generation, which has proven to give the best results.
+
 ## Benefits
 
 Fastcomp is far faster than the original compiler, often 4x or so. Perhaps more importantly, it avoids pathological cases of compiler slowness. Finally, it already emits better code in many cases, and has more potential for improvements there.
