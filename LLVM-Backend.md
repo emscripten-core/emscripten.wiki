@@ -12,7 +12,7 @@ The original emscripten compiler was written in JavaScript, which was very usefu
 
 ## Fastcomp Details
 
-**Fastcomp** is a new compiler core, replacing much of the original compiler core in `src/*.js`. This replaces **only** the JS compiler itself, not the toolchain code nor library code (`src/library*.js`) nor JS optimizer code. For context, the core compiler is a few thousand lines of code, to be replaced with a few other thousand lines of code, whereas all the other stuff not being replaced is far larger.
+Fastcomp is a new compiler core, replacing much of the original compiler core in `src/*.js`. This replaces **only** the JS compiler itself, not the toolchain code nor library code (`src/library*.js`) nor JS optimizer code. For context, the core compiler is a few thousand lines of code, to be replaced with a few other thousand lines of code, whereas all the other stuff not being replaced is far larger.
 
 ## Benefits
 
