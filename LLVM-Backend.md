@@ -1,16 +1,50 @@
 # LLVM Backend, aka "fastcomp"
 
+## Background
+
 The original emscripten compiler was written in JavaScript, which was very useful for quickly prototyping new ideas during development of the various new methods needed for effective compilation to JavaScript (the relooper, longjmp tricks, C++ exceptions in JS, etc.). It is also quite stable at this point and generates very good code. However, it has a few downsides:
 
  * Compiler speed. The generated code is fast, but generating the code is not so fast. Especially with full optimizations on, builds can be quite slow. This is not an issue for tens of thousands of lines of code, and is annoying but not horrible for hundreds of thousands, but it a serious problems for millions.
  * LLVM backends integrate more closely with LLVM, and can leverage LLVM's internal code analysis and optimization. The original compiler just parses LLVM bitcode externally, so it cannot benefit from internal capabilities of LLVM.
  * An upstream LLVM backend is easier to use for people than a separate project. Compiling to JS should, as much as possible, be just another backend in a compiler.
 
-An intern, @int3, experimented with LLVM backends during Summer 2013. Recently that work has been picked up, and the current plan is to replace the core compiler with an LLVM IR backend (same type as the CppBackend), and to rely on the PNaCl legalization passes from their ABI simplification code.
+**Fastcomp** addresses those issues: It is a new compiler core for emscripten, written as an LLVM backend in C++.
 
-Work is going on in https://github.com/kripken/emscripten-fastcomp , the project name is **fastcomp**.
+## Fastcomp Details
 
-To try this out:
+**Fastcomp** is a new compiler core, replacing much of the original compiler core in `src/*.js`. This replaces **only** the JS compiler itself, not the toolchain code nor library code (`src/library*.js`) nor JS optimizer code. For context, the core compiler is a few thousand lines of code, to be replaced with a few other thousand lines of code, whereas all the other stuff not being replaced is far larger.
+
+## Benefits
+
+Fastcomp is far faster than the original compiler, often 4x or so. Perhaps more importantly, it avoids pathological cases of compiler slowness. Finally, it already emits better code in many cases, and has more potential for improvements there.
+
+## Status of Original Compiler
+
+The original compiler is still present, and you may want to use it if you need a feature not present in fastcomp. There should be very few such features, as everything not deprecated or planned to be rewritten has already been ported. However, if you do need one of those features, you can use the old compiler, by building with
+
+````
+EMCC_FAST_COMPILER=0
+````
+
+in the environment. This will turn off fastcomp.
+
+Some features not present in fastcomp are:
+
+ * Various deprecated settings.js options (e.g. FORCE_ALIGNMENT, HEAP_INIT, etc.) have no effect. You should receive a compile-time error if you use a setting which is not yet supported, if it has not been missed.
+ * [[Linking]] of asm.js shared modules (note that normal static linking as used by almost all projects works fine, it is just specifically the options MAIN_MODULE and SIDE_MODULE that do not work). This is not deprecated, but may need to be partially reconsidered, so it has not been ported to fastcomp.
+
+### Using fastcomp
+
+Fastcomp is an LLVM backend. It is **not** in upstream LLVM, it is far too new for that (but hopefully eventually will be). So you need to use the emscripten fork of LLVM. You can either build it from source, or get it as part of the emscripten SDK.
+
+This means that if you use another build of LLVM - like an older one you built yourself, or one from your linux distro's repos, etc. - it will **not** contain fastcomp. Emscripten should then fall back to the old compiler. The downsides to you will then be
+
+ * Not taking advantage of the benefits of fastcomp (faster compilation, better generated code).
+ * Using the old compiler which is deprecated and consequently less tested.
+
+## Getting Fastcomp
+
+To use fastcomp, you need both emscripten (see the [[Tutorial]]) and the emscripten LLVM code, either from the SDK or from source. Instructions from source are as follows:
 
  * `git clone https://github.com/kripken/emscripten-fastcomp`, which is based off of PNaCl's LLVM fork (https://chromium.googlesource.com/native_client/pnacl-llvm)
  * `cd emscripten-fastcomp/tools/`
@@ -28,9 +62,13 @@ To try this out:
    EMCC_FAST_COMPILER=1 ./emcc -O2 tests/hello_world.cpp
 ````
 
+Note that `EMCC_FAST_COMPILER=1` will no longer be needed once fastcomp is on by default, which should happen soon (in that case, `EMCC_FAST_COMPILER=0` will function to disable it).
+
+### Branches
+
 To get a stable snapshot of emscripten development, use the **master** branch in both emscripten and emscripten-fastcomp. You can also use the **incoming** branch in both if you want the very latest changes, but those branches can sometimes have breakage. (Note that we have not modified clang, so which branch you use there does not matter.)
 
-Notes:
+### Compilation Notes
 
  * If you are building a large project, you will need a 64-bit build of llvm+clang, as compiling and optimizing can take more memory than a 32-bit build can use.
   
@@ -38,48 +76,8 @@ Notes:
 
  * If you want to build with MinGW instead and have that in path, replace -G directive in above with "-G MinGW Makefiles", and run mingw32-make to build (not tested yet).
  
-
-# Status
-
-As of Dec 19th 2013, basic functionality works, so much that the backend can properly build things like bullet, python, etc. and all of the test suite that should pass, passes. However, anything not basic likely does not work, for example:
-
- * No indirectbr (branch to an unknown-at-compile-time basic block, done using e.g. gcc extensions to get the address of a block of code in C)
- * Many of the settings.js options (e.g. RESERVED_FUNCTION_POINTERS, FORCE_ALIGNMENT, etc.) have no effect, but some do - if they are mostly toolchain or optimizer options and not compiler options (e.g. OUTLINING_LIMIT). You should receive a compile-time error if you use a setting which is not yet supported, if it has not been missed.
- * [[Linking]] of asm.js shared modules (note that normal static linking as used by almost all projects works fine, it is just specifically the options MAIN_MODULE and SIDE_MODULE that do not work)
-
-The new backend is also a work in progress, and focused on correctness for now, not speed. It still beats the old compiler easily on build times, but is written very inefficiently at the moment (for example, passing around lots of std::strings all the time). Once it is more complete and stable, we can move into code cleanups and optimizations. For now, it's too early to say how fast it will end up being (and to set expectations realistically, note that the compiler is not always the slowdown when building - if you link many small files, for example, llvm-link could be the bottleneck, etc.).
-
-The new backend also does not generate optimal code. Right now, its output can be slower than the original compiler. However, over time it should get better than the original one, because we can use LLVM features more directly, for example we should be able to fix some pessimistic alignment decisions the old compiler makes on function pointers, the stack and the heap.
-
-# Contributing
-
-Please test fastcomp on your code! Everything should work if it is not mentioned in the list of limitations above. If you see a problem, file a bug.
-
-If you feel like writing code, see the [**fastcomp**](https://github.com/kripken/emscripten/issues?direction=desc&labels=fastcomp&page=1&sort=created&state=open) label on the issue tracker, to find stuff that needs to be done.
-
-Also helpful is to grep for EMCC_FAST_COMPILER in the test suite, to find tests not yet passing and see what can be done for them.
-
 ## Backend code structure
 
 The backend is in the repo linked to above, and code is in `lib/Target/JSBackend/`. The main file is `JSBackend.cpp` but the the other files in that directory are important too.
 
-There is also the I64 simplification pass, which is currently in `lib/Transforms/NaCl/ExpandI64.cpp`, but which should move to another directory probably.
-
-## Design
-
-We should keep the backend as small and focused as possible. Whereas the old compiler included support for 1,000 various options, in the new backend it should be as straightforward as possible. Various options should be implemented modularly as separate optional JS passes. See for example the outliner pass in the JS optimizer, and the asm linker (emlink.py) which uses asm_module.py to parse and modify compiler output.
-
-For example, the SAFE_HEAP and CHECK_HEAP_ALIGN options check for segmentation faults and misaligned reads and writes. The old compiler included code in the core compiler itself to emit special hooks for those options as needed. In the new one, we should write a modular standalone pass to process the output and add those hooks. This is both simpler and more maintainable. (update: this has been done for SAFE_HEAP.)
-
-# Testing
-
-The part of the test suite expected to pass should pass 100%. To run it, do
-
-````
-EMCC_FAST_COMPILER=1 ./tests/runner.py default asm1 asm2
-````
-
-# Status of the original compiler
-
-The new LLVM backend will eventually become the default used by emscripten. However, the original compiler will remain supported for quite some time, as it provides some features the new compiler is not intended to provide, like support for non-typed arrays output, etc. (such things are not recommended in general - whatever is commonly recommended will be supported in the new compiler - but there can be rare situations where they make sense).
-
+There is also the I64 simplification pass, which is currently in `lib/Transforms/NaCl/ExpandI64.cpp`, but which should move to another directory probably. There are also some other passes there to lower exceptions, setjmp, etc.
