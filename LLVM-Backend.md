@@ -51,7 +51,7 @@ To use fastcomp, you need both emscripten (see the [[Tutorial]]) and the emscrip
 
  * `git clone https://github.com/kripken/emscripten-fastcomp`, which is based off of PNaCl's LLVM fork (https://chromium.googlesource.com/native_client/pnacl-llvm)
  * `cd emscripten-fastcomp/tools/`
- * `git clone https://chromium.googlesource.com/native_client/pnacl-clang clang` (Note: **into a dir named "clang"**) (that is clang, which we use unchanged from PNaCl).
+ * `git clone https://github.com/kripken/emscripten-fastcomp-clang.git clang` - note: **into a dir named "clang"**! (This code is PNaCl's clang fork.)
  * Build it:
   * `cd ..` to get back to the root of the llvm checkout
   * `mkdir build` and then `cd build`
