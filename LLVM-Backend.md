@@ -6,7 +6,7 @@
 
 Fastcomp is much more streamlined than the original compiler - the original compiler supports dozens of various code generation modes (no typed arrays, typed arrays in various modes, asm.js vs non-asm.js, etc.). Fastcomp on the other hand is directly focused on asm.js code generation, which has proven to give the best results.
 
-Fastcomp, as a C++ LLVM backend, is much faster than the original JS compiler, often 4x faster or more.
+Fastcomp, as a C++ LLVM backend, is much faster than the original JS compiler, often 4x faster or more. It also requires much less memory and avoids unpredictable pathological compiler slowdowns that the old compiler had.
 
 Fastcomp also generates better code - by being an LLVM backend, it can integrate more tightly with LLVM.
 
