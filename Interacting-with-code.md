@@ -74,7 +74,7 @@ You can also send values from C into JS inside EM_ASM, as well as receive values
   printf("%d\n", x);
 ````
 
-This will print out `I received: 100` and then `101`. Note how you need to specify if the return value is an int or a double (with `_INT` here), also how the input values appear as `$0, $1, etc.`, and finally how `{, }` are used here to enclose the code (this is necessary because of how C macros work, to differentiate the code from the arguments passed later which are the input values).
+This will print out `I received: 100` and then `101`. Note how you need to specify if the return value is an int or a double (with `_INT` here), also how the input values appear as `$0, $1, etc.`, how `return` is used to provide the value sent from JS back to C, and finally how `{, }` are used here to enclose the code (this is necessary because of how C macros work, to differentiate the code from the arguments passed later which are the input values).
 
 **Note:** When using the EM_ASM macro, ensure that you only use single quotes('). Double quotes(") will cause a syntax error that is not detected by the compiler and is only shown when looking at a javascript console while running the offending code. 
 
