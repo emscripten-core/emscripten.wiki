@@ -18,7 +18,7 @@ clang tests/hello_world.cpp
 (Add the path to clang if it isn't installed systemwide.) That uses Clang and LLVM to compile a "hello world" app and run it. The second command there should print "hello, world!". Then, test Node.js with
 
 ````
-nodejs tests/hello_world.js
+nodejs src/hello_world.js
 ````
 
 which should also print out "hello, world!". (As before, add the path to node if it isn't installed systemwide.)
