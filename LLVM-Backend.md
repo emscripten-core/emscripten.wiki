@@ -10,6 +10,14 @@ Fastcomp, as a C++ LLVM backend, is much faster than the original JS compiler, o
 
 Fastcomp also generates better code - by being an LLVM backend, it can integrate more tightly with LLVM.
 
+### Are there downsides?
+
+The main downside is that Emscripten can no longer use a stock build of LLVM, because we have changes that must be built with LLVM.
+
+Note that you actually **can** still use a stock build, but only because we can fall back to the original compiler when we don't see our backend (see next section) - but this is not good, because you miss out on the benefits of the backend (see above), and also you are running a code path that is not recommended and less tested.
+
+This will hopefully be a temporary issue because the new Emscripten backend might get upstreamed to LLVM eventually, in which case a stock build would contain it.
+
 ## Status of Original Compiler (and how to disable fastcomp)
 
 The original compiler is still present, and you may want to use it if you need a feature not present in fastcomp. There should be very few such features, as everything not deprecated or planned to be rewritten has already been ported. However, if you do need one of those features, you can use the old compiler, by building with
