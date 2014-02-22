@@ -49,7 +49,7 @@ That allocates a buffer, copies in some data, then calls a C function to process
 
 ## Calling JavaScript From C/C++
 
-The most direct way is to just use `emscripten_run_script`, which basically runs some JS code from C/C++ using eval. So `emscripten_run_script("alert('hi')");` will show an alert with 'hi'. This is not very fast though. A faster alternative is to write "inline JavaScript", basically the same as inline assembly would be used, for example
+The most direct way is to just use `emscripten_run_script`, which basically runs some JS code from C/C++ using eval. So `emscripten_run_script("alert('hi')");` will show an alert with 'hi' (note: this calls `alert` which is present in browsers, but not in node or other JS shells. You can call `Module.print` to print to stdout). This is not very fast though. A faster alternative is to write "inline JavaScript", basically the same as inline assembly would be used, for example
 
 ````
 #include <emscripten.h>
@@ -68,7 +68,7 @@ You can also send values from C into JS inside EM_ASM, as well as receive values
 
 ````
   int x = EM_ASM_INT({
-    console.log('I received: ' + $0);
+    Module.print('I received: ' + $0);
     return $0 + 1;
   }, 100);
   printf("%d\n", x);
