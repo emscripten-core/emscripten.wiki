@@ -62,7 +62,19 @@ int main() {
 }
 ````
 
-If you compile that C file, emscripten will output those two lines of JavaScript directly in the generated code, so that when the compiled program is run you will see an alert and then an exception thrown. You can also use the more general `asm()` syntax to read and write to local variables, just like normal inline assembly. 
+If you compile that C file, emscripten will execute those two lines of JavaScript as if they appeared directly there in the generated code, so that when the compiled program is run you will see an alert and then an exception thrown.
+
+You can also send values from C into JS inside EM_ASM, as well as receive values back. See `emscripten.h` for details. One example is
+
+````
+  int x = EM_ASM_INT({
+    console.log('I received: ' + $0);
+    return $0 + 1;
+  }, 100);
+  printf("%d\n", x);
+````
+
+This will print out `I received: 100` and then `101`. Note how you need to specify if the return value is an int or a double (with `_INT` here), also how the input values appear as `$0, $1, etc.`, and finally how `{, }` are used here to enclose the code (this is necessary because of how C macros work, to differentiate the code from the arguments passed later which are the input values).
 
 **Note:** When using the EM_ASM macro, ensure that you only use single quotes('). Double quotes(") will cause a syntax error that is not detected by the compiler and is only shown when looking at a javascript console while running the offending code. 
 
