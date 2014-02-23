@@ -59,8 +59,8 @@
     **A.** Some common problems are:
 
     * Using older versions of Node or JS engines. Use the versions mentioned in the [[Tutorial]].
-    * Using older versions of LLVM. The recommended LLVM version is the 3.0 release. Using LLVM trunk might or might not work.
-    * Typos in the paths `~/.emscripten`.
+    * Using older versions of LLVM. See the [[Emscripten-SDK]] page for which version of LLVM is supported. Using other builds might not work.
+    * Typos in the paths in `~/.emscripten`.
     * Not having `python2` in your system. For compatibility with systems that install python 2.x alongside 3.x (increasingly common), we look for `python2`. If you only have python 2.x installed, make `python2` be a link to `python`. Or, instead you can invoke our python scripts directly, for example `python emcc` instead of `./emcc`.
 
     You might also want to go through the [[Tutorial]] again, if it's been a while since you have (we update it when things change).
