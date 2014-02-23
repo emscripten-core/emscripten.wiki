@@ -65,6 +65,10 @@
 
     You might also want to go through the [[Tutorial]] again, if it's been a while since you have (we update it when things change).
 
+  * **Q.** I tried something and it doesn't work?
+
+    **A.** Emscripten has an extensive test suite. If you try something (a compiler flag, a libc function, etc.) and it fails, often the best thing is to `grep -r` in `tests/` to see if there is a test for it. On the master branch, **all** tests are known to pass. The tests can therefore both show you what works, and also they give concrete examples for how to use things, which can be helpful in addition to the docs.
+
   * **Q.** Can I compile my project using Emscripten? Do I need a new build system?
 
     **A.** You can in most cases very easily use your project's current build system with Emscripten. See [[Building-Projects]].
