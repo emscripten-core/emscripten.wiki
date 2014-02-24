@@ -6,6 +6,8 @@ Two forms of linking are supported, **static** linking and **dynamic code loadin
 
 **NOTE**: If you consider static linking to reduce compilation time, please try [fastcomp](LLVM-Backend) instead - it provides a very large compilation speedup and does not involve the complexity of linking.
 
+**Note**: Linking of JS as described on this page does not work in fastcomp, while we reconsider how we support linking. You can still use the old compiler to link if you want, but this is semi-deprecated.
+
 # Static Linking
 
 Emscripten has support for static linking of asm.js code, using `emlink.py`. emlink takes two compiled codebases and generates a combined codebase. This is very similar to static linking in general, but different in some ways, because we are linking JavaScript here, and specifically asm.js modules of code. A general overview of using emlink is as follows:
