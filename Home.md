@@ -153,6 +153,8 @@ Using Emscripten, you can
 
 You can file issues here on GitHub. If relevant, please supply the original source, the generated .ll, and the generated .js files (in a gist, pastebin, or any other method). It's very helpful to compile with `EMCC_DEBUG=1` in the environment, and grab the `/tmp/emscripten_temp/emcc-*` files (note - you should empty that directory manually before, so it only contains new content), that will include the bytecode, ll, and JS in several stages.
 
+With the new fastcomp [[LLVM-Backend]], emscripten now has three repos: this one for emscripten, one for emscripten's LLVM fork and one for emscripten's clang fork. In general, please file bugs **here** unless you are sure the bug is specific to one of those. Pull requests of course go to the proper repo.
+
 # Contributing
 
 Anyone is welcome to help with Emscripten development. Feel free to get in touch with other community members on IRC or on the mailing list (links above), or through issues here on GitHub.
