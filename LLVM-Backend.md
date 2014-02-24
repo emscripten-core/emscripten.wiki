@@ -28,6 +28,24 @@ EMCC_FAST_COMPILER=0 emcc [..]
 
 so that `EMCC_FAST_COMPILER` is set in the environment to `0`. This will turn off fastcomp.
 
+You can check if fastcomp is on or off by looking at debug output. For example, run `emcc -v tests/hello_world.c` and if fastcomp is on, then among the output will be
+
+````
+DEBUG    root: emscript: llvm backend: ...
+DEBUG    root:   emscript: llvm backend took
+````
+
+That shows both the command used to run the backend, and how much time it took. If fastcomp is off on the other hand, the old compiler is used, and you will instead
+
+````
+DEBUG    root: emscript: ll=>js
+DEBUG    root:   emscript: scan took ...
+...
+DEBUG    root: emcc step "emscript (llvm=>js)" took ...
+````
+
+This shows that the old compiler (`ll=>js`) is called, as well as how much time each step takes, and the total time. Again, this is the output for the **old** compiler, so hopefully you will never see it :)
+
 Some features not present in fastcomp are:
 
  * Embind does not work, as it is not asm.js compatible yet, and the new backend is asm.js specific. There are plans to experiment with other approaches to binding between the languages that should eventually fix this.
