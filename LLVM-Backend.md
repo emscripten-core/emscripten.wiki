@@ -23,10 +23,10 @@ This will hopefully be a temporary issue because the new Emscripten backend migh
 The original compiler is still present, and you may want to use it if you need a feature not present in fastcomp. There should be very few such features, as everything not deprecated or planned to be rewritten has already been ported. However, if you do need one of those features, you can use the old compiler, by building with
 
 ````
-EMCC_FAST_COMPILER=0
+EMCC_FAST_COMPILER=0 emcc [..]
 ````
 
-in the environment. This will turn off fastcomp.
+so that `EMCC_FAST_COMPILER` is set in the environment to `0`. This will turn off fastcomp.
 
 Some features not present in fastcomp are:
 
