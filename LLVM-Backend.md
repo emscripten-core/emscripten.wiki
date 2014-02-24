@@ -71,17 +71,18 @@ To use fastcomp, you need both emscripten (see the [[Tutorial]]) and the emscrip
  * Build it:
   * `cd ..` to get back to the root of the llvm checkout
   * `mkdir build` and then `cd build`
-  * `../configure --enable-optimized --disable-assertions --enable-targets=host,js` (note: debug builds might not work, use only release for now, as in this build command)
+  * `../configure --enable-optimized --disable-assertions --enable-targets=host,js`
    * (Alternatively, you can use CMake instead of configure: `cmake .. -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="X86;JSBackend" -DLLVM_INCLUDE_EXAMPLES=OFF` `-DLLVM_INCLUDE_TESTS=OFF`, replace X86 if you are on something else.)
   * `make -j 4` (or whatever number of cores you want to use)
- * Set it up in ~/.emscripten (set the path to the llvm checkout + `/build/Release/bin` as LLVM_ROOT)
- * To use the new compiler, build with `EMCC_FAST_COMPILER=1` in the env, for example
+ * Set it up in ~/.emscripten (set the path to the llvm checkout + something like `/build/Release/bin` as LLVM_ROOT, look for where the `clang` binary shows up under `build/`)
+
+It used to be necessary to turn fastcomp on, by doing
 
 ````
    EMCC_FAST_COMPILER=1 ./emcc -O2 tests/hello_world.cpp
 ````
 
-Note that `EMCC_FAST_COMPILER=1` will no longer be needed once fastcomp is on by default, which should happen soon (in that case, `EMCC_FAST_COMPILER=0` will function to disable it).
+But when fastcomp is on by default (as it currently is on the incoming branch), that is not needed.
 
 ### Branches
 
