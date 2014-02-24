@@ -14,7 +14,7 @@ Fastcomp also generates better code - by being an LLVM backend, it can integrate
 
 The main downside is that Emscripten can no longer use a stock build of LLVM, because we have changes that must be built with LLVM.
 
-Note that you actually **can** still use a stock build, but only because we can fall back to the original compiler when we don't see our backend (see next section) - but this is not good, because you miss out on the benefits of the backend (see above), and also you are running a code path that is not recommended and less tested.
+Note that you actually **can** still use a stock build, but only because you can make emscripten use the original compiler when we don't see our backend (see next section) - but this is not good, because you miss out on the benefits of the backend (see above), and also you are running a code path that is not recommended and less tested.
 
 This will hopefully be a temporary issue because the new Emscripten backend might get upstreamed to LLVM eventually, in which case a stock build would contain it.
 
@@ -38,7 +38,7 @@ Some features not present in fastcomp are:
 
 Fastcomp is an LLVM backend. It is **not** in upstream LLVM, it is far too new for that (but hopefully eventually will be). So you need to use the emscripten fork of LLVM. You can either build it from source, or get it as part of the emscripten SDK.
 
-This means that if you use another build of LLVM - like an older one you built yourself, or one from your linux distro's repos, etc. - it will **not** contain fastcomp. Emscripten should then fall back to the old compiler. The downsides to you will then be
+This means that if you use another build of LLVM - like an older one you built yourself, or one from your linux distro's repos, etc. - it will **not** contain fastcomp. Emscripten will give an error about this, briefly explain the issue and link to this page, where you can see instructions for running without fastcomp earlier up. The downsides to you will then be
 
  * Not taking advantage of the benefits of fastcomp (faster compilation, better generated code).
  * Using the old compiler which is deprecated and consequently less tested.
