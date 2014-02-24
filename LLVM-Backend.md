@@ -90,6 +90,16 @@ To get a stable snapshot of emscripten development, use the **master** branch in
 
 **Make sure to use the SAME branch in all three.** Changes might land in emscripten incoming for example that will not work on the master branches of the other two.
 
+#### Version numbers
+
+Bisecting across multiple git trees can be hard. We use version numbers to synchronize points between them, which helps.
+
+ * tools/shared.py in emscripten
+ * emscripten-version.txt in fastcomp (llvm)
+ * emscripten-version.txt in fastcomp-clang (clang)
+
+Version numbers are typically X.Y.Z where X is a major number (changes very rarely), Y is a release number (changes each time we merge incoming to master, so these numbers indicate points where all tests passed) and Z is minor update that is just a sync point between the repos, or is needed when libc changes in emscripten (version changes clear the cache).
+
 ### Compilation Notes
 
  * If you are building a large project, you will need a 64-bit build of llvm+clang, as compiling and optimizing can take more memory than a 32-bit build can use.
