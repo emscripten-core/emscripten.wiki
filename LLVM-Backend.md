@@ -14,7 +14,7 @@ Fastcomp also generates better code - by being an LLVM backend, it can integrate
 
 The main downside is that Emscripten can no longer use a stock build of LLVM, because we have changes that must be built with LLVM.
 
-Note that you actually **can** still use a stock build, but only because you can make emscripten use the original compiler when we don't see our backend (see next section) - but this is not good, because you miss out on the benefits of the backend (see above), and also you are running a code path that is not recommended and less tested.
+Note that you actually **can** still use a stock build, but only because you can make emscripten use the original compiler (see next section) - but this is not good, because you miss out on the benefits of the backend (see above), and also you are running a code path that is not recommended and less tested.
 
 This will hopefully be a temporary issue because the new Emscripten backend might get upstreamed to LLVM eventually, in which case a stock build would contain it.
 
