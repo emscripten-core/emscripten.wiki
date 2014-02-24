@@ -67,7 +67,9 @@ Note that `EMCC_FAST_COMPILER=1` will no longer be needed once fastcomp is on by
 
 ### Branches
 
-To get a stable snapshot of emscripten development, use the **master** branch in both emscripten and emscripten-fastcomp. You can also use the **incoming** branch in both if you want the very latest changes, but those branches can sometimes have breakage. (Note that we have not modified clang, so which branch you use there does not matter.)
+To get a stable snapshot of emscripten development, use the **master** branch in all repos: emscripten, emscripten-fastcomp and emscripten-fastcomp-clang (that is, in emscripten, in emscripten's LLVM fork and in emscripten's clang fork). You can also use the **incoming** branch in all three if you want the very latest changes, but those branches can sometimes have breakage.
+
+**Make sure to use the SAME branch in all three.** Changes might land in emscripten incoming for example that will not work on the master branches of the other two.
 
 ### Compilation Notes
 
