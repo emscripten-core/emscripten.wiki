@@ -51,3 +51,7 @@ will make emcc emit debug output, and also store its temp files in `/tmp/emscrip
 
  * [[Debugging]]
  * [[Building Projects]]
+
+# Bisection
+
+As of fastcomp, version numbers should help bisect across the 3 repos we now have. See the [[LLVM Backend]] page for details on how version numbers are used and where they are found.
