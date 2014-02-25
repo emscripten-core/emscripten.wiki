@@ -110,7 +110,7 @@ You can use the emcc option `--js-library` to add a file with such code, instead
 
 ### Calling JS functions as function pointers from C
 
-You can use Runtime.addFunction to return an integer value that represents a function pointer. Passing that integer to C code then lets it call that value as a function pointer, and the JS function you sent to Runtime.addFunction will be called. See `test_add_function` in tests/test_core.py for an example.
+You can use Runtime.addFunction to return an integer value that represents a function pointer. Passing that integer to C code then lets it call that value as a function pointer, and the JS function you sent to Runtime.addFunction will be called. See `test_add_function` in `tests/test_core.py` for an example.
 
 ## Embind
 
