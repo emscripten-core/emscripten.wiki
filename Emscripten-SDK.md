@@ -87,6 +87,7 @@ Additional Notes:
 
  * Python is probably already installed if you are on Linux or OS X.
  * Node.js and LLVM should have convenient binaries for your OS, but installing them from source is easy, just compile them in their directories, you don't need to bother with installing them systemwide (you will point Emscripten to them in the next step, where you set up directories).
+ * If you are using the **incoming** branch instead of master, then the new LLVM backend for emscripten, fastcomp, has been turned on by default there. You should use the fastcomp LLVM and clang repos instead of stock LLVM ones in that case. See the [[LLVM backend]] page for more info.
 
 ## Getting Started with Emscripten
 
