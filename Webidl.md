@@ -21,4 +21,22 @@ will be mapped to
 
     <parent_struct>_union_<Index>_set_data( <ParentStruct>UnionType kind, void* data );
 
+### Enumeration
+
+    Enum                → "enum" identifier "{" EnumValueList "}" ";"
+    EnumValueList       → string EnumValueListComma
+    EnumValueListComma  → "," EnumValueListString 
+                        | ε
+    EnumValueListString → string EnumValueListComma 
+                        | ε
+
+will be mapped to:
+
+    enum Emscripten<Identifier> {
+      <string>
+    };
+
+    #define EMSCRIPTEN_<IDENTIFIER>_<STRING> "<string>"
+
+
 # C++ glue
