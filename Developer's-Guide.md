@@ -55,3 +55,15 @@ will make emcc emit debug output, and also store its temp files in `/tmp/emscrip
 # Bisection
 
 As of fastcomp, version numbers should help bisect across the 3 repos we now have. See the [[LLVM Backend]] page for details on how version numbers are used and where they are found.
+
+# Debugging tricks
+
+You can run
+
+````
+python tools/js_optimizer.py FILENAME PASSES..
+````
+
+on JS output from emscripten. For example, `asm safeHeap` will apply safe heap annotations to the code; you can then manually add the `SAFE_HEAP_LOAD` and STORE methods from src/preamble.js, and now all your loads and stores are instrumented into calls.
+
+You can make a program's execution 100% deterministic (not rely on Math.random or Date.now or anything like that) by including the src/deterministic.js file.
