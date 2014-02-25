@@ -106,11 +106,11 @@ then you can implement `my_js` in JS by simply adding
 
 to library.js. How this works is that when there is an external symbol, the compiler looks in the JS libraries and pulls in the relevant symbols. See the library*.js files for more details and examples.
 
-You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside library.js. This lets you be more modular. See `test_js_libraries` in `tests/runner.py` for a complete working example, including the syntax you should use inside the JS library file.
+You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside library.js. This lets you be more modular. See `test_js_libraries` in `tests/test_other.py` for a complete working example, including the syntax you should use inside the JS library file.
 
 ### Calling JS functions as function pointers from C
 
-You can use Runtime.addFunction to return an integer value that represents a function pointer. Passing that integer to C code then lets it call that value as a function pointer, and the JS function you sent to Runtime.addFunction will be called. See `test_add_function` in tests/runner.py for an example.
+You can use Runtime.addFunction to return an integer value that represents a function pointer. Passing that integer to C code then lets it call that value as a function pointer, and the JS function you sent to Runtime.addFunction will be called. See `test_add_function` in tests/test_core.py for an example.
 
 ## Embind
 
