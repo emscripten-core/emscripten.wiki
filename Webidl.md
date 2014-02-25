@@ -3,12 +3,17 @@ This is a page for generating glue code out of Webidl.
 # C glue
 ### Union
 
-    UnionType           → "(" UnionMemberType "or" UnionMemberType UnionMemberTypes ")"
-    UnionMemberType     → NonAnyType 
-                        | UnionType TypeSuffix 
-                        | "any" "[" "]" TypeSuffix
-    UnionMemberTypes    → "or" UnionMemberType UnionMemberTypes 
-                        | ε
+    UnionType                   → "(" UnionMemberType "or" UnionMemberType UnionMemberTypes ")"
+    UnionMemberType             → NonAnyType 
+                                | UnionType TypeSuffix 
+                                | "any" "[" "]" TypeSuffix
+    UnionMemberTypes            → "or" UnionMemberType UnionMemberTypes 
+                                | ε
+    TypeSuffix                  → "[" "]" TypeSuffix 
+                                | "?" TypeSuffixStartingWithArray 
+                                | ε
+    TypeSuffixStartingWithArray → "[" "]" TypeSuffix 
+                                | ε
 
 will be mapped to
 
