@@ -43,5 +43,28 @@ will be mapped to:
 
     #define EMSCRIPTEN_<IDENTIFIER>_<STRING> "<string>"
 
+### Dictionary
+ 
+    Dictionary        → "dictionary" identifier Inheritance "{" DictionaryMembers "}" ";"
+    DictionaryMembers → ExtendedAttributeList DictionaryMember DictionaryMembers 
+                      | ε
+    DictionaryMember  → Type identifier Default ";"
+    PartialDictionary → "dictionary" identifier "{" DictionaryMembers "}" ";"
+    Default           → "=" DefaultValue 
+                      | ε
+    DefaultValue      →	ConstValue 
+                      | string
+will be mapped to:
+   
+    typedef struct _Emscripten<Identifier> {
+      Emscripten<Inheritance|emscripten_type_base> __base;
+      <DictionaryMember/Type> <DictionaryMember/identifier>;
+    } Emscripten<Identifier>;
+
+    Emscripten<Identifier>* emscripten_<identifier>_new  ();
+    Emscripten<Identifier>* emscripten_<identifier>_init (Emscripten<Identifier>*);
+    void                    emscripten_<identifier>_clear(Emscripten<Identifier>*);
+    Emscripten<Identifier>* emscripten_<identifier>_ref  (Emscripten<Identifier>*);
+    Emscripten<Identifier>* emscripten_<identifier>_unref(Emscripten<Identifier>*);
 
 # C++ glue
