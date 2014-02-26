@@ -118,8 +118,3 @@ The backend is in the repo linked to above, and code is in `lib/Target/JSBackend
 
 There is also the I64 simplification pass, which is currently in `lib/Transforms/NaCl/ExpandI64.cpp`, but which should move to another directory probably. There are also some other passes there to lower exceptions, setjmp, etc.
 
-# FAQ
-
- * I am disabling fastcomp. Can I still use a build of LLVM that is not a special build from the fastcomp repos?
-  * Yes, as mentioned above, disabling fastcomp makes it not depend on any new features in the fastcomp repo, so other LLVM builds should work (3.2, 3.3) - but this is less tested, so not recommended.
-
