@@ -28,7 +28,7 @@ The original compiler is still present, and you may want to use it if you need a
 EMCC_FAST_COMPILER=0 emcc [..]
 ````
 
-so that `EMCC_FAST_COMPILER` is set in the environment to `0`. This will turn off fastcomp. (**Note:** If you want to disable fastcomp and **also** to not use the LLVM build in the fastcomp repos, but instead to use another build, you need to also change the target triple, see the FAQ section below.)
+so that `EMCC_FAST_COMPILER` is set in the environment to `0`. This will turn off fastcomp. **Note:** This still requires that you use the build of LLVM from the fastcomp repos, even with fastcomp disabled - if you want to use another build, you need to also change the target triple, see the FAQ section below.
 
 You can check if fastcomp is on or off by looking at debug output. For example, run `emcc -v tests/hello_world.c` and if fastcomp is on, then among the output will be
 
@@ -118,7 +118,7 @@ There is also the I64 simplification pass, which is currently in `lib/Transforms
 
 # FAQ
 
- * I am not using the fastcomp backend, and I disable it, but I see `unknown target triple 'asmjs-unknown-emscripten'`?
+ * I am not using the fastcomp backend, nor a build of LLVM from the fastcomp repos. But even when I disable fastcomp, I see an error mentioning `unknown target triple 'asmjs-unknown-emscripten'`?
   * If you are not using the fastcomp LLVM+clang repos, and instead using other builds of LLVM, you will need to both disable fastcomp **and** use the older target (as the newer target `asmjs-unknown-emscripten` is only present in the fastcomp repo). This is not recommended, but possible using something like
 
 ````
