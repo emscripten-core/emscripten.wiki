@@ -33,16 +33,9 @@ The following procedure is how you should normally optimize your code. Note that
 
 # Advanced compiler settings
 
-There are several flags you can pass to the compiler to affect code generation, many of which can affect performance. Look in `src/settings.js` for which options are available and what they mean (and if you want to look under the hood, see `apply_opt_level` in `tools/shared.py` for how -O1,2,3 affect them), as well as `emcc --help`.
+There are several flags you can pass to the compiler to affect code generation, many of which can affect performance. Look in `src/settings.js` for which options are available and what they mean (and if you want to look under the hood, see `apply_opt_level` in `tools/shared.py` for how -O1,2,3 affect them), as well as `emcc --help`. A few useful ones are:
 
-## Unsafe optimizations
-
-A few **UNSAFE** optimizations you might want to try are:
-
- * `-s FORCE_ALIGNED_MEMORY=1`: Makes all memory accesses fully aligned. This can break on code that actually requires unaligned accesses.
- * `-s PRECISE_I64_MATH=1`: When disabled, does shortcuts when implementing 64-bit addition etc., using doubles instead of full emulation. This will break on code that uses the full range of 64-bit numbers.
- * `--llvm-lto 1`: This enables LLVM's link-time opts, which can help in some cases but there are known issues with them as well, so use at your own risk. (There are btw a few modes aside from `1`, see `emcc --help`.)
- * `--closure 1`: This can help with reducing the size of the non-generated (support/glue) code, and with startup. However it can break if you do not do proper closure compiler annotations and exports.
+ * `NO_EXIT_RUNTIME` - When set, code can run but we never "shut down" the runtime environment, in the sense that no global destructors are run, no atexit calls are executed, etc. This is useful if your main() function finishes but you still want to execute code, and in fact necessary otherwise if you depend on a global structure it may have gone away - and for that reason, at runtime if we see that you call something like `emscripten_set_main_loop` then we will never shut down the runtime. However, if you build with `-s NO_EXIT_RUNTIME=1` then we know at **compile** time that you want that, which lets the compiler statically get rid of atexit calls and global destructors, which can improve code size and startup speed.
 
 # Very large projects
 
@@ -75,3 +68,12 @@ If you run emcc with `EMCC_DEBUG=1` (so, something like `EMCC_DEBUG=1 emcc`), th
 Inlining often generates large functions. These allow the compiler's optimizations to be more effective, but have downsides for JS engines: They often do not try to optimize big functions for fear or long JIT times, or they do JIT them and it causes noticeable pauses. So ironically (or paradoxically) using -O1 or -O2, which inline by default, can actually decrease performance in some cases.
 
 You can try to avoid this issue by disabling inlining (in specific files or everywhere), or by using the outliner feature, see [this blog post](http://mozakai.blogspot.com/2013/08/outlining-workaround-for-jits-and-big.html).
+
+## Unsafe optimizations
+
+A few **UNSAFE** optimizations you might want to try are:
+
+ * `-s FORCE_ALIGNED_MEMORY=1`: Makes all memory accesses fully aligned. This can break on code that actually requires unaligned accesses.
+ * `-s PRECISE_I64_MATH=1`: When disabled, does shortcuts when implementing 64-bit addition etc., using doubles instead of full emulation. This will break on code that uses the full range of 64-bit numbers.
+ * `--llvm-lto 1`: This enables LLVM's link-time opts, which can help in some cases but there are known issues with them as well, so use at your own risk. (There are btw a few modes aside from `1`, see `emcc --help`.)
+ * `--closure 1`: This can help with reducing the size of the non-generated (support/glue) code, and with startup. However it can break if you do not do proper closure compiler annotations and exports.
