@@ -2,6 +2,8 @@
 
 **Fastcomp** is a new compiler core for emscripten, replacing much of the original compiler core in `src/*.js`. This replaces **only** the JS compiler itself, not the toolchain code nor library code (`src/library*.js`) nor JS optimizer code. (For context, the core compiler is a few thousand lines of code, to be replaced with a few other thousand lines of code, whereas all the other stuff not being replaced is far larger.)
 
+See the FAQ at the bottom of this page if you are having problems.
+
 ## Why is this change happening?
 
 Fastcomp is much more streamlined than the original compiler - the original compiler supports dozens of various code generation modes (no typed arrays, typed arrays in various modes, asm.js vs non-asm.js, etc.). Fastcomp on the other hand is directly focused on asm.js code generation, which has proven to give the best results.
@@ -113,3 +115,12 @@ Version numbers are typically X.Y.Z where X is a major number (changes very rare
 The backend is in the repo linked to above, and code is in `lib/Target/JSBackend/`. The main file is `JSBackend.cpp` but the the other files in that directory are important too.
 
 There is also the I64 simplification pass, which is currently in `lib/Transforms/NaCl/ExpandI64.cpp`, but which should move to another directory probably. There are also some other passes there to lower exceptions, setjmp, etc.
+
+# FAQ
+
+ * I am not using the fastcomp backend, and I disable it, but I see `unknown target triple 'asmjs-unknown-emscripten'`?
+  * If you are not using the fastcomp LLVM+clang repos, and instead using other builds of LLVM, you will need to both disable fastcomp **and** use the older target (as the newer target `asmjs-unknown-emscripten` is only present in the fastcomp repo), using something like
+
+````
+EMCC_FAST_COMPILER=0 EMCC_LLVM_TARGET=le32-unknown-nacl emcc [..]
+````
