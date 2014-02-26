@@ -65,9 +65,9 @@ This means that if you use another build of LLVM - like an older one you built y
 
 To use fastcomp, you need both emscripten (see the [[Tutorial]]) and the emscripten LLVM code, either from the SDK or from source. Instructions from source are as follows:
 
- * Clone the [repository](https://github.com/kripken/emscripten-fastcomp.git): `git clone git@github.com:kripken/emscripten-fastcomp`, which is based off of [PNaCl's LLVM fork](https://chromium.googlesource.com/native_client/pnacl-llvm).
+ * Clone the fastcomp LLVM repository: https://github.com/kripken/emscripten-fastcomp
  * `cd emscripten-fastcomp/tools/`
- * Clone the [clang fork](https://github.com/kripken/emscripten-fastcomp-clang): `git clone git@github.com:kripken/emscripten-fastcomp-clang clang` - note: **into a dir named "clang"**! This is based off [PNaCl's clang fork](https://chromium.googlesource.com/native_client/pnacl-clang).
+ * Clone the fastcomp Clang repository: https://github.com/kripken/emscripten-fastcomp-clang Note: **you must clone it into a dir named "clang"**! Use something like `git clone ..repo.. clang`.
  * Build it:
   * `cd ..` to get back to the root of the llvm checkout
   * `mkdir build` and then `cd build`
@@ -83,6 +83,10 @@ It used to be necessary to turn fastcomp on, by doing
 ````
 
 But when fastcomp is on by default (as it currently is on the incoming branch), that is not needed.
+
+Notes:
+
+ * Fastcomp used to use different repos before. If you've been using it for a while, make sure you are using the ones listed above. (Cloning a fresh copy is simplest, but you can also change the git remotes.)
 
 ### Branches
 
