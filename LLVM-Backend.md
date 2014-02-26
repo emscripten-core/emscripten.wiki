@@ -28,7 +28,9 @@ The original compiler is still present, and you may want to use it if you need a
 EMCC_FAST_COMPILER=0 emcc [..]
 ````
 
-so that `EMCC_FAST_COMPILER` is set in the environment to `0`. This will turn off fastcomp. **Note:** This still requires that you use the build of LLVM from the fastcomp repos, even with fastcomp disabled - if you want to use another build, you need to also change the target triple, see the FAQ section below.
+so that `EMCC_FAST_COMPILER` is set in the environment to `0`. This will turn off fastcomp.
+
+When you want to use fastcomp, you must be using a build from the fastcomp repos (see below), so that the backend is present. When you disable fastcomp on the other hand, you can use **either** a build from the fastcomp repos, **or** a stock LLVM build. The latter is less tested, but should work in principle: Disabling fastcomp does not use anything new in the fastcomp repo (neither the new backend, nor the new target triple).
 
 You can check if fastcomp is on or off by looking at debug output. For example, run `emcc -v tests/hello_world.c` and if fastcomp is on, then among the output will be
 
@@ -118,9 +120,6 @@ There is also the I64 simplification pass, which is currently in `lib/Transforms
 
 # FAQ
 
- * I am not using the fastcomp backend, nor a build of LLVM from the fastcomp repos. But even when I disable fastcomp, I see an error mentioning `unknown target triple 'asmjs-unknown-emscripten'`?
-  * If you are not using the fastcomp LLVM+clang repos, and instead using other builds of LLVM, you will need to both disable fastcomp **and** use the older target (as the newer target `asmjs-unknown-emscripten` is only present in the fastcomp repo). This is not recommended, but possible using something like
+ * I am disabling fastcomp. Can I still use a build of LLVM that is not a special build from the fastcomp repos?
+  * Yes, as mentioned above, disabling fastcomp makes it not depend on any new features in the fastcomp repo, so other LLVM builds should work (3.2, 3.3) - but this is less tested, so not recommended.
 
-````
-EMCC_FAST_COMPILER=0 EMCC_LLVM_TARGET=le32-unknown-nacl emcc [..]
-````
