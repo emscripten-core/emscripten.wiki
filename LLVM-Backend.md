@@ -118,3 +118,7 @@ The backend is in the repo linked to above, and code is in `lib/Target/JSBackend
 
 There is also the I64 simplification pass, which is currently in `lib/Transforms/NaCl/ExpandI64.cpp`, but which should move to another directory probably. There are also some other passes there to lower exceptions, setjmp, etc.
 
+# FAQ
+
+ * I see `WARNING: Linking two modules of different target triples` [..] `'asmjs-unknown-emscripten' and 'le32-unknown-nacl'`..?
+  * You are linking together bitcode files compiled with the old compiler (or older versions of fastcomp) with bitcode files from the new one. This may work in some cases but is dangerous and should be avoided. To fix it, just recompile all your bitcode with the new compiler.
