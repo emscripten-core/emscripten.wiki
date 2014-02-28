@@ -17,6 +17,8 @@ This is the default filesystem mounted at `/` when the runtime is initialized. A
 
 ### NODEFS
 
+NODEFS lets a program in node directly access files on the local filesystem, as if the problem were running normally. See [this test](https://github.com/kripken/emscripten/blob/master/tests/fs/test_nodefs_rw.c) for an example.
+
 #### Mount options
 
  * root `string` Path to persist the data to on the local filesystem.
