@@ -9,6 +9,7 @@
       * Compiling C/C++ and other code that can be translated into LLVM, **directly** into JavaScript.
       * Compiling the C/C++ **runtimes** of other languages into JavaScript, and then running code in those other languages in an *indirect* way. This works for languages like Python and Lua.
 
+      Practically any **portable** C or C++ codebase can be run in JavaScript using Emscripten (but see [[CodeGuidelinesAndLimitations]]). That includes even things like games that need to render graphics, play sounds, load and process files, etc. etc. See the list of demos on the main wiki page to get an idea of what is possible.
 
   * **Q.** Why are you doing this?
 
