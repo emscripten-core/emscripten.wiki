@@ -49,6 +49,12 @@ By default emscripten emits the static memory initialization inside the js file,
 
 A file with suffix `.mem` should appear, and it will be loaded by the JS. See `emcc --help` for more details.
 
+## Optimization levels
+
+You might want to build some source files in your project with `-Os` or `-Oz` to reduce code size, and the rest using `-O2` which gives better performance (but increases code size). This allows you to keep files you know are less performance-sensitive at a minimal size, while keeping the files that need to be fast at maximal speed.
+
+(Note that this only matters during the source to bitcode phase: during bitcode to JS, `-Os` and `-Oz` are the same as `-O2` as there are currently no JS specific optimization flags for `-Os` or `-Oz`.)
+
 ## Outlining
 
 `OUTLINING_LIMIT` breaks up large functions into smaller ones, by "outlining" code. This helps startup speed as well as runtime speed in some cases, particularly when a codebase has huge functions, which confuse JS engines. For more details see [this blogpost](http://mozakai.blogspot.com/2013/08/outlining-workaround-for-jits-and-big.html).
