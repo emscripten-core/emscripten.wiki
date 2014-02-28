@@ -9,6 +9,8 @@ There are two basic ways to use the filesystem:
 
 For concrete examples of using the filesystem API, see the automatic tests in `tests/runner.py`. Search for `FS.` for find relevant tests, for example test_files. For specific examples of how to embed files that can be read from compiled C/C++, see for example the OpenJPEG test.
 
+The reason for the filesystem API is that JavaScript is most often run in web browsers, which sandbox content and prevent it from accessing the local filesystem. Therefore emscripten simulates a filesystem so that C/C++ code can be written normally, as if there were direct access to files.
+
 # Packaging files
 
 The simplest thing to do is just tell emcc to package files for you,
