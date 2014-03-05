@@ -55,6 +55,17 @@ You might want to build some source files in your project with `-Os` or `-Oz` to
 
 (Note that this only matters during the source to bitcode phase: during bitcode to JS, `-Os` and `-Oz` are the same as `-O2` as there are currently no JS specific optimization flags for `-Os` or `-Oz`.)
 
+## Code size
+
+Tips for reducing code size include:
+
+ * Memory init file as mentioned above.
+ * Using -Os or -Oz, as also mentioned above.
+ * Build bitcode to JS with -O3 which runs the expensive variable reuse pass (registerizeHarder)
+ * Use llvm LTO during bitcode to JS `-s INLINING_LIMIT=1 --llvm-lto 1` (can break some code as the LTO code path is less tested)
+  * That command also disables inlining. If sources were built with -Os or -Oz, it will avoid inlining anyhow for the most part, and you can try just `--llvm-lto 1`
+ * Use closure on the outside non-asm.js code `--closure 1` (can break some code)
+
 ## Outlining
 
 `OUTLINING_LIMIT` breaks up large functions into smaller ones, by "outlining" code. This helps startup speed as well as runtime speed in some cases, particularly when a codebase has huge functions, which confuse JS engines. For more details see [this blogpost](http://mozakai.blogspot.com/2013/08/outlining-workaround-for-jits-and-big.html).
