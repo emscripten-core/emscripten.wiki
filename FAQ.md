@@ -78,6 +78,10 @@
 
     **A.** You can in most cases very easily use your project's current build system with Emscripten. See [[Building-Projects]].
 
+  * **Q.** My code cannot access a file that is right there in the same directory?
+
+    **A.** Emscripten-generated code cannot by default access local files on your machine like a native application. See [[Filesystem-Guide]] for details: you can in node allow such access, and in other platforms you can use preloading to work around lack of synchronous file IO.
+
   * **Q.** My code compiles slowly.
 
     **A.** Emscripten will soon move to a proper LLVM backend, which should improve build times considerably. You can test it [right now](https://github.com/kripken/emscripten/wiki/LLVM-Backend).
