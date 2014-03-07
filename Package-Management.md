@@ -23,6 +23,8 @@ Similar to tools like `git` and `apt-get`, `empkg` has several commands:
 
         empkg build <package_name>[=version] <package_name>[=version] ...
 
+ This command does not guarantee a clean build with previous build state present! To build packages cleanly a second or third time, use `rebuild` instead. 
+
 * `remove`**|** Removing an installation
 
         empkg remove <package_name>[=version] <package_name>[=version] ...
