@@ -6,7 +6,7 @@ Provide commonly used libraries at a centralized location, so these libraries ar
 # Implementation
 ## empkg - Emscripten package management tool
 For the front end handling with packages, there is a new commandline tool called `empkg`.
-empkg has a strict separation of package versions. This enables the coexistence of multiple versions of a package. It also constraints the installation of such packages. For this coexistence to work they have to be installed separately and thus are not available via a global path.
+empkg has a strict separation of package versions. This enables the coexistence of multiple versions of a package. It also constraints the installation of such packages. For this coexistence to work, packages have to be installed separately and thus are not available via a global path. For empkg this means the libraries need to have a valid PkgConfig configuration, in order to query the necessary package parameters.
 In general, if no explicit package version is stated, empkg uses the highest found.
 
 Similar to tools like `git` and `apt-get`, `empkg` has several commands:
