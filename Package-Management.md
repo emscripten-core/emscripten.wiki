@@ -100,4 +100,9 @@ The build environment emulates a default *nix environment. Notable differences:
 ## Shell
 Executes a command in shell
 
+# Limitations
+Currently empkg only works remote. It does not cache any data locally.
+
 # Future
+## Local format
+For saving data locally libgit2 could be used.
