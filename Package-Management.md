@@ -11,24 +11,33 @@ In general, if no explicit package version is stated, empkg uses the highest fou
 
 Similar to tools like `git` and `apt-get`, `empkg` has several commands:
 
-    empkg command [pkg]
+    empkg <command> [pkg]
 
-### Commands
+### Available commands
 
-* `get` (Downloading package sources)
+* `get`**|** Downloading package sources
 
         empkg get <package_name>[=version] <package_name>[=version] ...
 
-* `build` (Building and installing package sources)
+* `build`**|** Building package sources and installing content
 
         empkg build <package_name>[=version] <package_name>[=version] ...
 
-* `remove` (Removing an installation)
+* `remove`**|** Removing an installation
 
         empkg remove <package_name>[=version] <package_name>[=version] ...
 
-* `purge` (Remove the package sources)
+* `purge`**|** Remove the package sources
+
         empkg purge <package_name>[=version] <package_name>[=version] ...
+
+* `rebuild`**|** Rebuilds and installs all local installed packages
+
+        empkg rebuild
+
+* `list`**|** Lists all installed packages
+
+        empkg list
 
 ### Internas
 #### Package repository
