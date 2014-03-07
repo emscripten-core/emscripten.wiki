@@ -101,8 +101,39 @@ The build environment emulates a default *nix environment. Notable differences:
 Executes a command in shell
 
 # Limitations
-Currently empkg only works remote. It does not cache any data locally.
+Currently empkg only works with remote data. It does not cache any data locally.
 
 # Future
-## Local format
-For saving data locally libgit2 could be used.
+## Local data
+For saving data locally `libgit2` could be used. Next the changes to the different commands are illustrated.
+
+### `empkg get`
+
+1. Download package metadata for `mylib` in version `1.0`.
+2. Check whether a branch `meta_mylib` is present.
+   
+   *Yes*: Switch to branch `meta_mylib` and delete all files.
+
+   *No*: Create branch `meta_mylib`
+3. Convert json to files.
+4. Download source package (out of metadata) of `mylib` in version `1.0`.
+5. Extract content of downloaded source package to temporary directory.
+6. Check whether a branch `src_mylib` is present.
+
+   *Yes*: Switch to branch `src_mylib` and delete all files. Optionally, we could make empkg guess, which was the previous version and check out this one.
+
+   *No*: Create branch `src_mylib` and add extracted files
+
+7. Commit changes
+8. Tag commit as `src_mylib_1.0`
+
+### `empkg build`
+
+1. Remove the path `sources/mylib/1.0`
+2. Export the tag `1.0` to `sources/mylib/1.0`
+3. Access the build scripts from tag `meta_mylib_1.0`
+4. Invoke build
+
+### `empkg cache`
+Since we cache source (and possibly prebuilt archives), we need a way of handling the cache.
+
