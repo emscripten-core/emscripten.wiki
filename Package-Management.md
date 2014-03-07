@@ -29,7 +29,7 @@ Similar to tools like `git` and `apt-get`, `empkg` has several commands:
 
         empkg remove <package_name>[=version] <package_name>[=version] ...
 
-* `purge`**|** Remove the package sources
+* `purge`**|** Remove the package installation and sources
 
         empkg purge <package_name>[=version] <package_name>[=version] ...
 
