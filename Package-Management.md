@@ -101,6 +101,3 @@ The build environment emulates a default *nix environment. Notable differences:
 Executes a command in shell
 
 # Future
-
-## Pkgconfig
-Builds a valid pkg-config file
