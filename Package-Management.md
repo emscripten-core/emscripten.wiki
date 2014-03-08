@@ -41,6 +41,10 @@ Similar to tools like `git` and `apt-get`, `empkg` has several commands:
 
         empkg list
 
+### Examples
+#### Build Emscripten project with zlib
+To include _zlib_ in your page, you need to first get the package.
+
 ### Internas
 #### Package repository
 All package metadata currently exists in https://github.com/abergmeier/emscripten-libs. New packages or changes to already existing ones should be applied via Pull-Requests on that repository.
