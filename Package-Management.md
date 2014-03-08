@@ -1,10 +1,7 @@
-This page outlines the package management proposed for Emscripten.
+This page outlines the package management used for Emscripten.
+The idea was to provide commonly used libraries at a centralized location, so these libraries need to be ported only once and to ease the hurdle to Emscripten. The usage should hereby be familiar to already present package management systems like _apt_ and _npm_. Arguments necessary for linking with a library are commonly provided by invoking `pkg-config`.
 
-# Idea
-Provide commonly used libraries at a centralized location, so these libraries are need to be ported only once and to easy the hurdle to Emscripten. The usage should hereby be familiar to already present package management systems like apt, npm. Arguments necessary for linking with a library are commonly provided by invoking `pkg-config`.
-
-# Implementation
-## empkg - Emscripten package management tool
+# empkg - Emscripten package management tool
 For the front end handling with packages, there is a new commandline tool called `empkg`.
 empkg has a strict separation of package versions. This enables the coexistence of multiple versions of a package. It also constraints the installation of such packages. For this coexistence to work, packages have to be installed separately and thus are not available via a global path. For empkg this means the libraries need to have a valid PkgConfig configuration, in order to query the necessary package parameters.
 In general, if no explicit package version is stated, empkg uses the highest found.
@@ -13,7 +10,7 @@ Similar to tools like `git` and `apt-get`, `empkg` has several commands:
 
     empkg <command> [pkg]
 
-### Available commands
+## Available commands
 
 * `get`**|** Downloading package sources
 
@@ -41,15 +38,41 @@ Similar to tools like `git` and `apt-get`, `empkg` has several commands:
 
         empkg list
 
-### Examples
-#### Build Emscripten project with zlib
-To include _zlib_ in your page, you need to first get the package.
+### Remarks
+The `empkg` tool currently does not handle dependencies. This means the user has to compile in dependency order manually.
 
-### Internas
-#### Package repository
+# `empkg-config`
+A tool for getting building/linking configuration of library
+
+    empkg-config [--cflags] [--libs] <package name> <package name>
+
+1. Limits `pkg-config` to searching in `EM_LIBS/system` directory.
+2. Passes all arguments to `pkg-config` and returns its output.
+
+# Examples
+## Build Emscripten project with FreeImage
+_FreeImage_ is an image library, which depends on _zlib_. Thus it is necessary to get both source packages.
+
+ 1. Get the source packages:
+
+        empkg get freeimage zlib
+
+    This downloads the latest version of the source packages of _freeimage_ and _zlib_ available for Emscripten.
+ 2. Then it is necessary to build and install the package. Note that the dependant can only be compiled once the dependency was compiled:
+    
+        empkg build zlib freeimage
+
+    No further actions are necessary, because `empkg` knows the commands necessary to build and install the packages.
+ 3. Now you need to add the compile and link flags of these 2 libraries to your build. You can retrieve these with:
+    
+        empkg-config --cflags zlib freeimage
+        empkg-config --libs zlib freeimage
+
+# Internas
+## Package repository
 All package metadata currently exists in https://github.com/abergmeier/emscripten-libs. New packages or changes to already existing ones should be applied via Pull-Requests on that repository.
 
-#### Package metadata
+## Package metadata
 The package metadata is stored in `package.json` files and as a format very similar to [NPM](http://package.json.nodejitsu.com/). The main difference is that empkg introduces inheritance within the JSON configurations. As such, there are 2 files processed:
 
 1. A `<package_name>/package.json` file, which defines common properties for the package
@@ -57,7 +80,7 @@ The package metadata is stored in `package.json` files and as a format very simi
 
 Also to enable a package version file `<package_name>/<version>/package.json`, the `version` has to be added to a `<package_name>/versions` file.
 
-#### Extensions to `package.json`
+## Extensions to `package.json`
 While the metadata is very similar to NPM, there are some extensions.
 
 * `ignore_archive_root`
@@ -75,16 +98,7 @@ While the metadata is very similar to NPM, there are some extensions.
 
   The property describes the location of the source archive available for download
 
-
-## `empkg-config`
-A tool for getting building/linking configuration of library
-
-    empkg-config [--cflags] [--libs] <package name> <package name>
-
-1. Limits `pkg-config` to searching in `EM_LIBS/system` directory.
-2. Passes all arguments to `pkg-config` and returns its output.
-
-##### Build environment
+## Build environment
 The build environment emulates a default *nix environment. Notable differences:
 - Current _Emscripten_ path is added to `PATH` environment variable. Thus all `em*`-commands can be called unprefixed.
 - All libraries have an isolated build and installation directory. This way multiple versions of libraries can coexist. The installation path (AKA `prefix`) can be found in `EMSCRIPTEN_SYSTEM_ROOT` environment variable.
@@ -141,3 +155,8 @@ For saving data locally `libgit2` could be used. Next the changes to the differe
 ### `empkg cache`
 Since we cache source (and possibly prebuilt archives), we need a way of handling the cache.
 
+## Package dependencies
+Before adding automated handling for package dependencies, the mechanisms used in `aptitude` and `npm` should be analyzed first.
+
+## Prebuilt libraries
+To prevent users from having to compile the source packages, it would be more beneficial to have a server build the packages automatically.
