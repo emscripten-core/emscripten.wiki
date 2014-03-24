@@ -62,7 +62,7 @@ By passing the same optimization flags during all stages, code will be properly 
 
  * It is better to generate .so files and not .a. Archives (.a) have some odd behaviors when linked with other files, the linker tries to be 'clever' and discard stuff it thinks is not needed. Shared libraries (.so) are simpler, and we do elimination of unneeded code later anyhow, so they are recommended. This is generally a simple change in your project's build system.
  * Make sure to use bitcode-aware llvm-ar instead of ar. ar may discard code.
- * If you get multiply defined symbol errors, try `--remove-duplicates` in emcc. This tries to emulate ld's permissive behavior that llvm-link lacks.
+ * If you get multiply defined symbol errors, use `llvm-nm` to see which symbols are defined in each bitcode file being linked, in the link command where the error occurs. You may need to change how your project links libraries (e.g. from static to dynamic) or to avoid linking in a library more than once before the final link.
 
 ## Manually Using emcc
 
