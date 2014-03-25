@@ -1,18 +1,6 @@
 # Debugging
 
-If you compile code and things don't go right, you may have run into a bug in Emscripten, or a limitation of it. This page gives some ideas of how to figure out what is going wrong.
-
-## First Things First
-
-It's a good idea to compare the emscriptened code with how that code behaves when compiled normally. More specifically, compare the output of the following:
-
-  * The emscripten-generated JS code.
-  * The same source code, compiled into a native binary directly, using gcc or clang.
-  * Optionally, you can run the same .bc or .ll file that was emscriptened in the LLVM interpreter (`lli`). This does not always work, and you should probably only try this if you know low-level LLVM and C stuff well. If you want to try it, use `tools/llvm-nativizier.py`.
-
-If the first gives different results than the other two, then you are hitting either a limitation of Emscripten or a bug. Whereas if the last two don't agree, then something may be wrong with the generation of the .ll, or perhaps a bug in LLVM.
-
-Assuming the last two agree, and differ from the first, then you can proceed to the next step.
+For a quick overview of debugging Emscripten-generated code, see [these slides](http://people.mozilla.org/~lwagner/gdc-pres/gdc-2014.html#/20)
 
 ## Limitation or Bug?
 
@@ -27,24 +15,17 @@ Aside from these limitations, it's possible you ran into a bug in Emscripten, su
 
 Try to build without optimizations (no `-O1` etc.). If that has an effect, you can try to disable LLVM optimizations specifically using `--llvm-opts 0`, see `emcc --help`.
 
-Build with `EMCC_DEBUG=2` to get intermediate files for the js optimization phases (output to `/tmp/emscripten_temp`).
+Build with `EMCC_DEBUG=1` to get intermediate files for the compiler's various stages (output to `/tmp/emscripten_temp`).
 
 ## Useful Compilation Settings
 
 As already mentioned, some useful settings appear in `src/settings.js`. Change the settings there and then recompile the code to have them take effect. When code isn't running properly, you should compile with `ASSERTIONS`, and if that doesn't clear things up, then `SAFE_HEAP`. `ASSERTIONS` adds various runtime checks, and `SAFE_HEAP` adds even more (slow) memory access checks like dereferencing 0 and memory alignment issues. Additional settings that might help are:
 
-  * `ASSERTIONS` also has additional levels. Try `-s ASSERTIONS=2` for even more costly runtime checks.
-  * `EXCEPTION_DEBUG` - Will print out exceptions as they occur. This is useful because if the compiled code catches exceptions, it may catch the wrong ones, and/or not give enough details about those exceptions. It's a good idea to enable this if you have any suspicions about something not running properly.
-  * `LABEL_DEBUG` - Will print out each function and each label in each function, as we enter them. This is extremely useful if the generated code enters an infinite loop that it shouldn't: Run it until it hits the loop, then you can see exactly where that is.
-  * `CORRUPTION_CHECK` - Allocates extra memory in each malloc, fills it with canary values. Then later it will check those values, to see if the heap was corrupted. This can help find bugs in cases where the code appears to be behaving incorrectly. See `src/corruptionCheck.js` for more details.
-
 ## Inspecting the Generated Code
 
-If you compile with `-g` the code should be fairly debuggable: Function names are preserved (except for C++ name mangling, use c++filt for those) and to some degree variable names as well. It should be possible to look at the generated code and original source and match them up more or less. This can sometimes be very useful for debugging.
+See the slides linked to before for the `-g` options.
 
-`-g` is the same as `-g3`. See `emcc --help` for more details on the various debugging levels. Another useful one is `-g4` which will preserve LLVM debug info, showing filenames and line numbers inline in the generated code (so you can match it up to the original C/C++), and also create a SourceMaps file so that you can see the original sources in the browser debugger.
-
-JS optimizations can strip out debug info or make it less readable. You can try something like
+Another thing you might find useful is to not run JS optimizations, to leave inline source code hints. You can try something like
 
 ````
 /emcc -O2 --js-opts 0 -g4 tests/hello_world_loop.cpp
@@ -59,6 +40,10 @@ function _main() {
  return 1; //@line 5 "tests/hello_world.c"
 }
 ````
+
+# Debugging Emscripten Issues
+
+If you think you may have hit an Emscripten codegen bug, there are a few tools to help you.
 
 ## The AutoDebugger
 
