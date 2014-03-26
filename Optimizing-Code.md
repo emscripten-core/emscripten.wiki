@@ -94,3 +94,11 @@ A few **UNSAFE** optimizations you might want to try are:
  * `-s PRECISE_I64_MATH=1`: When disabled, does shortcuts when implementing 64-bit addition etc., using doubles instead of full emulation. This will break on code that uses the full range of 64-bit numbers.
  * `--llvm-lto 1`: This enables LLVM's link-time opts, which can help in some cases but there are known issues with them as well, so use at your own risk. (There are btw a few modes aside from `1`, see `emcc --help`.)
  * `--closure 1`: This can help with reducing the size of the non-generated (support/glue) code, and with startup. However it can break if you do not do proper closure compiler annotations and exports.
+
+# Troubleshooting Slowness
+
+If you get worse performance than you expect - you should get about 1/2 the speed of a native build - then aside from the tips above, here is a list of things to check:
+
+ * Did you build with -O2 or -O3, **both** when compiling source code files **and** when generating JavaScript? The first is needed for LLVM optimizations, the latter for JS optimizations, all of which are crucial (see [[Building Projects]]).
+ * Is performance ok on one browser, but not in another? Testing on multiple browsers is always good to understand where a bug or performance issue lies. Please file a bug on the browser where things are slow.
+ * In firefox, does the code validate? Look for "Successfully compiled asm.js code in the web console. If instead you see a validation error, make sure you are running an up-to-date version of firefox, and are building using an up-to-date version of emscripten. If the problem exists with those, please file a bug on emscripten.
