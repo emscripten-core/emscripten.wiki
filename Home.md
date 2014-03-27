@@ -17,10 +17,33 @@ Using Emscripten, you can
 
 # Demos
 
+### Games and Game Engines
+
  * [Epic Citadel](http://www.unrealengine.com/html5/) - The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days
   * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
   * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
  * [Nebula3](http://www.flohofwoe.net/demos.html) - The [Nebula3](http://flohofwoe.blogspot.com/) engine
+ * [Esenthel Engine](http://www.esenthel.com) - [Live Demo](http://www.esenthel.com/?id=live_demo) **new!**
+ * [Quake 3](http://www.quakejs.com/) - QuakeJS, a port of ioquake3
+ * [Doom](http://kripken.github.io/boon/boon.html) - The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code
+ * [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
+ * [UNIGINE](http://crypt-webgl.unigine.com/) - Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/)
+ * [BananaBread](https://developer.mozilla.org/demos/detail/bananabread) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Project page [here](https://github.com/kripken/BananaBread/).
+ * [Torque 2D Demo] (http://stuff.cuppadev.co.uk/torque2d-web/) - An experimental port of the [Torque 2D] (https://github.com/GarageGames/Torque2D/wiki) game engine. [Blogpost] (http://www.cuppadev.co.uk/2013/12/torque2d-in-a-web-browser/)
+ * [Nextris] (http://cheez.lt3.us/) - [Blogpost] (http://forums.tigsource.com/index.php?PHPSESSID=ac8b82fe4fe042851a596440998648c5&topic=33268.msg885283)
+ * [Voxel Invaders](http://noctua-software.com/voxel-invaders/play) - [Blogpost](http://charlie137-2.blogspot.com/2013/01/voxel-invaders-ported-to-javascript.html)
+ * [Dune II](http://play-dune.com/) - Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II
+ * [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/))
+ * [Heriswap](http://soupeaucaillou.com/games/heriswap.html) - Port of a match-3 puzzle game
+ * [Ceferino](http://marco-c.github.com/ceferinoweb/) - Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/))
+ * [SuperTux](http://forandom.github.com/WebSupertux/) - Port of SuperTux by @forandom
+ * [Transport Tycoon Deluxe](http://play-ttd.com/) port of <a href="http://www.openttd.org/en/">OpenTTD</a> by caiiiycuk
+ * [Box2D](http://kripken.github.io/box2d.js/webgl_demo/box2d.html) - The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js))
+ * [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) - port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue
+ * [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) - Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser!
+ * [drahtkern tech demo](http://www.made-apps.biz/Media/Documents/html5/techdemo/drahtkern.html) - A cross-platform 3D engine techdemo developed by [MADE](http://www.made-apps.biz)
+ * [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) - A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/)
+
 
 ### Emulators
 
@@ -44,29 +67,6 @@ Using Emscripten, you can
  * [Python, Ruby, Lua](http://repl.it) - The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript
    * [Older Python demo](http://syntensity.com/static/python.html)
  * [Perl](http://themucker.github.io/plu/) - Port of (micro)perl-5.16.3
-
-### Games and Game Engines
-
- * [Esenthel Engine](http://www.esenthel.com) - [Live Demo](http://www.esenthel.com/?id=live_demo) **new!**
- * [Quake 3](http://www.quakejs.com/) - QuakeJS, a port of ioquake3
- * [Doom](http://kripken.github.io/boon/boon.html) - The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code
- * [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
- * [UNIGINE](http://crypt-webgl.unigine.com/) - Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/)
- * [BananaBread](https://developer.mozilla.org/demos/detail/bananabread) - Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Project page [here](https://github.com/kripken/BananaBread/).
- * [Torque 2D Demo] (http://stuff.cuppadev.co.uk/torque2d-web/) - An experimental port of the [Torque 2D] (https://github.com/GarageGames/Torque2D/wiki) game engine. [Blogpost] (http://www.cuppadev.co.uk/2013/12/torque2d-in-a-web-browser/)
- * [Nextris] (http://cheez.lt3.us/) - [Blogpost] (http://forums.tigsource.com/index.php?PHPSESSID=ac8b82fe4fe042851a596440998648c5&topic=33268.msg885283)
- * [Voxel Invaders](http://noctua-software.com/voxel-invaders/play) - [Blogpost](http://charlie137-2.blogspot.com/2013/01/voxel-invaders-ported-to-javascript.html)
- * [Dune II](http://play-dune.com/) - Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II
- * [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) - A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/))
- * [Heriswap](http://soupeaucaillou.com/games/heriswap.html) - Port of a match-3 puzzle game
- * [Ceferino](http://marco-c.github.com/ceferinoweb/) - Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/))
- * [SuperTux](http://forandom.github.com/WebSupertux/) - Port of SuperTux by @forandom
- * [Transport Tycoon Deluxe](http://play-ttd.com/) port of <a href="http://www.openttd.org/en/">OpenTTD</a> by caiiiycuk
- * [Box2D](http://kripken.github.io/box2d.js/webgl_demo/box2d.html) - The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js))
- * [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) - port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue
- * [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) - Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser!
- * [drahtkern tech demo](http://www.made-apps.biz/Media/Documents/html5/techdemo/drahtkern.html) - A cross-platform 3D engine techdemo developed by [MADE](http://www.made-apps.biz)
- * [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) - A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/)
 
 ### Tutorials
 
