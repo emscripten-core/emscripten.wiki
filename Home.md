@@ -21,7 +21,6 @@ Using Emscripten, you can
   * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
   * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
  * [Nebula3](http://www.flohofwoe.net/demos.html) - The [Nebula3](http://flohofwoe.blogspot.com/) engine
- * [Esenthel Engine](http://www.esenthel.com) - [Live Demo](http://www.esenthel.com/?id=live_demo)
 
 ### Emulators
 
@@ -48,7 +47,8 @@ Using Emscripten, you can
 
 ### Games and Game Engines
 
- * [Quake 3](http://www.quakejs.com/) - QuakeJS, a port of ioquake3 **new!**
+ * [Esenthel Engine](http://www.esenthel.com) - [Live Demo](http://www.esenthel.com/?id=live_demo) **new!**
+ * [Quake 3](http://www.quakejs.com/) - QuakeJS, a port of ioquake3
  * [Doom](http://kripken.github.io/boon/boon.html) - The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code
  * [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) - The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js))
  * [UNIGINE](http://crypt-webgl.unigine.com/) - Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/)
