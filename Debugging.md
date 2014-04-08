@@ -19,7 +19,19 @@ Build with `EMCC_DEBUG=1` to get intermediate files for the compiler's various s
 
 ## Useful Compilation Settings
 
-As already mentioned, some useful settings appear in `src/settings.js`. Change the settings there and then recompile the code to have them take effect. When code isn't running properly, you should compile with `ASSERTIONS`, and if that doesn't clear things up, then `SAFE_HEAP`. `ASSERTIONS` adds various runtime checks, and `SAFE_HEAP` adds even more (slow) memory access checks like dereferencing 0 and memory alignment issues. Additional settings that might help are:
+As already mentioned, some useful settings appear in `src/settings.js`. Change the settings there and then recompile the code to have them take effect. When code isn't running properly, you should compile with `ASSERTIONS`, and if that doesn't clear things up, then `SAFE_HEAP`. `ASSERTIONS` adds various runtime checks, and `SAFE_HEAP` adds even more (slow) memory access checks like dereferencing 0 and memory alignment issues.
+
+## Function Pointer Issues
+
+If you get an abort() from a function pointer call (nullFunc or b0 or b1 or such, possibly with an error message saying "incorrect function pointer"), the issue is that a function pointer was called but it is invalid in that type.
+
+It is undefined behavior to cast a function pointer to another type and call that (e.g., cast away the last parameter), but this does happen in real-world code, and is one possible cause for this error. In optimized emscripten output, each function pointer type has a different table of entries, so you must call with the correct type to get the right behavior.
+
+Another possible cause is a dereference of 0, like calling a method on a NULL pointer or such. That can be a bug in the code caused by any reason, but shows itself as a function pointer error (as just reading or writing to a NULL pointer will work, unlike in native builds - it is just function pointers that will always fail when NULL).
+
+Use `-s ASSERTIONS=2` to get some useful information about the function pointer being called, and its type. Also useful is to look at the stack trace (may want to disable asm.js optimizations in firefox to see the best trace information) to see where in your code the error happens, then see which function should be called but isn't.
+
+SAFE_HEAP is also useful when debugging issues like this.
 
 ## Inspecting the Generated Code
 
