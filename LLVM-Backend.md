@@ -72,7 +72,7 @@ To use fastcomp, you need both emscripten (see the [[Tutorial]]) and the emscrip
  * Clone the fastcomp LLVM repository: https://github.com/kripken/emscripten-fastcomp
  * Enter that directory and do `git checkout incoming` (see notes below on branches)
  * Enter `tools` and clone the fastcomp Clang repository: https://github.com/kripken/emscripten-fastcomp-clang  Note: **you must clone it into a dir named "clang"**! Use something like `git clone ..repo.. clang`. Another note: **this repo has changed**, earlier in fastcomp development we used another one, so make sure you are using this one now.
- * In `tools/clang`, do `git checkout incoming` (as beofre, see notes below on branches)
+ * In `tools/clang`, do `git checkout incoming` (as before, see notes below on branches)
  * Build it:
   * `cd ..` to get back to the root of the llvm checkout
   * `mkdir build` and then `cd build`
