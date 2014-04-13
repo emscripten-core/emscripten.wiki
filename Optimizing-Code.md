@@ -95,6 +95,12 @@ A few **UNSAFE** optimizations you might want to try are:
  * `--llvm-lto 1`: This enables LLVM's link-time opts, which can help in some cases but there are known issues with them as well, so use at your own risk. (There are btw a few modes aside from `1`, see `emcc --help`.)
  * `--closure 1`: This can help with reducing the size of the non-generated (support/glue) code, and with startup. However it can break if you do not do proper closure compiler annotations and exports.
 
+# Profiling
+
+Modern browsers have JavaScript profilers, which can help find the slower parts in your code. You should build your project with `-profiling` for this, that flag will enable all optimizations but leave the code in a readable-enough state for profiling purposes.
+
+As each browser's profiler has limitations, it is highly recommended to profile in multiple browsers in order to get the best information. Also, in Firefox it is a good idea to profile both with and without asm.js optimizations enabled (can remove the `'use asm'` string to disable).
+
 # Troubleshooting Slowness
 
 If you get worse performance than you expect - you should get about 1/2 the speed of a native build - then aside from the tips above, here is a list of things to check:
