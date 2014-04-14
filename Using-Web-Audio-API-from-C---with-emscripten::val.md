@@ -42,3 +42,8 @@ int main() {
 }
 ```
 
+Compile with:
+
+```
+../emscripten/em++ -O2 -Wall -Werror --bind -o oscillator.html oscillator.cpp
+```
