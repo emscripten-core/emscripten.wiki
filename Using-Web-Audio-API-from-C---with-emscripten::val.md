@@ -1,3 +1,5 @@
+(The title of this page is supposed to say C++ but GitHub turns the pluses into spaces.)
+
 ## Overview
 
 embind provides a C++ class, ```emscripten::val```, that offers convenient access to JavaScript values.
