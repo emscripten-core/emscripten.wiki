@@ -39,7 +39,7 @@ You can access memory using `getValue(ptr, type)` and `setValue(ptr, value, type
 You can also access memory 'directly' by manipulating the arrays that represent memory. This is not recommended unless you are sure you know what you are doing, and need the additional speed over `getValue/setValue`. A case where you might need this is if you want to import a large amount of data from JS to be processed by compiled code, then you might do something like this:
 
 ````
-var buf = Module._malloc(SIZE);
+var buf = Module._malloc(myTypedArray.length*myTypedArray.BYTES_PER_ELEMENT);
 Module.HEAPU8.set(myTypedArray, buf);
 Module.ccall('my_function', 'number', ['number'], [buf]);
 Module._free(buf);
