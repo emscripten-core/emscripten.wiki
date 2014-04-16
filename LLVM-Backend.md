@@ -91,9 +91,9 @@ But when fastcomp is on by default (as it currently is on the incoming branch), 
 
 ### Branches
 
-Use the **incoming** branch in all repos: emscripten, emscripten-fastcomp and emscripten-fastcomp-clang (that is, in emscripten, in emscripten's LLVM fork and in emscripten's clang fork). The master branch does **NOT** yet have fastcomp support, so if you use that branch you should not use fastcomp yet. This will merge soon though (as of March 26 2014).
+You should use the **same** branch in all 3 repos: emscripten, emscripten-fastcomp and emscripten-fastcomp-clang (that is, in emscripten, in emscripten's LLVM fork and in emscripten's clang fork). That is, you can either use the master branch in all 3, or the incoming branch in all 3. If you don't use the same branch in all 3, you may run into errors (changes might land in emscripten incoming for example that will not work on the master branches of the other two).
 
-**Make sure to use the SAME branch in all three.** Changes might land in emscripten incoming for example that will not work on the master branches of the other two.
+Run `emcc -v` to check if the branches are synchronized. Note that this checks the code in the repos, not the build - make sure you rebuilt LLVM+clang on the latest code you checked out.
 
 #### Version numbers
 
