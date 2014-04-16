@@ -92,6 +92,8 @@ Get the following:
  * Python 2.7.3
  * Optionally, if you want to use Closure Compiler to minify your code as much as possible, you will also need Java.
 
+The [[LLVM Backend]] page has instructions for building Emscripten's LLVM+Clang. After you build it, run `emcc -v`, which should print out the version number as well as run some basic tests.
+
 Operating system notes:
 
  * If you are on OS X, homebrew should be able to get you LLVM and Clang. They will probably show up in /usr/bin or /usr/local/bin.
