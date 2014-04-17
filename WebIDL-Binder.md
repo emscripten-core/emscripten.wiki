@@ -69,3 +69,22 @@ To use those files, you should
 ````
 
 That way your emcc command will include both the C++ glue and the JS glue, which are built to work together. The output should contain everything you need, with the classes now usable through JS.
+
+## Using C++ classes in JS
+
+Continuing the above example, you can write things like
+
+````
+var f = new Module.Foo();
+f.setVal(200);
+alert(f.getVal());
+
+var b = new Module.Bar(123);
+b.doSomething();
+````
+
+and so forth.
+
+### Object cleanup
+
+`destroy` TODO
