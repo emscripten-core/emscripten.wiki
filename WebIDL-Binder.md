@@ -8,4 +8,64 @@ The level at which it works is [WebIDL](http://heycam.github.io/webidl/), a lang
 
 The WebIDL binder is currently focused on wrapping C++ code so it is usable from JS (write a C++ class, use it as a library in JS as if it were a normal JS library), which is what the bindings generator does. Embind also supports wrapping in the other direction, which the WebIDL binder might do some day. In particular, it should be easy to let C++ call web APIs in a natural way by using WebIDL files describing those APIs.
 
+For a complete working example, see `test_webidl` in the test suite. As always, the test suite code is guaranteed to work, so it's a good place to learn from.
+
 ## Wrapping a C++ class
+
+The first stage is to create a WebIDL file. That describes the C++ class you are going to wrap. This basically duplicates a little info from your C++ header file, in a format that is explicitly designed for easy parsing and to be able to represent things in a way that is convenient for connecting to JS.
+
+For example, let's say you have these C++ classes:
+
+````
+class Foo {
+public:
+  int getVal();
+  void setVal(int v);
+};
+
+class Bar {
+public:
+  Bar(long val);
+  void doSomething();
+};
+````
+
+You could write this IDL file to describe them:
+
+````
+[Constructor] 
+interface Foo {
+  long getVal();
+  void setVal(long v);
+};
+
+[Constructor(long val)] 
+interface Bar {
+  void doSomething();
+};
+````
+
+Note how both are annotated as having a constructor (so you will be able to construct them from JS). Otherwise the definitions are fairly straightforward.
+
+Note that types in WebIDL are not identically named to C++, for example IDL `long` is a 32-bit integer, `short` is a 16-bit integer, etc. There are also types like DOMString which represent a JS string.
+
+To generate bindings code, run
+
+````
+python tools/webidl_binder.py my_classes.idl glue
+````
+
+where `my_classes.idl` is the name of that IDL file, and glue is the name of the output file you want. The bindings generator will emit two files: `glue.cpp` and `glue.js`.
+
+To use those files, you should
+
+1. Add `--post-js glue.js` in your final emcc command, so that it is included (at the end of your normal output).
+2. Add a cpp file to that emcc command, which contains something like
+
+````
+#include<..all the stuff the glue code needs, basically headers for the classes you are binging>
+
+#include<glue.cpp>
+````
+
+That way your emcc command will include both the C++ glue and the JS glue, which are built to work together. The output should contain everything you need, with the classes now usable through JS.
