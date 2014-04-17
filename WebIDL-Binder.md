@@ -94,20 +94,20 @@ and so forth.
 Imagine you have a class that has a virtual method called from C++, and you want to subclass it and implement it in JS. To do so, you can use the JSImplementation option, for example in this IDL:
 
 ````
-[Constructor, JSImplementation="Child"]
-interface ChildJS {
+[Constructor, JSImplementation="Base"]
+interface ImplJS {
   void virtualFunc();
   void virtualFunc2();
 };
 ````
 
-`Child` is the C++ class, and ChildJS does not exist in your C++ code. `JSImplementation="Child"` means "this class will be a JS implementation of Child". After running the bindings generator and compiling, you can do this:
+`Base` is the C++ class, and ImplJS does not exist in your C++ code. `JSImplementation="Base"` means "this class will be a JS implementation of Base". After running the bindings generator and compiling, you can do this:
 
 ````
-var c = new ChildJS();
+var c = new ImplJS();
 c.virtualFunc = function() { .. };
 ````
 
-When C++ code has a pointer to a `Child` instance and calls `virtualFunc`, that call will reach the JS code written here.
+When C++ code has a pointer to a `Base` instance and calls `virtualFunc`, that call will reach the JS code written here.
 
-Note that you *must* implement all the methods you mentioned in the IDL of the JSImplementation class (ChildJS). If not, then an error will be shown (the technical reason is that C++ implements the virtual method, in a way that calls into JS. If there is nothing in JS to be called, it goes up through the prototype chain and calls that same C++ function once more).
+Note that you *must* implement all the methods you mentioned in the IDL of the JSImplementation class (ImplJS). If not, then an error will be shown (the technical reason is that C++ implements the virtual method, in a way that calls into JS. If there is nothing in JS to be called, it goes up through the prototype chain and calls that same C++ function once more).
