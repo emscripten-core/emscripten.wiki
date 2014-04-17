@@ -63,7 +63,7 @@ To use those files, you should
 2. Add a cpp file to that emcc command, which contains something like
 
 ````
-#include<..all the stuff the glue code needs, basically headers for the classes you are binging>
+#include<..all the stuff the glue code needs, basically headers for the classes you are binding>
 
 #include<glue.cpp>
 ````
