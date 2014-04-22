@@ -108,6 +108,8 @@ to library.js. How this works is that when there is an external symbol, the comp
 
 You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside library.js. This lets you be more modular. See `test_js_libraries` in `tests/test_other.py` for a complete working example, including the syntax you should use inside the JS library file.
 
+ * JS libraries can declare dependencies (`__deps`, see examples in `library*.js`), however those are only for other JS libraries. If a JS library depends on a compiled C library (like most of libc), you must edit `src/deps_info.json`, see `tools/system_libs.py` (search for deps_info).
+
 ### Calling JS functions as function pointers from C
 
 You can use Runtime.addFunction to return an integer value that represents a function pointer. Passing that integer to C code then lets it call that value as a function pointer, and the JS function you sent to Runtime.addFunction will be called. See `test_add_function` in `tests/test_core.py` for an example.
