@@ -111,6 +111,16 @@ If the C++ returns a new object and not a reference `MyClass process(MyClass* in
 
 This will allocate a static instance of that class and return it. Note that that means there is a single such object, you should use it and immediately forget about it.
 
+### Operators
+
+You can bind operators using
+
+````
+  [Operator="+"] TYPE1 add(TYPE2 x);
+````
+
+You can call it anything you want (`add` is just an example).
+
 ### Object cleanup
 
 `destroy` TODO
