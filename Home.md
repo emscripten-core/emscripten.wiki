@@ -44,6 +44,7 @@ Using Emscripten, you can
  * [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) - Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser!
  * [drahtkern tech demo](http://www.made-apps.biz/Media/Documents/html5/techdemo/drahtkern.html) - A cross-platform 3D engine techdemo developed by [MADE](http://www.made-apps.biz)
  * [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) - A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/)
+ * [Randomedia Game](http://hmoraldo.github.io/randomedia/randomedia.html) - An endless game with aliens and sheeps. Source code on [Github](https://github.com/hmoraldo/randomediaGameJs).
 
 
 ### Emulators
