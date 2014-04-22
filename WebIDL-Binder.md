@@ -85,6 +85,32 @@ b.doSomething();
 
 and so forth.
 
+### Extended properties
+
+By default normal-looking IDL can bind a lot of regular C++ to JS. However, you may need to use IDL extended properties to handle various things.
+
+For example, the IDL binder assumes when it sees
+
+````
+  MyClass process(MyClass input);
+````
+
+in an interface, then both input and output values are pointers, `MyClass*` in C++. If, instead, they are references `MyClass&` then you need to write
+
+````
+  [Ref] MyClass process([Ref] MyClass input);
+````
+
+If you don't do that, the generated glue C++ will not compile due to an error on failure to convert a pointer to an object.
+
+If the C++ returns a new object and not a reference `MyClass process(MyClass* input)`, then you should do
+
+````
+  [Value] MyClass process([Ref] MyClass input);
+````
+
+This will allocate a static instance of that class and return it. Note that that means there is a single such object, you should use it and immediately forget about it.
+
 ### Object cleanup
 
 `destroy` TODO
