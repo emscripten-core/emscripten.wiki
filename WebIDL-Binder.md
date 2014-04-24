@@ -113,17 +113,28 @@ If the C++ returns a new object and not a reference `MyClass process(MyClass* in
 
 This will allocate a static instance of that class and return it. Note that that means there is a single such object, you should use it and immediately forget about it.
 
-###
+### Prefix
+
+If you have a C++ class that is inside a namespace or another class, you can still wrap it, by giving a prefix,
+
+````
+[Prefix="Space::"]
+interface Inner {
+  ..
+};
+````
+
+Everywhere that `Inner` appears in the C++ glue code, it will show up as `Space::Inner`, and compilation can succeed.
 
 ### Operators
 
 You can bind operators using
 
 ````
-  [Operator="+"] TYPE1 add(TYPE2 x);
+  [Operator="+="] TYPE1 add(TYPE2 x);
 ````
 
-You can call it anything you want (`add` is just an example).
+You can call it anything you want (`add` is just an example). Note that support is limited to `+=,*=` etc. for now (with `=` in them).
 
 ## JSImplementation: Subclasses in JS
 
