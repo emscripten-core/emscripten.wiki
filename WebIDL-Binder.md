@@ -183,3 +183,7 @@ If you create a JS object wrapping a C++ object, we call the C++ constructor for
 
 Therefore, if a C++ object needs to be cleaned up, you should call `Module.destroy(obj)` on it. That calls the destructor directly. You should then drop all references to the JS object as well.
 
+### Namespace
+
+You should normally access objects on the Module object, `Module.MyClass` etc. While they are also in the global namespace, if you use closure compiler or wrap the project in a function (to avoid polluting the global namespace), then they won't be. You can of course do `var MyModuleName = Module;` etc. to get whatever name you want (ammo uses `Ammo.` for example).
+
