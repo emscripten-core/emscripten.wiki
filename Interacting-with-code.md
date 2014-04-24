@@ -114,9 +114,13 @@ You can use the emcc option `--js-library` to add a file with such code, instead
 
 You can use Runtime.addFunction to return an integer value that represents a function pointer. Passing that integer to C code then lets it call that value as a function pointer, and the JS function you sent to Runtime.addFunction will be called. See `test_add_function` in `tests/test_core.py` for an example.
 
+## WebIDL Binder
+
+The [[WebIDL-Binder]] is a tool to make C++ classes usable from JS as JS classes. It is used to port Bullet Physics to the web in the ammo.js project, and is a fairly simple lightweight approach to binding between the two languages.
+
 ## Embind
 
-Embind is a method to communicate from JS to C++ and C++ to JS, in a C++-like manner (whereas JS libraries are using C APIs, and just one direction). The only downside is that it is not as lightweight as JS libraries. Docs: [[embind]].
+Embind is a method to communicate from JS to C++ and C++ to JS, in a C++-like manner (whereas JS libraries are using C APIs, and just one direction). The only downside is that it is not as lightweight as JS libraries or the WebIDL binder. Docs: [[embind]].
 
 ## Other Methods
 
@@ -126,7 +130,6 @@ You can directly interact in various other ways with the compiled code:
   * The types of the parameters you pass to functions need to make sense. Integers and floating point values can be passed as is. Aside from those, there are pointers, which are simply integers in the generated code.
   * Strings in JavaScript must be converted to pointers for compiled code, the relevant functions are `Pointer_stringify` which given a pointer returns a JavaScript string, and the other direction can be accomplished by `allocate(intArrayFromString(someString), 'i8', ALLOC_STACK)` which will convert a JavaScript string `someString` to a pointer. Note that conversion to a pointer allocates memory (that's the call to `allocate` there), and in this case we allocate it on the stack (if you are called from a compiled function, it will rewind the stack for you; otherwise, you should do `Runtime.stackSave()` before and `Runtime.stackRestore(..that value..)` afterwards).
 * There are various other convenience functions, see preamble.js (that file will be included with the generated code).
-* The bindings generator can generate convenient JS classes from C++ headers. See the bindings test in the test runner, `test_scriptaclass_2`, for a concrete example of the process (`test_scriptaclass` has a more detailed testcase). Also see the ammo.js and box2d.js projects (the main consumers of that tool). Note however that the bindings generator is considered experimental, and has various inherent limitations that stem from objects in C++ not being the same as in JS: In general, it is recommended to interact with your code through a C API and ccall/cwrap.
 * For filesystem-related manners, see the [[Filesystem Guide]].
 
 ## Affecting Execution
