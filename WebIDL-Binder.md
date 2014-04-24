@@ -33,14 +33,14 @@ public:
 You could write this IDL file to describe them:
 
 ````
-[Constructor] 
 interface Foo {
+  void Foo();
   long getVal();
   void setVal(long v);
 };
 
-[Constructor(long val)] 
 interface Bar {
+  void Bar(long val);
   void doSomething();
 };
 ````
@@ -130,8 +130,9 @@ You can call it anything you want (`add` is just an example).
 Imagine you have a class that has a virtual method called from C++, and you want to subclass it and implement it in JS. To do so, you can use the JSImplementation option, for example in this IDL:
 
 ````
-[Constructor, JSImplementation="Base"]
+[JSImplementation="Base"]
 interface ImplJS {
+  void ImplJS();
   void virtualFunc();
   void virtualFunc2();
 };
