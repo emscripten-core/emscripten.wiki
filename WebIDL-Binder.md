@@ -85,9 +85,11 @@ b.doSomething();
 
 and so forth.
 
-### Extended properties
+## Extended properties
 
 By default normal-looking IDL can bind a lot of regular C++ to JS. However, you may need to use IDL extended properties to handle various things.
+
+### Ref and Value
 
 For example, the IDL binder assumes when it sees
 
@@ -111,6 +113,8 @@ If the C++ returns a new object and not a reference `MyClass process(MyClass* in
 
 This will allocate a static instance of that class and return it. Note that that means there is a single such object, you should use it and immediately forget about it.
 
+###
+
 ### Operators
 
 You can bind operators using
@@ -121,11 +125,7 @@ You can bind operators using
 
 You can call it anything you want (`add` is just an example).
 
-### Object cleanup
-
-`destroy` TODO
-
-### Implementing subclasses in JS
+## JSImplementation: Subclasses in JS
 
 Imagine you have a class that has a virtual method called from C++, and you want to subclass it and implement it in JS. To do so, you can use the JSImplementation option, for example in this IDL:
 
@@ -148,3 +148,9 @@ c.virtualFunc = function() { .. };
 When C++ code has a pointer to a `Base` instance and calls `virtualFunc`, that call will reach the JS code written here.
 
 Note that you *must* implement all the methods you mentioned in the IDL of the JSImplementation class (ImplJS). If not, then an error will be shown (the technical reason is that C++ implements the virtual method, in a way that calls into JS. If there is nothing in JS to be called, it goes up through the prototype chain and calls that same C++ function once more).
+
+## Other Issues
+
+### Object cleanup
+
+`destroy` TODO
