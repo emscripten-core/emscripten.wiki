@@ -8,7 +8,7 @@ The level at which it works is [WebIDL](http://heycam.github.io/webidl/), a lang
 
 The WebIDL binder is currently focused on wrapping C++ code so it is usable from JS (write a C++ class, use it as a library in JS as if it were a normal JS library), which is what the bindings generator does. Embind also supports wrapping in the other direction, which the WebIDL binder might do some day. In particular, it should be easy to let C++ call web APIs in a natural way by using WebIDL files describing those APIs.
 
-For a complete working example, see `test_webidl` in the test suite. As always, the test suite code is guaranteed to work, so it's a good place to learn from.
+For a complete working example, see `test_webidl` in the test suite. As always, the test suite code is guaranteed to work, so it's a good place to learn from. Another good example is [ammo.js](https://github.com/kripken/ammo.js/blob/webidl/ammo.idl) which is the primary consumer of this tool.
 
 ## Wrapping a C++ class
 
