@@ -179,4 +179,7 @@ Note that you *must* implement all the methods you mentioned in the IDL of the J
 
 ### Object cleanup
 
-`destroy` TODO
+If you create a JS object wrapping a C++ object, we call the C++ constructor for you transparently. However, if nothing else holds on to the JS object, it will be GC'd, but we have no way to know that (due to how JS works) - so we can't call the destructor for you.
+
+Therefore, if a C++ object needs to be cleaned up, you should call `Module.destroy(obj)` on it. That calls the destructor directly. You should then drop all references to the JS object as well.
+
