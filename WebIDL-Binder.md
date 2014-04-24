@@ -45,7 +45,7 @@ interface Bar {
 };
 ````
 
-Note how both are annotated as having a constructor (so you will be able to construct them from JS). Otherwise the definitions are fairly straightforward.
+Note how both have a constructor (a function returning void that has the same name as the interface), which allows you to construct them from JS). Otherwise the definitions are fairly straightforward.
 
 Note that types in WebIDL are not identically named to C++, for example IDL `long` is a 32-bit integer, `short` is a 16-bit integer, etc. There are also types like DOMString which represent a JS string.
 
