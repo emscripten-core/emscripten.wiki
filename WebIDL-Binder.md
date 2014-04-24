@@ -187,7 +187,7 @@ Therefore, if a C++ object needs to be cleaned up, you should call `Module.destr
 
 You should normally access objects on the Module object, `Module.MyClass` etc. While they are also in the global namespace, if you use closure compiler or wrap the project in a function (to avoid polluting the global namespace), then they won't be. You can of course do `var MyModuleName = Module;` etc. to get whatever name you want (ammo uses `Ammo.` for example).
 
-### Raw Pointers
+### Pointers and Comparisons
 
 All the bindings functions expect to receive wrapper objects, that contain the raw pointer inside them, and not a raw pointer (which is just a memory address - an integer). You should normally not need to deal with raw pointers, but if you do, the following functions can help:
 
