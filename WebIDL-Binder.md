@@ -113,6 +113,21 @@ If the C++ returns a new object and not a reference `MyClass process(MyClass* in
 
 This will allocate a static instance of that class and return it. Note that that means there is a single such object, you should use it and immediately forget about it.
 
+### NoDelete
+
+If a class cannot be deleted (because the destructor is private), you can do
+
+````
+[NoDelete]
+interface Foo {
+  ..
+};
+````
+
+### Const
+
+You may need `const` to appear in the glue C++ code, so that it matches your main C++ code. You can do that by adding `[Const]` to an attribute or argument.
+
 ### Prefix
 
 If you have a C++ class that is inside a namespace or another class, you can still wrap it, by giving a prefix,
