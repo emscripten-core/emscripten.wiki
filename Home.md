@@ -12,9 +12,9 @@ Using Emscripten, you can
 
 # News
 
+ * **[[LLVM Backend]]** - The new **fastcomp** backend has been merged to master and is present in the latest SDK release. See notes in that link.
  * **[Unity](https://unity3d.com/)** announces [plans](http://unity3d.com/5) to support the web as a target platform using Emscripten. [More info](https://blog.mozilla.org/blog/2014/03/18/mozilla-and-unity-deliver-award-winning-game-engine-to-the-web/)
  * **[Unreal Engine 4](https://www.unrealengine.com/blog/welcome-to-unreal-engine-4)** ported to the web using Emscripten. [More info](https://blog.mozilla.org/blog/2014/03/12/mozilla-and-epic-preview-unreal-engine-4-running-in-firefox/)
- * **[[LLVM Backend]]** - Please try out the new LLVM backend ('**fastcomp**') being developed for emscripten. Much faster build times and various other improvements in the works. See details in that link.
 
 # Demos
 
