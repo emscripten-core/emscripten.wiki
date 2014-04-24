@@ -187,3 +187,13 @@ Therefore, if a C++ object needs to be cleaned up, you should call `Module.destr
 
 You should normally access objects on the Module object, `Module.MyClass` etc. While they are also in the global namespace, if you use closure compiler or wrap the project in a function (to avoid polluting the global namespace), then they won't be. You can of course do `var MyModuleName = Module;` etc. to get whatever name you want (ammo uses `Ammo.` for example).
 
+### Raw Pointers
+
+All the bindings functions expect to receive wrapper objects, that contain the raw pointer inside them, and not a raw pointer (which is just a memory address - an integer). You should normally not need to deal with raw pointers, but if you do, the following functions can help:
+
+ * `wrapPointer(ptr, Class)` - Given a raw pointer (an integer), returns a wrapped object. Note that if you do not pass Class, it will be assumed to be the root class - this is likely not what you want!
+ * `getPointer(object)` - Returns a raw pointer
+ * `castObject(object, Class)` - Returns a wrapping of the same pointer but to another class
+      `compare(object1, object2)` - Compares two objects' pointers
+
+    Note that there is always a *single* wrapped object for a certain pointer for a certain class. This allows you to add data on that object and use it elsewhere, by using normal JavaScript syntax (`object.attribute = someData` etc.). Note that  this almost means that `compare()` is not needed - since you can compare two objects of the same class, and if they have the same pointer they must be the same object - but not quite: The tricky case is where one is a subclass of the other, in which case the wrapped objects are different while the pointer is the same. So, the correct way to compare two objects is to call  `compare()`.
