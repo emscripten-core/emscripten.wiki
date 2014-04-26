@@ -31,7 +31,7 @@ Another possible cause is a dereference of 0, like calling a method on a NULL po
 
 Use `-s ASSERTIONS=2` to get some useful information about the function pointer being called, and its type. Also useful is to look at the stack trace (may want to disable asm.js optimizations in firefox to see the best trace information) to see where in your code the error happens, then see which function should be called but isn't.
 
-SAFE_HEAP is also useful when debugging issues like this, as is disabling function pointer aliasing. When you build with `-s SAFE_HEAP=1 -s ALIASING_FUNCTION_POINTERS=0` then it should be impossible for a function pointer to be called with the wrong type without an error showing up.
+SAFE_HEAP is also useful when debugging issues like this, as is disabling function pointer aliasing using ALIASING_FUNCTION_POINTERS=0. When you build with `-s SAFE_HEAP=1 -s ALIASING_FUNCTION_POINTERS=0` then it should be impossible for a function pointer to be called with the wrong type without an error showing up.
 
 ## Inspecting the Generated Code
 
