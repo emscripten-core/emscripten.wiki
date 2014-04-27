@@ -55,7 +55,14 @@ If you do not want to use the SDK, there exists guides for setting up Emscripten
 
 #### Linux
 
-The SDK is not available for Linux at the moment. To get started on Linux, see "Installing from Source" in the next section. The following links may also be useful (but might be out of date):
+The SDK is not available for Linux at the moment. Some distributions provide emscripten in their package repositories:
+
+* Ubuntu 13.10 and later (via the Universe repository) [[more](http://packages.ubuntu.com/search?keywords=emscripten)]
+* Debian sid (unstable) and jessie (testing) [[more](https://packages.debian.org/search?keywords=emscripten)]
+* Arch Linux (via AUR) [[more](https://aur.archlinux.org/packages/emscripten-git/)]
+* (This list is not exhaustive; Check with your distribution for up-to-date information)
+
+If there are no suitable packages for your distribution (or if you want a newer version), see "Installing from Source" in the next section. The following links may also be useful (but might be out of date):
 * For help on Ubuntu, you can follow the [Getting Started on Ubuntu 12.10](https://github.com/kripken/emscripten/wiki/Getting-Started-on-Ubuntu-12.10) guide for instructions on how to obtain the prerequisites and build Clang manually using CMake.
 * For help on Debian, see this [guide by EarthServer](https://earthserver.com/Setting_up_emscripten_development_environment_on_Linux).
 * Debian Jessie includes a [emscripten package](https://packages.debian.org/jessie/emscripten).
