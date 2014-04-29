@@ -75,7 +75,7 @@ To use fastcomp, you need both emscripten (see the [[Tutorial]]) and the emscrip
   * `cd ..` to get back to the root of the llvm checkout
   * `mkdir build` and then `cd build`
   * `../configure --enable-optimized --disable-assertions --enable-targets=host,js`
-   * (Alternatively, you can use CMake instead of configure: `cmake .. -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="X86;JSBackend" -DLLVM_INCLUDE_EXAMPLES=OFF` `-DLLVM_INCLUDE_TESTS=OFF`, replace X86 if you are on something else.)
+   * (Alternatively, you can use CMake instead of configure: `cmake .. -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="X86;JSBackend" -DLLVM_INCLUDE_EXAMPLES=OFF` `-DLLVM_INCLUDE_TESTS=OFF -DCLANG_INCLUDE_EXAMPLES=OFF -DCLANG_INCLUDE_TESTS=OFF`, replace X86 if you are on something else.)
   * `make -j 4` (or whatever number of cores you want to use)
  * Set it up in ~/.emscripten (set the path to the llvm checkout + something like `/build/Release/bin` as LLVM_ROOT, look for where the `clang` binary shows up under `build/`)
 
