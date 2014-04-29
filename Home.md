@@ -20,7 +20,7 @@ Using Emscripten, you can
 
 ### Games and Game Engines
 
- * [Unity3d](unity3d.com) Demos - [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Dead Trigger 2](http://beta.unity3d.com/jonas/DT2/).
+ * Unity Demos - [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Dead Trigger 2](http://beta.unity3d.com/jonas/DT2/) ([blogpost]([two public demos](http://blogs.unity3d.com/2014/04/29/on-the-future-of-web-publishing-in-unity/)))
  * [Epic Citadel](http://www.unrealengine.com/html5/) - The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days
   * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
   * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
