@@ -12,7 +12,7 @@ Using Emscripten, you can
 
 # News
 
- * **[Unity](https://unity3d.com/)** blogs about WebGL support and launches [two public demos](http://blogs.unity3d.com/2014/04/29/on-the-future-of-web-publishing-in-unity/). Direct links to demos: [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Dead Trigger 2](http://beta.unity3d.com/jonas/DT2/). [More bacgkround info](https://blog.mozilla.org/blog/2014/03/18/mozilla-and-unity-deliver-award-winning-game-engine-to-the-web/)
+ * **[Unity](https://unity3d.com/)** blogs about WebGL support and launches [two public demos](http://blogs.unity3d.com/2014/04/29/on-the-future-of-web-publishing-in-unity/). [More bacgkround info](https://blog.mozilla.org/blog/2014/03/18/mozilla-and-unity-deliver-award-winning-game-engine-to-the-web/)
  * **[[LLVM Backend]]** - The new **fastcomp** backend has been merged to master and is present in the latest SDK release. See notes in that link.
  * **[Unreal Engine 4](https://www.unrealengine.com/blog/welcome-to-unreal-engine-4)** ported to the web using Emscripten. [More info](https://blog.mozilla.org/blog/2014/03/12/mozilla-and-epic-preview-unreal-engine-4-running-in-firefox/)
 
@@ -20,6 +20,7 @@ Using Emscripten, you can
 
 ### Games and Game Engines
 
+ * [Unity3d Demos](unity3d.com) - [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Dead Trigger 2](http://beta.unity3d.com/jonas/DT2/).
  * [Epic Citadel](http://www.unrealengine.com/html5/) - The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days
   * [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)
   * [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)
