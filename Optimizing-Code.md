@@ -55,10 +55,6 @@ You might want to build some source files in your project with `-Os` or `-Oz` to
 
 (Note that this only matters during the source to bitcode phase: during bitcode to JS, `-Os` and `-Oz` are the same as `-O2` as there are currently no JS specific optimization flags for `-Os` or `-Oz`.)
 
-## Aggressive Variable Elimination
-
-You can enable aggressive variable elimination with `-s AGGRESSIVE_VARIABLE_ELIMINATION=1`. This will then attempt to remove variables whenever possible, even at the cost of increasing code size by duplicating expressions. This can improve speed in some cases where you have extremely large functions, for example it can make sqlite 7% faster (which has a huge interpreter loop with thousands of lines in it). However it can also he harmful in some cases, so test before using it.
-
 ## Code size
 
 Tips for reducing code size include:
@@ -73,6 +69,10 @@ Tips for reducing code size include:
 ## Outlining
 
 `OUTLINING_LIMIT` breaks up large functions into smaller ones, by "outlining" code. This helps startup speed as well as runtime speed in some cases, particularly when a codebase has huge functions, which confuse JS engines. For more details see [this blogpost](http://mozakai.blogspot.com/2013/08/outlining-workaround-for-jits-and-big.html).
+
+## Aggressive Variable Elimination
+
+You can enable aggressive variable elimination with `-s AGGRESSIVE_VARIABLE_ELIMINATION=1`. This will then attempt to remove variables whenever possible, even at the cost of increasing code size by duplicating expressions. This can improve speed in some cases where you have extremely large functions, for example it can make sqlite 7% faster (which has a huge interpreter loop with thousands of lines in it). However it can also he harmful in some cases, so test before using it.
 
 # Other optimization issues
 
