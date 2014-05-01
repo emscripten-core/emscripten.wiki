@@ -55,6 +55,10 @@ You might want to build some source files in your project with `-Os` or `-Oz` to
 
 (Note that this only matters during the source to bitcode phase: during bitcode to JS, `-Os` and `-Oz` are the same as `-O2` as there are currently no JS specific optimization flags for `-Os` or `-Oz`.)
 
+## Aggressive Variable Elimination
+
+You can enable aggressive variable elimination with `-s AGGRESSIVE_VARIABLE_ELIMINATION=1`. This will then attempt to remove variables whenever possible, even at the cost of increasing code size by duplicating expressions. This can improve speed in some cases where you have extremely large functions, for example it can make sqlite 7% faster (which has a huge interpreter loop with thousands of lines in it). However it can also he harmful in some cases, so test before using it.
+
 ## Code size
 
 Tips for reducing code size include:
