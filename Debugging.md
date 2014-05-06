@@ -29,6 +29,8 @@ It is undefined behavior to cast a function pointer to another type and call tha
 
 Another possible cause is a dereference of 0, like calling a method on a NULL pointer or such. That can be a bug in the code caused by any reason, but shows itself as a function pointer error (as just reading or writing to a NULL pointer will work, unlike in native builds - it is just function pointers that will always fail when NULL).
 
+Building with `-Werror` (turn warnings into errors) can help here, as some cases of undefined behavior show warnings. If you can get your codebase to build with `-Werror` that might help.
+
 Use `-s ASSERTIONS=2` to get some useful information about the function pointer being called, and its type. Also useful is to look at the stack trace (may want to disable asm.js optimizations in firefox to see the best trace information) to see where in your code the error happens, then see which function should be called but isn't.
 
 SAFE_HEAP is also useful when debugging issues like this, as is disabling function pointer aliasing using ALIASING_FUNCTION_POINTERS=0. When you build with `-s SAFE_HEAP=1 -s ALIASING_FUNCTION_POINTERS=0` then it should be impossible for a function pointer to be called with the wrong type without an error showing up.
