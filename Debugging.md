@@ -55,6 +55,10 @@ function _main() {
 }
 ````
 
+## Infinite loops
+
+If your code hits an infinite loop, one easy way to see where that happens is to use a JS profiler. In the Firefox profiler for example it is easy to see which code ran at what time, so if the code enters an infinite loop for a while (before the browser shows the slow script dialog and you quit it), you will see a block of code doing the same thing near the end of the profile.
+
 # Debugging Emscripten Issues
 
 If you think you may have hit an Emscripten codegen bug, there are a few tools to help you.
