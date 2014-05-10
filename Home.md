@@ -138,8 +138,7 @@ Using Emscripten, you can
  * Blogs around the web:
   * [Blogpost on compiling a platform game, Nook, using Emscripten](http://www.toonormal.com/2012/04/27/nook-and-emscripten-a-technical-look-at-c-gamedev-in-the-browser/)
  * [[Roadmap]]
- * [Technical Paper](https://github.com/kripken/emscripten/blob/master/docs/paper.pdf?raw=true) - A detailed writeup about how Emscripten works (the memory model, Relooper algorithm, etc.)
- * [[Talks]] - Talks about Emscripten
+ * [[Talks]] - Talks and publications about Emscripten
  * [[Interacting with Code]]: How to communicate with the compiled code from normal handwritten JavaScript
  * [[Building Projects]]: How to use Emscripten to build projects using their existing makefiles, etc.
  * [[Filesystem Guide]]: How to preload and embed resources with Emscripten
