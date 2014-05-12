@@ -53,5 +53,5 @@ After the application runs, as mentioned above you will typically want to define
 Notes
 -----
 
- * SDL_QUIT is tricky to implement in browsers. The current emscripten implementation of it will work if you use emscripten_set_main_loop: As the page is shut, it will force a final direct call to the main loop, giving it a chance to notice the SDL_QUIT event. So if you do not use a main loop, you will not notice it - your app will close before your next event handling. Note also that there are limitations on what you can do as the page shuts (in onunload), some actions like showing alerts are banned by browsers.
+ * SDL_QUIT is tricky to implement in browsers. The current emscripten implementation of it will work if you use `emscripten_set_main_loop`: As the page is shut, it will force a final direct call to the main loop, giving it a chance to notice the SDL_QUIT event. So if you do not use a main loop, you will not notice it - your app will close before your next event handling. Note also that there are limitations on what you can do as the page shuts (in onunload), some actions like showing alerts are banned by browsers.
 
