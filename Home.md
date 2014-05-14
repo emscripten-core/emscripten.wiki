@@ -94,7 +94,7 @@ Using Emscripten, you can
  * [PNG Crush](http://richardassar.github.com/pngcrush.js/) - PNG optimizer in a web page
  * [XML schema validation](http://syssgx.github.com/xml.js/) - XML validation in pure JS using compiled libxml
  * [hpdf.js](http://manuels.github.com/hpdf.js/) - Create PDF files in pure JS using compiled libharu
- * [SQLite](http://syntensity.com/static/sql.html) - SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>)
+ * [SQLite](http://kripken.github.io/sql.js/test/demo.html) - SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>)
  * [Text-to-Speech](http://syntensity.com/static/espeak.html) - eSpeak, a speech synthesizer, compiled to JavaScript.
  * [Poppler](http://syntensity.com/static/poppler.html) - PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download.
  * [OpenJPEG](http://www.syntensity.com/static/openjpeg.html) - JPEG 2000 decoding in JavaScript, using OpenJPEG (see also [j2k.js](https://github.com/kripken/j2k.js))
