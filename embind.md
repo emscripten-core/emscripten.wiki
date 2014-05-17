@@ -242,7 +242,7 @@ If C++ classes have virtual or abstract member functions, it's possible to overr
 
 ### Abstract Methods
 
-Let's begin with the simpler case: pure virtual functions that must be implemented in JavaScript.
+Let's begin with a simple case: pure virtual functions that must be implemented in JavaScript.
 
 ```c++
 struct Interface {
@@ -258,13 +258,39 @@ struct InterfaceWrapper : public wrapper<Interface> {
 
 EMSCRIPTEN_BINDINGS(interface) {
     class_<Interface>("Interface")
-        .function("invoke", &Interface::invoke)
+        .function("invoke", &Interface::invoke, pure_virtual())
         .allow_subclass<InterfaceWrapper>()
         ;
 }
 ```
 
-allow_subclass adds a special `implement` method to Interface so `invoke` can be implemented in JavaScript.
+allow_subclass adds two special methods to the Interface binding: `extend` and `implement`.  `extend` allows JavaScript to subclass in the style exemplified by Backbone.js.  `implement` is used when you have a JavaScript object, perhaps provided by the browser or some other library, and you want to use it to implement a C++ interface.
+
+By the way, note the `pure_virtual()` annotation on the function binding.  Specifying `pure_virtual()` allows JavaScript to throw a helpful error if the JavaScript class does not override invoke().  Otherwise, you may run into confusing errors.
+
+### ```extend``` Example
+
+```javascript
+var DerivedClass = Module.Interface.extend("Interface", {
+    // __construct and __destruct are optional.  They are included
+    // in this example for illustration purposes.
+    // If you override __construct or __destruct, don't forget to
+    // call the parent implementation!
+    __construct: function() {
+        this.__parent.__construct.call(this);
+    },
+    __destruct: function() {
+        this.__parent.__destruct.call(this);
+    },
+    invoke: function() {
+        // your code goes here
+    },
+});
+
+var instance = new Derived;
+```
+
+### ```implement``` Example
 
 ```javascript
 var x = {
@@ -275,7 +301,7 @@ var x = {
 var interfaceObject = Module.Interface.implement(x);
 ```
 
-Now `interfaceObject` can be passed to any function that takes an Interface pointer.
+Now `interfaceObject` can be passed to any function that takes an `Interface` pointer or reference.
 
 ### Non-Abstract Virtual Methods
 
@@ -284,27 +310,28 @@ If a C++ class has a non-pure virtual function, it can be overridden but does no
 ```c++
 struct Base {
     virtual void invoke(const std::string& str) {
+        // default implementation
     }
 };
 
 struct BaseWrapper : public wrapper<Base> {
     EMSCRIPTEN_WRAPPER(BaseWrapper);
     void invoke(const std::string& str) {
-        return optional_call<void>("invoke", [&] {
-            return Base::invoke(str);
-        }, str);
+        return call<void>("invoke", str);
     }
 };
 
 EMSCRIPTEN_BINDINGS(interface) {
     class_<Base>("Base")
-        .function("invoke", &Base::invoke)
         .allow_subclass<BaseWrapper>()
+        .function("invoke", optional_override([](Base& self, const std::string& str) {
+            return self.Base::invoke(str);
+        }))
         ;
 }
 ```
 
-When implementing Base with a JavaScript object, overriding `invoke` is optional.
+When implementing Base with a JavaScript object, overriding `invoke` is optional.  The special lambda binding for invoke is necessary to avoid infinite mutual recursion between the wrapper and JavaScript.
 
 ## Base Classes
 
