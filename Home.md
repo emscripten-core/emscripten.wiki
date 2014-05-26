@@ -109,6 +109,7 @@ Using Emscripten, you can
  * [astyle.js](https://github.com/tzikis/astyle.js) - Port of [Artistic Style](http://astyle.sourceforge.net/)
  * [sass.js](https://github.com/medialize/sass.js) - Port of [libsass](https://github.com/hcatlin/libsass)
  * [epanet.js](http://epanet.de/js/) - Hydraulic analysis of water supply networks
+ * [TinyGL.js](https://github.com/humu2009/tinygl.js) - Implementation of a subset of OpenGL 1.1 compatible API in JavaScript
 
 ### Graphics
 
