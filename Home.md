@@ -47,7 +47,7 @@ Using Emscripten, you can
  * [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) - A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/)
  * [Randomedia Game](http://hmoraldo.github.io/randomedia/randomedia.html) - An endless game with aliens and sheeps. Source code on [Github](https://github.com/hmoraldo/randomediaGameJs).
  * [Minko Engine](http://minko.io/engine) - A free and open source 3D engine for HTML5, iOS, Android, Windows, Mac and Linux.
- * [Minko - Sponza](http://minko.io/showcase/sponza/) - The famouse Sponza 3D model rendered with the Minko Engine.
+ * [Minko - Sponza](http://minko.io/showcase/sponza/) - The famous Sponza 3D model rendered with the Minko Engine.
  * [Minko - Venus de Milo](http://minko.io/showcase/venus-de-milo/) - A 3D scan of the Venus de Milo rendered with the Minko Engine.
 
 ### Emulators
