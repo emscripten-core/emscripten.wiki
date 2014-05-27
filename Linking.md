@@ -1,12 +1,11 @@
+
+**Note**: Linking of JS as described on this page does **not** work in fastcomp (the new compiler backend, now the default), while we reconsider how we support linking. You can still use the old compiler to link if you want, but this is semi-deprecated!
+
 This page describes how asm.js emitted by emscripten can be linked. asm.js format is very structured, and hence easier to link, so we have focused on that. Note though that asm.js code generation is off in unoptimized code (-O0 or no -Ox specified), so you will not be able to link unoptimized code. (However there is also some linking support for non-asm.js code, which is older and less recommended, see notes below for dlopen.)
 
 Two forms of linking are supported, **static** linking and **dynamic code loading (dlopen)**, both of which are described below.
 
 **NOTE**: Static linking has some known issues, such as issue #2073, and may not work on complex code. dlopen support is more trustworthy, but also is fairly new and relatively untested. Basically, things should work for C code, but more complex linking aspects that can come up with C++ code might not work.
-
-**NOTE**: If you consider static linking to reduce compilation time, please try [fastcomp](LLVM-Backend) instead - it provides a very large compilation speedup and does not involve the complexity of linking.
-
-**Note**: Linking of JS as described on this page does not work in fastcomp, while we reconsider how we support linking. You can still use the old compiler to link if you want, but this is semi-deprecated.
 
 # Static Linking
 
