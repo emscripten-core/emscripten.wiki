@@ -21,6 +21,14 @@ Build with `EMCC_DEBUG=1` to get intermediate files for the compiler's various s
 
 As already mentioned, some useful settings appear in `src/settings.js`. Change the settings there and then recompile the code to have them take effect. When code isn't running properly, you should compile with `ASSERTIONS`, and if that doesn't clear things up, then `SAFE_HEAP`. `ASSERTIONS` adds various runtime checks, and `SAFE_HEAP` adds even more (slow) memory access checks like dereferencing 0 and memory alignment issues.
 
+## Memory Alignment Issues
+
+`SAFE_HEAP` will reveal memory alignment issues - where your code is assuming a higher alignment than appears in practice. Unaligned reads and writes can lead to incorrect results, as our typed array model of memory does not support them.
+
+The best solution is to avoid unaligned reads and writes. Generally they occur as the result of undefined behavior.
+
+In some cases, however, you may need unaligned reads and writes, for example to read an int from a packed structure in some pre-existing data format. To force an unaligned read or write (which will be slower, but work properly), you can either manually read individual bytes and reconstruct the full value, or use the `emscripten_align*` typedefs in `emscripten.h`, which define unaligned versions of the basic types (short, int, float, double). All operations on those types are not fully aligned (use the `1` variants in most cases, which mean no alignment whatsoever). They are slower due to lack of alignment, though, so be sure to only use them when absolutely necessary.
+
 ## Function Pointer Issues
 
 If you get an abort() from a function pointer call (nullFunc or b0 or b1 or such, possibly with an error message saying "incorrect function pointer"), the issue is that a function pointer was called but it is invalid in that type.
