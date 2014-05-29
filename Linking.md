@@ -1,4 +1,4 @@
-**Note: Linking of JS as described on this page does **not** work in fastcomp (the new compiler backend, now the default), while we reconsider how we support linking. You can still use the old compiler to link if you want, but this is semi-deprecated!**
+**Note: Linking of JS as described on this page does NOT work in fastcomp (the new compiler backend, now the default), while we reconsider how we support linking. You can still use the old compiler to link if you want, but this is semi-deprecated!**
 
 This page describes how asm.js emitted by emscripten can be linked. asm.js format is very structured, and hence easier to link, so we have focused on that. Note though that asm.js code generation is off in unoptimized code (-O0 or no -Ox specified), so you will not be able to link unoptimized code. (However there is also some linking support for non-asm.js code, which is older and less recommended, see notes below for dlopen.)
 
