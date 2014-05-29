@@ -43,6 +43,8 @@ Use `-s ASSERTIONS=2` to get some useful information about the function pointer 
 
 SAFE_HEAP is also useful when debugging issues like this, as is disabling function pointer aliasing using ALIASING_FUNCTION_POINTERS=0. When you build with `-s SAFE_HEAP=1 -s ALIASING_FUNCTION_POINTERS=0` then it should be impossible for a function pointer to be called with the wrong type without an error showing up.
 
+Another possible problem with function pointers is that what appears to be the wrong function is called. Again, `SAFE_HEAP` can help with this as it detects some possible errors with function table accesses.
+
 ## Inspecting the Generated Code
 
 See the slides linked to before for the `-g` options.
