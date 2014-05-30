@@ -1,5 +1,7 @@
 # Emscripten issues in browser bug trackers
 
+**this page is sadly out of date by now**
+
 Emscripten is on the edge of what JavaScript engines are meant to do, so we often bump into JS engine bugs. This page links to issues in browser bug trackers that are related to Emscripten.
 
 ## Firefox/SpiderMonkey
