@@ -104,6 +104,10 @@ You can also do something similar to what the autodebugger does, manually - modi
 
 Another useful tip is if you have a good idea of what line is problematic in generated .js, you can add `print(new Error().stack)` to get a stack trace there. There is also `stackTrace()` which emits a stack trace and also tries to demangle C++ function names.
 
+## Useful Links
+
+[Blogpost about reading compiler output](http://mozakai.blogspot.com/2014/06/looking-through-emscripten-output.html)
+
 ## Additional Help
 
 Of course, you can also ask the Emscripten devs for help. :) See links to IRC and the Google Group on the main project page.
