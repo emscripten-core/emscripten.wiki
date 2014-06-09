@@ -36,3 +36,9 @@ Avoiding these kinds of code might be nice to do, to prevent warnings and to ena
 * Bitfields. Also SAFE_HEAP warnings.
 * Reusing memory, that is, using the same allocated block of memory once for one kind of object, later for another. This prevents the QUANTUM_SIZE=1 optimization.
 
+# Libraries
+
+## Networking
+
+* Emscripten supports libc networking functions, but since JS networking is asynchronous, you must limit yourself to asynchronous (nonblocking) operations.
+
