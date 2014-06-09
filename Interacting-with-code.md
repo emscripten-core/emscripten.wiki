@@ -45,7 +45,7 @@ Module.ccall('my_function', 'number', ['number'], [buf]);
 Module._free(buf);
 ````
 
-That allocates a buffer, copies in some data, then calls a C function to process the data, and finally frees the buffer.
+That allocates a buffer, copies in some data, then calls a C function to process the data, and finally frees the buffer. Here `my_function` is a C function that receives a single integer parameter (could be a pointer as well, as they are just 32-bit integers for us), and returns an integer as well, something like `int my_function(char *buf)`.
 
 ## Calling JavaScript From C/C++
 
