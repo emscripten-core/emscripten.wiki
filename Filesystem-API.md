@@ -176,7 +176,7 @@ FS.rmdir('data');
 
  * path `string`
 
-Unlink the node at `path`.
+Unlink the node at `path`. (This was previously called `deleteFile`.)
 
 ##### Example
 ```javascript
