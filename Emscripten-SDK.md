@@ -59,8 +59,9 @@ The SDK is not available for Linux at the moment. The best way to get started on
 
 The following links may also be useful, but might be out of date:
 
+* A vagrant VM is available from [jakobwesthoff](https://github.com/jakobwesthoff/playgrounds)
+ * An older one was provided by rhelmer, see [emscripten-vagrant](https://github.com/rhelmer/emscripten-vagrant).
 * For help on Debian, see this [guide by EarthServer](https://earthserver.com/Setting_up_emscripten_development_environment_on_Linux).
-* rhelmer has provided a Vagrant VM for Emscripten, see [emscripten-vagrant](https://github.com/rhelmer/emscripten-vagrant).
 * Dirk Krause created an [Amazon EC2 image](https://groups.google.com/forum/?fromgroups=#!topic/emscripten-discuss/H8kG0kP1eDE) for Emscripten.
 
 Note that some distributions provide Emscripten in their package repositories. Please make note of the version number they are offering, since these will most certainly be very out of date!
