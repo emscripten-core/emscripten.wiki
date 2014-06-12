@@ -24,6 +24,13 @@ python tests/runner.py sanity                   # run sanity tests. sanity.test_
 python tests/runner.py benchmark                # run benchmarks. benchmark.test_... works too
 ````
 
+
+# Running a specific test
+
+* Check for the test name in tests/test_core.py
+* Then, run it using the test runner like this -
+``` python tests/runner.py test_name ``` 
+
 # Test failures
 
 To debug a test failure, the following might help:
