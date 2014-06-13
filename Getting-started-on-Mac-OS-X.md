@@ -1,5 +1,7 @@
 This guide instructs step-by-step on how to setup emscripten on a clean Mac OS X box. The steps have been tested against OS X version 10.8.2.
 
+Note for [homebrew](https://github.com/Homebrew/homebrew) users: `brew install emscripten` does all the steps below for you (including installation of the llvm fastcomp compiler and patching the python interpreter).
+
 1. Install svn if you do not have it yet. It is distributed with XCode Command Line Tools in OSX App Store. See http://superuser.com/questions/455214/where-is-svn-on-os-x-mountain-lion
  - Install XCode from OSX App Store.
  - In XCode->Preferences->Downloads, install Command Line Tools.
