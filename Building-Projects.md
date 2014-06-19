@@ -58,6 +58,10 @@ By passing the same optimization flags during all stages, code will be properly 
 
  * You can control whether LLVM optimizations are run using `--llvm-opts N` where N is in 0-3. Sending `-O2 --llvm-opts 0` to emcc during all compilation stages will disable LLVM optimizations but utilize JS optimizations. This can be useful when debugging a build failure.
 
+### Debug info
+
+If you want debug info, you need to compile the individual sources with `-g`, exactly the same as with clang or gcc normally. This makes clang and llvm emit debug info in the bitcode files. You must then tell emcc during the bitcode to JS stage to utilize that debug info, using `-g` or one of the specific `-gN` options (e.g. `-g4` for source maps support).
+
 ### Notes
 
  * It is better to generate .so files and not .a. Archives (.a) have some odd behaviors when linked with other files, the linker tries to be 'clever' and discard stuff it thinks is not needed. Shared libraries (.so) are simpler, and we do elimination of unneeded code later anyhow, so they are recommended. This is generally a simple change in your project's build system.
