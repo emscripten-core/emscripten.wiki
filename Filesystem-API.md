@@ -7,7 +7,7 @@ The file data in emscription is partioned by mounted filesystems, of which sever
 
 ## Persistence
 
-Applications being compiled with emscripten expect synchronous I/O, therefor, emscripten itself must provide filesystems with completely synchronous interfaces. However, due to JavaScript's event-driven nature, most persistent storage options offer only asynchronous interfaces.
+Applications being compiled with emscripten expect synchronous I/O, therefore, emscripten itself must provide filesystems with completely synchronous interfaces. However, due to JavaScript's event-driven nature, most persistent storage options offer only asynchronous interfaces.
 
 Because of this, emscripten offers multiple filesystems that can be mounted with [FS.mount](Files#fsmounttype-opts-mountpoint) to help deal with persistence depending on the execution context.
 
