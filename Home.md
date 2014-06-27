@@ -49,6 +49,7 @@ Using Emscripten, you can
  * [Minko Engine](http://minko.io/engine) - A free and open source 3D engine for HTML5, iOS, Android, Windows, Mac and Linux.
  * [Minko - Sponza](http://minko.io/showcase/sponza/) - The famous Sponza 3D model rendered with the Minko Engine.
  * [Minko - Venus de Milo](http://minko.io/showcase/venus-de-milo/) - A 3D scan of the Venus de Milo rendered with the Minko Engine.
+ * [Recast.js](https://github.com/vincent/recast.js) - Port of [Recast](https://github.com/memononen/recastnavigation) navigation mesh library
 
 ### Emulators
 
