@@ -114,7 +114,6 @@ Using Emscripten, you can
 | [SQLite](http://kripken.github.io/sql.js/test/demo.html) | SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>) |  |  |  |  |
 | [Text-to-Speech](http://espeak.sourceforge.net/) | eSpeak, a speech synthesizer, compiled to JavaScript.
  * [Poppler](http://syntensity.com/static/poppler.html) - PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download. |  |  |  |  |
-| [OpenJPEG](http://www.syntensity.com/static/openjpeg.html) | JPEG 2000 decoding in JavaScript, using OpenJPEG (see also [j2k.js](https://github.com/kripken/j2k.js)) |  |  |  |  |
 | [FreeType](http://www.syntensity.com/static/freetype.html) | TrueType font rendering in JavaScript, using FreeType |  |  |  |  |
 | [Pocketsphinx.js](https://github.com/syl22-00/pocketsphinx.js) | Speech recognition in JavaScript, using [PocketSphinx](http://cmusphinx.sourceforge.net/) and the Web Audio API |  |  |  |  |
 | [ogg.js](https://github.com/devongovett/ogg.js) | libogg, libvorbis, and libopus compiled to JavaScript for [Aurora.js](https://github.com/audiocogs/aurora.js) |  |  |  |  |
