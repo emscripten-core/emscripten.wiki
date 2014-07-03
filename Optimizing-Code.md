@@ -43,11 +43,11 @@ Very large projects can hit some issues that smaller ones will never see:
 
 ## Memory initialization
 
-By default emscripten emits the static memory initialization inside the js file, for simplicity. If it is very large, it can slow down startup, or even cause issues in JS engines with limits on array sizes (you may see `Array initializer too large` or `Too much recursion` for example). To avoid that, use a binary file on the side by running emcc with
+By default emscripten emits the static memory initialization inside the js file, for simplicity. If it is very large, it can slow down startup, or even cause issues in JS engines with limits on array sizes (you may see `Array initializer too large` or `Too much recursion` for example), and it also leads to very large js files. To avoid that, emscripten can emit a binary file on the side by running emcc with
 
 `--memory-init-file 1`
 
-A file with suffix `.mem` should appear, and it will be loaded by the JS. See `emcc --help` for more details.
+This is the default in `-O2` and above in emscripten 1.21.1 and above; in earlier verisons, you can enable it manually. When utilized, a file with suffix `.mem` should appear, and it will be loaded by the JS. See `emcc --help` for more details.
 
 ## Optimization levels
 
