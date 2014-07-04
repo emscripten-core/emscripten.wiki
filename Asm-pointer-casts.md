@@ -1,4 +1,4 @@
-As mentioned in [[CodeGuidelinesAndLimitations]], function pointers in asm.js must be used in a coherent way, with each function called using it's correct type. Let's look at an example:
+As mentioned in [[CodeGuidelinesAndLimitations]], function pointers in asm.js must be used in a coherent way, with each function called using its correct type. Let's look at an example:
 
 ```cpp
     #include <stdio.h>
