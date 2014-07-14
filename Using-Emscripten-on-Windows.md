@@ -85,6 +85,7 @@ To install and set up `llvm-clang 3.2`, open a Visual Studio 2010 command prompt
   3. `svn co http://llvm.org/svn/llvm-project/cfe/tags/RELEASE_32/final clang`
   4. `cd ..\\..`
   5. `mkdir build`
+  6. `cd build`
   6. `cmake -G "Visual Studio 10" ..\llvm`
   7. `msbuild LLVM.sln /p:Configuration=Release`
 
