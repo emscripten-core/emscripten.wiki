@@ -17,6 +17,8 @@ clang tests/hello_world.cpp
 
 (Add the path to clang if it isn't installed systemwide.) That uses Clang and LLVM to compile a "hello world" app and run it. The second command there should print "hello, world!". Then, test Node.js with
 
+OS X Note: Since 10.9 Apple has decided that the standard C++ libraries are not part of the system, but part of XCode. If you get the following error `fatal error: 'stdio.h' file not found` then run `xcode-select --install` to install the command line tools before trying again.
+
 ````
 node src/hello_world.js
 ````
