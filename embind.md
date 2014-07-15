@@ -1,7 +1,3 @@
-# Other Resources
-
-[[Calling JavaScript from C++ with emscripten::val|emval_audio_example]]
-
 # What is embind?
 
 embind allows binding C++ functions and classes to JavaScript so that they can be used in a natural way.  embind was inspired by Boost.Python.
