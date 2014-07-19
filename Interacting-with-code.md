@@ -36,7 +36,7 @@ Some things to keep in mind with `ccall` and `cwrap`:
 
 You can access memory using `getValue(ptr, type)` and `setValue(ptr, value, type)`. The first argument is a pointer, a number representing a memory address. `type` must be an LLVM IR type, one of `i8,i16,i32,i64,float,double` or a pointer type like `i8*` (or just `*`). Note that the types here are not as in `ccall` and `cwrap` - this is a lower-level operation, and we do need to care what specific integer etc. type is being used.
 
-You can also access memory 'directly' by manipulating the arrays that represent memory. This is not recommended unless you are sure you know what you are doing, and need the additional speed over `getValue/setValue`. A case where you might need this is if you want to import a large amount of data from JS to be processed by compiled code, then you might do something like this:
+You can also access memory 'directly' by manipulating the arrays that represent memory. This is not recommended unless you are sure you know what you are doing, and need the additional speed over `getValue`/`setValue`. A case where you might need this is if you want to import a large amount of data from JS to be processed by compiled code, then you might do something like this:
 
 ````
 var buf = Module._malloc(myTypedArray.length*myTypedArray.BYTES_PER_ELEMENT);
@@ -62,9 +62,9 @@ int main() {
 }
 ````
 
-If you compile that C file, emscripten will execute those two lines of JavaScript as if they appeared directly there in the generated code, so that when the compiled program is run you will see an alert and then an exception thrown.
+If you compile that C file, Emscripten will execute those two lines of JavaScript as if they appeared directly there in the generated code, so that when the compiled program is run you will see an alert and then an exception thrown.
 
-You can also send values from C into JS inside EM_ASM, as well as receive values back. See `emscripten.h` for details. One example is
+You can also send values from C into JS inside `EM_ASM`, as well as receive values back. See `emscripten.h` for details. One example is
 
 ````
   int x = EM_ASM_INT({
@@ -76,7 +76,7 @@ You can also send values from C into JS inside EM_ASM, as well as receive values
 
 This will print out `I received: 100` and then `101`. Note how you need to specify if the return value is an int or a double (with `_INT` here), also how the input values appear as `$0, $1, etc.`, how `return` is used to provide the value sent from JS back to C, and finally how `{, }` are used here to enclose the code (this is necessary because of how C macros work, to differentiate the code from the arguments passed later which are the input values).
 
-**Note:** When using the EM_ASM macro, ensure that you only use single quotes('). Double quotes(") will cause a syntax error that is not detected by the compiler and is only shown when looking at a javascript console while running the offending code. 
+**Note:** When using the `EM_ASM` macro, ensure that you only use single quotes('). Double quotes(") will cause a syntax error that is not detected by the compiler and is only shown when looking at a JavaScript console while running the offending code. 
 
 More generally, our entire libc, SDL etc. implementations are exactly JS code that is called from C/C++ using a C API. You can add your own libraries as well. For example, if you have some C code like this
 
@@ -104,19 +104,19 @@ then you can implement `my_js` in JS by simply adding
    },
 ````
 
-to library.js. How this works is that when there is an external symbol, the compiler looks in the JS libraries and pulls in the relevant symbols. See the library*.js files for more details and examples.
+to **library.js**. How this works is that when there is an external symbol, the compiler looks in the JS libraries and pulls in the relevant symbols. See the library*.js files for more details and examples.
 
-You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside library.js. This lets you be more modular. See `test_js_libraries` in `tests/test_other.py` for a complete working example, including the syntax you should use inside the JS library file.
+You can use the emcc option `--js-library` to add a file with such code, instead of placing it inside **library.js**. This lets you be more modular. See `test_js_libraries` in `tests/test_other.py` for a complete working example, including the syntax you should use inside the JS library file.
 
  * JS libraries can declare dependencies (`__deps`, see examples in `library*.js`), however those are only for other JS libraries. If a JS library depends on a compiled C library (like most of libc), you must edit `src/deps_info.json`, see `tools/system_libs.py` (search for deps_info).
 
 ### Calling JS functions as function pointers from C
 
-You can use Runtime.addFunction to return an integer value that represents a function pointer. Passing that integer to C code then lets it call that value as a function pointer, and the JS function you sent to Runtime.addFunction will be called. See `test_add_function` in `tests/test_core.py` for an example.
+You can use `Runtime.addFunction` to return an integer value that represents a function pointer. Passing that integer to C code then lets it call that value as a function pointer, and the JS function you sent to `Runtime.addFunction` will be called. See `test_add_function` in `tests/test_core.py` for an example.
 
 ## WebIDL Binder
 
-The [[WebIDL-Binder]] is a tool to make C++ classes usable from JS as JS classes. It is used to port Bullet Physics to the web in the ammo.js project, and is a fairly simple lightweight approach to binding between the two languages.
+The [[WebIDL-Binder]] is a tool to make C++ classes usable from JS as JS classes. It is used to port Bullet Physics to the web in the **ammo.js** project, and is a fairly simple lightweight approach to binding between the two languages.
 
 ## Embind
 
@@ -126,10 +126,10 @@ Embind is a method to communicate from JS to C++ and C++ to JS, in a C++-like ma
 
 You can directly interact in various other ways with the compiled code:
 
-* Functions in the original source become JS functions, so you can call them directly if you do type translations yourself - this will be faster than using `ccall` or `cwrap`, but a little more complex. To call the method directly, you will need to use the full name as it appears in the generated code, and note that a leading `_` is added to all C methods. (However if you use ccall or cwrap, you do not need to prefix function calls with `_` - ccall and cwrap use the C name, which has no extra leading `_`).
+* Functions in the original source become JS functions, so you can call them directly if you do type translations yourself - this will be faster than using `ccall` or `cwrap`, but a little more complex. To call the method directly, you will need to use the full name as it appears in the generated code, and note that a leading `_` is added to all C methods. (However if you use `ccall` or `cwrap`, you do not need to prefix function calls with `_` - `ccall` and `cwrap` use the C name, which has no extra leading `_`).
   * The types of the parameters you pass to functions need to make sense. Integers and floating point values can be passed as is. Aside from those, there are pointers, which are simply integers in the generated code.
   * Strings in JavaScript must be converted to pointers for compiled code, the relevant functions are `Pointer_stringify` which given a pointer returns a JavaScript string, and the other direction can be accomplished by `allocate(intArrayFromString(someString), 'i8', ALLOC_STACK)` which will convert a JavaScript string `someString` to a pointer. Note that conversion to a pointer allocates memory (that's the call to `allocate` there), and in this case we allocate it on the stack (if you are called from a compiled function, it will rewind the stack for you; otherwise, you should do `Runtime.stackSave()` before and `Runtime.stackRestore(..that value..)` afterwards).
-* There are various other convenience functions, see preamble.js (that file will be included with the generated code).
+* There are various other convenience functions, see **preamble.js** (that file will be included with the generated code).
 * For filesystem-related manners, see the [[Filesystem Guide]].
 
 ## Affecting Execution
@@ -163,7 +163,7 @@ When generating HTML, a Module object is created for you and filled with some de
 
 ### Environment variables
 
-Sometimes, the code you are compiling will want to access environment variables (for instance, in C, by calling the `getenv()` function). Just as with the filesystem, emscripten generated javascript cannot access the computer's environment variables so a virtualised environment is provided. The javascript object `ENV` contains these virtualised environment variables, and by modifying it you can pass variables to your compiled code. Care must be taken to ensure that the `ENV` variable has been initialised by emscripten before it is modified - using Module.preRun is a convenient way to do this. For example to set an environment variable `MY_FILE_ROOT` to be `"/usr/lib/test/"` you could add
+Sometimes, the code you are compiling will want to access environment variables (for instance, in C, by calling the `getenv()` function). Just as with the filesystem, emscripten generated JavaScript cannot access the computer's environment variables so a virtualised environment is provided. The JavaScript object `ENV` contains these virtualised environment variables, and by modifying it you can pass variables to your compiled code. Care must be taken to ensure that the `ENV` variable has been initialised by Emscripten before it is modified - using `Module.preRun` is a convenient way to do this. For example to set an environment variable `MY_FILE_ROOT` to be `"/usr/lib/test/"` you could add
 ````javascript
 Module.preRun.push(function() {ENV.MY_FILE_ROOT = "/usr/lib/test"})
 ```` 
