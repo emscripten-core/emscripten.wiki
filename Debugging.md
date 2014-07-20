@@ -15,7 +15,7 @@ Aside from these limitations, it's possible you ran into a bug in Emscripten, su
 
 Try to build without optimizations (no `-O1` etc.). If that has an effect, you can try to disable LLVM optimizations specifically using `--llvm-opts 0`, see `emcc --help`.
 
-Build with `EMCC_DEBUG=1` to get intermediate files for the compiler's various stages (output to `/tmp/emscripten_temp`).
+Build with `EMCC_DEBUG=1` to get intermediate files for the compiler's various stages (output to `/tmp/emscripten_temp`). `EMCC_DEBUG=2` will emit more intermediate files (one for each JS optimizer pass).
 
 ## Useful Compilation Settings
 
