@@ -70,7 +70,7 @@ This means that if you use another build of LLVM - like an older one you built y
 
 To use fastcomp, you need both emscripten (see the [[Tutorial]]) and the emscripten LLVM code, either from the SDK or from source. Instructions from source are as follows:
 
- * Clone the fastcomp LLVM repository: https://github.com/kripken/emscripten-fastcomp
+ * Clone the fastcomp LLVM repository: https://github.com/kripken/emscripten-fastcomp (doesn't matter where you do this, can be anywhere on your machine; you'll point to that directory when you edit `~/.emscripten`, see later down)
  * Enter `tools` and clone the fastcomp Clang repository: https://github.com/kripken/emscripten-fastcomp-clang  Note: **you must clone it into a dir named "clang"**! Use something like `git clone ..repo.. clang`. Another note: **this repo has changed**, earlier in fastcomp development we used another one, so make sure you are using this one now.
  * Build it:
   * `cd ..` to get back to the root of the llvm checkout
