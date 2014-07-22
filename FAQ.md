@@ -1,5 +1,3 @@
-#FAQ
-
 ## General
 
   * **Q.** What does Emscripten do?
