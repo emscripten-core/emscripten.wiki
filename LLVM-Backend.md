@@ -2,6 +2,8 @@
 
 **Fastcomp** is a new compiler core for emscripten, replacing much of the original compiler core in `src/*.js`. This replaces **only** the JS compiler itself, not the toolchain code nor library code (`src/library*.js`) nor JS optimizer code. (For context, the core compiler is a few thousand lines of code, to be replaced with a few other thousand lines of code, whereas all the other stuff not being replaced is far larger.)
 
+** Fastcomp was turned on by default in version 1.12.1.**
+
 See the FAQ at the bottom of this page if you are having problems.
 
 ## Why is this change happening?
