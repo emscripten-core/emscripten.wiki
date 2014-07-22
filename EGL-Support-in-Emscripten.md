@@ -51,7 +51,7 @@ This section lists all EGL v1.4 functions and describes their current implementa
 
 ### Fully Implemented
 
-* **eglInitialize, eglGetConfigs, eglQueryContext, eglQueryString, eglQuerySurface, eglGetCurrentContext, glGetCurrentSurface, eglGetCurrentDisplay, eglDestroySurface, eglDestroyContext**: Implemented and should work according to the EGL v1.4 specification.
+* **eglInitialize, eglGetConfigs, eglQueryContext, eglQueryString, eglQuerySurface, eglGetCurrentContext, glGetCurrentSurface, eglGetCurrentDisplay, eglReleaseThread, eglDestroySurface, eglDestroyContext**: Implemented and should work according to the EGL v1.4 specification.
 
 * **eglSwapBuffers**: Implemented, but this function cannot really control the swap behavior under WebGL. Calling this function is optional under Emscripten. In WebGL, the contents of the display are always presented to the screen only after the code yields its execution back to the browser, that is, when you return from the tick callback handler you passed to emscripten_set_main_loop. The `eglSwapBuffers` function can however still be used to detect when a GL context loss event occurs.
 
@@ -85,7 +85,7 @@ This section lists all EGL v1.4 functions and describes their current implementa
 
 The following functions are currently completely unimplemented. <font color="red">**Do not call**</font> these functions in Emscripten code, or the application will halt on trying to execute an undefined function:
 
-* **eglCreatePbufferSurface, eglCreatePixmapSurface, eglReleaseThread, eglCreatePbufferFromClientBuffer, eglSurfaceAttrib, eglBindTexImage, eglReleaseTexImage, eglWaitGL, eglCopyBuffers**.
+* **eglCreatePbufferSurface, eglCreatePixmapSurface, eglCreatePbufferFromClientBuffer, eglSurfaceAttrib, eglBindTexImage, eglReleaseTexImage, eglWaitGL, eglCopyBuffers**.
 
 ### EGL Extensions
 Currently, Emscripten does not implement any extensions in the [EGL Extension Registry](http://www.khronos.org/registry/egl/).
