@@ -59,10 +59,18 @@ Call `emscripten_sleep()` whenever you need to pause the program, and add `-s AS
 
 Sometimes it's a good replacement of `emscripten_set_main_loop`, you may replace all `sleep`-alike functions with `emscripten_sleep`, instead of refactoring the whole main loop.
 
+Also `emscripten_sleep(1)` can be used to 'interrupt' your code, such that the JavaScript engine can do the rendering and process events.
 
 ### Extensions
- 
- 
+
+It is possible to implement more new async functions that appears to be sync in C.
+
+- Implement the function normally in a JavaScript library, suppose the function name is `func`.
+- Add `func` into `ASYNCIFY_FUNCTIONS`
+- When `func` is called and finished, the program will NOT continue, instead it just save the context and exit.
+- Call `_emscripten_async_resume` when you want to resume the program, usually in the callback functions of some async calls.
+
+Please read `src/library_async.js` for details.
 
 ### Limitations
 
@@ -88,6 +96,8 @@ try {
   if(error) throw 0; // does not work
  }
 ```
+
+Currently all function pointer calls are considered as aync, and some functions might be recognized as async incorrectly. This can be corrected by manually setting the `ASYNCIFY_WHITELIST` option.
 
 
 ### Other possible implementations
