@@ -1,12 +1,12 @@
 # What is embind?
 
-embind allows binding C++ functions and classes to JavaScript so that they can be used in a natural way.  embind was inspired by Boost.Python.
+*embind* allows binding C++ functions and classes to JavaScript so that they can be used in a natural way.  *embind* was inspired by Boost.Python.
 
 # A Quick Example
 
 Imagine we want to expose a simple C++ function to JavaScript.
 
-```c++
+```cpp
 // quick_example.cpp
 #include <emscripten/bind.h>
 
@@ -21,7 +21,7 @@ EMSCRIPTEN_BINDINGS(my_module) {
 }
 ```
 
-To compile the above example, run `emcc --bind -o quick_example.js quick_example.cpp`.  The resulting quick_example.js file can be loaded as a script tag or a node module.
+To compile the above example, run `emcc --bind -o quick_example.js quick_example.cpp`.  The resulting **quick_example.js** file can be loaded as a script tag or a node module.
 
 ```html
 <!doctype html>
@@ -33,13 +33,13 @@ To compile the above example, run `emcc --bind -o quick_example.js quick_example
 </html>
 ```
 
-The code in the EMSCRIPTEN_BINDINGS block runs when the JavaScript file is initially loaded.  Notice that lerp's parameter types and return type are automatically inferred by embind.  All symbols exposed by embind are available on the Emscripten Module object.
+The code in the `EMSCRIPTEN_BINDINGS` block runs when the JavaScript file is initially loaded.  Notice that lerp's parameter types and return type are automatically inferred by *embind*.  All symbols exposed by *embind* are available on the Emscripten `Module` object.
 
 # Classes
 
 Exposing classes to JavaScript requires a few more steps.  An example:
 
-```c++
+```cpp
 
 class MyClass {
 public:
@@ -99,10 +99,9 @@ y.delete();
 
 # Value Types
 
-Imagine a common, small data type, like Point2f. Because manual memory management for basic types is onerous, embind provides support for value types.  Value arrays are converted to and from JavaScript Arrays and value objects are converted to and from JavaScript Objects.
+Imagine a common, small data type, like `Point2f`. Because manual memory management for basic types is onerous, *embind* provides support for value types.  Value arrays are converted to and from JavaScript Arrays and value objects are converted to and from JavaScript Objects.
 
-```c++
-
+```cpp
 struct Point2f {
     float x;
     float y;
@@ -141,9 +140,9 @@ console.log('Found someone! Their name is ' + person.name + ' and they are ' + p
 
 ## Raw Pointers
 
-Because raw pointers have unclear lifetime semantics, embind requires their use to be marked with allow_raw_pointers().
+Because raw pointers have unclear lifetime semantics, *embind* requires their use to be marked with `allow_raw_pointers()`.
 
-```c++
+```cpp
 class C {};
 C* passThrough(C* ptr) { return ptr; }
 EMSCRIPTEN_BINDINGS(raw_pointers) {
@@ -156,7 +155,7 @@ EMSCRIPTEN_BINDINGS(raw_pointers) {
 
 There are two ways to specify constructors on a class.  The zero-argument template form invokes the natural constructor with the arguments specified in the template.  However, if you pass a function pointer as the constructor, then invoking `new` from JavaScript calls said function and returns its result.
 
-```c++
+```cpp
 class C {}; // probably want to override operator delete
 C* getInstanceFromPool() {
     return pool.get();
@@ -170,9 +169,9 @@ EMSCRIPTEN_BINDINGS(external_constructors) {
 
 ## Smart Pointers
 
-To manage object lifetime with smart pointers, embind must be told about the smart pointer type.  For example, imagine managing a class C's lifetime with std::shared_ptr<C>.
+To manage object lifetime with smart pointers, *embind* must be told about the smart pointer type.  For example, imagine managing a class C's lifetime with `std::shared_ptr<C>`.
 
-```c++
+```cpp
 EMSCRIPTEN_BINDINGS(smart_pointers) {
     class_<C>("C")
         .constructor<>()
@@ -185,7 +184,7 @@ At this point, functions can return `std::shared_ptr<C>` or take `std::shared_pt
 
 To return a `shared_ptr<C>` from the constructor, write the following instead:
 
-```c++
+```cpp
 EMSCRIPTEN_BINDINGS(better_smart_pointers) {
     class_<C>("C")
         .smart_ptr_constructor(&std::make_shared<C>)
@@ -197,17 +196,17 @@ smart_ptr_constructor automatically registers the smart pointer type.
 
 ### unique_ptr
 
-embind has built-in support for return values of type std::unique_ptr.
+*embind* has built-in support for return values of type `std::unique_ptr`.
 
 ### Custom Smart Pointers
 
-To teach embind about custom smart pointer templates, specialize the smart_ptr_trait template.  See bind.h for details and an example.
+To teach *embind* about custom smart pointer templates, specialize the `smart_ptr_trait` template.  See **bind.h** for details and an example.
 
 ## Non-member-functions on the JavaScript prototype
 
 Methods on the JavaScript class prototype can be non-member functions, as long as the instance handle can be converted to the first argument of the non-member function.  The classic example is when the function exposed to JavaScript does not exactly match the behavior of a C++ method.
 
-```c++
+```cpp
 struct Array10 {
     int& get(size_t index) {
         return data[index];
@@ -234,13 +233,13 @@ If JavaScript calls `Array10.prototype.get` with an invalid index, it will retur
 
 ## Deriving From C++ Classes in JavaScript
 
-If C++ classes have virtual or abstract member functions, it's possible to override them in JavaScript.  Because JavaScript has no knowledge of the C++ vtable, embind needs a bit of glue code to convert C++ virtual function calls into JavaScript calls.
+If C++ classes have virtual or abstract member functions, it's possible to override them in JavaScript.  Because JavaScript has no knowledge of the C++ vtable, *embind* needs a bit of glue code to convert C++ virtual function calls into JavaScript calls.
 
 ### Abstract Methods
 
 Let's begin with a simple case: pure virtual functions that must be implemented in JavaScript.
 
-```c++
+```cpp
 struct Interface {
     virtual void invoke(const std::string& str) = 0;
 };
@@ -260,7 +259,7 @@ EMSCRIPTEN_BINDINGS(interface) {
 }
 ```
 
-allow_subclass adds two special methods to the Interface binding: `extend` and `implement`.  `extend` allows JavaScript to subclass in the style exemplified by Backbone.js.  `implement` is used when you have a JavaScript object, perhaps provided by the browser or some other library, and you want to use it to implement a C++ interface.
+`allow_subclass` adds two special methods to the Interface binding: `extend` and `implement`.  `extend` allows JavaScript to subclass in the style exemplified by **Backbone.js**.  `implement` is used when you have a JavaScript object, perhaps provided by the browser or some other library, and you want to use it to implement a C++ interface.
 
 By the way, note the `pure_virtual()` annotation on the function binding.  Specifying `pure_virtual()` allows JavaScript to throw a helpful error if the JavaScript class does not override invoke().  Otherwise, you may run into confusing errors.
 
@@ -303,7 +302,7 @@ Now `interfaceObject` can be passed to any function that takes an `Interface` po
 
 If a C++ class has a non-pure virtual function, it can be overridden but does not have to be.  This requires a slightly different wrapper implementation:
 
-```c++
+```cpp
 struct Base {
     virtual void invoke(const std::string& str) {
         // default implementation
@@ -331,20 +330,20 @@ When implementing Base with a JavaScript object, overriding `invoke` is optional
 
 ## Base Classes
 
-```c++
+```cpp
 EMSCRIPTEN_BINDINGS(base_example) {
     class_<BaseClass>("BaseClass");
     class_<DerivedClass, base<BaseClass>>("DerivedClass");
 }
 ```
 
-Any member functions defined on BaseClass are then accessible to instances of DerivedClass.  In addition, any function that accepts an instance of BaseClass can be given an instance of DerivedClass.
+Any member functions defined on `BaseClass` are then accessible to instances of `DerivedClass`.  In addition, any function that accepts an instance of `BaseClass` can be given an instance of `DerivedClass`.
 
 ### Automatic Downcasting
 
-If a C++ class is polymorphic (that is, it has a virtual method), then embind supports automatic downcasting of function return values.
+If a C++ class is polymorphic (that is, it has a virtual method), then *embind* supports automatic downcasting of function return values.
 
-```c++
+```cpp
 class Base { virtual ~Base() {} }; // the virtual makes Base and Derived polymorphic
 class Derived : public Base {};
 Base* getDerivedInstance() {
@@ -359,13 +358,13 @@ EMSCRIPTEN_BINDINGS(automatic_downcasting) {
 
 Calling Module.getDerivedInstance from JavaScript will return a Derived instance handle from which all of Derived's methods are available.
 
-Note that the embind must understand the fully-derived type for automatic downcasting to work.
+Note that the *embind* must understand the fully-derived type for automatic downcasting to work.
 
 # Overloaded Functions
 
-Constructors and functions can be overloaded on the number of arguments.  embind does not support overloading based on type.  When specifying an overload, use the select_overload helper function to select the appropriate signature.
+Constructors and functions can be overloaded on the number of arguments.  *embind* does not support overloading based on type.  When specifying an overload, use the `select_overload` helper function to select the appropriate signature.
 
-```c++
+```cpp
 struct HasOverloadedMethods {
     void foo();
     void foo(int i);
@@ -385,7 +384,7 @@ EMSCRIPTEN_BINDING(overloads) {
 
 embind's enumeration support works with both C++98 enums and C++11 "enum classes".
 
-```c++
+```cpp
 
 enum OldStyle {
     OLD_STYLE_ONE,
@@ -420,13 +419,13 @@ Module.NewStyle.TWO;
 
 To expose a C++ constant to JavaScript, simply write:
 
-```c++
+```cpp
 EMSCRIPTEN_BINDINGS(my_constant_example) {
     constant("SOME_CONSTANT", SOME_CONSTANT);
 }
 ```
 
-SOME_CONSTANT can have any type known to embind.
+`SOME_CONSTANT` can have any type known to *embind*.
 
 # val
 
@@ -444,21 +443,21 @@ SOME_CONSTANT can have any type known to embind.
 
 Otherwise a val can be constructed by explicit construction from any C++ type.  For example, `val(true)` or `val(std::string("foo"))`.
 
-We can use val to transliterate JavaScript code to C++.  Here is the JavaScript.
+We can use `val` to transliterate JavaScript code to C++.  Here is the JavaScript.
 
 ```javascript
 var xhr = new XMLHttpRequest;
 xhr.open("GET", "http://url");
 ```
 
-```c++
+```cpp
 val xhr = val::global("XMLHttpRequest").new_();
 xhr.call("open", std::string("GET"), std::string("http://url"));
 ```
 
 # Built-in Type Conversions
 
-Out of the box, embind provides converters for many standard C++ types:
+Out of the box, *embind* provides converters for many standard C++ types:
 
 | C++ type | JavaScript type |
 | -------- | --------------- | 
@@ -479,9 +478,9 @@ Out of the box, embind provides converters for many standard C++ types:
 | std::wstring | String (UTF-16 code units)
 | emscripten::val | anything
 
-For convenience, embind provides factory functions to register std::vector<T> and std::map<K, V> types:
+For convenience, *embind* provides factory functions to register `std::vector<T>` and `std::map<K, V>` types:
 
-```c++
+```cpp
 EMSCRIPTEN_BINDINGS(stl_wrappers) {
     register_vector<int>("VectorInt");
     register_map<int,int>("MapIntInt");
@@ -499,5 +498,4 @@ EMSCRIPTEN_BINDINGS(stl_wrappers) {
 # How does it work?
 
 [TODO]
-
 
