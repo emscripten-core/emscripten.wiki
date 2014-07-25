@@ -1,3 +1,7 @@
+**This page is a work in progress. The `ASYNCIFY` feature is not yet live.**
+
+-----
+
 `ASYNCIFY` allows you to use some asynchronous function in C, through several transformation of LLVM IR.
 
 ### Intro
