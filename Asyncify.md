@@ -1,7 +1,5 @@
 `ASYNCIFY` allows you to use some asynchronous function in C, through several transformation of LLVM IR.
 
-Note: this feature has not landed yet
-
 ### Intro
 
 If you call `sleep()` in C/C++, what kind of JavaScript code would you expect emscripten to produce?
