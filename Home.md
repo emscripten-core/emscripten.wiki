@@ -1,3 +1,9 @@
+**The new Emscripten site is now live on [Github pages](http://kripken.github.io/emscripten/). Most of this wiki has been ported to the site, and those topics will be deleted ASAP. Please don't update them here, as any changes will not be copied.**
+
+**There are instructions on building the site on the [About site](http://www.google.com/url?q=http%3A%2F%2Fkripken.github.io%2Femscripten%2Fdocs%2Fsite%2Fabout.html%23building-the-site&sa=D&sntz=1&usg=AFQjCNGfTsDBBXKVKdIwoCEdqyuzuZPnqg) link on the bottom of every page.**
+
+
+
 ![logo](http://dl.dropbox.com/u/80664946/emscripten_logo.jpg)
 
 Emscripten is an **LLVM** to **JavaScript** compiler. It takes LLVM bytecode (which can be generated from C/C++ using Clang, or any other language that can be converted into LLVM bytecode) and compiles that into JavaScript, which can be run on the web (or anywhere else JavaScript can run).
