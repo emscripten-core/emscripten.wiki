@@ -1,4 +1,4 @@
-**This page is a work in progress. The `ASYNCIFY` feature is not yet live.**
+**This feature has not landed in the stable version yet**
 
 -----
 
