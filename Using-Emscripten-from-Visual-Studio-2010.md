@@ -1,1 +1,0 @@
-This page was moved to [[Using Emscripten on Windows]]
