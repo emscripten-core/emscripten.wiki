@@ -14,7 +14,7 @@ Emscripten is often on the edge of what JavaScript engines and browsers are mean
 
 ## Opera
 
-## LLVM
+## LLVM/clang
 
 ## Closure Compiler
 
