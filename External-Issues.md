@@ -4,9 +4,11 @@
 
 Emscripten is often on the edge of what JavaScript engines and browsers are meant to do, so we sometimes run into bugs. This page links to issues in browser bug trackers that are related to Emscripten.
 
-## Firefox/SpiderMonkey
+## Chrome/Blink/V8
 
-## Chrome/V8
+## Firefox/Gecko/SpiderMonkey
+
+## Safari/WebKit/JavaScriptCore
 
 ## node.js
 
