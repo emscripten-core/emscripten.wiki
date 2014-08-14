@@ -55,6 +55,8 @@ The sections below provide links to the migrated articles and an outline of what
  * [Tutorial](http://kripken.github.io/emscripten-site/docs/getting_started/Tutorial.html) 
  * [Using Emscripten on Windows](http://kripken.github.io/emscripten-site/docs/contributing/building_from_source/Using-Emscripten-on-Windows.html) 
  * [WebIDL Binder](http://kripken.github.io/emscripten-site/docs/coding/connecting_cpp_and_javascript/WebIDL-Binder.html) 
+ * Using Web Audio API from Cpp with the Embind val class 
+ * Synchronous Virtual XHR Backed File System Usage 
 
 
 #### Not ported
