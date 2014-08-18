@@ -105,6 +105,10 @@
 | [astyle.js](https://github.com/tzikis/astyle.js) | Port of [Artistic Style](http://astyle.sourceforge.net/) | [sass.js](https://github.com/medialize/sass.js) | Port of [libsass](https://github.com/hcatlin/libsass) |  |  |
 | [epanet.js](http://epanet.de/js/) | Hydraulic analysis of water supply networks |  |  |  |  |
 | [TinyGL.js](https://github.com/humu2009/tinygl.js) | Implementation of a subset of OpenGL 1.1 compatible API in JavaScript |  |  |  |  |
+| [PDFium.js](http://coolwanglu.github.io/PDFium.js/) | Render PDF using PDFium in JavaScript |  |  |  |  |
+| [aalib.js](https://github.com/coolwanglu/aalib.js) | Port of [aalib](http://aa-project.sourceforge.net/) |  |  |  |  |
+| [bb.js](http://coolwanglu.github.io/bb.js/) | Port of bb, the demo of aalib |  |  |  |  |
+| [aaWebCam](http://coolwanglu.github.io/aaWebCam/) | Render webcam using aalib |  |  |  |  |
 |  |  |  |  |  |  |
 
 ### Graphics
