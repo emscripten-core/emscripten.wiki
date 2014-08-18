@@ -109,6 +109,7 @@
 | [aalib.js](https://github.com/coolwanglu/aalib.js) | Port of [aalib](http://aa-project.sourceforge.net/) |  |  |  |  |
 | [bb.js](http://coolwanglu.github.io/bb.js/) | Port of bb, the demo of aalib |  |  |  |  |
 | [aaWebCam](http://coolwanglu.github.io/aaWebCam/) | Render webcam using aalib |  |  |  |  |
+| [typespeed.js](http://coolwanglu.github.io/typespeed.js/) | Port of [typespeed](http://typespeed.sourceforge.net/) |  |  |  |  |
 |  |  |  |  |  |  |
 
 ### Graphics
