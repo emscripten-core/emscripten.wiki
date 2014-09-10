@@ -121,6 +121,7 @@
 | [bb.js](http://coolwanglu.github.io/bb.js/) | Port of bb, the demo of aalib |  |  |  |  |
 | [aaWebCam](http://coolwanglu.github.io/aaWebCam/) | Render webcam using aalib |  |  |  |  |
 | [typespeed.js](http://coolwanglu.github.io/typespeed.js/) | Port of [typespeed](http://typespeed.sourceforge.net/) |  |  |  |  |
+| [glpk.js](https://github.com/jvail/glpk.js)| (partial) Port of GLPK ([GNU Linear Programming Kit](https://www.gnu.org/software/glpk/)) | jvail | 2014-09-10| |  |
 |  |  |  |  |  |  |
 
 ### Other Examples
