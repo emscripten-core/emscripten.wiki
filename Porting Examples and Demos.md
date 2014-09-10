@@ -122,7 +122,7 @@
 | [aaWebCam](http://coolwanglu.github.io/aaWebCam/) | Render webcam using aalib |  |  |  |  |
 | [typespeed.js](http://coolwanglu.github.io/typespeed.js/) | Port of [typespeed](http://typespeed.sourceforge.net/) |  |  |  |  |
 | [glpk.js](https://github.com/jvail/glpk.js)| (partial) Port of GLPK ([GNU Linear Programming Kit](https://www.gnu.org/software/glpk/)) | jvail | 2014-09-10| |  |
-|  |  |  |  |  |  |
+| [lmfit.js](https://github.com/jvail/lmfit.js) | Port of [lmfit](http://apps.jcns.fz-juelich.de/doku/sc/lmfit), a curve fitting library| jvail | 2014-09-10 |  |  |
 
 ### Other Examples
 
