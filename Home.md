@@ -14,6 +14,10 @@ The [Emscripten site](http://kripken.github.io/emscripten-site/index.html) went 
 
 There are instructions on building the site on the [About site](http://kripken.github.io/emscripten-site/docs/site/about.html#building-the-site) link on the bottom of every page.
 
+## Demos and Examples
+
+Here is the [list of demos and examples](Porting-Examples-and-Demos)
+
 ## Unit test suite
 
 **Note, this still needs to be migrated**
