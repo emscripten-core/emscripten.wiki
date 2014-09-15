@@ -88,6 +88,8 @@ for(int i = 0; i < 3; ++i) {
 ```
 However by expanding the loop, two more async calls are introduced, such that more callback functions will be produced during the asyncify transformation. 
 
+Asyncify can make performance much slower, if it ends up splitting a function which you need to be fast.
+
 `setjmp/longjmp` and C++ exception are not working well when there are async function calls in the scope, but they still work when there's no async calls. E.g.
 ```
 try {
