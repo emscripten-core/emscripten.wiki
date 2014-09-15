@@ -1,4 +1,4 @@
-**This feature has not landed in the stable version yet**
+**This feature is experimental, and not recommended yet**
 
 -----
 
