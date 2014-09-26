@@ -29,6 +29,7 @@
 | [Minko - Sponza](http://minko.io/showcase/sponza/) | The famous Sponza 3D model rendered with the Minko Engine. |  |  |  |  |
 | [Minko - Venus de Milo](http://minko.io/showcase/venus-de-milo/) | A 3D scan of the Venus de Milo rendered with the Minko Engine. |  |  |  |  |
 | [Recast.js](https://github.com/vincent/recast.js) | - Port of [Recast](https://github.com/memononen/recastnavigation) navigation mesh library |  |  |  |  |
+| [Oxygine](http://oxygine.org/online_demo.php/) | A free and open source 2D game framework for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  |  |
 |  |  |  |  |  |  |
 
 ### Graphics
