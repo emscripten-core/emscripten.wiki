@@ -1,3 +1,3 @@
-This article has moved from the wiki to the new site: [topic here](http://kripken.github.io/emscripten-site/docs/coding/Browser-limitations.html).
+This article has moved from the wiki to the new site: [topic here](kripken.github.io/emscripten-site/docs/porting/guidelines/browser_limitations.html).
 
 Please **update your bookmarks to the new site** as this post will be deleted soon.
