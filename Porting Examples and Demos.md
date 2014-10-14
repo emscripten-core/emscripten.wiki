@@ -30,7 +30,7 @@
 | [Minko - Venus de Milo](http://minko.io/showcase/venus-de-milo/) | A 3D scan of the Venus de Milo rendered with the Minko Engine. |  |  |  |  |
 | [Recast.js](https://github.com/vincent/recast.js) | - Port of [Recast](https://github.com/memononen/recastnavigation) navigation mesh library |  |  |  |  |
 | [Oxygine](http://oxygine.org/online_demo.php/) | A free and open source 2D game framework for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  |  |
-|  |  |  |  |  |  |
+| [Duck Dynasty Slots](https://apps.facebook.com/duckdynastyslots/) | A web version of Duck Dynasty Slots which was previously a mobile-only game. [Blogpost] (http://code.zynga.com/2014/08/zyngas-first-foray-into-webgl-and-how-it-runs-on-ie10/) |  |  |  |  |
 
 ### Graphics
 
@@ -42,6 +42,7 @@
 | [Crunch DXT1 Texture Compression] (http://www-cs-students.stanford.edu/~eparker/files/crunch/more_info.html)  | Using [Crunch] (https://code.google.com/p/crunch/) to compress DXT1 textures for use in browsers supporting [compressed textures] (http://www.khronos.org/registry/webgl/extensions/WEBGL_compressed_texture_s3tc/). Online [demo page] (http://www-cs-students.stanford.edu/~eparker/files/crunch/decode_test.html) using library. |  |  |  |  |
 | [Topologic](http://ef.gy/webgl/topologic.html) | Simple viewer for higher-dimensional geometric primitives and fractals. |  |  |  |  |
 | [Verovio](http://www.verovio.org) | A library for engraving MEI music notation into SVG |  |  |  |  |
+
 
 ### Emulators
 
