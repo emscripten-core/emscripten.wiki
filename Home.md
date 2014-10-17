@@ -5,7 +5,7 @@ This is the wiki for the Emscripten **LLVM** to **JavaScript** compiler. This wi
   * informal and unofficial documentation about the product
   * Time sensitive and requires update faster than can get into the main documentation set.
 
-### You probably want to visit **[the main Emscripten website](http://kripken.github.io/emscripten-site/)**.  
+**You probably want to visit [the main Emscripten website](http://kripken.github.io/emscripten-site/)**
 
 ## Wiki Migration and Cleanup
 
