@@ -31,6 +31,7 @@
 | [Recast.js](https://github.com/vincent/recast.js) | - Port of [Recast](https://github.com/memononen/recastnavigation) navigation mesh library |  |  |  |  |
 | [Oxygine](http://oxygine.org/online_demo.php) | A free and open source 2D game framework for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  |  |
 | [Duck Dynasty Slots](https://apps.facebook.com/duckdynastyslots/) | A web version of Duck Dynasty Slots which was previously a mobile-only game. [Blogpost] (http://code.zynga.com/2014/08/zyngas-first-foray-into-webgl-and-how-it-runs-on-ie10/) |  |  |  |  |
+| [CaveExpress and CavePacker](http://caveproductions.org) | Free and open source 2D games (SDL2). |  |  |  |  |
 
 ### Graphics
 
