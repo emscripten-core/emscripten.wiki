@@ -54,7 +54,7 @@
 | [Moonjs] (http://svtsim.com/moonjs/agc.html) | Simulator for the [Apollo Guidance Computer] (http://www.ibiblio.org/apollo/) (AGC) used in the Apollo Program's lunar missions |  |  |  |  |
 | [JS-VBA-M](http://dl.dropbox.com/u/20328726/vbamjs/index.html) | Port of VBA-M by ILOVEPIE |  |  |  |  |
 | [VICE.js](https://github.com/rjanicek/vice.js) | Versatile Commodore Emulator for JavaScript |  |  |  |  |
-| [Chiptunes Forever](http://www.wothke.ch/tinyrsid/index.php/webaudio-players) | HTML5/WebAudio versions of various popular chiptune players: AdPlug, Sc68, Tiny'R'Sid, UADE, XMP, ZXTune |  |  |  |  |
+| [Chiptunes Forever](http://www.wothke.ch/tinyrsid/index.php/webaudio-players) | HTML5/WebAudio versions of various popular chiptune players: AdPlug, Sc68, Tiny'R'Sid, UADE, XMP, ZXTune |  |  |  | https://github.com/wothke |
 
 
 ### Application Frameworks
