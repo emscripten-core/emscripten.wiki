@@ -1,8 +1,29 @@
 The Emterpreter is an experiment that compiles asm.js output from Emscripten into a binary bytecode. It also generates and interpreter capable of executing that bytecode.
 
-For more background, see <blogpost link>
+For more background, see (blogpost link)
 
 To test the Emterpreter, build with `-s EMTERPRETIFY=1`. You can also use the `EMTERPRETIFY_BLACKLIST` option to specify methods not to be emterpreted.
 
 Current limitations:
 * 255 local variables. Compile with `-O3` to reduce their number as much as possible.
+
+Improving Startup
+=================
+
+The emterpreter and its binary bytecode load faster than JavaScript and asm.js. See details in the blogpost link.
+
+Synchronous Code
+================
+
+The emterpreter runs the code in an interpreter, which makes it feasible to manually control the call stack and so forth. You can therefore write synchronous-looking code, and it will "just work", e.g.
+
+````
+  while (1) {
+    do_frame();
+    emscripten_sleep(10);
+  }
+````
+
+is a simple way to do a main loop, which typically you would refactor your code for and use `emscripten_set_main_loop`. Instead, in the emterpreter the call to `emscripten_sleep` will save the execution state, including call stack, do a `setTimeout` for the specified amount of milliseconds, and after that delay, reconstruct the execution state exactly as it was before. From the perspective of the source code, it looks like synchronous sleep, but under the hood it is converted to a form that can work in a web browser asynchronously.
+
+When using sleep in this manner, you can likely use the emterpreter blacklist very efficiently: Only things that can lead to a call to sleep need to be emterpreted. In the example above, `do_frame` and everything it calls could be in the blacklist, and run at full asm.js speed.
