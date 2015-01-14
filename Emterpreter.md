@@ -15,7 +15,7 @@ The emterpreter and its binary bytecode load faster than JavaScript and asm.js. 
 Synchronous Code
 ================
 
-The emterpreter runs the code in an interpreter, which makes it feasible to manually control the call stack and so forth. You can therefore write synchronous-looking code, and it will "just work", e.g.
+The emterpreter runs the code in an interpreter, which makes it feasible to manually control the call stack and so forth. To enable this support, build with `-s EMTERPRETIFY_ASYNC=1`. You can then write synchronous-looking code, and it will "just work", e.g.
 
 ````
   while (1) {
