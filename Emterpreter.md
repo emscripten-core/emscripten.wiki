@@ -27,3 +27,5 @@ The emterpreter runs the code in an interpreter, which makes it feasible to manu
 is a simple way to do a main loop, which typically you would refactor your code for and use `emscripten_set_main_loop`. Instead, in the emterpreter the call to `emscripten_sleep` will save the execution state, including call stack, do a `setTimeout` for the specified amount of milliseconds, and after that delay, reconstruct the execution state exactly as it was before. From the perspective of the source code, it looks like synchronous sleep, but under the hood it is converted to a form that can work in a web browser asynchronously.
 
 When using sleep in this manner, you can likely use the emterpreter blacklist very efficiently: Only things that can lead to a call to sleep need to be emterpreted. In the example above, `do_frame` and everything it calls could be in the blacklist, and run at full asm.js speed.
+
+**Warning**: this option does not work if there is anything on the stack aside from emterpreted functions. Currently there is no runtime checking or assertions to verify that, things will just break.
