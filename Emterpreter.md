@@ -29,3 +29,11 @@ is a simple way to do a main loop, which typically you would refactor your code 
 When using sleep in this manner, you can likely use the emterpreter blacklist very efficiently: Only things that can lead to a call to sleep need to be emterpreted. In the example above, `do_frame` and everything it calls could be in the blacklist, and run at full asm.js speed.
 
 **Warning**: this option does not work if there is anything on the stack aside from emterpreted functions. Currently there is no runtime checking or assertions to verify that, things will just break.
+
+### Comparison to ASYNCIFY
+
+ASYNCIFY is an earlier experiment on running synchronous code. It works quite differently: it does a whole-program analysis, then modifies all relevant methods to they can be saved and resumed. Comparing the two,
+
+ * ASYNCIFY has a bad worst-case of large code size: If it needs to modify many methods, it can grow code size very significantly (even 10x more was seen). The emterpreter on the other hand has a guarantee of having smaller code size than normal emscripten output, simply because emterpreter bytecode is smaller than JS source.
+ * ASYNCIFY is slower than normal emscripten output, but not hugely so, while the emterpreter can be 10-20x slower, because it interprets code. Using a blacklist with the emterpreter, this can be mitigated.
+* As the emterpreter is useful for other things than synchronous code, it will likely continue to be worked on, while the ASYNCIFY option currently does not have activity.
