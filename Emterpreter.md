@@ -38,3 +38,7 @@ ASYNCIFY is an earlier experiment on running synchronous code. It works quite di
  * ASYNCIFY is slower than normal emscripten output, but not hugely so, while the emterpreter can be 10-20x slower, because it interprets code. Using a blacklist with the emterpreter, this can be mitigated.
  * There are some known bugs with ASYNCIFY on things like exceptions and setjmp. The emterpreter has not been tested on those feature yet, so it's unclear if it would work.
  * As the emterpreter is useful for other things than synchronous code, it will likely continue to be worked on, while the ASYNCIFY option currently does not have activity.
+
+### Further reading
+
+ * `http://dreamlayers.blogspot.com/2015/02/fixing-hard-problem-in-em-dosbox-using.html`
