@@ -41,4 +41,4 @@ ASYNCIFY is an earlier experiment on running synchronous code. It works quite di
 
 ### Further reading
 
- * `http://dreamlayers.blogspot.com/2015/02/fixing-hard-problem-in-em-dosbox-using.html`
+ * [DOSBox usage](http://dreamlayers.blogspot.com/2015/02/fixing-hard-problem-in-em-dosbox-using.html)
