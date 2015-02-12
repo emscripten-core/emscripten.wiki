@@ -12,6 +12,8 @@ Improving Startup
 
 The emterpreter and its binary bytecode load faster than JavaScript and asm.js. See details in the blogpost link.
 
+`tools/distill_asm.py` is a simple way to extract the asm module from emscripten output, which you can use to swap modules, inconjunction with the `SWAPPABLE_ASM_MODULE` option.
+
 Synchronous Code
 ================
 
