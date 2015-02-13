@@ -47,3 +47,10 @@ ASYNCIFY is an earlier experiment on running synchronous code. It works quite di
 ### Further reading
 
  * [DOSBox usage](http://dreamlayers.blogspot.com/2015/02/fixing-hard-problem-in-em-dosbox-using.html)
+
+# Debugging
+
+Stack traces when running the emterpreter can be a little confusing. Keep these things in mind:
+
+ * When non-emterpreted code calls into emterpreted code, it has to go through a "trampoline", a little function that just calls `emterpret()` with the location of the code to execute. That's why you'll see `main() -> emterpret()` in your stack traces, `main()` is just a trampoline.
+ * When calling between emterpreted code, there is an `INTCALL` opcode which does a direct call from `emterpret()` to another invocation of `emterpret()`. That means that you do see a stack trace of the right size, but the names are all the same. Invoke emcc with `--profiling-funcs` or `--profiling` to have the emterpreter take a slower path of calling through trampolines all the time. This is useful for profiling.
