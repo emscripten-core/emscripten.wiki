@@ -1,4 +1,4 @@
-The Emterpreter is an experiment that compiles asm.js output from Emscripten into a binary bytecode. It also generates and interpreter capable of executing that bytecode.
+The Emterpreter is an experiment that compiles asm.js output from Emscripten into a binary bytecode. It also generates an interpreter ("Emscripten Emterpreter", hence *Emterpreter*) capable of executing that bytecode.
 
 For more background, see (blogpost link)
 
