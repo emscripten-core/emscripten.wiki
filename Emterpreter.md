@@ -2,7 +2,7 @@ The Emterpreter is an option that compiles asm.js output from Emscripten into a 
 
 There are three main use cases for the Emterpreter, each described later below,
 
- * Start up quickly to interpreted code, switch to full asm.js speed later. This allows quicker startup, at a temporarily lower lower frame rate.
+ * Start up quickly to interpreted code, switch to full asm.js speed later. This allows quicker startup, at a temporarily lower frame rate.
  * Running unimportant code in the interpreter, to improve startup speed and reduce code size. For example, if you have a method that you know will only ever run exactly once, and doesn't need to be fast, you can run that specific method in the Emterpreter. The JavaScript engine won't need to compile it, and the bytecode is smaller than asm.js, so both download and startup will be faster.
  * Synchronous C or C++ code can run in the Emterpreter, including synchronous sleep and file IO. This is possible because the Emterpreter can pause, and later and resume itself in response to an asynchronous event.
 
