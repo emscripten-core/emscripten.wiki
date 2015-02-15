@@ -1,11 +1,17 @@
-The Emterpreter is an experiment that compiles asm.js output from Emscripten into a binary bytecode. It also generates an interpreter ("Emscripten interpreter", hence *Emterpreter*) capable of executing that bytecode.
+The Emterpreter is an option that compiles asm.js output from Emscripten into a binary bytecode. It also generates an interpreter ("Emscripten interpreter", hence *Emterpreter*) capable of executing that bytecode.
 
-For more background, see (blogpost link)
+There are three main use cases for the Emterpreter, each described later below,
 
-To test the Emterpreter, build with `-s EMTERPRETIFY=1`. You can also use the `EMTERPRETIFY_BLACKLIST` option to specify methods not to be emterpreted.
+ * Start up quickly to interpreted code, switch to full asm.js speed later. This allows quicker startup, at a temporarily lower lower frame rate.
+ * Running unimportant code in the interpreter, to improve startup speed and reduce code size. For example, if you have a method that you know will only ever run exactly once, and doesn't need to be fast, you can run that specific method in the Emterpreter. The JavaScript engine won't need to compile it, and the bytecode is smaller than asm.js, so both download and startup will be faster.
+ * Synchronous C or C++ code can run in the Emterpreter, including synchronous sleep and file IO. This is possible because the Emterpreter can pause, and later and resume itself in response to an asynchronous event.
 
-Current limitations:
-* 255 local variables. Compile with `-O3` to reduce their number as much as possible.
+Overviews (blogpost link)
+
+Usage
+=====
+
+To use the Emterpreter, build with `-s EMTERPRETIFY=1`. This runs all code in the interpreter by default. You can also use the `EMTERPRETIFY_BLACKLIST` option to specify the only methods **not** to be interpreted, or `EMTERPRETIFY_WHITELIST` to specify the only methods that **are** to be interpreted.
 
 Improving Startup
 =================
