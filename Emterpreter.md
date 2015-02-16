@@ -41,6 +41,12 @@ When using sleep in this manner, you can likely use the emterpreter blacklist ve
 
 **Warning**: this option does not work if there is anything on the stack aside from emterpreted functions, as we can only save and restore emterpreter stack frames. When you build with `-s ASSERTIONS=1`, runtime checks will be added to all compiled-but-not-emterpreted code, that will raise an error. This helps show you if you blacklisted something you shouldn't. However, we don't have a good way to check for **non**-compiled code, so for example if you have handwritten JS calling emterpreted code, and the emterpreted code tries to do an async save, things will fail in potentially confusing ways: what happens is the emterpreted code returns immediately (in order to wait for the asynchronous callback), and your handwritten code underneath it will then execute, not knowing that the code just returning has not yet completed.
 
+### Deciding on which methods to Emterpret for async
+
+Building with `EMTERPRETIFY_ADVISE` will process the project and perform a static analysis to determine which methods should probably be run in the interpreter. This checks which methods *could* be on the stack underneath a call to a synchronous method, in which case they must be interpreted so that we can save and restore the stack later in an asynchronous way.
+
+The analysis is pessimistic, in that function pointers can easily confuse it. So it might suggest methods that do not need to be interpreted in practice. You can do a more dynamic approach by building with `-s ASSERTIONS=1` and seeing if you get an error message, it should report the stack when the synchronous operation happens, and then you should add everything there to the functions to interpret.
+
 ### Comparison to ASYNCIFY
 
 ASYNCIFY is an earlier experiment on running synchronous code. It works quite differently: it does a whole-program analysis, then modifies all relevant methods to they can be saved and resumed. Comparing the two,
