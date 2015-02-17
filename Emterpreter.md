@@ -1,30 +1,34 @@
-The Emterpreter is an option that compiles asm.js output from Emscripten into a binary bytecode. It also generates an interpreter ("Emscripten interpreter", hence *Emterpreter*) capable of executing that bytecode.
+The **Emterpreter** is an option that compiles asm.js output from Emscripten into a binary bytecode. It also generates an interpreter ("Emscripten interpreter", hence *Emterpreter*) capable of executing that bytecode. This lets you compile your projects, or parts of your project, into bytecode that will be interpreted, as opposed to asm.js that will be executed directly by the JavaScript engine.
 
-There are three main use cases for the Emterpreter, each described later below,
+Why does this option exist? To provide an alternative in situations where normal direct execution by the JavaScript engine has issues. The two main motivations are
 
- * Start up quickly to interpreted code, switch to full asm.js speed later. This allows quicker startup, at a temporarily lower frame rate.
- * Running unimportant code in the interpreter, to improve startup speed and reduce code size. For example, if you have a method that you know will only ever run exactly once, and doesn't need to be fast, you can run that specific method in the Emterpreter. The JavaScript engine won't need to compile it, and the bytecode is smaller than asm.js, so both download and startup will be faster.
- * Synchronous C or C++ code can run in the Emterpreter, including synchronous sleep and file IO. This is possible because the Emterpreter can pause execution, and later resume in response to an asynchronous event.
+ * JavaScript must be parsed and compiled before it is executed, which can take a long time in large codebases, whereas a binary bytecode is just data, so you can get to the point of *something* executing earlier. Executing in an interpreter might be slower, but it can be better than nothing.
+ * JavaScript has high-level control flow (no gotos) and must be written as short-running events, not long-running synchronous code. However, sometimes you have code that is written in the latter form that you can't easily refactor. The Emterpreter can handle that, because running the code in an interpreter allows us to manually control the flow of execution, as well as pause and resume the entire call stack, allowing us to turn synchronous code into asynchronous code.
 
-Overviews (blogpost link)
+For more background on the Emterpreter, see
+ * (blogpost link)
+ * (blogpost link)
 
-Usage
-=====
+# General Usage
 
 To use the Emterpreter, build with `-s EMTERPRETIFY=1`. This runs all code in the interpreter by default. You can also use the `EMTERPRETIFY_BLACKLIST` option to specify the only methods **not** to be interpreted, or `EMTERPRETIFY_WHITELIST` to specify the only methods that **are** to be interpreted.
 
-Improving Startup
-=================
+# Specific Use Cases
 
-The emterpreter and its binary bytecode load faster than JavaScript and asm.js. See details in the blogpost link.
+## Improving Startup: Swapping
 
-Swapping asm Modules
----------------------
+As mentioned earlier, the Emterpreter and its binary bytecode load faster than JavaScript and asm.js can. Just building with the Emterpreter option gives you that, but it also makes the code run more slowly. A hybrid solution is to start up quickly in the Emterpreter, then switch to faster execution in full asm.js speed later. This is possible by **swapping** the asm.js module - first load the Emterpreted one, then load the fast one in the background and switch to it when it's ready.
 
-`tools/distill_asm.py` is a simple way to extract the asm module from emscripten output, which you can use to swap modules, in conjunction with the `SWAPPABLE_ASM_MODULE` option. This lets you run one module initially, say fast-to-start emterpreted code, then swap in full-speed asm.js later when it is ready.
+To do this, build the project twice:
 
-Synchronous Code
-================
+ * Once with the Emterpreter option enabled, and `SWAPPABLE_ASM_MODULE`. This is the module you will start up with, and swap out when the fast one is ready.
+ * Again to normal asm.js, then run `tools/distill_asm.py infile.js outfile.js swap-in`. The output, `outfile.js`, will be just the asm module itself. You can then load this in a script tag on the same page, and it will swap itself in when it is ready.
+
+## Improving Startup: Set Aside Cold Code
+
+If you have a method that you know will only ever run exactly once, and doesn't need to be fast, you can run that specific method in the Emterpreter. As mentioned above, the JavaScript engine won't need to compile it, and the bytecode is smaller than asm.js, so both download and startup will be faster. To do this, simply use the whitelist option mentioned before, with a list of the methods you want to be run as bytecode.
+
+## Synchronous Code
 
 The emterpreter runs the code in an interpreter, which makes it feasible to manually control the call stack and so forth. To enable this support, build with `-s EMTERPRETIFY_ASYNC=1`. You can then write synchronous-looking code, and it will "just work", e.g.
 
