@@ -30,7 +30,7 @@ If you have a method that you know will only ever run exactly once, and doesn't 
 
 To do this, simply use the whitelist option mentioned before, with a list of the methods you want to be run as bytecode.
 
-## Synchronous Code
+## Emterpreter-Async: Run Synchronous Code
 
 The emterpreter runs the code in an interpreter, which makes it feasible to manually control the call stack and so forth. To enable this support, build with `-s EMTERPRETIFY_ASYNC=1`. You can then write synchronous-looking code, and it will "just work", e.g.
 
