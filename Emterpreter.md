@@ -77,6 +77,6 @@ Stack traces when running the emterpreter can be a little confusing. Keep these 
 
 # Bytecode Design
 
-The bytecode is a simple register-based bytecode invented for this purpose, just enough to support the asm.js code that Emscripten emits. 
+The bytecode is a simple register-based bytecode invented for this purpose, just enough to support the asm.js code that Emscripten emits. It is designed more for speed of execution and quick startup (no preprocessing necessary at all), than size.
 
 It also has a bunch of "combo" opcodes for things like test+branch, etc. See `tools/emterpretify.py` for the list of opcodes.
