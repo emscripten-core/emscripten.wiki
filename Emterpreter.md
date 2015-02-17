@@ -26,7 +26,9 @@ To do this, build the project twice:
 
 ## Improving Startup: Set Aside Cold Code
 
-If you have a method that you know will only ever run exactly once, and doesn't need to be fast, you can run that specific method in the Emterpreter. As mentioned above, the JavaScript engine won't need to compile it, and the bytecode is smaller than asm.js, so both download and startup will be faster. To do this, simply use the whitelist option mentioned before, with a list of the methods you want to be run as bytecode.
+If you have a method that you know will only ever run exactly once, and doesn't need to be fast, you can run that specific method in the Emterpreter: As mentioned above, the JavaScript engine won't need to compile it, and the bytecode is smaller than asm.js, so both download and startup will be faster. Another example is exception-handling or assertion reporting code, something that should never run, and if it does, is ok to run at a slower speed.
+
+To do this, simply use the whitelist option mentioned before, with a list of the methods you want to be run as bytecode.
 
 ## Synchronous Code
 
