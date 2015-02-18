@@ -86,6 +86,12 @@ You can see `main()` at the bottom (below it is how main is invoked, which you c
 
 Adding those methods to the whitelist of interpreted functions, you can then build and run the application again, and repeat this process until everything works properly. You should still carefully review your codebase and see what should be interpreted, but the semi-automatic process described here is easy to use and can be very effective in practice, if you test all relevant code paths.
 
+#### Inlining
+
+A potentially confusing issue can arise through function inlining: If a parent method calls a method that will sleep, and another that won't, only the former of the two children needs to be interpreted (as well as the parent function). But, if both are inlined into the parent, then they are all now one function, which must be interpreted.
+
+As the compiler inlines based on heuristics, changes to your codebase may lead to different inlining decisions being made, and the list of functions to interpret may need to change. To avoid such dangers, you can mark all methods that you intend to interpret as no-inline, using `__attribute__((noinline))`.
+
 ### Comparison to ASYNCIFY
 
 ASYNCIFY is an earlier experiment on running synchronous code. It works quite differently: it does a whole-program analysis, then modifies all relevant methods to they can be saved and resumed. Comparing the two,
