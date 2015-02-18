@@ -57,7 +57,7 @@ There are both static and dynamic tools that can help here.
 
 Building with `EMTERPRETIFY_ADVISE` will process the project and perform a static analysis to determine which methods should probably be run in the interpreter. This checks which methods *could* be on the stack underneath a call to a synchronous method, in which case they must be interpreted so that we can save and restore the stack later in an asynchronous way.
 
-The analysis is pessimistic, in that function pointers can easily confuse it, so it might suggest methods that do not need to be interpreted in practice. Function pointers are hard to figure out: Even though the analysis takes into account the **type** of function pointer, if you call a `void (int)` method by a function pointer, then the analysis must assume that any `void (int)` method (that ever has its address taken, i.e., *could* be called via a function pointer) could be called there. For example, on Doom it suggests that 31% (!) of all methods should be interpreted, while in practice only 1% need to be (as is easy to verify by reading the code).
+The analysis is pessimistic, in that it checks what *could* possibly be called, but might not in practice. For exmaple, function pointers are hard to figure out: Even though the analysis takes into account the **type** of function pointer, if you call a `void (int)` method by a function pointer, then the analysis must assume that any `void (int)` method (that ever has its address taken, i.e., *could* be called via a function pointer) could be called there. For example, on Doom it suggests that 31% (!) of all methods should be interpreted, while in practice only 1% need to be (as is easy to verify by reading the code).
 
 #### Dynamic Tools
 
