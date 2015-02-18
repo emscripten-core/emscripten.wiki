@@ -90,7 +90,9 @@ Adding those methods to the whitelist of interpreted functions, you can then bui
 
 A potentially confusing issue can arise through function inlining: If a parent method calls a method that will sleep, and another that won't, only the former of the two children needs to be interpreted (as well as the parent function). But, if both are inlined into the parent, then they are all now one function, which must be interpreted.
 
-As the compiler inlines based on heuristics, changes to your codebase may lead to different inlining decisions being made, and the list of functions to interpret may need to change. To avoid such dangers, you can mark all methods that you intend to interpret as no-inline, using `__attribute__((noinline))`.
+To obtain optimal performance, you may want to mark some non-interpreted methods called from interpreted methods as no-inline, using `__attribute__((noinline))`. That avoids their code ending up running in the interpreter.
+
+Note that this will only be a performance issue, not correctness - by inlining, a child's code ends up in the parent function, and since we need everything on the stack during a sync call to be interpreted, it is ok to inline among those, or even inline from non-interpreted functions as well. In other words, it just adds methods to be interpreted, which is always safe, at the cost of performance.
 
 ### Comparison to ASYNCIFY
 
