@@ -51,9 +51,40 @@ When using sleep in this manner, you can likely use the emterpreter blacklist ve
 
 ### Deciding on which methods to Emterpret for async
 
+There are both static and dynamic tools that can help here.
+
+#### Static Analysis
+
 Building with `EMTERPRETIFY_ADVISE` will process the project and perform a static analysis to determine which methods should probably be run in the interpreter. This checks which methods *could* be on the stack underneath a call to a synchronous method, in which case they must be interpreted so that we can save and restore the stack later in an asynchronous way.
 
-The analysis is pessimistic, in that function pointers can easily confuse it. So it might suggest methods that do not need to be interpreted in practice. You can do a more dynamic approach by building with `-s ASSERTIONS=1` and seeing if you get an error message, it should report the stack when the synchronous operation happens, and then you should add everything there to the functions to interpret.
+The analysis is pessimistic, in that function pointers can easily confuse it, so it might suggest methods that do not need to be interpreted in practice. Function pointers are hard to figure out: Even though the analysis takes into account the **type** of function pointer, if you call a `void (int)` method by a function pointer, then the analysis must assume that any `void (int)` method (that ever has its address taken, i.e., *could* be called via a function pointer) could be called there. For example, on Doom it suggests that 31% (!) of all methods should be interpreted, while in practice only 1% need to be (as is easy to verify by reading the code).
+
+#### Dynamic Tools
+
+By building with `-s ASSERTIONS=1`, you can get runtime errors on not having methods interpreted that should be. This will catch only problems that occur **in practice**, so it is an optimistic approach (the opposite of the static analysis route). But by running your codecase on a representative workload, this approach should give you very useful results. Here is how you can do this:
+
+First, make sure all synchronous execution works correctly when interpreting **everything**, by building with `-s EMTERPRETIFY=1 -s EMTERPRETIFY_ASYNC=1`. Might be slow, but it should work!
+
+Then, run only `main()` in the interpreter, by adding `-s EMTERPRETIFY_WHITELIST='["_main"]'`, and building with assertions, `-s ASSERTIONS=1,` as well as preserving (not minifying) function names, `--profiling-funcs`. Any synchronous execution not happening in main itself is in non-interpreted code, and therefore bad; in a a build with assertions, this will trigger a runtime error you can view in the web console in your browser, and thanks to the profiling option, the error will have clearly readable function names, for example, you could see this on Doom:
+
+    This error happened during an emterpreter-async save or load of the stack. Was there non-emterpreted code on the stack during save (which is unallowed)? This is what the stack looked like when we tried to save it:
+
+    jsStackTrace@file:///home/alon/Dev/boon/boon.js:1:26546
+    stackTrace@file:///home/alon/Dev/boon/boon.js:1:26729
+    EmterpreterAsync.handle@file:///home/alon/Dev/boon/boon.js:1:196637
+    _emscripten_sleep@file:///home/alon/Dev/boon/boon.js:1:196851
+    _D_DoomLoop@file:///home/alon/Dev/boon/boon.js:12:188349
+    _D_DoomMain@file:///home/alon/Dev/boon/boon.js:12:186664
+    emterpret@file:///home/alon/Dev/boon/boon.js:11:10149
+    _main@file:///home/alon/Dev/boon/boon.js:12:76663
+    asm._main@file:///home/alon/Dev/boon/boon.js:19:985
+    callMain@file:///home/alon/Dev/boon/boon.js:19:31106
+    doRun@file:///home/alon/Dev/boon/boon.js:19:32001
+    run/<@file:///home/alon/Dev/boon/boon.js:19:32169
+
+You can see `main()` at the bottom (below it is how main is invoked, which you can ignore), then a call into the `emterpret()` function, which is how main invokes the interpreter for itself (`main()` itself is just a little "trampoline" that jumps into the interpreter and tells it which bytecode to run). Above that, we can see `_D_DoomMain` and `_D_DoomLoop`. Those two methods must be interpreted, since higher up on the stack trace you can see a call to emscripten_sleep(), which is synchronous.
+
+Adding those methods to the whitelist of interpreted functions, you can then build and run the application again, and repeat this process until everything works properly. You should still carefully review your codebase and see what should be interpreted, but the semi-automatic process described here is easy to use and can be very effective in practice, if you test all relevant code paths.
 
 ### Comparison to ASYNCIFY
 
