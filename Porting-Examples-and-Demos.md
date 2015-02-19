@@ -32,6 +32,7 @@
 | [Oxygine](http://oxygine.org/online_demo.php) | A free and open source 2D game framework for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  |  |
 | [Duck Dynasty Slots](https://apps.facebook.com/duckdynastyslots/) | A web version of Duck Dynasty Slots which was previously a mobile-only game. [Blogpost] (http://code.zynga.com/2014/08/zyngas-first-foray-into-webgl-and-how-it-runs-on-ie10/) |  |  |  |  |
 | [CaveExpress and CavePacker](http://caveproductions.org) | Free and open source 2D games (SDL2). |  |  |  | https://github.com/mgerhardy/caveexpress |
+| [GDevApp](https://gdevapp.com) | Webapp to create 2D games without programming. Based on open source [GDevelop](https://github.com/4ian/GD) project, ported to JS with Emscripten. |  |  |  | |
 
 ### Graphics
 
