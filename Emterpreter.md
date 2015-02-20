@@ -47,6 +47,12 @@ For a list of the APIs that can be used in this synchronous manner, see [the doc
 
 When using sleep in this manner, you can likely use the emterpreter whitelist very efficiently: Only things that can lead to a call to sleep (or another synchronous method) need to be emterpreted. In the example above, `do_frame` and everything that could call it could be in the whitelist, so that everything else runs at full asm.js speed. More specifically, for the interpreter to be able to save and later restore the state of execution, the current call stack must only contain emterpreted functions, not normal asm.js functions, and not functions from outside that are not compiled code. To save the state of execution, the interpreter records its current location and all variables on the stack, both of which we cannot do for code that is not run in the interpreter.
 
+### Semantics
+
+`emscripten_sleep` and other synchronous methods are meant to actually **be** synchronous. When they execute, control returns to the browser's main event loop (which allows rendering to show up), however, we attempt to block other asynchronous events. That is, if you do an `emscripten_async_wget` and then an `emscripten_sleep`, the asynchronous wget will **not** execute during the sleep. The sleep must complete first. This keeps things in alignment with how synchronous code would work in C.
+
+If you **do** want asynchronous events during sleep, use `emscripten_sleep_with_yield`. This is not fully tested yet, however, and may need rethinking.
+
 ### Deciding on which methods to Emterpret for async
 
 There are both static and dynamic tools that can help here.
