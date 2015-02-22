@@ -13,6 +13,8 @@ For more background on the Emterpreter, see
 
 To use the Emterpreter, build with `-s EMTERPRETIFY=1`. This runs all code in the interpreter by default. You can also use the `EMTERPRETIFY_BLACKLIST` option to specify the only methods **not** to be interpreted, or `EMTERPRETIFY_WHITELIST` to specify the only methods that **are** to be interpreted.
 
+As usual, you can grep the `tests/` folder for examples of emterpreter usage in the test suite (search for `EMTERPRETIFY`).
+
 # Specific Use Cases
 
 ## Improving Startup 1: Swapping
