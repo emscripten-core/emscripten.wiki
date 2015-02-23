@@ -6,7 +6,7 @@ Why does this option exist? To provide an alternative in situations where normal
  * JavaScript has high-level control flow (no gotos) and must be written as short-running events, not long-running synchronous code. However, sometimes you have code that is written in the latter form that you can't easily refactor. The Emterpreter can handle that, because running the code in an interpreter allows us to manually control the flow of execution, as well as pause and resume the entire call stack, letting us turn synchronous code into asynchronous code.
 
 For more background on the Emterpreter, see
- * (blogpost link)
+ * [Emterpreter startup time blogpost](https://blog.mozilla.org/research/2015/02/23/the-emterpreter-run-code-before-it-can-be-parsed/)
  * (blogpost link)
 
 # General Usage
