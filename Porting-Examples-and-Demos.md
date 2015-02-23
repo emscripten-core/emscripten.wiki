@@ -33,6 +33,7 @@
 | [Duck Dynasty Slots](https://apps.facebook.com/duckdynastyslots/) | A web version of Duck Dynasty Slots which was previously a mobile-only game. [Blogpost] (http://code.zynga.com/2014/08/zyngas-first-foray-into-webgl-and-how-it-runs-on-ie10/) |  |  |  |  |
 | [CaveExpress and CavePacker](http://caveproductions.org) | Free and open source 2D games (SDL2). |  |  |  | https://github.com/mgerhardy/caveexpress |
 | [GDevApp](https://gdevapp.com) | Webapp to create 2D games without programming. Based on open source [GDevelop](https://github.com/4ian/GD) project, ported to JS with Emscripten. |  |  |  | |
+| [EasyRPG Player HTML5 port](https://easy-rpg.org/jenkins/job/player-js/ws/easyrpg-player.html) | Port of the [EasyRPG Player](https://easy-rpg.org/) RPG Maker 2000/2003 games interpreter. |  |  |  |  |
 
 ### Graphics
 
