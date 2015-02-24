@@ -7,6 +7,7 @@ Why does this option exist? To provide an alternative in situations where normal
 
 For more background on the Emterpreter, see
  * [Emterpreter startup time blogpost](https://blog.mozilla.org/research/2015/02/23/the-emterpreter-run-code-before-it-can-be-parsed/)
+ * [Emterpreter synchronous execution blogpost](https://hacks.mozilla.org/2015/02/synchronous-execution-and-filesystem-access-in-emscripten/)
 
 # General Usage
 
