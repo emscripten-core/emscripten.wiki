@@ -94,6 +94,12 @@ Adding those methods to the whitelist of interpreted functions, you can then bui
 
 **Warning**: The runtime checks that ASSERTIONS adds guard against compiled code that is not interpreted. But it does not protect you from non-compiled code. For example, if a compiled method calls a non-compiled method, which then calls back into compiled code, we cannot save and restore the stack: Even if the compiled methods are interpreted, the non-compiled one has no way for us to save it's current execution state. If you try to run synchronous code in this incorrect manner, things will fail in potentially confusing ways: what happens is the emterpreted code returns immediately (in order to wait for the asynchronous callback), and your handwritten code underneath it will then continue to execute, not knowing that the code just returning has not yet completed.
 
+##### Yield Functions
+
+As mentioned earlier, `emscripten_sleep_with_yield` allows async events to happen while you sleep. For such methods to not trigger assertions in `ASSERTIONS` builds, you must add them to `EMTERPRETIFY_YIELDLIST`.
+
+An additional situation you may need the yield list for is tricker. Some browser events **must** be handled immediately, e.g. user clicks mouse => SDL event => compiled method for that event => enter fullscreen. If we don't have that direct path, due to security reasons, browsers will not allow fullscreen to be entered. For that reason, Emscripten has `emscripten_SDL_SetEventHandler` which lets an event handler be called directly from the event listening code. However, such events may happen during sleep! Even a sleep *without* yield, as the events fire when the user does something. So your InputHandler must be in the yield list, to not trigger assertions.
+
 #### Inlining
 
 A potentially confusing issue can arise through function inlining: If a parent method calls a method that will sleep, and another that won't, only the former of the two children needs to be interpreted (as well as the parent function). But, if both are inlined into the parent, then they are all now one function, which must be interpreted.
