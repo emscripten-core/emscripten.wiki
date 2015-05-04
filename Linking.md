@@ -1,88 +1,92 @@
-**Note: Linking of JS as described on this page does NOT work in fastcomp (the new compiler backend, now the default), while we reconsider how we support linking. You can still use the old compiler to link if you want, but this is semi-deprecated!**
+Emscripten supports linking object files - containing LLVM bitcode - statically. This lets most build systems work with Emscripten (see [Building Projects](http://kripken.github.io/emscripten-site/docs/compiling/Building-Projects.html)).
 
-This page describes how asm.js emitted by emscripten can be linked. asm.js format is very structured, and hence easier to link, so we have focused on that. Note though that asm.js code generation is off in unoptimized code (-O0 or no -Ox specified), so you will not be able to link unoptimized code. (However there is also some linking support for non-asm.js code, which is older and less recommended, see notes below for dlopen.)
+In addition, Emscripten as of `1.32.2` has support for dynamic linking of JavaScript modules, described later below.
 
-Two forms of linking are supported, **static** linking and **dynamic code loading (dlopen)**, both of which are described below.
+# Background
 
-**NOTE**: Static linking has some known issues, such as issue #2073, and may not work on complex code. dlopen support is more trustworthy, but also is fairly new and relatively untested. Basically, things should work for C code, but more complex linking aspects that can come up with C++ code might not work.
+Emscripten's linking model is a little different than most native platforms. To understand it, consider that native linking models work in a setting where the following facts are true:
 
-# Static Linking
+ 1. The application runs directly on the local system, and has access to local system libraries, like C and C++ standard libraries, and others.
+ 2. Code size is not a big concern. In part this is because the system libraries already exist on the system, so "hello world" in C++ can be small, even if it uses a large amount of iostream code in the C++ standard library. But also, code size is perhaps a matter that influences cold startup times, in that more code takes longer to load from disk, but the cost is general not significant, and modern OSes mitigate it in various ways, like caching apps they expect to be loaded.
 
-Emscripten has support for static linking of asm.js code, using `emlink.py`. emlink takes two compiled codebases and generates a combined codebase. This is very similar to static linking in general, but different in some ways, because we are linking JavaScript here, and specifically asm.js modules of code. A general overview of using emlink is as follows:
+In Emscripten's case, code is typically going to run on the web. That means the following:
 
-* Compile one codebase using `-s MAIN_MODULE=1`, this is the "main module" (see below).
-* Compile another codebase using `-s SIDE_MODULE=1`, this is the "side module".
-* Link them using `emlink.py main.js side.js output.js`
+ 1. The application is running in a sandbox. It has no local system libraries to dynamically link to; it must ship its own system libraries.
+ 2. Code size is a major concern, as the application's code is being downloaded over the internet, which is many orders of magnitude slower than an installed native app on one's local machine.
 
-While this example talks about two modules being linked, it is possible to link several. The result of linking a main module with a side module is a main module, which can then be linked with another side module.
+For that reason, Emscripten's "object files" are simply LLVM bitcode. That bitcode has all the high-level information to perform efficient dead code elimination, especially for a standalone app, which is what we have. In other words, you statically link in the C standard library, and we strip out the parts (most of it!) that you don't actually use. Emscripten also automatically handles system libraries for you, in order to do the best possible job it can at getting them small.
 
-It is important to note that static linking of JS using emlink generates **suboptimal** results. The best results will always be achieved when building all the code into one big bitcode file and compiling that as a whole into JavaScript, because that allows whole-program optimizations that can be very important. Static linking can be useful during development, however: if you just modify a small part of your project and want to rebuild it, linking the changed part (that you just compiled again) with the rest of the code (that is unchanged) will be far faster than rebuilding the whole thing. For example, building Bullet from bitcode to JS takes over 10 seconds, but linking Bullet statically takes less than half a second.
+A downside to this approach is that it means we have focused less on dynamic linking. Emscripten has experimented with it in several ways, and it has been hard to find a way to perform dynamic linking that is both fast and generates code that can run fast, given the web environent, how JavaScript works and how asm.js is optimizable (in particular, asm.js function pointers cannot be shared with the outside, which prevents dynamic linking).
 
-## Linkable modules
+Emscripten **does** support dynamic linking, but it comes with a cost, of code running more slowly. It might be just a little slower, or it might be a 2x slowdown, if you do a lot of cross-module calls. As a result, dynamic linking is only recommended for
 
-Code that is intended to be linked is called a "linkable module". There are two kinds, main modules and side modules. We can only link a main module with a side module, and no other combination. The output of linking is another main module (which can then be linked with another side module and so forth).
+ 1. Fast iteration times during development. Build you app to several libraries, only rebuild the one you just modified. This avoids recompiling the entire world each time.
+ 2. Applications where performance doesn't matter much (fast enough anyhow, or bound by something else, e.g. WebGL).
 
-### Main modules
+# Overview of Dynamic Linking
 
-Main modules are code that is runnable. If it still has missing symbols (that should be linked in later), then it will fail when it tries to use them, of course, but otherwise it is usable. Main modules do not have any special relocation information embedded in them, they are very similar to normal Emscripten-generated code. The main difference is that some optimizations are disabled when building them, for example full dead-code elimination (which could remove things the other code to be linked would need) and function name minification (which would prevent linking from identifying which functions to link to what).
+Emscripten's dynamic linking is fairly simple: you build several separate code "modules" containing JavaScript, and can link them at runtime. The linking basically connects up the unresolved symbols in each module with the implemented symbols in the others, in the simplest of ways. It does not currently support nuances like weak symbols or corner cases of `linkonce` semantics. It should work fine on "simple" code, that is, code not using fancy features from C/C++ extensions that affect linking. As mentioned earlier, dynamic linking just hooks up an unresolved symbol to an implementation of it in another module, on a first come first served manner.
 
-### Side modules
+System libraries do utilize some more advanced linking features. For that reason, Emscripten tries to simplify the problem as follows: There are two types of shared modules:
 
-Side modules are code that is only intended to be linked to a main module, it cannot be run by itself. It contains relocation information, which allows us to place its globals and function pointers into the proper places during linking. Side modules disable linking of standard libraries (libc, libc++, etc.), they expect those to be present in the main module they will be linked with. Finally, side modules, like main modules, disable some optimizations that enable linking to work.
+1. **Main modules**, which have system libraries linked in.
+2. **Side modules**, which do not have system libraries linked in.
 
-## Workflow
+A project should contain one main module. It can then be linked at runtime to multiple side modules. This model also makes other things simplier, like only the singleton main module has the general JavaScript enviroment setup code to connect to the web page and so forth; side modules contain just the pure compiled LLVM bitcode and nothing more.
 
-A good use case for static linking is a large codebase that you are working on, but only modifying a small number of files, and want to rapidly iterate and not wait for entire builds. A recommended workflow for that is as follows:
+The one tricky aspect to this design is that a side module might need a system library that the main doesn't know about. See the section on system libraries, below, for how to handle that.
 
-* Put the bulk of the project, that is not changing all the time, into the main module. That means compiling the bitcode for those files into JS using `-s MAIN_MODULE=1 -o main.js`.
-* Put the rest of the project, the small part you are compiling a lot, into the side module. That means compiling the bitcode for its files into JS using `-s SIDE_MODULE=1 -o side.js`.
-* Every time you do an iteration after changing some of those files, you rebuild the side module sources into a new build of the side module, as just described.
-* Run `emlink.py main.js side.js all.js`, which links the modules and generates all.js.
-* Use all.js in the same way as you would use a full rebuild of the whole project.
-* When, less frequently, you want to see a fully-optimized build of minimal size, build all the code together into one big bitcode file and compile that into JS (not as a main module or a side module).
+Note that the "main module" doesn't need to contain the `main()` function. It could just as easily be in a side module. What makes the main module the "main" module is just that there is only one main module, and only it has system libs linked in.
 
-### Clarifications
+(Note that system libraries are linked in to the main module *statically*. We still have some optimizations from doing it that way, even if we can't dead code eliminate as well as we'd like.)
 
-Note that we could reverse the roles of the main and side modules in the above workflow, and it would still work. However, it is a good idea to make the main module the one that changes less, since as mentioned above the standard libraries are linked in and compiled to JS in that one.
+# Practical Details
 
-Note also that the `main()` function can be either in the main module or the side module, don't be confused by the term "main module" (it is the "main" module in that the other will be relocated "against" it, and that the system libs are in it.).
+If you want to jump to see running code, you can look in the test suite. There are `test_dylink_*` tests that test general dynamic linking, and `test_dlfcn_*` tests that test `dlopen()` specifically. Otherwise, we describe the procedure now.
 
-It is important to use the same build flags on both the main and the side module. For example, if you build with `--js-library x.js` then that should be applied when building all modules (while the actual code will only show up in the main module, it is needed during compile time to generate proper calls into those functions, so the side module needs to know about it as well). Likewise if you build with assertions for example (`-s ASSERTIONS=1`), or any other flag, then you should do so on both the main and side modules.
+## General Dynamic Linking
 
-## Possible problems
+ * Build one part of your code as the main module, using `-s MAIN_MODULE=1`. (You hopefully don't need to, but may be required to do something for system libraries here, see later below.)
+ * Build other parts of your code as side modules, using `-s SIDE_MODULE=1`.
 
-* GL emulation errors: The main module includes all the JS library code (and the side module includes none of it); this approach makes linking of JS library code trivial, and the downside of code size is not that big in a large project anyhow. However, it does mean we include GL emulation code, which can confuse some types of GL-using code. It is recommended to build the main module with `-s DISABLE_GL_EMULATION=1` unless you specifically know that you need emulation of older GL features.
-* System libs not being included: Side modules do not link in standard libraries like libc and libc++, as mentioned above. As a consequence, if for example you use libc++ in the side module but not in the main module, neither will link in libc++ and the linked code will fail. To get around this, you can build the main module with `EMCC_FORCE_STDLIBS=1` to force inclusion of all standard libs; a more refined approach is to build the side module with `-v` in order to see which system libs are actually needed - look for `including lib[...]` messages - and building the main module with something like `EMCC_FORCE_STDLIBS=libcxxabi` (if you need libcxxabi). Note that you only need the first library mentioned, as each depends on the ones after it so they will be auto-included anyhow.
+Note that both should have suffix `.js`, as they contain JavaScript (`emcc` uses suffixes to know what to emit). If you want, you can then rename the side modules to `.so` or such (but it is just a superficial change.)
 
-## Limitations
+You then need to tell the main module to load the sides. You can do that using the `Module` object, with something like
 
-* Minification of function names is not done on linkable modules (neither main modules nor side modules), which increases code size. We could in principle do minification after linking of all modules, but this is not implemented yet.
-* The static linker links asm.js modules, and does not have all the rich metadata available to a normal linker. As a consequence, we duplicate some code and globals that a more optimal linker could coalesce. As mentioned above, the only way to get the best results is to build all the code together and not do static linking of JS.
+````
+  Module.dynamicLibraries = ['libsomething.js'];
+````
 
-# Dynamic code loading / dlopen()
+At runtime, when you run the main module, if it sees `dynamicLibraries` on `Module`, then it loads them one by one and links them. The running application then can access code from any of the modules linked together.
 
-Initial dynamic linking support using `dlopen()` is present for asm.js. Similarly to static linking as discussed above, create a main module and a side module. The main module is the main program, and the side module is the shared library. You should build both with the additional flag `-s DLOPEN_SUPPORT=1`. The main module should then be able to dlopen the shared library, which should be accessible to it as a file (so you should preload or embed it etc.).
+## `dlopen()` Dynamic Linking
 
-There are some current limitations of dlopen support for asm.js:
+`dlopen()` is slightly simpler than general dynamic linking. The procedure begins in the same way, with the same flags used to build the main and side modules. The difference is that you do not use `Module.dynamicLibraries`; instead, you must load the side module into the filesystem, so that `dlopen` (or `fopen`, etc.) can access it. That's basically it - you can then use `dlopen(), dlsym()`, etc. normally.
 
-* C++ exceptions are not supported
-* Functions returning 64-bit values will break (return incorrect values) when called across modules.
+# System Libraries
 
-Some things to take into account when using dlopen with asm.js:
+As mentioned earlier, system libraries are handled in a special way by the Emscripten linker, and in dynamic linking, only the main module is linked against system libraries. A possible issue is if a side module needs a system library that the main does not. If so, you'll get a runtime error. This section explains what to do to fix that.
 
-* More stack space is used than normal: each module has its own stack.
-* You need to export (EXPORTED_FUNCTIONS) things in the main module that the side module (the one dlopened) will use, like say malloc (which is already in EXPORTED_FUNCTIONS by default, need to leave it there and add other stuff you might need).
-* You need to make sure LLVM does not eliminate stuff you want to access through `dlsym()`. Use `EMSCRIPTEN_KEEPALIVE` from `emscripten.h` on the functions and globals you want to export from the shared library.
-* Function pointer calls become slower with `DLOPEN_SUPPORT`, because they need to be able to cross modules. This is not much optimized yet.
+To get around this, you can build the main module with `EMCC_FORCE_STDLIBS=1` in the environment to force inclusion of all standard libs. A more refined approach is to build the side module with `-v` in order to see which system libs are actually needed - look for `including lib[...]` messages - and then building the main module with something like `EMCC_FORCE_STDLIBS=libcxxabi` (if you need libcxxabi). 
 
-As always, a good source of example code is in the test suite, search for DLOPEN_SUPPORT, MAIN_MODULE, etc. Code in the test suite is always guaranteed to work.
+# Miscellaneous Quirks
 
-Note: In non-asm code, there is an older option of `BUILD_AS_SHARED_LIB` which has fewer limitations. See the test runner for examples.
+The dynamic linking implementation utilizes some dynamic aspects of JavaScript, to keep things simple.
 
-# Other use cases (not yet implemented)
+## Dynamic Checks
 
-## Static linking on the client
+Native linkers generally only run code when all symbols are resolved. Emscripten's dynamic linker hooks up symbols to unresolved references to those symbols **dynamically**. As a result, we don't check if any symbols remain unresolved, and code can start to run even if there are. It will run successfully if they are not called in practice. If they are, you will get a runtime error. What went wrong should be clear from the stack trace (in an unminified build); building with `-s ASSERTIONS=1` can help some more.
 
-This allows caching of libraries on the client, and linking them with code that is sent from the server that updates less frequently (and the result is then cached too).
+## Hyper-Dynamic Linking
 
-We can almost do this using the current static linking code. But we would need to convert a little python code to JS, figure out how to do reasonable dead code elimination despite linking, and would need to consider what to do with minification.
+As a simple result from how it is implemented, Emscripten's dynamic linker can perform general dynamic linking - not just `dlopen` - at runtime! For example, you can write this in your C code:
+
+````
+  EM_ASM({
+    Runtime.loadDynamicLibrary('sideModule.js');
+  });
+````
+
+That will load and link a side module, entirely at runtime. If your module uses symbols that are resolved in that side module, they will be accessible. Note that you probably shouldn't depend on this feature, but it might be useful.
+
+ * A known limitation is that while functions work fine, global variables that are linked might not. We link globals through function calls, and try to call them rarely - once per basic block. If you link and call the symbol within the same basic block, bad stuff might happen.
