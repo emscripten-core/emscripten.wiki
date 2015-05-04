@@ -11,17 +11,17 @@ Before we get to dynamic linking, let's talk about static linking. Emscripten's 
 
 In Emscripten's case, code is typically going to run on the web. That means the following:
 
- 1. The application is running in a sandbox. It has no local system libraries to dynamically link to; it must ship its own system libraries.
+ 1. The application is running in a sandbox. It has no local system libraries to dynamically link to; it must ship its own system library code.
  2. Code size is a major concern, as the application's code is being downloaded over the internet, which is many orders of magnitude slower than an installed native app on one's local machine.
 
 For that reason, Emscripten's "object files" are simply LLVM bitcode. That bitcode has all the high-level information to perform efficient dead code elimination, especially for a standalone app, which is what we have. In other words, you statically link in the C standard library, and we strip out the parts (most of it!) that you don't actually use. Emscripten also automatically handles system libraries for you, in order to do the best possible job it can at getting them small.
 
-A downside to this approach is that it means we have focused less on dynamic linking. Emscripten has experimented with it in several ways, and it has been hard to find a way to perform dynamic linking that is both fast and generates code that can run fast, given the web environent, how JavaScript works and how asm.js is optimizable (in particular, asm.js function pointers cannot be shared with the outside, which prevents dynamic linking).
+A downside to this approach is that it means we have focused less on dynamic linking. Emscripten has experimented with it in several ways, and it has been hard to find a way to perform dynamic linking that is both fast and generates code that can run fast, given the web environent, how JavaScript works, and how asm.js is optimizable (in particular, asm.js function pointers cannot be shared with the outside, which prevents dynamic linking).
 
 Emscripten **does** support dynamic linking, but it comes with a cost, of code running more slowly. It might be just a little slower, or it might be a 2x slowdown, if you do a lot of cross-module calls. As a result, dynamic linking is only recommended for
 
- 1. Fast iteration times during development. Build you app to several libraries, only rebuild the one you just modified. This avoids recompiling the entire world each time.
- 2. Applications where performance doesn't matter much (fast enough anyhow, or bound by something else, e.g. WebGL).
+ 1. **Fast iteration times during development.** Build your app to several libraries, only rebuild the one you just modified. This avoids recompiling the entire world each time.
+ 2. **Applications where performance doesn't matter much** (fast enough anyhow, or bound by something else, e.g. WebGL).
 
 # Overview of Dynamic Linking
 
@@ -67,11 +67,19 @@ At runtime, when you run the main module, if it sees `dynamicLibraries` on `Modu
 
 As mentioned earlier, system libraries are handled in a special way by the Emscripten linker, and in dynamic linking, only the main module is linked against system libraries. A possible issue is if a side module needs a system library that the main does not. If so, you'll get a runtime error. This section explains what to do to fix that.
 
-To get around this, you can build the main module with `EMCC_FORCE_STDLIBS=1` in the environment to force inclusion of all standard libs. A more refined approach is to build the side module with `-v` in order to see which system libs are actually needed - look for `including lib[...]` messages - and then building the main module with something like `EMCC_FORCE_STDLIBS=libcxxabi` (if you need libcxxabi). 
+To get around this, you can build the main module with `EMCC_FORCE_STDLIBS=1` in the environment to force inclusion of all standard libs. A more refined approach is to build the side module with `-v` in order to see which system libs are actually needed - look for `including lib[...]` messages - and then building the main module with something like `EMCC_FORCE_STDLIBS=libcxx,libcxxabi` (if you need those two libs). 
 
 # Miscellaneous Quirks
 
 The dynamic linking implementation utilizes some dynamic aspects of JavaScript, to keep things simple.
+
+## Emulated Function Pointers
+
+The cornerstone of Emscripten's dynamic linking is the use of emulated function pointers. You don't need to care about this detail, but if you do, it means that function tables are implemented **outside** of asm.js code. That means that function tables are just normal JavaScript arrays, and can be adjusted at runtime - which is necessary for dynamic linking.
+
+The downside is that asm.js is very good at optimizing its internal function tables, and we lose that benefit. We must also call out of asm.js for each indirect call (i.e., anything that goes through a function pointer, like a virtual method call), or any symbol provided by another module. This incurs runtime overhead.
+
+It might be interesting to experiment with compiling you code (both main and side modules) with `-s ASM_JS=2`. That disables the `"use asm"` string from being emitted, which means that browsers that detect it (which currently includes 3 of the 4 major browsers) will optimize differently. It is possible that if you do a great many cross-module calls, that not declaring the code as asm.js will make it run faster. However, if you do mostly pure computation inside of a module, this will probably make things slower. Experimenting and measuring on multiple browsers is a good idea.
 
 ## Dynamic Checks
 
