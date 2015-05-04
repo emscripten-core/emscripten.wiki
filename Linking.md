@@ -1,4 +1,4 @@
-Emscripten supports linking object files - containing LLVM bitcode - statically. This lets most build systems work with Emscripten (see [Building Projects](http://kripken.github.io/emscripten-site/docs/compiling/Building-Projects.html)).
+Emscripten supports linking object files - containing LLVM bitcode - statically. This lets most build systems work with Emscripten with little or no changes (see [Building Projects](http://kripken.github.io/emscripten-site/docs/compiling/Building-Projects.html)).
 
 In addition, Emscripten as of `1.32.2` has support for dynamic linking of JavaScript modules, described later below.
 
