@@ -1,6 +1,9 @@
 Emscripten supports linking object files - containing LLVM bitcode - statically. This lets most build systems work with Emscripten with little or no changes (see [Building Projects](http://kripken.github.io/emscripten-site/docs/compiling/Building-Projects.html)).
 
-In addition, Emscripten as of `1.32.2` has support for **dynamic** linking of JavaScript modules, described below.
+In addition, Emscripten as of `1.32.2` has support for **dynamic** linking of JavaScript modules. This has some limitations on the throughput of code that is dynamically linked together, so for best performance you should avoid it. However, dynamic linking is still very useful for two main use cases:
+
+ 1. **Fast iteration times during development.** Build your app to several libraries, only rebuild the one you just modified. This avoids recompiling the entire world each time.
+ 2. **Applications where performance doesn't matter much** (fast enough anyhow, or bound by something else, e.g. WebGL).
 
 # Background
 
@@ -20,10 +23,7 @@ An additional factor here is that Emscripten has "js libraries" - system librari
 
 A downside to this approach is that it means we have focused less on dynamic linking. Emscripten has experimented with it in several ways, and it has been hard to find a way to perform dynamic linking that is both fast and generates code that can run fast, given the web environent, how JavaScript works, and how asm.js is optimizable (in particular, asm.js function pointers cannot be shared with the outside, which prevents dynamic linking).
 
-Emscripten **does** support dynamic linking, but it comes with a cost, of code running more slowly. It might be just a little slower, or it might be a 2x slowdown, if you do a lot of cross-module calls. As a result, dynamic linking is only recommended for
-
- 1. **Fast iteration times during development.** Build your app to several libraries, only rebuild the one you just modified. This avoids recompiling the entire world each time.
- 2. **Applications where performance doesn't matter much** (fast enough anyhow, or bound by something else, e.g. WebGL).
+Emscripten **does** support dynamic linking, but it comes with a cost, of code running more slowly. It might be just a little slower, or it might be a 2x slowdown, if you do a lot of cross-module calls.
 
 # Overview of Dynamic Linking
 
