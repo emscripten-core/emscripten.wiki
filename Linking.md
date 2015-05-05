@@ -34,7 +34,7 @@ System libraries do utilize some more advanced linking features. For that reason
 1. **Main modules**, which have system libraries linked in.
 2. **Side modules**, which do not have system libraries linked in.
 
-A project should contain one main module. It can then be linked at runtime to multiple side modules. This model also makes other things simplier, like only the singleton main module has the general JavaScript enviroment setup code to connect to the web page and so forth; side modules contain just the pure compiled LLVM bitcode and nothing more.
+A project should contain **exactly one** main module. It can then be linked at runtime to multiple side modules. This model also makes other things simplier, like only the singleton main module has the general JavaScript enviroment setup code to connect to the web page and so forth; side modules contain just the pure compiled LLVM bitcode and nothing more.
 
 The one tricky aspect to this design is that a side module might need a system library that the main doesn't know about. See the section on system libraries, below, for how to handle that.
 
