@@ -34,6 +34,7 @@
 | [CaveExpress and CavePacker](http://caveproductions.org) | Free and open source 2D games (SDL2). |  |  |  | https://github.com/mgerhardy/caveexpress |
 | [GDevApp](https://gdevapp.com) | Webapp to create 2D games without programming. Based on open source [GDevelop](https://github.com/4ian/GD) project, ported to JS with Emscripten. |  |  |  | |
 | [EasyRPG Player HTML5 port](https://easy-rpg.org/jenkins/job/player-js/ws/easyrpg-player.html) | Port of the [EasyRPG Player](https://easy-rpg.org/) RPG Maker 2000/2003 games interpreter. |  |  |  |  |
+| [BrowserHack](http://coolwanglu.github.io/BrowserHack/) | Port of NetHack. |  |  |  |  |
 
 ### Graphics
 
