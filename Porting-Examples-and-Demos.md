@@ -128,9 +128,10 @@
 | [bb.js](http://coolwanglu.github.io/bb.js/) | Port of bb, the demo of aalib |  |  |  |  |
 | [aaWebCam](http://coolwanglu.github.io/aaWebCam/) | Render webcam using aalib |  |  |  |  |
 | [typespeed.js](http://coolwanglu.github.io/typespeed.js/) | Port of [typespeed](http://typespeed.sourceforge.net/) |  |  |  |  |
-| [glpk.js](https://github.com/jvail/glpk.js)| (partial) Port of GLPK ([GNU Linear Programming Kit](https://www.gnu.org/software/glpk/)) | jvail | 2014-09-10| |  |
-| [lmfit.js](https://github.com/jvail/lmfit.js) | Port of [lmfit](http://apps.jcns.fz-juelich.de/doku/sc/lmfit), a curve fitting library| jvail | 2014-09-10 |  |  |
+| [glpk.js](https://github.com/jvail/glpk.js)| (partial) Port of GLPK ([GNU Linear Programming Kit](https://www.gnu.org/software/glpk/)) | | | |  |
+| [lmfit.js](https://github.com/jvail/lmfit.js) | Port of [lmfit](http://apps.jcns.fz-juelich.de/doku/sc/lmfit), a curve fitting library| | |  |  |
 | [y4m.js](https://github.com/tufei/y4m.js) | Wrapper of [MJPEG Tools](http://mjpeg.sourceforge.net/), to support decoding of Y4M files| | |  |  |
+| [spatiasql.js](https://github.com/jvail/spatiasql.js) | Port of [SpatiaLite](https://www.gaia-gis.it/fossil/libspatialite/index), a spatial DBMS| | |  |  |
 
 ### Other Examples
 
