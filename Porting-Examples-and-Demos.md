@@ -11,11 +11,9 @@
 | [UNIGINE](http://crypt-webgl.unigine.com/) | Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/) |  |  |  |   |
 | [BananaBread](https://developer.mozilla.org/demos/detail/bananabread) | Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Project page [here](https://github.com/kripken/BananaBread/). |  |  |  |   |
 | [Torque 2D Demo] (http://stuff.cuppadev.co.uk/torque2d-web/) | An experimental port of the [Torque 2D] (https://github.com/GarageGames/Torque2D/wiki) game engine. [Blogpost] (http://www.cuppadev.co.uk/2013/12/torque2d-in-a-web-browser/) |  |  |  |    |
-| [Nextris] (http://cheez.lt3.us/) | [Blogpost] (http://forums.tigsource.com/index.php?PHPSESSID=ac8b82fe4fe042851a596440998648c5&topic=33268.msg885283) |  |  |  |   |
 | [Voxel Invaders](http://noctua-software.com/voxel-invaders/play) | [Blogpost](http://charlie137-2.blogspot.com/2013/01/voxel-invaders-ported-to-javascript.html) |  |  |  |    |
 | [Dune II](http://play-dune.com/) | Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II  |  |  |  |   |
 | [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) | A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/)) |  |  |  |    |
-| [Heriswap](http://soupeaucaillou.com/games/heriswap.html) | Port of a match-3 puzzle game |  |  |  |    |
 | [Ceferino](http://marco-c.github.com/ceferinoweb/) | Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)) |  |  |  |   |
 | [SuperTux](http://forandom.github.com/WebSupertux/) | Port of SuperTux by @forandom |  |  |  |   | 
 | [Transport Tycoon Deluxe](http://play-ttd.com/) | port of <a href="http://www.openttd.org/en/">OpenTTD</a> by caiiiycuk |  |  |  |  |
