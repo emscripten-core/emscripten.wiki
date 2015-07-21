@@ -120,6 +120,7 @@
 | [Boolector](https://github.com/jgalenson/research.js/tree/master/boolector)  | Port of the [Boolector](http://fmv.jku.at/boolector/) SMT solver |  |  |  |  |
 | [videoconverter.js](https://github.com/bgrins/videoconverter.js) | A port of the [FFmpeg](http://ffmpeg.org/) video utilities |  |  |  |  |
 | [audioconverter.js](https://github.com/sopel39/audioconverter.js) | The [FFmpeg](http://ffmpeg.org/) port with lame, vorbis and fdk-aac libraries for audio transcoding |  |  |  |  |
+| [ffmpeg.js](https://github.com/Kagami/ffmpeg.js) | Another port of the [FFmpeg](http://ffmpeg.org/) intended for WebM encoding |  |  |  |  |
 | [PDCurses](https://github.com/coolwanglu/PDCurses-emscripten) | Port of [PDCurses](http://pdcurses.sourceforge.net/) |  |  |  |  |
 | [astyle.js](https://github.com/tzikis/astyle.js) | Port of [Artistic Style](http://astyle.sourceforge.net/) | [sass.js](https://github.com/medialize/sass.js) | Port of [libsass](https://github.com/hcatlin/libsass) |  |  |
 | [epanet.js](http://epanet.de/js/) | Hydraulic analysis of water supply networks |  |  |  |  |
