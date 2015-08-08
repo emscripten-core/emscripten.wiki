@@ -39,6 +39,7 @@
 
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
+| [MeshLabJS](http://www.meshlabjs.net) | Pure client side version of the open source mesh processing system [MeshLab](http://meshlab.sourceforge.net) |   |   |   |   |
 | [Autodesk FormIt](http://autodeskformit.com/) | 3D conceptual design application **new!** |  |  |  |  |
 | [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html)  | OpenGL ES 2.0 rendering compiled to WebGL |  |  |  |  |
 | [Rawson.js](http://dev.tag.is/rawson.js/) | An experimental [Camera RAW](http://en.wikipedia.org/wiki/Raw_image_format) viewer in Javascript, based on an emscripten port of [dcraw.c](http://www.cybercom.net/~dcoffin/dcraw/) |  |  |  |  |
