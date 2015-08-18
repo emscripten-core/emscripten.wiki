@@ -24,9 +24,7 @@ For that reason, Emscripten's "object files" are simply LLVM bitcode. That bitco
 
 An additional factor here is that Emscripten has "js libraries" - system libraries written in JavaScript. Such system libraries are the way we access APIs on the web. It's also a convenient way for people to connect compiled code and handwritten code on the same page. Thus, Emscripten has two types of system libraries: containing LLVM bitcode, and containing JavaScript, unlike native platforms. This is another reason for Emscripten to handle system libraries in a special way, and in particular, in a way that lets it strip out as much of those js libraries as it can, leaving only what is actually used, and again, that works best in the context of statically linking a standalone app with no external dependencies.
 
-A downside to this approach is that it means we have focused less on dynamic linking. Emscripten has experimented with it in several ways, and it has been hard to find a way to perform dynamic linking that is both fast and generates code that can run fast, given the web environent, how JavaScript works, and how asm.js is optimizable (in particular, asm.js function pointers cannot be shared with the outside, which prevents dynamic linking).
-
-Emscripten **does** support dynamic linking, but it comes with a cost, of code running more slowly. It might be just a little slower, or it might be a 2x slowdown, if you do a lot of cross-module calls.
+A downside to this approach is that it means we have focused less on dynamic linking.
 
 # Overview of Dynamic Linking
 
@@ -74,17 +72,15 @@ As mentioned earlier, system libraries are handled in a special way by the Emscr
 
 To get around this, you can build the main module with `EMCC_FORCE_STDLIBS=1` in the environment to force inclusion of all standard libs. A more refined approach is to build the side module with `-v` in order to see which system libs are actually needed - look for `including lib[...]` messages - and then building the main module with something like `EMCC_FORCE_STDLIBS=libcxx,libcxxabi` (if you need those two libs). 
 
-# Miscellaneous Quirks
+# Performance
 
-The dynamic linking implementation utilizes some dynamic aspects of JavaScript, to keep things simple.
+Emscripten's dynamic linking typically causes a **5-10%** slowdown, in good conditions.
 
-## Emulated Function Pointers
+We need to work around the fact that function pointer calls in asm.js cannot call out of the module. To relax that limitation, we use Emscripten's emulated function pointers option, which implements function tables *outside* of asm.js code, in a single shared area for all the modules. This makes cross-module calls work, but they aren't fast. To speed them up, we have a fast-path if the function pointer call is in the **current** module. If so, we use a local copy of the function tables, which is much more efficient.
 
-The cornerstone of Emscripten's dynamic linking is the use of emulated function pointers. You don't need to care about this detail, but if you do, it means that function tables are implemented **outside** of asm.js code. That means that function tables are just normal JavaScript arrays, and can be adjusted at runtime - which is necessary for dynamic linking.
+This means that performance will be best if you minimize the amount of calls between modules, and in particular of function pointer calls between modules. In the worst case, if all calls are cross-module, then the slowdown can be very large, perhaps running half as fast. But, if you design the modules so most calls are inside the same module, the 5-10% figure should be achievable (that number was measured on box2d and bullet, which should be fairly realistic C++ codebases, including virtual calls and so forth).
 
-The downside is that asm.js is very good at optimizing its internal function tables, and we lose that benefit. We must also call out of asm.js for each indirect call (i.e., anything that goes through a function pointer, like a virtual method call), or any symbol provided by another module. This incurs runtime overhead.
-
-It might be interesting to experiment with compiling you code (both main and side modules) with `-s ASM_JS=2`. That disables the `"use asm"` string from being emitted, which means that browsers that detect it (which currently includes 3 of the 4 major browsers) will optimize differently. It is possible that if you do a great many cross-module calls, that not declaring the code as asm.js will make it run faster. However, if you do mostly pure computation inside of a module, this will probably make things slower. Experimenting and measuring on multiple browsers is a good idea.
+# Miscellaneous Notes
 
 ## Dynamic Checks
 
