@@ -2,7 +2,7 @@ Emscripten supports linking object files - containing LLVM bitcode - statically.
 
 In addition, Emscripten as of `1.32.2` has support for **dynamic** linking of JavaScript modules. This reduces throughput a little, so for best performance you should avoid it. However, the slowdown should be small, and can be reduced with proper design of the modules, see below for details.
 
-Dynamic linking is particularly useful for two main use cases:
+Dynamic linking is particularly useful for three main use cases:
 
  1. **Fast iteration times during development.** Build your app to several libraries, only rebuild the one you just modified. This avoids recompiling the entire world each time.
  2. **Applications where some code changes more than other code.** For example, you might build a core game engine once, then build some game-specific code separately, and link them dynamically. The split can be helpful if you download the core engine only once, but have multiple game-specific code modules (different games, or game updates).
