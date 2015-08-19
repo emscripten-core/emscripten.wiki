@@ -80,13 +80,13 @@ We need to work around the fact that function pointer calls in asm.js cannot cal
 
 This means that performance will be best if you minimize the amount of calls between modules, and in particular of function pointer calls between modules. In the worst case, if all calls are cross-module, then the slowdown can be very large, perhaps running half as fast. But, if you design the modules so most calls are inside the same module, the 5-10% figure should be achievable (that number was measured on box2d and bullet, which should be fairly realistic C++ codebases, including virtual calls and so forth).
 
-# Miscellaneous Notes
-
-## Code Size
+# Code Size
 
 By default, main modules disable dead code elimination. That means that all the code compiled remains in the output, including all system libraries linked in, and also all the JS library code.
 
 That is the default behavior since it is the least surprising. But it is also possible to use normal dead code elimination, by building with `-s MAIN_MODULE=2` (instead of 1). In that mode, the main module is built normally, with no special behavior for keeping code alive. It is then your responsibility to make sure that code that side modules need is kept alive. You can do this in the usual ways, like adding to `EXPORTED_FUNCTIONS`. See `other.test_minimal_dynamic` for an example of this in action.
+
+# Miscellaneous Notes
 
 ## Dynamic Checks
 
