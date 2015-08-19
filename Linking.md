@@ -6,7 +6,7 @@ Some use cases where dynamic linking can be useful:
 
  1. **Fast iteration times during development.** Build your app to several libraries, only rebuild the one you just modified. This avoids recompiling the entire world each time.
  2. **Applications where some code changes more than other code.** For example, you might build a core game engine once, then build some game-specific code separately, and link them dynamically. The split can be helpful if you download the core engine only once, but have multiple game-specific code modules (different games, or game updates).
- 3. **Avoiding Chrome memory issues with a single large asm.js module.** There is a [known issue on Chrome](https://code.google.com/p/chromium/issues/detail?id=417697#c40) where compiling a single big codebase can run out of memory. Splitting the codebase up into smaller parts can work around this limitation (but hopefully it will be fixed in the browser).
+ 3. **Avoiding Chrome memory issues with a single large asm.js module.** There is a [known issue on Chrome](https://code.google.com/p/chromium/issues/detail?id=417697) where compiling a single big codebase can run out of memory. Splitting the codebase up into smaller parts can work around this limitation (but hopefully it will be fixed in the browser).
 
 # Background
 
