@@ -82,6 +82,12 @@ This means that performance will be best if you minimize the amount of calls bet
 
 # Miscellaneous Notes
 
+## Code Size
+
+By default, main modules disable dead code elimination. That means that all the code compiled remains in the output, including all system libraries linked in, and also all the JS library code.
+
+That is the default behavior since it is the least surprising. But it is also possible to use normal dead code elimination, by building with `-s MAIN_MODULE=2` (instead of 1). In that mode, the main module is built normally, with no special behavior for keeping code alive. It is then your responsibility to make sure that code that side modules need is kept alive. You can do this in the usual ways, like adding to `EXPORTED_FUNCTIONS`. See `other.test_minimal_dynamic` for an example of this in action.
+
 ## Dynamic Checks
 
 Native linkers generally only run code when all symbols are resolved. Emscripten's dynamic linker hooks up symbols to unresolved references to those symbols **dynamically**. As a result, we don't check if any symbols remain unresolved, and code can start to run even if there are. It will run successfully if they are not called in practice. If they are, you will get a runtime error. What went wrong should be clear from the stack trace (in an unminified build); building with `-s ASSERTIONS=1` can help some more.
