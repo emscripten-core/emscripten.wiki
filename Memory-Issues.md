@@ -12,4 +12,4 @@ Possible mitigations:
  * Reduce compilation memory by running some code in the Emterpreter (make sure to sure to use `EMTERPRETIFY_FILE` as well). But, this makes the interpreted code much slower.
  * Use `SPLIT_MEMORY`, to not require a single big typed array, and not require it all up front. But, this makes code run much slower.
 
-Some of the possible mitigations decrease speed. You might want to make two builds, a normal one, and a slower-but-more-likely-to-work one, and if the first fails, you can use e.g. a cookie to suggest the user try the alternate build.
+Some of the possible mitigations decrease speed. You might want to make two builds, a normal one, and a slower-but-more-likely-to-work one, and if the first fails, you can detect that using a cookie and then suggest the user try the alternate build.
