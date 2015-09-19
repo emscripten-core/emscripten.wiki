@@ -77,6 +77,7 @@
 | [mruby](http://joshnuss.github.io/mruby-web-irb/) | Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language |  |  |  |  |
 |[Python, Ruby, Lua](http://repl.it)|The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript ([Older Python demo](http://syntensity.com/static/python.html) ) |  |  |  |  |
 | [Perl](http://themucker.github.io/plu/) | Port of (micro)perl-5.16.3 |  |  |  |  |
+| [pypy.js] | JIT Python Interpretor |[Ryan Kelly](https://www.rfk.id.au/blog/entry/pypy-js-first-steps/) | [github](https://github.com/pypyjs/pypyjs) | [Homepage](http://pypyjs.org/) |
 
 ### Tutorials
 
