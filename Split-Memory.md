@@ -2,7 +2,7 @@ Split memory is a compilation mode that splits the normal single typed array of 
 
 # Benefits
 
- * Each chunk of memory is a separate allocation from the browser. That means that applications can use more memory, without worrying about issues with memory fragmentation. For example, 2GB of memory can often be allocated in this mode, while [1GB is otherwise often the limit](https://code.google.com/p/chromium/issues/detail?id=533580).
+ * Each chunk of memory is a separate allocation from the browser. That means that applications can use more memory, without worrying about issues with memory fragmentation. For example, 2GB of memory can reliably be allocated in this mode (if the machine has that memory), while [1GB is otherwise often the limit](https://code.google.com/p/chromium/issues/detail?id=533580), and even [512MB can be unreliable](https://code.google.com/p/chromium/issues/detail?id=394591).
  * Each chunk of memory can be allocated from the browser when actually needed, and can be freed when no longer required. This allows much more flexible memory usage, not taking up memory that is not actually required (+- the chunk size).
 
 # Model
