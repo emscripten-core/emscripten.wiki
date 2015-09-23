@@ -19,6 +19,6 @@ However, code that we do **not** see at compile time cannot be fixed. If you hav
 
 # Performance
 
-Each memory access must first find the right slice of memory, which adds significant overhead. Also, this code generation mode is not asm.js-compatible. There is therefore a significant slowdown, around 2.5x on Firefox and 5.0x on Chrome.
-
-Larger chunk sizes generally run more efficiently.
+Each memory access must first find the right slice of memory, which adds significant overhead. Also, this code generation mode is not asm.js-compatible. There is therefore a significant slowdown. The slowdown depends on the chunk sizes, it is generally lower for larger ones (around 2.5x on Firefox and 5.0x on Chrome). As non-asm.js, this code is harder to optimize and more variable, so you may see inconsistent performance, see e.g. these bugs:
+ * https://code.google.com/p/v8/issues/detail?id=4434
+ * https://bugzilla.mozilla.org/show_bug.cgi?id=1205427
