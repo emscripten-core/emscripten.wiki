@@ -1,10 +1,14 @@
-Games not running due to memory issues appears to be mostly an issue in Chrome, e.g.
+Games not running due to memory issues appears to be mostly an issue in Chrome, e.g. these bug reports
 
  * https://code.google.com/p/chromium/issues/detail?id=533580
  * https://code.google.com/p/chromium/issues/detail?id=533648
  * https://code.google.com/p/chromium/issues/detail?id=417697
 
-Possible mitigations:
+and these general observations:
+
+ * http://blog.jellybtn.com/2015/08/16/porting-your-game-to-webgl-chapter-2/
+
+# Possible mitigations
 
  * **Make sure to fully optimize the build** (`-Oz`, `-O3` or `-Os`, for example); unoptimized or less-optimized builds take a lot more effort to run.
  * **Use the lowest possible `TOTAL_MEMORY`.** In particular 32-bit Chrome seems to have a hard limit at 1GB, so if you can use just a little less like 950MB, that can work.
