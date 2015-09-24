@@ -10,7 +10,6 @@ and these general observations:
  * Unity WebGL forums
   * http://forum.unity3d.com/threads/currently-supported-browsers.355687/
   * http://forum.unity3d.com/threads/webgl-app-cause-chrome-crash-unity-5-2-0f3.353945/
-  * http://forum.unity3d.com/threads/webgl-on-chrome-vs-firefox.353078/
 
 # Possible mitigations
 
