@@ -4,6 +4,7 @@ Split memory is a compilation mode that splits the normal single typed array of 
 
  * Each chunk of memory is a separate allocation from the browser. That means that applications can use more memory, without worrying about issues with memory fragmentation. For example, 2GB of memory can reliably be allocated in this mode (if the machine has that memory), while [1GB is otherwise often the limit](https://code.google.com/p/chromium/issues/detail?id=533580), and even [512MB can be unreliable](https://code.google.com/p/chromium/issues/detail?id=394591).
  * Each chunk of memory can be allocated from the browser when actually needed, and can be freed when no longer required. This allows much more flexible memory usage, not taking up memory that is not actually required (+- the chunk size).
+ * Existing data can be accessed as if it were in normal memory, my allocating a chunk with that data, and thereby avoiding copying the data into memory first, which is necessary with asm.js. See the section "Allocating a chunk with existing data"
 
 # Model
 
@@ -22,3 +23,18 @@ However, code that we do **not** see at compile time cannot be fixed. If you hav
 Each memory access must first find the right slice of memory, which adds significant overhead. Also, this code generation mode is not asm.js-compatible. There is therefore a significant slowdown. The slowdown depends on the chunk sizes, it is generally lower for larger ones (around 2.5x on Firefox and 5.0x on Chrome). As non-asm.js, this code is harder to optimize and more variable, so you may see inconsistent performance, see e.g. these bugs:
  * https://code.google.com/p/v8/issues/detail?id=4434
  * https://bugzilla.mozilla.org/show_bug.cgi?id=1205427
+
+# Allocating a chunk with existing data
+
+Each chunk of split memory has its own buffer of data, and you can in fact use an existing buffer, as shown here:
+
+````
+var success = allocateSplitChunk(2, existingBuffer);
+assert(success);
+var base = SPLIT_MEMORY*2; // each chunk is size SPLIT_MEMORY, so chunk 2 begins at 2*that value
+var read = HEAP8[p + 10]; // reads from offset 10 in existingBuffer!
+````
+
+This works both on handwritten JS as in that example (assuming the code is seen at compile time, see "non-compiled code" above), and in normal compiled code. Basically, the existing buffer is "mapped" into the normal linear memory the program sees.
+
+Note that `allocateSplitChunk` returns whether it succeeded, as the chunk might already be used. You can check the `buffers` array to see which locations are free.
