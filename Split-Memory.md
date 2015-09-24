@@ -32,7 +32,7 @@ Each chunk of split memory has its own buffer of data, and you can in fact use a
 var success = allocateSplitChunk(2, existingBuffer);
 assert(success);
 var base = SPLIT_MEMORY*2; // each chunk is size SPLIT_MEMORY, so chunk 2 begins at 2*that value
-var read = HEAP8[p + 10]; // reads from offset 10 in existingBuffer!
+var read = HEAP8[base + 10]; // reads from offset 10 in existingBuffer!
 ````
 
 This works both on handwritten JS as in that example (assuming the code is seen at compile time, see "non-compiled code" above), and in normal compiled code. Basically, the existing buffer is "mapped" into the normal linear memory the program sees.
