@@ -1,10 +1,10 @@
-Games not running due to memory issues appears to be mostly an issue in Chrome, e.g. these bug reports
+There are a bunch of known memory issues with running in Chrome,
 
  * https://code.google.com/p/chromium/issues/detail?id=533580
  * https://code.google.com/p/chromium/issues/detail?id=533648
  * https://code.google.com/p/chromium/issues/detail?id=417697
 
-and these general observations:
+See also these general observations:
 
  * http://blog.jellybtn.com/2015/08/16/porting-your-game-to-webgl-chapter-2/
  * Unity WebGL forums
