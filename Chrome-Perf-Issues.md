@@ -4,7 +4,7 @@ asm.js has a memory growth option (`-s ALLOW_MEMORY_GROWTH=1` in emcc), which is
 
 https://code.google.com/p/v8/issues/detail?id=3907
 
-**Workaround:** Disable asm.js validation, by removing `"use asm"` manually or building with `-s ASM_JS=2`. **Downside:** Disabling asm.js makes the game run slower in other browsers.
+**Workaround:** Disable asm.js validation, by removing `"use asm"` manually or building with `-s ASM_JS=2`. **Downside:** Disabling asm.js makes the game run slower in almost all browsers (at least Chrome, Firefox and Edge).
 
 # Float32
 
