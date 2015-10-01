@@ -13,7 +13,7 @@ For more background on the Emterpreter, see
 
 To use the Emterpreter, build with `-s EMTERPRETIFY=1`. This runs all code in the interpreter by default. You can also use the `EMTERPRETIFY_BLACKLIST` option to specify the only methods **not** to be interpreted, or `EMTERPRETIFY_WHITELIST` to specify the only methods that **are** to be interpreted.
 
-You can optionally use `-s 'EMTERPRETIFY_FILE="data.binary"'` to store the emterpreter bytecode in a file (called `data.binary` in this example). Otherwise, the default is to store the bytecode in the JS file itself, which is very inefficient for binary data. For small amounts of bytecode it is fine, but for large applications you should really used a file (you should receive a warning when building a large application without this option).
+You can optionally use `-s 'EMTERPRETIFY_FILE="data.binary"'` to store the emterpreter bytecode in a file (called `data.binary` in this example). Otherwise, the default is to store the bytecode in the JS file itself, which is very inefficient for binary data. For small amounts of bytecode it is fine, but for large applications you should really use a file, otherwise code size and startup can be bad (you should receive a warning when building a large application without this option).
 
 As usual, you can grep the `tests/` folder for examples of emterpreter usage in the test suite (search for `EMTERPRETIFY`).
 
