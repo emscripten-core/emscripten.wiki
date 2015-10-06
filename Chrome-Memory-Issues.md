@@ -3,6 +3,7 @@ There are a bunch of known memory issues with running in Chrome,
  * https://code.google.com/p/chromium/issues/detail?id=533580
  * https://code.google.com/p/chromium/issues/detail?id=533648
  * https://code.google.com/p/chromium/issues/detail?id=417697
+ * https://code.google.com/p/v8/issues/detail?id=4392
 
 See also these general observations:
 
