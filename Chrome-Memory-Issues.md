@@ -25,4 +25,4 @@ See also these general observations:
 
 Some of the possible mitigations decrease speed. You might want to make two builds, a normal one, and a slower-but-more-likely-to-work one, and if the first fails, you can detect that using a cookie and then suggest the user try the alternate build.
 
-See also [Chrome-Perf-Issues] for performance problems on Chrome, which may interact with the problems here.
+See also [[Chrome-Perf-Issues]] for performance problems on Chrome, which may interact with the problems here.
