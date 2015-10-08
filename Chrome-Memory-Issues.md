@@ -4,6 +4,7 @@ There are a bunch of known memory issues with running in Chrome,
  * https://code.google.com/p/chromium/issues/detail?id=533648
  * https://code.google.com/p/chromium/issues/detail?id=417697
  * https://code.google.com/p/v8/issues/detail?id=4392
+  * Improvements on Canary noticed on [Unity forums](http://forum.unity3d.com/threads/memory-issues-in-chrome-try-canary.358002/)
  * https://code.google.com/p/chromium/issues/detail?id=394591
 
 See also these general observations:
