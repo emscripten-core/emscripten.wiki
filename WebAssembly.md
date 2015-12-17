@@ -1,8 +1,13 @@
-WebAssembly is a new binary format for executing code on the web. See [these slides](https://kripken.github.io/talks/wasm.html) for an overview, and for Emscripten's plans in this area. In general
+WebAssembly is a new binary format for executing code on the web. The overall plan is
 
+ * Once browsers support WebAssembly, that will allow much faster start times (small download, much faster parsing) for Emscripten projects.
  * Emscripten will support compiling to WebAssembly with a compiler flag, so it'll be easy for projects to switch between WebAssembly and the current asm.js mode.
- * Once browsers support WebAssembly, that will allow much faster start times (small download, much faster parsing).
  * [Binaryen](https://github.com/WebAssembly/binaryen) is a new C++ library for WebAssembly that will help Emscripten in this area. It's being written as a separate project so others can use it too.
+
+For more background, see
+
+ * [these slides](https://kripken.github.io/talks/wasm.html) and
+ * [this blogpost](https://hacks.mozilla.org/2015/12/compiling-to-webassembly-its-happening/).
 
 # Testing WebAssembly now
 
