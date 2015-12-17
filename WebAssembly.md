@@ -6,13 +6,17 @@ WebAssembly is a new binary format for executing code on the web. See [these sli
 
 # Testing WebAssembly now
 
+## Setup
+
+You need to get [Binaryen](https://github.com/WebAssembly/binaryen), and build it, by running `build.sh`. Note that it needs `em++` to be in the path, so it can find Emscripten.
+
 ## Current asm.js backend + Binaryen's asm2wasm
 
-Build with `-s 'BINARYEN="..path-to-binaryen.."'`. That will make it use Binaryen to compile the Emscripten asm.js output to WebAssembly, and also emcc will include wasm.js to run that WebAssembly for you when you run the program. 
+Build with `-s 'BINARYEN="..path-to-binaryen.."'`, where you place the full path to Binaryen's top directory. That will make `emcc/em++` use Binaryen to compile the Emscripten asm.js output to WebAssembly, and also emcc will include wasm.js to run that WebAssembly for you when you run the program. 
 
-This is in an interpreter, so it is slow and just for testing purposes for now.
+This is in an interpreter, so it is slow and just for testing purposes for now. It's useful for us to make sure the Emscripten is ready for WebAssembly when browsers are, and you can also use it to check if your codebase works (but at this early stage, expect changes in WebAssembly, so breakage will happen).
 
-This option should mostly just work now, it passes the test suite. However, it will only really be useful once browsers can run the code at full speed.
+This option should mostly just work now, it passes the test suite. However, as already mentioned it will only really be useful once browsers can run the code at full speed. But once that happens, this same option will be used, and the exact same builds should work - the only difference is the build will detect native browser support for WebAssembly, and use that instead of the interpreter.
 
 ## New WebAssembly backend + Binaryen's s2wasm
 
