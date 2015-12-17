@@ -8,7 +8,7 @@ WebAssembly is a new binary format for executing code on the web. See [these sli
 
 ## Setup
 
-You need to get [Binaryen](https://github.com/WebAssembly/binaryen), and build it, by running `build.sh`. Note that it needs `em++` to be in the path, so it can find Emscripten.
+You need to get [Binaryen](https://github.com/WebAssembly/binaryen), and build it, by running `build.sh`. Note that it needs `em++` to be in the path, so it can find Emscripten. (When things get more stable, we'll bundle Binaryen into Emscripten, so you won't need to do this; but right now, things are changing fast.)
 
 ## Current asm.js backend + Binaryen's asm2wasm
 
