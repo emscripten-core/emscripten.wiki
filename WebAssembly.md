@@ -20,7 +20,7 @@ This option should mostly just work now, it passes the test suite. However, as a
 
 ## New WebAssembly backend + Binaryen's s2wasm
 
-The new LLVM backend being developed for WebAssembly is not yet ready, but you can already test it. Compile this program:
+The new LLVM backend being developed for WebAssembly is not yet ready, but you can already test it! Compile this program:
 
 ````
 #include <emscripten.h>
