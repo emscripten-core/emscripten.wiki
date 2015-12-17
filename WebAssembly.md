@@ -14,7 +14,7 @@ You need to get [Binaryen](https://github.com/WebAssembly/binaryen), and build i
 
 Build with `-s 'BINARYEN="..path-to-binaryen.."'`, where you place the full path to Binaryen's top directory. That will make `emcc/em++` use Binaryen to compile the Emscripten asm.js output to WebAssembly, and also emcc will include wasm.js to run that WebAssembly for you when you run the program. 
 
-This is in an interpreter, so it is slow and just for testing purposes for now. It's useful for us to make sure the Emscripten is ready for WebAssembly when browsers are, and you can also use it to check if your codebase works (but at this early stage, expect changes in WebAssembly, so breakage will happen).
+This is in an interpreter, so it is slow and just for testing purposes for now, but it is useful for us to make sure that Emscripten is ready for WebAssembly when browsers are. And you can also use it to check if your codebase works (but at this early stage, expect changes in WebAssembly, so breakage will happen).
 
 This option should mostly just work now, it passes the test suite. However, as already mentioned it will only really be useful once browsers can run the code at full speed. But once that happens, this same option will be used, and the exact same builds should work - the only difference is the build will detect native browser support for WebAssembly, and use that instead of the interpreter.
 
