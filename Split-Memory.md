@@ -6,9 +6,9 @@ Split memory is an **experimental** compilation mode that splits the normal sing
 
 # Benefits
 
- * Each chunk of memory is a separate allocation from the browser. That means that applications can use more memory, without worrying about issues with memory fragmentation. For example, 2GB of memory can reliably be allocated in this mode (if the machine has that memory), while [1GB is otherwise often the limit](https://code.google.com/p/chromium/issues/detail?id=533580), and even [512MB can be unreliable](https://code.google.com/p/chromium/issues/detail?id=394591).
- * Each chunk of memory can be allocated from the browser when actually needed, and can be freed when no longer required. This allows much more flexible memory usage, not taking up memory that is not actually required (+- the chunk size).
- * Existing data can be accessed as if it were in normal memory, my allocating a chunk with that data, and thereby avoiding copying the data into memory first, which is necessary with asm.js. See the section "Allocating a chunk with existing data"
+ * Each chunk of memory is a separate allocation from the browser. That means that 32-bit browsers can use more memory, without worrying about issues with memory fragmentation. For example, 2GB of memory can reliably be allocated in this mode (if the machine has that memory), while [1GB is otherwise often the limit](https://code.google.com/p/chromium/issues/detail?id=533580), and even [512MB can be unreliable](https://code.google.com/p/chromium/issues/detail?id=394591). Note however that this is almost not an issue on 64-bit browsers, which are currently becoming the norm.
+ * Each chunk of memory can be allocated from the browser when actually needed, and can be freed when no longer required. This reduces the problem of fragmentation which memory growth can encounter.
+ * Existing data can be accessed as if it were in normal memory, by allocating a chunk with that data, and thereby avoiding copying the data into memory first, which is necessary with asm.js. See the section "Allocating a chunk with existing data"
 
 # Model
 
