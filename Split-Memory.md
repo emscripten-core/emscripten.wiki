@@ -1,4 +1,8 @@
-Split memory is a compilation mode that splits the normal single typed array of memory into multiple chunks. It is a non-asm.js mode, enabled by building with `-s SPLIT_MEMORY=N` where `N` is the chunk size.
+Split memory is an **experimental** compilation mode that splits the normal single typed array of memory into multiple chunks. It is a non-asm.js mode, enabled by building with `-s SPLIT_MEMORY=N` where `N` is the chunk size.
+
+**Warning**: As just mentioned, this is an experimental mode. It is has not been much optimized, and was done mostly as a research experiment. In practice, almost all the memory benefits of this mode - not using a fixed memory size - can be achieved with memory growth in normal Emscripten output (the main downside is that it then depends on the malloc implementation to not fragment too much). Memory growth will be much faster than this mode, even without asm.js optimizations.
+
+**Note**: For the future, WebAssembly will have memory growth from 1.0, meaning it will have full asm.js-like speed (or better) with an adjustable memory size. There is also an intention to add `madvise`-like capabilities, which would remove most of the problem of fragmentation as well, later on.
 
 # Benefits
 
