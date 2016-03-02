@@ -19,7 +19,7 @@ You need to get [Binaryen](https://github.com/WebAssembly/binaryen). Build it ac
 
 ## Current asm.js backend + Binaryen's asm2wasm
 
-Build with `-s 'BINARYEN="..path-to-binaryen.."'`, where you place the full path to Binaryen's top directory. That will make `emcc/em++` use Binaryen to compile the Emscripten asm.js output to WebAssembly, and also emcc will include wasm.js to run that WebAssembly for you when you run the program. 
+Build with `-s BINARYEN=1`, and make sure your `~/.emscripten` file has `BINARYEN_ROOT = '..'`, where you place the full path to Binaryen's top directory. That will make `emcc/em++` use Binaryen to compile the Emscripten asm.js output to WebAssembly, and also emcc will include wasm.js to run that WebAssembly for you when you run the program. 
 
 This is in an interpreter, so it is slow and just for testing purposes for now, but it is useful for us to make sure that Emscripten is ready for WebAssembly when browsers are. And you can also use it to check if your codebase works (but at this early stage, expect changes in WebAssembly, so breakage will happen).
 
@@ -41,7 +41,7 @@ int main() {
 with this command (make sure to use Emscripten 1.35.14 or later):
 
 ````
-EMCC_WASM_BACKEND=1 emcc file.cpp -o file.js -s ‘BINARYEN=”path-to-binaryen”’ -O1 -s ONLY_MY_CODE=1
+EMCC_WASM_BACKEND=1 emcc file.cpp -o file.js -s BINARYEN=1 -O1 -s ONLY_MY_CODE=1
 ````
 
 The two extra options at the end are needed to work around current limitations of the WebAssembly backend itself. Those limitations are also why we can’t call printf in this “hello world” program. But support for Emscripten’s EM_ASM (a simple way to execute JavaScript from compiled C and C++) is already in place, so when main() is called it will run that JavaScript and the program will emit “hello, world!”.
