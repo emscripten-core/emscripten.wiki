@@ -40,4 +40,4 @@ emcc [..args..] -s BINARYEN=1 -s 'BINARYEN_SCRIPTS="spidermonkify.py"'
 
 The steps in the previous section all use Binaryen's `asm2wasm` tool to compile asm.js to WebAssembly. This option should fairly well, as it passes the passes the test suite. However, you should still expect issues here and there.
 
-However, there is a new LLVM backend being developed for WebAssembly. It will eventually provide better results, but is not yet ready, see [the new wasm backend web page](New-WebAssembly-Backend).
+There is a new LLVM backend being developed for WebAssembly. It will eventually provide better results, but is not yet ready, see [the new wasm backend web page](New-WebAssembly-Backend).
