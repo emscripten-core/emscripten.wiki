@@ -9,21 +9,38 @@ For more background, see
  * [these slides](https://kripken.github.io/talks/wasm.html) and
  * [this blogpost](https://hacks.mozilla.org/2015/12/compiling-to-webassembly-its-happening/).
 
-# Testing WebAssembly now
+# Building WebAssembly now
 
 ## Setup
 
-You need to get [Binaryen](https://github.com/WebAssembly/binaryen). Build it according to the instructions there.
+Things are still in progress, so the processing for building WebAssembly is not yet fully optimized. When things get more stable, we'll bundle Binaryen into Emscripten, etc., so things will be a lot easier. For now, here are the current steps:
 
-(When things get more stable, we'll bundle Binaryen into Emscripten, so you won't need to do this; but right now, things are changing fast.)
+ * Get [Binaryen](https://github.com/WebAssembly/binaryen), and build it according to the instructions there.
+ * Get emscripten's `incoming` branch.
+ * Define `BINARYEN_ROOT` in your `~/.emscripten` file to point to Binaryen (run `emcc` once if you never have, to generate that file).
+
+If you want to run programs in a compiled WebAssembly interpreter, you can then do
+
+````
+emcc [..args..] -s BINARYEN=1
+````
+
+If you also want to run using the current WIP native WebAssembly support in browsers, you also need to
+
+ * Get [mozilla-inbound](https://developer.mozilla.org/en-US/docs/Mozilla/Developer_guide/Source_Code/Mercurial#mozilla-inbound_(used_for_landing_your_patches)) and build the JS engine under `js/src`. That provides a tool to build text to binary.
+ * Make sure `SPIDERMONKEY_ENGINE` in `~/.emscripten` points to the js shell that was built.
+
+If you want to run programs in a compiled WebAssembly interpreter, you can then do
+
+````
+emcc [..args..] -s BINARYEN=1 -s 'BINARYEN_SCRIPTS="spidermonkify.py"'
+````
 
 ## Current asm.js backend + Binaryen's asm2wasm
 
-Build with `-s BINARYEN=1`, and make sure your `~/.emscripten` file has `BINARYEN_ROOT = '..'`, where you place the full path to Binaryen's top directory. That will make `emcc/em++` use Binaryen to compile the Emscripten asm.js output to WebAssembly, and also emcc will include wasm.js to run that WebAssembly for you when you run the program. 
+The steps in the previous section all use Binaryen's `asm2wasm` tool to compile asm.js to WebAssembly.
 
-This is in an interpreter, so it is slow and just for testing purposes for now, but it is useful for us to make sure that Emscripten is ready for WebAssembly when browsers are. And you can also use it to check if your codebase works (but at this early stage, expect changes in WebAssembly, so breakage will happen).
-
-This option should mostly just work now, it passes the test suite. However, as already mentioned it will only really be useful once browsers can run the code at full speed. But once that happens, this same option will be used, and the exact same builds should work - the only difference is the build will detect native browser support for WebAssembly, and use that instead of the interpreter.
+This option should fairly well, as it passes the passes the test suite. However, you should still expect issues here and there.
 
 ## New WebAssembly backend + Binaryen's s2wasm
 
