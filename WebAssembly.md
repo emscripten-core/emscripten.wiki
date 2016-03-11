@@ -30,11 +30,13 @@ If you also want to run using the current WIP native WebAssembly support in brow
  * Get [mozilla-inbound](https://developer.mozilla.org/en-US/docs/Mozilla/Developer_guide/Source_Code/Mercurial#mozilla-inbound_(used_for_landing_your_patches)) and build the JS engine under `js/src`. That provides a tool to build text to binary.
  * Make sure `SPIDERMONKEY_ENGINE` in `~/.emscripten` points to the js shell that was built.
 
-If you want to run programs in a compiled WebAssembly interpreter, you can then do
+and then build with
 
 ````
 emcc [..args..] -s BINARYEN=1 -s 'BINARYEN_SCRIPTS="spidermonkify.py"'
 ````
+
+The extra steps for native WebAssembly support are needed because the binary format is still in flux, and Binaryen's binary output is not identical to browsers. At the time of writing this, you should be able to use the SpiderMonkey binary tools or [sexpr-wasm-prototype](https://github.com/WebAssembly/sexpr-wasm-prototype), and things should work in both Firefox and Chrome. However, until the binary format is finalized, and support for it is complete, there will be times when things don't work right.
 
 ## New WebAssembly backend + Binaryen's s2wasm
 
