@@ -48,7 +48,7 @@ By default, it will try native support, and if not present, it will load a `.was
 
  * `wasm-native`: Use native binary wasm support in the browser.
  * `wasm-s-parser`: Load a `.wast`, which contains wasm in s-expression format, and interpret it.
- * `wasm-binary`: Load a `.wasm`, which contains wasm in binary format and interpreter it.
+ * `wasm-binary`: Load a `.wasm`, which contains wasm in binary format, and interpret it.
  * `asm2wasm`: Load `.asm.js`, compile to wasm on the fly, and interpret that.
  * `just-asm`: Load `.asm.js` and just run it, no wasm. Useful for comparisons.
 
