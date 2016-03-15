@@ -42,7 +42,7 @@ The extra steps for native WebAssembly support are needed because the binary for
 
 ## Binaryen methods
 
-When using Binaryen with Emscripten, it can load the compiled code using one of several *methods*. By setting `-s BINARYEN_METHOD='..'` you can specify those methods, as a comma-separated list. It will try them one by one, which allows fallbacks.
+When using Binaryen with Emscripten, it can load the compiled code using one of several *methods*. By setting `-s BINARYEN_METHOD='..'` you can specify those methods, as a comma-separated list (note: on the commandline you might need to quote twice, `-s "BINARYEN_METHOD='..'"`). It will try them one by one, which allows fallbacks.
 
 By default, it will try native support, and if not present, it will load a `.wast` and run that the polyfill interpreter. This is the same as if you specify `native-wasm,wasm-s-parser`. The full list of methods is
 
@@ -54,7 +54,7 @@ By default, it will try native support, and if not present, it will load a `.was
 
 For more details, see `src/js/wasm.js-post.js` in the Binaryen repo. The function `integrateWasmJS` is where all the integration between JavaScript and WebAssembly happens.
 
-Note that the methods you specify affect what is emmitted. For example, `-s BINARYEN_METHOD='native-wasm,just-asm'` will try native support, and if that fails, will use asm.js. This avoids using the WebAssembly polyfill interpreter in both cases, so the interpreter won't be linked in to your code.
+Note that the methods you specify affect what is emmitted. For example, `-s "BINARYEN_METHOD='native-wasm,just-asm'"` will try native support, and if that fails, will use asm.js. This avoids using the WebAssembly polyfill interpreter in both cases, so the interpreter won't be linked in to your code.
 
 ## New WebAssembly backend + Binaryen's s2wasm
 
