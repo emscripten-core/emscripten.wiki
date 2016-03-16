@@ -46,7 +46,7 @@ When using Binaryen with Emscripten, it can load the compiled code using one of 
 
 By default, it will try native support, and if not present, it will load a `.wast` and run that the polyfill interpreter. This is the same as if you specify `native-wasm,wasm-s-parser`. The full list of methods is
 
- * `wasm-native`: Use native binary wasm support in the browser.
+ * `native-wasm`: Use native binary wasm support in the browser.
  * `wasm-s-parser`: Load a `.wast`, which contains wasm in s-expression format, and interpret it.
  * `wasm-binary`: Load a `.wasm`, which contains wasm in binary format, and interpret it.
  * `asm2wasm`: Load `.asm.js`, compile to wasm on the fly, and interpret that.
