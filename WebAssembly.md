@@ -47,10 +47,10 @@ When using Binaryen with Emscripten, it can load the compiled code using one of 
 By default, it will try native support, and if not present, it will load a `.wast` and run that the polyfill interpreter. This is the same as if you specify `native-wasm,wasm-s-parser`. The full list of methods is
 
  * `native-wasm`: Use native binary wasm support in the browser.
- * `wasm-s-parser`: Load a `.wast`, which contains wasm in s-expression format, and interpret it.
- * `wasm-binary`: Load a `.wasm`, which contains wasm in binary format, and interpret it.
- * `asm2wasm`: Load `.asm.js`, compile to wasm on the fly, and interpret that.
- * `just-asm`: Load `.asm.js` and just run it, no wasm. Useful for comparisons.
+ * `interpret-s-expr`: Load a `.wast`, which contains wasm in s-expression format, and interpret it.
+ * `interpret-binary`: Load a `.wasm`, which contains wasm in binary format, and interpret it.
+ * `interpret-asm2wasm`: Load `.asm.js`, compile to wasm on the fly, and interpret that.
+ * `asmjs`: Load `.asm.js` and just run it, no wasm. Useful for comparisons.
 
 For more details, see `src/js/wasm.js-post.js` in the Binaryen repo. The function `integrateWasmJS` is where all the integration between JavaScript and WebAssembly happens.
 
