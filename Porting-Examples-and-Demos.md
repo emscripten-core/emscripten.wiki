@@ -92,6 +92,7 @@
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | [Cocos2D-X](http://www.cocos2d-x.org/projects/cocos2d-x/wiki/Emscripten_usage) |  |  |  |  |  |
+| [Rogue.JS](https://github.com/mad4j/rogue.js) |  |  |  |  |  |
 |  |  |  |  |  |  |
 
 ### Utilities
