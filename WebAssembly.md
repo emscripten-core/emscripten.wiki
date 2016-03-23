@@ -60,6 +60,10 @@ Note that the methods you specify affect what is emmitted. For example, `-s "BIN
 
  * Build with `EMCC_DEBUG=1` in the env to see Emscripten's debug output as it runs the various tools, and also to save the intermediate files in `/tmp/emscripten_temp`. It will save both the `.s` and `.wast` files there (in addition to other files it normally saves).
 
+## Known issues
+
+ * Closure compiler (`--closure` to emcc) makes a few emscripten test suite cases fail with Binaryen.
+
 ## New WebAssembly backend + Binaryen's s2wasm
 
 The steps in the previous section all use Binaryen's `asm2wasm` tool to compile asm.js to WebAssembly. This option should fairly well, as it passes the passes the test suite. However, you should still expect issues here and there.
