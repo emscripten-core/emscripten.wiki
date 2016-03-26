@@ -13,32 +13,25 @@ For more background, see
 
 ## Setup
 
-Things are still in progress, so the processing for building WebAssembly is not yet fully optimized. When things get more stable, we'll bundle Binaryen into Emscripten, etc., so things will be a lot easier. For now, here are the current steps:
+Things are still in progress, so the process for building WebAssembly is not yet fully optimized. Here are the current steps:
 
- * Get [Binaryen](https://github.com/WebAssembly/binaryen), and build it according to the instructions there.
- * Get emscripten's `incoming` branch.
- * Define `BINARYEN_ROOT` in your `~/.emscripten` file to point to Binaryen (run `emcc` once if you never have, to generate that file).
+ * Get and use emscripten's `incoming` branch.
+ * Build with `emcc [..args..] -s BINARYEN=1`
 
-If you want to run programs in a compiled WebAssembly interpreter, you can then do
+and then just run the output `js` or `html` file. If you run the code in a JS engine with WebAssembly support, it will try to use that support, but since the binary format is in flux, this might fail (since what binaryen emits might not be in sync with what the browser accepts). To force usage of the interpreter, which should always work properly (but slowly), use the following additional flag:
 
-````
-emcc [..args..] -s BINARYEN=1
-````
+ * `-s "BINARYEN_METHOD='interpret-binary'"`
 
-and then just run the output `js` or `html` file.
-
-If you also want to run using the current WIP native WebAssembly support in browsers, you also need to
+To run using a JS engine's native support, you can let the engine emit the binary format. For this, you also need to
 
  * Get [mozilla-inbound](https://developer.mozilla.org/en-US/docs/Mozilla/Developer_guide/Source_Code/Mercurial#mozilla-inbound_(used_for_landing_your_patches)) and build the JS engine under `js/src`. That provides a tool to build text to binary.
  * Make sure `SPIDERMONKEY_ENGINE` in `~/.emscripten` points to the js shell that was built.
 
-and then build with
+and then build with the additional
 
-````
-emcc [..args..] -s BINARYEN=1 -s 'BINARYEN_SCRIPTS="spidermonkify.py"'
-````
+ * `-s 'BINARYEN_SCRIPTS="spidermonkify.py"'`
 
-The extra steps for native WebAssembly support are needed because the binary format is still in flux, and Binaryen's binary output is not identical to browsers. At the time of writing this, you should be able to use the SpiderMonkey binary tools or [sexpr-wasm-prototype](https://github.com/WebAssembly/sexpr-wasm-prototype), and things should work in both Firefox and Chrome. However, until the binary format is finalized, and support for it is complete, there will be times when things don't work right.
+At the time of writing this, you should be able to use the SpiderMonkey binary tools or [sexpr-wasm-prototype](https://github.com/WebAssembly/sexpr-wasm-prototype), and things should work in both Firefox and Chrome. However, until the binary format is finalized, and support for it is complete, there will be times when things don't work right.
 
 ## Binaryen methods
 
