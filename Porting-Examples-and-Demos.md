@@ -1,7 +1,7 @@
 ### Games and Game Engines
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| Unity Demos | [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Dead Trigger 2](http://beta.unity3d.com/jonas/DT2/) ([blogpost](http://blogs.unity3d.com/2014/04/29/on-the-future-of-web-publishing-in-unity/)) **new!** |  |  |  |  | 
+| Unity Demos | [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Dead Trigger 2](http://beta.unity3d.com/jonas/DT2/) ([blogpost](http://blogs.unity3d.com/2014/04/29/on-the-future-of-web-publishing-in-unity/)) |  |  |  |  | 
 | [Tappy Chicken](http://www.unrealengine.com/html5/) | The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days <ul><li> [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)</li><li> [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)</li></ul> |  |  |  |  |
 | [Nebula3](http://www.flohofwoe.net/demos.html) | The [Nebula3](http://flohofwoe.blogspot.com/) engine |  |  |  |  |
 | [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) | The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) **updated!** |  |  |  |   |
@@ -40,7 +40,7 @@
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | [MeshLabJS](http://www.meshlabjs.net) | Pure client side version of the open source mesh processing system [MeshLab](http://meshlab.sourceforge.net) |   |   |   |   |
-| [Autodesk FormIt](http://autodeskformit.com/) | 3D conceptual design application **new!** |  |  |  |  |
+| [Autodesk FormIt](http://autodeskformit.com/) | 3D conceptual design application |  |  |  |  |
 | [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html)  | OpenGL ES 2.0 rendering compiled to WebGL |  |  |  |  |
 | [Rawson.js](http://dev.tag.is/rawson.js/) | An experimental [Camera RAW](http://en.wikipedia.org/wiki/Raw_image_format) viewer in Javascript, based on an emscripten port of [dcraw.c](http://www.cybercom.net/~dcoffin/dcraw/) |  |  |  |  |
 | [Crunch DXT1 Texture Compression] (http://www-cs-students.stanford.edu/~eparker/files/crunch/more_info.html)  | Using [Crunch] (https://code.google.com/p/crunch/) to compress DXT1 textures for use in browsers supporting [compressed textures] (http://www.khronos.org/registry/webgl/extensions/WEBGL_compressed_texture_s3tc/). Online [demo page] (http://www-cs-students.stanford.edu/~eparker/files/crunch/decode_test.html) using library. |  |  |  |  |
@@ -99,7 +99,7 @@
 
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| [openFrameworks](https://googledrive.com/host/0B1umgNr4X9vMb2V3UUJXSEZFc28/example_custom_egl.html) | openFrameworks ported via Emscripten **new!** |  |  |  |  |
+| [openFrameworks](https://googledrive.com/host/0B1umgNr4X9vMb2V3UUJXSEZFc28/example_custom_egl.html) | openFrameworks ported via Emscripten |  |  |  |  |
 | [Vim.js](http://coolwanglu.github.io/vim.js/web/vim.html) | Vi IMproved |  |  |  |  |
 | [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) | The GNU Privacy Guard suite |  |  |  |  |
 | [OpenSCAD](http://www.fabfabbers.com/openscad) | Solid 3D CAD Modeller |  |  |  |  |
