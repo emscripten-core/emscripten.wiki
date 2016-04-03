@@ -33,7 +33,8 @@
 | [GDevApp](https://gdevapp.com) | Webapp to create 2D games without programming. Based on open source [GDevelop](https://github.com/4ian/GD) project, ported to JS with Emscripten. |  |  |  | |
 | [EasyRPG Player HTML5 port](https://easy-rpg.org/play/) | Port of the [EasyRPG Player](https://easy-rpg.org/) RPG Maker 2000/2003 games interpreter. |  |  |  |  |
 | [BrowserHack](http://coolwanglu.github.io/BrowserHack/) | Port of NetHack. |  |  |  |  |
-| [Simon Tatham's Puzzles](http://www.chiark.greenend.org.uk/~sgtatham/puzzles/) | | | | | 
+| [Simon Tatham's Puzzles](http://www.chiark.greenend.org.uk/~sgtatham/puzzles/) | | | | |
+| [amazeballz pool](http://www.ragtagdev.com/development/amazeballz/) | Free 3D pool game you can play in your browser. Created using [Ragtag](http://www.ragtagdev.com/)'s C++ interactive software engine, [theRedEngine](http://theredengine.ragtagdev.com), compiled to JS/HTML5 using Emscripten. | [Ragtag Developments Ltd](http://www.ragtagdev.com/) | 02/04/2016 | [Game Information/Homepage](http://www.amazeballzpool.com/) |
 
 ### Graphics
 
