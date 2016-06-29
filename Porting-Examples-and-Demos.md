@@ -116,7 +116,7 @@
 | [hpdf.js](http://manuels.github.com/hpdf.js/) | Create PDF files in pure JS using compiled libharu |  |  |  |  |
 | [SQLite](http://kripken.github.io/sql.js/test/demo.html) | SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>) |  |  |  |  |
 | [Text-to-Speech](http://espeak.sourceforge.net/) | eSpeak, a speech synthesizer, compiled to JavaScript.
- * [Poppler](https://github.com/coolwanglu/emscripten/tree/master/tests/poppler) - PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download. |  |  |  |  |
+ * [Poppler](https://github.com/coolwanglu/emscripten/tree/master/tests/poppler) - PDF rendering in JavaScript, using Poppler and FreeType. Warnihttps://latexbase.com/images/logo.pngng: Very large (>12MB) download. |  |  |  |  |
 | [FreeType](http://www.syntensity.com/static/freetype.html) | TrueType font rendering in JavaScript, using FreeType |  |  |  |  |
 | [Pocketsphinx.js](https://github.com/syl22-00/pocketsphinx.js) | Speech recognition in JavaScript, using [PocketSphinx](http://cmusphinx.sourceforge.net/) and the Web Audio API |  |  |  |  |
 | [Phonetisaurus](https://github.com/andrenatal/phonetisaurus-emscripten) | Port of grapheme-to-phoneme (g2p) engine phonetisaurus used to create dictionaries for pocketsphinx, to javascript |  |  |  |  |
@@ -138,6 +138,7 @@
 | [glpk.js](https://github.com/jvail/glpk.js)| (partial) Port of GLPK ([GNU Linear Programming Kit](https://www.gnu.org/software/glpk/)) | | | |  |
 | [lmfit.js](https://github.com/jvail/lmfit.js) | Port of [lmfit](http://apps.jcns.fz-juelich.de/doku/sc/lmfit), a curve fitting library| | |  |  |
 | [y4m.js](https://github.com/tufei/y4m.js) | Wrapper of [MJPEG Tools](http://mjpeg.sourceforge.net/), to support decoding of Y4M files| | |  |  |
+| [LaTeX Base](https://latexbase.com) | Web-based LaTeX editor that uses a LaTeX compiler built with Emscripten|[gaye](https://github.com/gaye)|06/29/16|[Link](https://latexbase.com)|  |
 | [spatiasql.js](https://github.com/jvail/spatiasql.js) | Port of [SpatiaLite](https://www.gaia-gis.it/fossil/libspatialite/index), a spatial DBMS| | |  |  |
 
 ### Other Examples
