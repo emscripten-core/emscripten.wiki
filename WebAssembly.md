@@ -22,16 +22,7 @@ and then just run the output `js` or `html` file. If you run the code in a JS en
 
  * `-s "BINARYEN_METHOD='interpret-binary'"`
 
-To run using a JS engine's native support, you can let the engine emit the binary format. For this, you also need to
-
- * Get [mozilla-inbound](https://developer.mozilla.org/en-US/docs/Mozilla/Developer_guide/Source_Code/Mercurial#mozilla-inbound_(used_for_landing_your_patches)) and build the JS engine under `js/src`. That provides a tool to build text to binary.
- * Make sure `SPIDERMONKEY_ENGINE` in `~/.emscripten` points to the js shell that was built.
-
-and then build with the additional
-
- * `-s 'BINARYEN_SCRIPTS="spidermonkify.py"'`
-
-At the time of writing this, you should be able to use the SpiderMonkey binary tools or [sexpr-wasm-prototype](https://github.com/WebAssembly/sexpr-wasm-prototype), and things should work in both Firefox and Chrome. However, until the binary format is finalized, and support for it is complete, there will be times when things don't work right.
+That binary should run in browsers that support the same version of WebAssembly as Binaryen. (However, until the binary format is finalized, and support for it is complete, there will probably be times when things don't work right.)
 
 ## Binaryen methods
 
