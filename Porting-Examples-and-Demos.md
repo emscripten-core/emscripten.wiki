@@ -35,6 +35,7 @@
 | [BrowserHack](http://coolwanglu.github.io/BrowserHack/) | Port of NetHack. |  |  |  |  |
 | [Simon Tatham's Puzzles](http://www.chiark.greenend.org.uk/~sgtatham/puzzles/) | | | | |
 | [amazeballz pool](http://www.ragtagdev.com/development/amazeballz/) | Free 3D pool game you can play in your browser. Created using [Ragtag](http://www.ragtagdev.com/)'s C++ interactive software engine, [theRedEngine](http://theredengine.ragtagdev.com), compiled to JS/HTML5 using Emscripten. | [Ragtag Developments Ltd](http://www.ragtagdev.com/) | 02/04/2016 | [Game Information/Homepage](http://www.amazeballzpool.com/) |
+| [raylib](http://www.raylib.com) | A simple and easy-to-use library to learn videogames programming. Check [online examples](http://www.raylib.com/examples.htm). | [@raysan5](https://github.com/raysan5) | 6-Aug-2016 | www.raylib.com | https://github.com/raysan5/raylib
 
 ### Graphics
 
