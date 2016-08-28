@@ -1,4 +1,4 @@
-The new WebAssembly backend in LLVM is not yet stable, but you can already test it! Build with something like
+The new WebAssembly backend in LLVM is not yet stable, but you can test it. Build with something like
 
 ````
 EMCC_WASM_BACKEND=1 emcc -s BINARYEN=1 input.cpp [..]
