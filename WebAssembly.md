@@ -40,6 +40,13 @@ For more details, see `src/js/wasm.js-post.js` in the Binaryen repo. The functio
 
 Note that the methods you specify affect what is emmitted. For example, `-s "BINARYEN_METHOD='native-wasm,asmjs'"` will try native support, and if that fails, will use asm.js. This avoids using the WebAssembly polyfill interpreter in both cases, so the interpreter won't be linked in to your code.
 
+## Testing native WebAssembly in browsers
+
+WebAssembly isn't released yet, so it isn't enabled by default. But you can test it in development builds:
+
+ * In Firefox, use Nightly and set `javascript.options.wasm` in `about:config`.
+ * In Chrome, use Canary and enable `chrome://flags/#enable-webassembly`.
+
 ## Notes
 
  * Build with `EMCC_DEBUG=1` in the env to see Emscripten's debug output as it runs the various tools, and also to save the intermediate files in `/tmp/emscripten_temp`. It will save both the `.s` and `.wast` files there (in addition to other files it normally saves).
