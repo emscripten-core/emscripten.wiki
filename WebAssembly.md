@@ -9,7 +9,7 @@ For more background, see
  * [these slides](https://kripken.github.io/talks/wasm.html) and
  * [this blogpost](https://hacks.mozilla.org/2015/12/compiling-to-webassembly-its-happening/).
 
-# Building WebAssembly now
+# Building to WebAssembly
 
 ## Setup
 
@@ -25,7 +25,7 @@ and then just run the output `js` or `html` file. If you run the code in a JS en
 Notes:
 
  * You can use `BINARYEN=1` instead of `WASM=1`, they do the same thing.
- * the `WASM, BINARYEN_METHOD`, etc. options only matter when compiling to your final executable. In other words, the same `.o` files are used for both asm.js and WebAssembly. Only when linking them and compiling to asm.js or WebAssembly do you need to specify WebAssembly if you want that.
+ * the `WASM, BINARYEN_METHOD`, etc. options only matter when compiling to your final executable. In other words, the same `.o` files are used for both asm.js and WebAssembly. Only when linking them and compiling to asm.js or WebAssembly do you need to specify WebAssembly if you want that. That means that it is easy to build your project to both asm.js and WebAssembly.
 
 ## Binaryen methods
 
@@ -37,11 +37,15 @@ By default, it will try native support, and if not present, it will load a `.was
  * `interpret-s-expr`: Load a `.wast`, which contains wasm in s-expression format, and interpret it.
  * `interpret-binary`: Load a `.wasm`, which contains wasm in binary format, and interpret it.
  * `interpret-asm2wasm`: Load `.asm.js`, compile to wasm on the fly, and interpret that.
- * `asmjs`: Load `.asm.js` and just run it, no wasm. Useful for comparisons.
+ * `asmjs`: Load `.asm.js` and just run it, no wasm. Useful for comparisons, or as a fallback for browsers without WebAssembly support.
 
 For more details, see `src/js/wasm.js-post.js` in the Binaryen repo. The function `integrateWasmJS` is where all the integration between JavaScript and WebAssembly happens.
 
+### Codegen effects
+
 Note that the methods you specify affect what is emmitted. For example, `-s "BINARYEN_METHOD='native-wasm,asmjs'"` will try native support, and if that fails, will use asm.js. This avoids using the WebAssembly polyfill interpreter in both cases, so the interpreter won't be linked in to your code.
+
+Another effect is that if you specify `asmjs` as one of the methods, then some WebAssembly-specific optimizations will be prevented (like native i64s). If you want maximal performance, instead of using `native-wasm,asmjs` (which would try WebAssembly and fall back to asm.js if necessary), you can create two separate builds as described earlier, and run the asm.js one if WebAssembly is not present in the user's browser.
 
 ## Binaryen codegen options
 
