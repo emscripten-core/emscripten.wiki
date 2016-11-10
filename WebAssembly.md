@@ -45,7 +45,13 @@ For more details, see `src/js/wasm.js-post.js` in the Binaryen repo. The functio
 
 Note that the methods you specify affect what is emmitted. For example, `-s "BINARYEN_METHOD='native-wasm,asmjs'"` will try native support, and if that fails, will use asm.js. This avoids using the WebAssembly polyfill interpreter in both cases, so the interpreter won't be linked in to your code.
 
-Another effect is that if you specify `asmjs` as one of the methods, then some WebAssembly-specific optimizations will be prevented (like native i64s). If you want maximal performance, instead of using `native-wasm,asmjs` (which would try WebAssembly and fall back to asm.js if necessary), you can create two separate builds as described earlier, and run the asm.js one if WebAssembly is not present in the user's browser.
+Another effect is that if you specify `asmjs` as one of the methods, then you will get a "compromise" build:
+
+ * Some WebAssembly-specific optimizations will be prevented (like native i64s).
+ * Build times will be slower than a WebAssembly-only build (in which we would use only the fast Binaryen optimizer; but for asm.js, we can't do that).
+ * The asm.js code will be marked `"almost asm"` instead of `"use asm"`, as a build that does either WebAssembly or asm.js will use a WebAssembly Memory during startup, and that is not compatible with asm.js optimizations.
+
+As a result, if you want maximal performance, instead of using `native-wasm,asmjs` (which would try WebAssembly and fall back to asm.js if necessary), you can create two separate builds as described earlier, and run the asm.js one if WebAssembly is not present in the user's browser.
 
 ## Binaryen codegen options
 
