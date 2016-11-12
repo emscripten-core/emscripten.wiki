@@ -31,7 +31,7 @@ Notes:
 
 When using Binaryen with Emscripten, it can load the compiled code using one of several *methods*. By setting `-s BINARYEN_METHOD='..'` you can specify those methods, as a comma-separated list (note: on the commandline you might need to quote twice, `-s "BINARYEN_METHOD='..'"`). It will try them one by one, which allows fallbacks.
 
-By default, it will try native support, and if not present, it will load a `.wast` and run that the polyfill interpreter. This is the same as if you specify `native-wasm,interpret-s-expr`. The full list of methods is
+By default, it will try native support. The full list of methods is
 
  * `native-wasm`: Use native binary wasm support in the browser.
  * `interpret-s-expr`: Load a `.wast`, which contains wasm in s-expression format, and interpret it.
