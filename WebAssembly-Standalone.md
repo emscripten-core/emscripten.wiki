@@ -4,7 +4,7 @@ By default `emcc` creates a combination of JS files and WebAssembly, where the J
 
 # Overview
 
-This approach to creating a standalone WebAssembly module is based on Emscripten's [side module](https://github.com/kripken/emscripten/wiki/Linking) concept. A side module makes sense here, since it is a form of shared library, and does not link in system libraries automatically, etc.
+This approach to creating a standalone WebAssembly module is based on Emscripten's [side module](https://github.com/kripken/emscripten/wiki/Linking) concept. A side module makes sense here, since it is a form of shared library, and does not link in system libraries automatically, etc. - it is a self-contained compilation output.
 
 # Usage
 
