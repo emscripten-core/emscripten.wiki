@@ -24,8 +24,10 @@ To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`](https://
  * Currently the emitted file is a tiny wrapper around a regular WebAssembly module: it adds 4 bytes for a magic number (saying `\0wso`, for "wasm shared object"), then 8 bytes for the space needed for the module's memory segments, then 8 bytes for the space needed for the table segments, then the wasm module itself. We need this since we need to create the room for both those memory segments and table segments in the memory and table *before* we load the module.
  * The module should import `env.memoryBase` and use that as where to place memory segments, and `env.tableBase` for table segments. The JS loader ensures there is room there.
  * `env.memory` is the imported memory, `env.table` the imported table.
- * The module should import `env.STACKTOP` which will point to the start of the stack (each module has its own stack). `STACK_MAX` is the highest location on the stack. TODO: rename these?
  * If the module has any code it needs to run for initialization (relocations, global constructors, etc.) then it can export a `__start_module`. The loader calls that after creating the module. (Note: we can't use the WebAssembly `start` method due to reentrancy issues.)
+ * Exporting functions is straightforward, the functions themselves are just exported, and the loader notes them and their symbol name based on the export name.
+ * Exported globals must be relocated by the loader, as the module cannot add in the relocation itself, it immediately exports the values before it can run any code. For example, if global `foo` is at relative address `8` in the module's memory, then the module should export `8`. The loader, which passed in the relocation offset (as `memoryBase`) then adds it to that value, giving the final absolute address.
+ * Note that there is no special handling of a C stack. A module can have one internally if it wants one - all that is an internal details of a modules, which is not important for the outside.
 
 # Example
 
