@@ -27,7 +27,7 @@ To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`](https://
  * If the module has any code it needs to run for initialization (relocations, global constructors, etc.) then it can export a `__start_module`. The loader calls that after creating the module. (Note: we can't use the WebAssembly `start` method due to reentrancy issues.)
  * Exporting functions is straightforward, the functions themselves are just exported, and the loader notes them and their symbol name based on the export name.
  * Exported globals must be relocated by the loader, as the module cannot add in the relocation itself, it immediately exports the values before it can run any code. For example, if global `foo` is at relative address `8` in the module's memory, then the module should export `8`. The loader, which passed in the relocation offset (as `memoryBase`) then adds it to that value, giving the final absolute address.
- * Note that there is no special handling of a C stack. A module can have one internally if it wants one - all that is an internal details of a modules, which is not important for the outside.
+ * Note that there is no special handling of a C stack. A module can have one internally if it wants one (it needs to ask for the memory for it, then handle it however it wants).
 
 # Example
 
