@@ -21,10 +21,10 @@ To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`](https://
 
 # Details
  
- * Currently the emitted file is a tiny wrapper around a regular WebAssembly module: it adds 4 bytes for a magic number (saying `\0wso`, for "wasm shared object"), then 8 bytes for the space needed for the module's memory segments, then 8 bytes for the space needed for the table segments, then the wasm module itself. We need this since we need to create the room for both those memory segments and table segments in the memory and table *before* we load the module.
+ * A shared library is a wasm file with a "dylink" user section, that must be the first section. It contains two fields, an unsigned LEB for the space needed for the module's memory segments, then another for the space needed for the table segment. We need this since we need to create the room for both those memory segments and table segments in the memory and table *before* we load the module, and these sizes may be larger than the module's segments (e.g. if the module wants extra room to manage a stack).
  * The module should import `env.memoryBase` and use that as where to place memory segments, and `env.tableBase` for table segments. The JS loader ensures there is room there.
  * `env.memory` is the imported memory, `env.table` the imported table.
- * If the module has any code it needs to run for initialization (relocations, global constructors, etc.) then it can export a `__start_module`. The loader calls that after creating the module. (Note: we can't use the WebAssembly `start` method due to reentrancy issues.)
+ * If the module has any code it needs to run for initialization (relocations, global constructors, etc.) then it can export a `__post_instantiate`. The loader calls that after creating the module. (Note: we can't use the WebAssembly `start` method due to reentrancy issues.)
  * Exporting functions is straightforward, the functions themselves are just exported, and the loader notes them and their symbol name based on the export name.
  * Exported globals must be relocated by the loader, as the module cannot add in the relocation itself, it immediately exports the values before it can run any code. For example, if global `foo` is at relative address `8` in the module's memory, then the module should export `8`. The loader, which passed in the relocation offset (as `memoryBase`) then adds it to that value, giving the final absolute address.
  * Note that there is no special handling of a C stack. A module can have one internally if it wants one (it needs to ask for the memory for it, then handle it however it wants).
@@ -55,7 +55,7 @@ with `emcc -s WASM=1 -s SIDE_MODULE=1 -Os -g` (`-Os` optimizes for size; `-g` ke
   (import "env" "tableBase" (global $tableBase i32))
   (data (get_global $memoryBase) "hello, world!")
   (global $gb (mut i32) (get_global $gb$asm2wasm$import))
-  (export "__start_module" (func $__start_module))
+  (export "__post_instantiate" (func $__post_instantiate))
   (export "_main" (func $_main))
   (export "runPostSets" (func $runPostSets))
   (func $_main (result i32)
@@ -72,7 +72,7 @@ with `emcc -s WASM=1 -s SIDE_MODULE=1 -Os -g` (`-Os` optimizes for size; `-g` ke
   (func $runPostSets
     (nop)
   )
-  (func $__start_module
+  (func $__post_instantiate
     (call $runPostSets)
   )
 )
@@ -84,4 +84,4 @@ Notes:
  * The module imports the memory and table and offsets for them. (`gb` is also imported due to internal details in fastcomp, we should remove it probably.)
  * The string "hello, world!" is in a data segment, written to the memory offset.
  * The `main` method calls `puts` as expected. Note how it offsets the address of the string.
- * `__start_module` is exported, but on this simple module it does nothing useful.
+ * `__post_instantiate` is exported, but on this simple module it does nothing useful.
