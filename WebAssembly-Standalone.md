@@ -12,10 +12,8 @@ Currently you need the `incoming` branches in emscripten. `master` is fine for b
 
 Build with
 ````
-emcc -s WASM=1 -s SIDE_MODULE=1 -o target.js
+emcc [params for your input files, optimization level, etc.] -s WASM=1 -s SIDE_MODULE=1 -o target.wasm
 ````
-
-That still emits a `.js` file, but it contains the WebAssembly side module. This should be changed, obviously, but it's not clear yet what suffix to use here (see below).
 
 To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`](https://github.com/kripken/emscripten/blob/binaryen-linking/src/runtime.js#L352) for some example loading code. An explanation of how that works is next.
 
