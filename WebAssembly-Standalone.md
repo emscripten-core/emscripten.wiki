@@ -4,7 +4,7 @@ By default `emcc` creates a combination of JS files and WebAssembly, where the J
 
 # Overview
 
-This approach to creating a standalone WebAssembly module is based on Emscripten's [side module](https://github.com/kripken/emscripten/wiki/Linking) concept. A side module makes sense here, since it is a form of shared library, and does not link in system libraries automatically, etc. - it is a self-contained compilation output.
+This approach to creating a standalone WebAssembly module is based on Emscripten's [side module](https://github.com/kripken/emscripten/wiki/Linking) concept. A side module makes sense here, since it is a form of dynamic library, and does not link in system libraries automatically, etc. - it is a self-contained compilation output.
 
 # Usage
 
@@ -15,16 +15,13 @@ Build with
 emcc [params for your input files, optimization level, etc.] -s WASM=1 -s SIDE_MODULE=1 -o target.wasm
 ````
 
+That will emit the output dynamic library as `target.wasm`.
+
 To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`](https://github.com/kripken/emscripten/blob/binaryen-linking/src/runtime.js#L352) for some example loading code. An explanation of how that works is next.
 
 # Details
  
- * A shared library is a wasm file with a "dylink" user section, that must be the first section. It contains two fields, an unsigned LEB for the space needed for the module's memory segments, then another for the space needed for the table segment. We need this since we need to create the room for both those memory segments and table segments in the memory and table *before* we load the module, and these sizes may be larger than the module's segments (e.g. if the module wants extra room to manage a stack).
- * The module should import `env.memoryBase` and use that as where to place memory segments, and `env.tableBase` for table segments. The JS loader ensures there is room there.
- * `env.memory` is the imported memory, `env.table` the imported table.
- * If the module has any code it needs to run for initialization (relocations, global constructors, etc.) then it can export a `__post_instantiate`. The loader calls that after creating the module. (Note: we can't use the WebAssembly `start` method due to reentrancy issues.)
- * Exporting functions is straightforward, the functions themselves are just exported, and the loader notes them and their symbol name based on the export name.
- * Exported globals must be relocated by the loader, as the module cannot add in the relocation itself, it immediately exports the values before it can run any code. For example, if global `foo` is at relative address `8` in the module's memory, then the module should export `8`. The loader, which passed in the relocation offset (as `memoryBase`) then adds it to that value, giving the final absolute address.
+ * The conventions for a wasm dynamic library are [here](https://github.com/WebAssembly/tool-conventions/blob/master/DynamicLinking.md).
  * Note that there is no special handling of a C stack. A module can have one internally if it wants one (it needs to ask for the memory for it, then handle it however it wants).
 
 # Example
