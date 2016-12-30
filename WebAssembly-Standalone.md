@@ -8,7 +8,7 @@ This approach to creating a standalone WebAssembly module is based on Emscripten
 
 # Usage
 
-Currently you need the `linking` branch in `binaryen`, and `binaryen-linking` branches in the `emscripten` and `emscripten-fastcomp` repos (no change needed for the clang repo).
+Currently you need the `incoming` branches in emscripten. `master` is fine for binaryen.
 
 Build with
 ````
