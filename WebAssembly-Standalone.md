@@ -17,7 +17,7 @@ emcc [params for your input files, optimization level, etc.] -s WASM=1 -s SIDE_M
 
 That will emit the output dynamic library as `target.wasm`.
 
-To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`]https://github.com/kripken/emscripten/blob/65271b0ed8e77d07ced7f6873c3582b6b0ae2719/src/runtime.js#L351) for some example loading code. An explanation of how that works is next.
+To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`](https://github.com/kripken/emscripten/blob/65271b0ed8e77d07ced7f6873c3582b6b0ae2719/src/runtime.js#L351) for some example loading code. An explanation of how that works is next.
 
 # Details
  
