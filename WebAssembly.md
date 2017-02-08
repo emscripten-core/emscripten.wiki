@@ -90,6 +90,28 @@ asm.js support is considered very stable now, and you can change between it and 
  * Minor libc and runtime differences. To eliminate any possible difference due to that, use builds that support both, i.e. use the same runtime etc. for both approaches, using e.g. `-s "BINARYEN_METHOD='native-wasm,asmjs'"` for a build that can do both, but defaults to wasm, and `-s "BINARYEN_METHOD='asmjs,native-wasm'"` for what is an identical build that does asm.js first. (In fact, since the builds are identical, you can make one and edit the `native-wasm,asmjs` string manually in the generated JS, to switch between asm.js and wasm.) Note: Such builds disable some optimizations, as mentioned above, so it's not a good idea in general.
  * Browser instability: It's worth testing multiple browsers, as one might have a wasm bug that another doesn't. You can also test the Binaryen interpreter (e.g. using the `interpret-binary` method, as discussed above).
 
+If you find that an asm.js build has the same behavior as a wasm one, then it is currently easier to debug the asm.js build: you can edit the source easily (add debug printouts, etc.), there is debug info and source maps support, etc.
+
+### Debugging WebAssembly
+
+When you do need to debug a WebAssembly build, the following tips might help you.
+
+WebAssembly doesn't have source maps support yet, but building with `-g` will emit both a text and a binary wasm, and it will include function names in both, and also include source file and line number information in the text, for example, building hello world might have this in the `.wast`:
+````
+    ;; tests/hello_world.c:4
+    (drop
+      (call $_printf
+        (i32.const 1144)
+        (get_local $$vararg_buffer)
+      )
+    )
+    ;; tests/hello_world.c:5
+    (return
+      (i32.const 0)
+    )
+````
+That indicates that the printf call comes from line 4, and the return from line 5, of `hello_world.c`.
+
 ## Notes
 
  * Build with `EMCC_DEBUG=1` in the env to see Emscripten's debug output as it runs the various tools, and also to save the intermediate files in `/tmp/emscripten_temp`. It will save both the `.s` and `.wast` files there (in addition to other files it normally saves).
