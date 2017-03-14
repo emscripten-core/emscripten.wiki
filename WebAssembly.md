@@ -55,15 +55,15 @@ As a result, if you want maximal performance, instead of using `native-wasm,asmj
 
 ## Binaryen codegen options
 
-### Precise mode
+### Trap mode
 
 By default emscripten will emit code that behaves precisely the same as asm.js. However, WebAssembly has slightly different semantics than JavaScript and asm.js, and we need to work around those differences. That can add overhead, which you can avoid by passing
 
-`-s BINARYEN_IMPRECISE=1`
+`-s "BINARYEN_TRAP_MODE='allow'"`
 
-The difference between precise and imprecise mode is in areas that are considered undefined behavior in C and C++, like trying to round a very large float to an integer. WebAssembly will trap on such things. As a result, in precise mode we make sure to behave like most native platforms and asm.js do (which is to do some reasonable default behavior for undefined float rounding), while in imprecise mode if you hit such a float, you will see a trap and the application will halt.
+The trap mode defines how we handle operations that might trap, like integer division (which traps if you divide by 0 in wasm, but not in JavaScript). Allowing traps lets us emit the simplest and usually fastest code. Other trap modes are "clamp" which clamps the values to avoid trapping, and "js" which behaves identically to JavaScript but adds overhead.
 
-The overhead of precise mode can be noticeable in benchmarks, so for anything speed-intensive you should use imprecise mode. There is some debate as to which mode should be on by default: https://github.com/kripken/emscripten/issues/4625
+There is some debate as to which mode should be on by default: https://github.com/kripken/emscripten/issues/4625
 
 ## Compiler output
 
@@ -86,7 +86,7 @@ asm.js support is considered very stable now, and you can change between it and 
 
  * wasm allows unaligned accesses, i.e. it will load 4 bytes from an unaligned address the same way x86 does (it doesn't care it's unaligned). asm.js works more like ARM CPUs which mostly don't accept such things (but they often trap, while asm.js just returns a wrong result). To rule this out, you can build with `-s SAFE_HEAP=1`, that will catch all such invalid accesses.
  * Timing issues - wasm might run faster or slower. To some extent you can mitigate that by building with `-s DETERMINISTIC=1`.
- * Precise/imprecise mode. As mentioned above, we generate wasm that should behave precisely like asm.js by default, but as an optimization you can change that (by enabling imprecise mode). Make sure you aren't doing that when doing such comparisons.
+ * Trap mode. As mentioned above, we can generate wasm that traps or that avoids traps. Make sure the trap mode is "js" when comparing builds.
  * Minor libc and runtime differences. To eliminate any possible difference due to that, use builds that support both, i.e. use the same runtime etc. for both approaches, using e.g. `-s "BINARYEN_METHOD='native-wasm,asmjs'"` for a build that can do both, but defaults to wasm, and `-s "BINARYEN_METHOD='asmjs,native-wasm'"` for what is an identical build that does asm.js first. (In fact, since the builds are identical, you can make one and edit the `native-wasm,asmjs` string manually in the generated JS, to switch between asm.js and wasm.) Note: Such builds disable some optimizations, as mentioned above, so it's not a good idea in general.
  * Browser instability: It's worth testing multiple browsers, as one might have a wasm bug that another doesn't. You can also test the Binaryen interpreter (e.g. using the `interpret-binary` method, as discussed above).
 
