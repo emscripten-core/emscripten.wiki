@@ -119,7 +119,7 @@
 | [hpdf.js](http://manuels.github.com/hpdf.js/) | Create PDF files in pure JS using compiled libharu |  |  |  |  |
 | [SQLite](http://kripken.github.io/sql.js/test/demo.html) | SQLite compiled to JavaScript with an easy-to-use API (through <a href="https://github.com/kripken/sql.js">sql.js</a>) |  |  |  |  |
 | [Text-to-Speech](http://espeak.sourceforge.net/) | eSpeak, a speech synthesizer, compiled to JavaScript.
-| [Poppler](https://github.com/coolwanglu/emscripten/tree/master/tests/poppler) - PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download. | https://latexbase.com/images/logo.png |  |  |  |
+| [Poppler](https://github.com/coolwanglu/emscripten/tree/master/tests/poppler) | PDF rendering in JavaScript, using Poppler and FreeType. Warning: Very large (>12MB) download. |  |  |  |  |
 | [FreeType](http://www.syntensity.com/static/freetype.html) | TrueType font rendering in JavaScript, using FreeType |  |  |  |  |
 | [Pocketsphinx.js](https://github.com/syl22-00/pocketsphinx.js) | Speech recognition in JavaScript, using [PocketSphinx](http://cmusphinx.sourceforge.net/) and the Web Audio API |  |  |  |  |
 | [Phonetisaurus](https://github.com/andrenatal/phonetisaurus-emscripten) | Port of grapheme-to-phoneme (g2p) engine phonetisaurus used to create dictionaries for pocketsphinx, to javascript |  |  |  |  |
