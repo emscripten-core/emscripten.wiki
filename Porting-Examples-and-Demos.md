@@ -16,7 +16,6 @@
 | [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) | A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/)) |  |  |  |    |
 | [Ceferino](http://marco-c.github.com/ceferinoweb/) | Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)) |  |  |  |   |
 | [SuperTux](http://forandom.github.com/WebSupertux/) | Port of SuperTux by @forandom |  |  |  |   | 
-| [Transport Tycoon Deluxe](http://play-ttd.com/) | port of <a href="http://www.openttd.org/en/">OpenTTD</a> by caiiiycuk |  |  |  |  |
 | [Box2D](http://kripken.github.io/box2d.js/webgl_demo/box2d.html) |  The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js)) |  |  |  |  |
 | [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) | Port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue |  |  |  |  |
 | [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) | Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser! |  |  |  |  |
