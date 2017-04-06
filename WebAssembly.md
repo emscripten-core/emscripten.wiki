@@ -75,10 +75,7 @@ You may also see additional files generated, like a `.data` file if you are prel
 
 ## Testing native WebAssembly in browsers
 
-WebAssembly isn't released yet, so it isn't enabled by default. But you can test it in development builds:
-
- * In Firefox, use Nightly and set `javascript.options.wasm` in `about:config`.
- * In Chrome, use Canary and enable `chrome://flags/#enable-webassembly`.
+WebAssembly support is enabled by default as of Firefox 52, Chrome 57 and Opera 44. On Edge 15 you can enable it via "Experimental JavaScript Features" flag.
 
 ## Debugging
 
