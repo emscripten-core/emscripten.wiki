@@ -57,13 +57,16 @@ As a result, if you want maximal performance, instead of using `native-wasm,asmj
 
 ### Trap mode
 
-By default emscripten will emit code that behaves precisely the same as asm.js. However, WebAssembly has slightly different semantics than JavaScript and asm.js, and we need to work around those differences. That can add overhead, which you can avoid by passing
+WebAssembly can trap - throw an exception - on things like division by zero, rounding a very large float to an int, and so forth. In asm.js such things were silently ignored, as in JavaScript they do not throw, so this is a difference between JavaScript and WebAssembly that you may notice.
 
-`-s "BINARYEN_TRAP_MODE='allow'"`
+By default emscripten will emit code that is optimized for speed, which means it emits compact code that may trap on the things mentioned before. To get the same behavior as JavaScript, i.e., not trap on them, you can build with
 
-The trap mode defines how we handle operations that might trap, like integer division (which traps if you divide by 0 in wasm, but not in JavaScript). Allowing traps lets us emit the simplest and usually fastest code. Other trap modes are "clamp" which clamps the values to avoid trapping, and "js" which behaves identically to JavaScript but adds overhead.
+`-s "BINARYEN_TRAP_MODE='js'"`
 
-There is some debate as to which mode should be on by default: https://github.com/kripken/emscripten/issues/4625
+The other trap modes are 'allow' (the default, which is to allow traps, by following WebAssembly semantics in the simplest and therefore most efficient way) and 'clamp' (which will not trap, but will also not necessarily do the exact same as JavaScript does, instead it will clamp the values to something 'reasonable').
+
+In general, you should use the default (allow traps) unless your codebase makes doing so difficult (e.g., you have many places that may cast a large float to an int). In that case, try 'clamp'. This is usually almost as fast as the default, and much more efficient than 'js' (which works harder to get 100% compatibility with JavaScript, which is useful mostly for debugging).
+
 
 ## Compiler output
 
