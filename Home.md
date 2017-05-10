@@ -1,13 +1,12 @@
-![logo](http://dl.dropbox.com/u/80664946/emscripten_logo.jpg)
+![logo](https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Emscripten_logo.svg/2000px-Emscripten_logo.svg.png)
 
 This is the wiki for the Emscripten **LLVM** to **JavaScript** compiler. This wiki is for documentation about Emscripten that is:
   * Under construction or for features that have not been fully developed
   * informal and unofficial documentation about the product
   * Time sensitive and requires update faster than can get into the main documentation set.
 
-===========
+
 **You probably want to visit [the main Emscripten website](http://kripken.github.io/emscripten-site/)**.
-===========
 ===========
 
 ## Wiki Migration and Cleanup
