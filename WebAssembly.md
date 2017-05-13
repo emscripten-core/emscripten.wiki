@@ -13,10 +13,11 @@ For more background, see
 
 ## Setup
 
-Things are still in progress, so the process for building WebAssembly is not yet fully optimized. Here are the current steps:
+You should use the latest incoming branch for wasm, as things are still progressing rapidly. To build to wasm, use
 
- * Get and use emscripten's `incoming` branch.
- * Build with `emcc [..args..] -s WASM=1`
+````
+emcc [..args..] -s WASM=1
+````
 
 and then just run the output `js` or `html` file. If you run the code in a JS engine with WebAssembly support, it will try to use that support, but since the binary format is in flux, this might fail (since what binaryen emits might not be in sync with what the browser accepts). To force usage of the interpreter, which should always work properly (but slowly), use the following additional flag:
 
@@ -25,7 +26,7 @@ and then just run the output `js` or `html` file. If you run the code in a JS en
 Notes:
 
  * You can use `BINARYEN=1` instead of `WASM=1`, they do the same thing.
- * the `WASM, BINARYEN_METHOD`, etc. options only matter when compiling to your final executable. In other words, the same `.o` files are used for both asm.js and WebAssembly. Only when linking them and compiling to asm.js or WebAssembly do you need to specify WebAssembly if you want that. That means that it is easy to build your project to both asm.js and WebAssembly.
+ * the `WASM, BINARYEN*`, etc. options only matter when compiling to your final executable. In other words, the same `.o` files are used for both asm.js and WebAssembly. Only when linking them and compiling to asm.js or WebAssembly do you need to specify WebAssembly if you want that. That means that it is easy to build your project to both asm.js and WebAssembly.
 
 ## Binaryen methods
 
