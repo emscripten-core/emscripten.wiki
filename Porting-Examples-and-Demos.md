@@ -106,7 +106,7 @@
 | [openFrameworks](https://googledrive.com/host/0B1umgNr4X9vMb2V3UUJXSEZFc28/example_custom_egl.html) | openFrameworks ported via Emscripten |  |  |  |  |
 | [Vim.js](http://coolwanglu.github.io/vim.js/web/vim.html) | Vi IMproved |  |  |  |  |
 | [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) | The GNU Privacy Guard suite |  |  |  |  |
-| [OpenSCAD](http://www.fabfabbers.com/openscad) | Solid 3D CAD Modeller |  |  |  |  |
+| [OpenSCAD](http://www.openscad.org/) | Solid 3D CAD Modeller |  |  |  |  |
 | [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) | ExactImage's barcode scanner |  |  |  |  |
 | [LaTeX](http://manuels.github.com/texlive.js/website/) and [BibTeX](http://brianmingus.github.com/bibtex.js/website/) | Ports of TeX Live's pdflatex and bibtex tools (using [texlive.js] (https://github.com/manuels/texlive.js/)) |  |  |  |  |
 | [ctags](http://larsxschneider.github.com/ctags.js/Example/ctags.html) | [Port](https://github.com/larsxschneider/ctags.js) of [ctags](http://ctags.sourceforge.net/) |  |  |  |  |
