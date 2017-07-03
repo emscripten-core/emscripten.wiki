@@ -1,8 +1,4 @@
-WebAssembly is a new binary format for executing code on the web. The overall plan is
-
- * WebAssembly will allow much faster start times (small download, much faster parsing in browsers) for Emscripten projects.
- * Emscripten supports compiling to WebAssembly with a compiler flag, so it is easy for projects to target both WebAssembly and asm.js.
- * [Binaryen](https://github.com/WebAssembly/binaryen) is a new C++ library for WebAssembly that helps Emscripten in this area, it optimizes WebAssembly and helps compile to it. It's being written as a separate project for modularity.
+WebAssembly is a new binary format for executing code on the web, allowing much faster start times (small download, much faster parsing in browsers) for Emscripten projects. Emscripten supports compiling to WebAssembly with a compiler flag, so it is easy for projects to target both WebAssembly and asm.js.
 
 For more background, see
 
@@ -19,12 +15,11 @@ You should use the latest incoming branch for wasm, as things are still progress
 emcc [..args..] -s WASM=1
 ````
 
-and then just run the output `js` or `html` file. If you run the code in a JS engine with WebAssembly support, it will try to use that support, but since the binary format is in flux, this might fail (since what binaryen emits might not be in sync with what the browser accepts). To force usage of the interpreter, which should always work properly (but slowly), use the following additional flag:
-
- * `-s "BINARYEN_METHOD='interpret-binary'"`
+and then just run the output `js` or `html` file.
 
 Notes:
 
+ * Emscripten's WebAssembly support depends on [Binaryen](https://github.com/WebAssembly/binaryen), which will be automatically fetched and built for you (you may see logging about that, the first time you compile to WebAssembly).
  * You can use `BINARYEN=1` instead of `WASM=1`, they do the same thing.
  * the `WASM, BINARYEN*`, etc. options only matter when compiling to your final executable. In other words, the same `.o` files are used for both asm.js and WebAssembly. Only when linking them and compiling to asm.js or WebAssembly do you need to specify WebAssembly if you want that. That means that it is easy to build your project to both asm.js and WebAssembly.
 
@@ -67,7 +62,6 @@ By default emscripten will emit code that is optimized for speed, which means it
 The other trap modes are 'allow' (the default, which is to allow traps, by following WebAssembly semantics in the simplest and therefore most efficient way) and 'clamp' (which will not trap, but will also not necessarily do the exact same as JavaScript does, instead it will clamp the values to something 'reasonable').
 
 In general, you should use the default (allow traps) unless your codebase makes doing so difficult (e.g., you have many places that may cast a large float to an int). In that case, try 'clamp'. This is usually almost as fast as the default, and much more efficient than 'js' (which works harder to get 100% compatibility with JavaScript, which is useful mostly for debugging).
-
 
 ## Compiler output
 
@@ -113,15 +107,17 @@ WebAssembly doesn't have source maps support yet, but building with `-g` will em
 ````
 That indicates that the printf call comes from line 4, and the return from line 5, of `hello_world.c`.
 
+## `.wasm` files and compilation
+
+WebAssembly code is prepared somewhat differently than asm.js. asm.js can be bundled inside the main JS file, while WebAssembly is a binary file on the side, so you will have more than one file to distribute.
+
+Another noticeable effect is that WebAssembly is compiled asynchronously be default, which means you must wait for compilation to complete before calling compiled code (by waiting for `main()`, or the `onRuntimeInitialized` callback, etc., which you also need to do when you have anything else that makes startup async, like a `.mem` file for asm.js, or preloaded file data, etc.). You can turn off async compilation by setting `BINARYEN_ASYNC_COMPILATION=1`, but that may not work in Chrome due to current limitations there.
+
 ## Notes
 
  * Build with `EMCC_DEBUG=1` in the env to see Emscripten's debug output as it runs the various tools, and also to save the intermediate files in `/tmp/emscripten_temp`. It will save both the `.s` and `.wast` files there (in addition to other files it normally saves).
 
-## Known issues
-
- * Closure compiler (`--closure` to emcc) makes a few emscripten test suite cases fail with Binaryen.
-
-## New WebAssembly backend + Binaryen's s2wasm
+## New WebAssembly backend
 
 The steps in the previous section all use Binaryen's `asm2wasm` tool to compile asm.js to WebAssembly. This option is considered stable as it passes the test suite.
 
