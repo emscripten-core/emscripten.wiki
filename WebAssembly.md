@@ -39,7 +39,7 @@ For more details, see the function `integrateWasmJS` in `src/preamble.js`, which
 
 ### Codegen effects
 
-Note that the methods you specify affect what is emmitted. For example, `-s "BINARYEN_METHOD='native-wasm,asmjs'"` will try native support, and if that fails, will use asm.js. This avoids using the WebAssembly polyfill interpreter in both cases, so the interpreter won't be linked in to your code.
+Note that the methods you specify affect what is emitted. For example, `-s "BINARYEN_METHOD='native-wasm,asmjs'"` will try native support, and if that fails, will use asm.js. This avoids using the WebAssembly polyfill interpreter in both cases, so the interpreter won't be linked in to your code.
 
 Another effect is that if you specify `asmjs` as one of the methods, then you will get a "compromise" build:
 
