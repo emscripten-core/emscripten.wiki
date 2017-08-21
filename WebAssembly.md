@@ -47,6 +47,8 @@ Another effect is that if you specify `asmjs` as one of the methods, then you wi
  * Build times will be slower than a WebAssembly-only build (in which we would use only the fast Binaryen optimizer; but for asm.js, we can't do that).
  * The asm.js code will be marked `"almost asm"` instead of `"use asm"`, as a build that does either WebAssembly or asm.js will use a WebAssembly Memory during startup, and that is not compatible with asm.js optimizations.
 
+Furthermore, if you have more than one method, i.e. if you want to potentially use a fallback method, then we try the methods synchronously, which disables asynchronous compilation, which makes startup slower and also may not work in all browsers.
+
 As a result, if you want maximal performance, instead of using `native-wasm,asmjs` (which would try WebAssembly and fall back to asm.js if necessary), you can create two separate builds as described earlier, and run the asm.js one if WebAssembly is not present in the user's browser.
 
 ## Binaryen codegen options
