@@ -142,7 +142,7 @@
 | [glpk.js](https://github.com/jvail/glpk.js)| (partial) Port of GLPK ([GNU Linear Programming Kit](https://www.gnu.org/software/glpk/)) | | | |  |
 | [lmfit.js](https://github.com/jvail/lmfit.js) | Port of [lmfit](http://apps.jcns.fz-juelich.de/doku/sc/lmfit), a curve fitting library| | |  |  |
 | [y4m.js](https://github.com/tufei/y4m.js) | Wrapper of [MJPEG Tools](http://mjpeg.sourceforge.net/), to support decoding of Y4M files| | |  |  |
-| [LaTeX Base](https://latexbase.com) | Web-based LaTeX editor that uses a LaTeX compiler built with Emscripten|[gaye](https://github.com/gaye)|06/29/16|[Link](https://latexbase.com)|  |
+| [LaTeX Base](https://latexbase.com) | Web-based LaTeX editor that uses a LaTeX compiler built with Emscripten|[lambdabaa](https://github.com/lambdabaa)|06/29/16|[Link](https://latexbase.com)|  |
 | [spatiasql.js](https://github.com/jvail/spatiasql.js) | Port of [SpatiaLite](https://www.gaia-gis.it/fossil/libspatialite/index), a spatial DBMS| | |  |  |
 | [tesseract.js](https://github.com/naptha/tesseract.js-core) | Port of Tesseract, an OCR engine | [antimatter15](https://github.com/antimatter15) |  | http://tesseract.projectnaptha.com/ |  |
 | [ccv.js](https://github.com/fta2012/ccv-js) | Partial port of [CCV](http://libccv.org), a computer vision library |  |  |  | 
