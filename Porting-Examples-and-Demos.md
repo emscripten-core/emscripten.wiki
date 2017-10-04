@@ -3,7 +3,7 @@
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | [Geogram](http://homepages.loria.fr/BLevy/GEOGRAM/) | A library of geometric algorithm and interactive 3D graphics. Emscripten target natively supported by the [official version](http://alice.loria.fr/software/geogram/doc/html/index.html). The GUI is done with [ImGUI](https://github.com/ocornut/imgui), a version adapted to Emscripten is bundled in GEOGRAM. Embedded LUA interpreter in [GEOCOD](http://homepages.loria.fr/BLevy/GEOCOD/)  | | | |
 | Unity Demos | [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Dead Trigger 2](http://beta.unity3d.com/jonas/DT2/) ([blogpost](http://blogs.unity3d.com/2014/04/29/on-the-future-of-web-publishing-in-unity/)) |  |  |  |  | 
-| [Tappy Chicken](http://www.unrealengine.com/html5/) | The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days <ul><li> [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)</li><li> [Video] (http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)</li></ul> |  |  |  |  |
+| [Tappy Chicken](http://www.unrealengine.com/html5/) | The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days <ul><li> [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)</li><li> [Video](http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)</li></ul> |  |  |  |  |
 | [Nebula3](http://www.flohofwoe.net/demos.html) | The [Nebula3](http://flohofwoe.blogspot.com/) engine |  |  |  |  |
 | [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) | The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) **updated!** |  |  |  |   |
 | [Esenthel Engine](http://www.esenthel.com) | [Live Demo](http://www.esenthel.com/?id=live_demo) |  |  |  |  | 
@@ -11,7 +11,7 @@
 | [Doom](http://kripken.github.io/boon/boon.html) | The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code |  |  |  |   |
 | [UNIGINE](http://crypt-webgl.unigine.com/) | Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/) |  |  |  |   |
 | [BananaBread](https://developer.mozilla.org/demos/detail/bananabread) | Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Project page [here](https://github.com/kripken/BananaBread/). |  |  |  |   |
-| [Torque 2D Demo] (http://stuff.cuppadev.co.uk/torque2d-web/) | An experimental port of the [Torque 2D] (https://github.com/GarageGames/Torque2D/wiki) game engine. [Blogpost] (http://www.cuppadev.co.uk/2013/12/torque2d-in-a-web-browser/) |  |  |  |    |
+| [Torque 2D Demo](http://stuff.cuppadev.co.uk/torque2d-web/) | An experimental port of the [Torque 2D](https://github.com/GarageGames/Torque2D/wiki) game engine. [Blogpost](http://www.cuppadev.co.uk/2013/12/torque2d-in-a-web-browser/) |  |  |  |    |
 | [Voxel Invaders](http://noctua-software.com/voxel-invaders/play) | [Blogpost](http://charlie137-2.blogspot.com/2013/01/voxel-invaders-ported-to-javascript.html) |  |  |  |    |
 | [Dune II](http://play-dune.com/) | Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II  |  |  |  |   |
 | [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) | A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/)) |  |  |  |    |
@@ -28,7 +28,7 @@
 | [Minko - Venus de Milo](http://minko.io/showcase/venus-de-milo/) | A 3D scan of the Venus de Milo rendered with the Minko Engine. |  |  |  |  |
 | [Recast.js](https://github.com/vincent/recast.js) | - Port of [Recast](https://github.com/memononen/recastnavigation) navigation mesh library |  |  |  |  |
 | [Oxygine](http://oxygine.org/online_demo.php) | A free and open source 2D game framework for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  |  |
-| [Duck Dynasty Slots](https://apps.facebook.com/duckdynastyslots/) | A web version of Duck Dynasty Slots which was previously a mobile-only game. [Blogpost] (http://code.zynga.com/2014/08/zyngas-first-foray-into-webgl-and-how-it-runs-on-ie10/) |  |  |  |  |
+| [Duck Dynasty Slots](https://apps.facebook.com/duckdynastyslots/) | A web version of Duck Dynasty Slots which was previously a mobile-only game. [Blogpost](http://code.zynga.com/2014/08/zyngas-first-foray-into-webgl-and-how-it-runs-on-ie10/) |  |  |  |  |
 | [CaveExpress and CavePacker](http://caveproductions.org) | Free and open source 2D games (SDL2). |  |  |  | https://github.com/mgerhardy/caveexpress |
 | [GDevApp](https://gdevapp.com) | Webapp to create 2D games without programming. Based on open source [GDevelop](https://github.com/4ian/GD) project, ported to JS with Emscripten. |  |  |  | |
 | [EasyRPG Player HTML5 port](https://easy-rpg.org/play/) | Port of the [EasyRPG Player](https://easy-rpg.org/) RPG Maker 2000/2003 games interpreter. |  |  |  |  |
@@ -47,7 +47,7 @@
 | [Autodesk FormIt](http://autodeskformit.com/) | 3D conceptual design application |  |  |  |  |
 | [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html)  | OpenGL ES 2.0 rendering compiled to WebGL |  |  |  |  |
 | [Rawson.js](http://dev.tag.is/rawson.js/) | An experimental [Camera RAW](http://en.wikipedia.org/wiki/Raw_image_format) viewer in Javascript, based on an emscripten port of [dcraw.c](http://www.cybercom.net/~dcoffin/dcraw/) |  |  |  |  |
-| [Crunch DXT1 Texture Compression] (http://www-cs-students.stanford.edu/~eparker/files/crunch/more_info.html)  | Using [Crunch] (https://code.google.com/p/crunch/) to compress DXT1 textures for use in browsers supporting [compressed textures] (http://www.khronos.org/registry/webgl/extensions/WEBGL_compressed_texture_s3tc/). Online [demo page] (http://www-cs-students.stanford.edu/~eparker/files/crunch/decode_test.html) using library. |  |  |  |  |
+| [Crunch DXT1 Texture Compression](http://www-cs-students.stanford.edu/~eparker/files/crunch/more_info.html)  | Using [Crunch](https://code.google.com/p/crunch/) to compress DXT1 textures for use in browsers supporting [compressed textures](http://www.khronos.org/registry/webgl/extensions/WEBGL_compressed_texture_s3tc/). Online [demo page](http://www-cs-students.stanford.edu/~eparker/files/crunch/decode_test.html) using library. |  |  |  |  |
 | [Topologic](http://ef.gy/webgl/topologic.html) | Simple viewer for higher-dimensional geometric primitives and fractals. |  |  |  |  |
 | [Verovio](http://www.verovio.org) | A library for engraving MEI music notation into SVG |  |  |  |  |
 
@@ -58,7 +58,7 @@
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | [JSMESS](http://jsmess.textfiles.com/) | JavaScript port of the [MESS](http://www.mess.org/) emulator |  |  |  |  |
 | [Classic Mac OS](http://jamesfriend.com.au/pce-js/) | Mac Plus emulator using [PCE](http://www.hampa.ch/pce/) |  |  |  |  |
-| [Moonjs] (http://svtsim.com/moonjs/agc.html) | Simulator for the [Apollo Guidance Computer] (http://www.ibiblio.org/apollo/) (AGC) used in the Apollo Program's lunar missions |  |  |  |  |
+| [Moonjs](http://svtsim.com/moonjs/agc.html) | Simulator for the [Apollo Guidance Computer](http://www.ibiblio.org/apollo/) (AGC) used in the Apollo Program's lunar missions |  |  |  |  |
 | [JS-VBA-M](http://dl.dropbox.com/u/20328726/vbamjs/index.html) | Port of VBA-M by ILOVEPIE |  |  |  |  |
 | [VICE.js](https://github.com/rjanicek/vice.js) | Versatile Commodore Emulator for JavaScript |  |  |  |  |
 | [Chiptunes Forever](http://www.wothke.ch/tinyrsid/index.php/webaudio-players) | HTML5/WebAudio versions of various popular chiptune players: AdPlug, Sc68, Tiny'R'Sid, UADE, XMP, ZXTune |  |  |  | https://github.com/wothke |
@@ -110,7 +110,7 @@
 | [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) | The GNU Privacy Guard suite |  |  |  |  |
 | [OpenSCAD](http://www.openscad.org/) | Solid 3D CAD Modeller |  |  |  |  |
 | [bardecode](http://manuels.github.com/unix-toolbox.js-exact-image/demo/) | ExactImage's barcode scanner |  |  |  |  |
-| [LaTeX](http://manuels.github.com/texlive.js/website/) and [BibTeX](http://brianmingus.github.com/bibtex.js/website/) | Ports of TeX Live's pdflatex and bibtex tools (using [texlive.js] (https://github.com/manuels/texlive.js/)) |  |  |  |  |
+| [LaTeX](http://manuels.github.com/texlive.js/website/) and [BibTeX](http://brianmingus.github.com/bibtex.js/website/) | Ports of TeX Live's pdflatex and bibtex tools (using [texlive.js](https://github.com/manuels/texlive.js/)) |  |  |  |  |
 | [ctags](http://larsxschneider.github.com/ctags.js/Example/ctags.html) | [Port](https://github.com/larsxschneider/ctags.js) of [ctags](http://ctags.sourceforge.net/) |  |  |  |  |
 | [gnuplot](http://gnuplot.respawned.com/) | Port of [gnuplot](http://www.gnuplot.info/) |  |  |  |  |
 | [LLVM IR](http://kripken.github.com/llvm.js/demo.html) | Compile and run LLVM IR in JS, using compiled parts of LLVM + emscripten |  |  |  |  |
