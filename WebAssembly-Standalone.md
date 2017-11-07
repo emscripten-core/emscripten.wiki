@@ -1,4 +1,4 @@
-By default `emcc` creates a combination of JS files and WebAssembly, where the JS loads the WebAssembly which contains the compiled code. There is also progress towards an option to emit standalone WebAssembly files, which is detailed here.
+By default `emcc` creates a combination of JS files and WebAssembly, where the JS loads the WebAssembly which contains the compiled code. This was designed to support C/C++ programs, and provides a bunch of runtime support code by default that makes sense for that use case. There is also progress towards an option to emit standalone WebAssembly files, that do not include JavaScript or runtime support, which is detailed here.
 
 **Status: This is all a work in progress! Things will change and break.**
 
