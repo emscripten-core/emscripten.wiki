@@ -159,4 +159,4 @@
 | [sql.js](https://github.com/kripken/sql.js) | SQLite ported to JS |  |  |  |  |
 | [libtess2.js](https://github.com/claus/libtess2.js) | libtess2 compiled to JavaScript |  |  |  |  |
 | [Projects using asm.js](https://github.com/dherman/asm.js/wiki/Projects-using-asm.js) |  |  |  |  |
-| [Web Audio Modules](http://www.webaudiomodules.org/wamsynths/) | DAW style audio plug-ins for the Web  | Jari Kleimola & Oli Larkin | 20-Nov-2017 | [webaudiomodules.org](https://www.webaudiomodules.org) | [github](https://github.com/orgs/webaudiomodules) |
+| [WAM](http://www.webaudiomodules.org/wamsynths/) | DAW style audio plug-ins for the Web  | [Jari Kleimola](https://github.com/jariseon) & [Oli Larkin](https://github.com/olilarkin) | 20-Nov-2017 | [webaudiomodules.org](https://www.webaudiomodules.org) | [github](https://github.com/orgs/webaudiomodules) |
