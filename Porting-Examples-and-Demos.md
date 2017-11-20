@@ -158,4 +158,5 @@
 | [lzma.js](https://github.com/kripken/lzma.js) | LZMA ported to JS |  |  |  |  |
 | [sql.js](https://github.com/kripken/sql.js) | SQLite ported to JS |  |  |  |  |
 | [libtess2.js](https://github.com/claus/libtess2.js) | libtess2 compiled to JavaScript |  |  |  |  |
-| [Projects using asm.js](https://github.com/dherman/asm.js/wiki/Projects-using-asm.js) |  |  |  |  |  |
+| [Projects using asm.js](https://github.com/dherman/asm.js/wiki/Projects-using-asm.js) |  |  |  |  |
+| [Web Audio Modules (DAW style audio plug-ins for the Web)[(http://www.webaudiomodules.org/wamsynths/)] |  |  |  |  |  |
