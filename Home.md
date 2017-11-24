@@ -1,37 +1,110 @@
-![logo](https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Emscripten_logo.svg/2000px-Emscripten_logo.svg.png)
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple Calculator</title>
+<link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
+<style>
+	* {
+		font-family: 'Montserrat', sans-serif;
+		color: #555;
+	}
+	body {
+		background-color:#3fb399
+	}
+	.container {
+		width: 320px;
+		background-color: white;
+		margin: 120px auto;
+	}
+	table {
+		width: 100%;
+		border-color: #f4f4f4
+	}
+	td {
+		width: 25%;
+	}
+	button {
+		width: 100%;
+		height: 70px;
+		font-size: 24px;
+		background-color: white;
+		border: none;
+	}
+	#inputLabel {
+		height: 120px;
+		font-size: 40px;
+		vertical-align: bottom;
+		text-align: right;
+		padding-right: 16px;
+		background-color: #ececec;
+	}
 
-This is the wiki for the Emscripten **LLVM** to **JavaScript** compiler. This wiki is for documentation about Emscripten that is:
-  * Under construction or for features that have not been fully developed
-  * informal and unofficial documentation about the product
-  * Time sensitive and requires update faster than can get into the main documentation set.
+</style>
+</head>
+<body>
+<div class="container">
+	<table border="1" cellspacing="0">
+		<tr>
+			<td colspan="4" id="inputLabel">0</td>
+		</tr>
+		<tr>
+			<td colspan="3" ><button onclick="pushBtn(this);">AC</button></td>
+			<td><button onclick="pushBtn(this);">/<button></td>
+		</tr>
+		<tr>
+			<td><button onclick="pushBtn(this);">7<button></td>
+			<td><button onclick="pushBtn(this);">8<button></td>
+			<td><button onclick="pushBtn(this);">9<button></td>
+			<td><button onclick="pushBtn(this);">*<button></td>
+		</tr>
+		<tr>
+			<td><button onclick="pushBtn(this);">4<button></td>
+			<td><button onclick="pushBtn(this);">5<button></td>
+			<td><button onclick="pushBtn(this);">6<button></td>
+			<td><button onclick="pushBtn(this);">-<button></td>
+		</tr>
+		<tr>
+			<td><button onclick="pushBtn(this);">1<button></td>
+			<td><button onclick="pushBtn(this);">2<button></td>
+			<td><button onclick="pushBtn(this);">3<button></td>
+			<td><button onclick="pushBtn(this);">+<button></td>
+		</tr>
+		<tr>
+			<td colspan="2"><button onclick="pushBtn(this);">0</button></td>
+			<td><button onclick="pushBtn(this);">.<button></td>
+			<td><button onclick="pushBtn(this);">=<button></td>
+		</tr>
+	</table>
+</div>
+<script>
+	var inputLabel = document.getElementByID('inputLabel')
+
+	function pushBtn(obj) {
+
+		var pushed = obj.innerHTML;
+
+		if (pushed == '=') {
+			// Calculate
+			inputLabel.innerHTML = eval(inputLabel.innerHTML);
+
+		} else if (pushed == 'AC') {
+			// All Clear
+			inputLabel.innerHTML == '0') (
+
+		} else {
+			if (inputLabel.innerHTML == '0') {
+				inputLabel.innerHTML = pushed;
+
+			} else {
+				inputLabel.innerHTML += pushed;
+			}
+		}
+
+	}
+<script>
+</body>
+</html>
 
 
-**You probably want to visit [the main Emscripten website](http://kripken.github.io/emscripten-site/)**.
-===========
 
-## Wiki Migration and Cleanup
-
-The [Emscripten site](http://kripken.github.io/emscripten-site/index.html) went live on Github pages on Friday 25th July, 2014. Most of the wiki documents that were hosted here on the wiki have been migrated. 
-
-There are instructions on building the site on the [About site](http://kripken.github.io/emscripten-site/docs/site/about.html#building-the-site) link on the bottom of every page.
-
-## Demos and Examples
-
-Here is the [list of demos and examples](Porting-Examples-and-Demos)
-
-## Unit test suite
-
-**Note, this still needs to be migrated**
-
-Emscripten contains a built-in unit testing facility. A server farm performs continuous testing on the codebase on Windows 8, Ubuntu 12.10 and Mac OSX 10.7.4 systems. See the latest build results in real-time at 
-[Emscripten buildbot](http://clb.demon.fi:8112/#waterfall) page. The following targets exist:
-
- * incoming branch: win-emcc-incoming-tests, ubuntu-emcc-incoming-tests, osx-emcc-incoming-tests.
- * master branch: win-emcc-master-tests, ubuntu-emcc-master-tests, osx-emcc-master-tests.
- * The target win-emcc-incoming-code-test tests the compilation and deployment of a few simple WebGL applications.
-
-The unit tests are run immediately after a commit occurs on incoming or master branches. Reports are logged live to IRC at #emscripten on the Mozilla network. 
-
-The OSX and Ubuntu buildbots also run the Emscripten benchmarks after the unit tests (The benchmarks are not supported on Windows at the moment, [#729](https://github.com/kripken/emscripten/issues/729)). 
-
-Not all tests necessarily pass on all platforms even if the buildbots report "green" status. Some long-standing failing tests have been disabled to be able to focus on new regressions better. To track the current state of recognized failing tests, see the Emscripten [bug tracker with label tests](https://github.com/kripken/emscripten/issues?labels=tests&state=open).
