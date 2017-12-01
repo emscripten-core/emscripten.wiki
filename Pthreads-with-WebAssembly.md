@@ -1,0 +1,5 @@
+Emscripten has support for compiling with pthreads, using asm.js, Web Workers, and SharedArrayBuffer. That support is documented [here](http://kripken.github.io/emscripten-site/docs/porting/pthreads.html). WebAssembly has a proposed spec for threads (or more properly, for a shared linear memory and atomic memory instructions), with an overview [here](https://github.com/WebAssembly/threads/blob/master/proposals/threads/Overview.md) and spec [here](https://webassembly.github.io/threads/). This spec has experimental implementations in Firefox Nightly and Chrome Canary.
+
+Emscripten now also has experimental support for the wasm threading spec. To build a simple threaded program:
+`emcc program.c -s USE_PTHREADS=1 -s WASM=1 -o program.html` (it may also be desirable to use `-s PTHREAD_POOL_SIZE` as documented in the emscripten threading doc).
+To test with Chrome, use the following flags: `--js-flags=--experimental-wasm-threads --enable-features=WebAssembly --disable-features=WebAssemblyTrapHandler`. Firefox nightly has all experimental features turned on by default, so it should just work.
