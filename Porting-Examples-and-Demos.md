@@ -48,6 +48,7 @@
 | [Autodesk FormIt](http://autodeskformit.com/) | 3D conceptual design application |  |  |  |  |
 | [OpenGL ES 2.0 Gears](http://people.mozilla.org/~eakhgari/es2gears.html)  | OpenGL ES 2.0 rendering compiled to WebGL |  |  |  |  |
 | [Rawson.js](http://dev.tag.is/rawson.js/) | An experimental [Camera RAW](http://en.wikipedia.org/wiki/Raw_image_format) viewer in Javascript, based on an emscripten port of [dcraw.c](http://www.cybercom.net/~dcoffin/dcraw/) |  |  |  |  |
+| [dcraw.js](https://github.com/zfedoran/dcraw.js) | Simple port of [dcraw.c](http://www.cybercom.net/~dcoffin/dcraw/) into a JavaScript Library |  |  |  |  |
 | [Crunch DXT1 Texture Compression](http://www-cs-students.stanford.edu/~eparker/files/crunch/more_info.html)  | Using [Crunch](https://code.google.com/p/crunch/) to compress DXT1 textures for use in browsers supporting [compressed textures](http://www.khronos.org/registry/webgl/extensions/WEBGL_compressed_texture_s3tc/). Online [demo page](http://www-cs-students.stanford.edu/~eparker/files/crunch/decode_test.html) using library. |  |  |  |  |
 | [Topologic](http://ef.gy/webgl/topologic.html) | Simple viewer for higher-dimensional geometric primitives and fractals. |  |  |  |  |
 | [Verovio](http://www.verovio.org) | A library for engraving MEI music notation into SVG |  |  |  |  |
