@@ -1,8 +1,8 @@
-By default `emcc` creates a combination of JS files and WebAssembly, where the JS loads the WebAssembly which contains the compiled code. This is necessary in many cases as WebAssembly currently depends on a JavaScript runtime for features like longjmp, C++ exceptions, check the date or time, as well as to print to the console or use an API like WebGL. However, if your WebAssembly only contains **pure computational code**, it may require almost no JavaScript - perhaps just a little loading code. In that case, the WebAssembly may be essentially **standalone** - useful and usable by itself, without deep dependencies on a JavaScript runtime. In that case, you can either use the loading code from `emcc` or you can write your own.
+When compiling to WebAssembly, `emcc` emits both a JavaScipt file and a WebAssembly file. he JavaScript loads the WebAssembly which contains the compiled code. This is necessary in many cases as WebAssembly currently depends on a JavaScript runtime for features like longjmp, C++ exceptions, checking the date or time, printing to the console, using an API like WebGL, etc. However, if your WebAssembly only contains **pure computational code**, it may require almost no JavaScript support. If it in fact doesn't need any of the Emscripten runtime, then it is "**standalone**", and all you need to use it is some [JavaScript to load it](http://webassembly.org/getting-started/js-api/).
 
 There are two main ways to generate such standalone WebAssembly from Emscripten: letting the optimizer remove the runtime, or creating a dynamic library. We'll go over each on this page.
 
-**Note:** You will still need a little JavaScript to load the WebAssembly, at least on the Web and with current APIs.
+**Note:** You will still need JavaScript to load the WebAssembly, at least on the Web and with current APIs.
 
 # Let the optimizer remove the runtime
 
@@ -13,6 +13,8 @@ emcc source.cpp -Os -s WASM=1
 ```
 
 `-Os` is needed to make the optimizer work at full power (you can also use `-Oz` or `-O3`). The result will be two files, JavaScript and WebAssembly as usual. You can then inspect the WebAssembly file and see what it imports: if you are only doing pure computation, it should import little or nothing, in which case it is easy to write your own [loading code](http://webassembly.org/getting-started/js-api/) to use it.
+
+ * If you use C++ objects, the compiler must in many cases emit code to catch exceptions so that RAII destructors are called, and exceptions require a lot of runtime support. Build with `-fno-exceptions` to disable exceptions entirely.
 
 # Create a dynamic library
 
@@ -30,3 +32,4 @@ To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`](https://
  * The conventions for a wasm dynamic library are [here](https://github.com/WebAssembly/tool-conventions/blob/master/DynamicLinking.md).
  * Note that there is no special handling of a C stack. A module can have one internally if it wants one (it needs to ask for the memory for it, then handle it however it wants).
  * [Full example](https://gist.github.com/kripken/59c67556dc03bb6d57052fedef1e61ab).
+ * The LLVM wasm backend does not support dynamic libraries yet, so you can only use this with asm2wasm (fastcomp).
