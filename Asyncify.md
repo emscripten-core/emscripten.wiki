@@ -8,7 +8,7 @@
 
 If you call `sleep()` in C/C++, what kind of JavaScript code would you expect emscripten to produce?
 
-```
+```c
 // test.c
 #include <stdio.h>
 #include <unistd.h>
@@ -22,7 +22,7 @@ int main() {
 ```
 
 Note that we cannot implement `sleep` like this:
-```
+```js
 function sleep(ms) {
   var t = Date.now() + ms;
   while(Date.now() < t) ;
@@ -32,7 +32,7 @@ because this would block the JavaScript engine, such that pending events cannot 
 
 
 A hand written counterpart in JavaScript would be
-```
+```js
 function main() {
   var i = 100;
   console.log('Hello');
@@ -79,7 +79,7 @@ Please read `src/library_async.js` for details.
 Code size increase should be expected, depending on the specific input.
 `-Os` (or `-Oz` for linking) is recommended when `ASYNCIFY` is turned on. 
 E.g. usually the following loop is expanded to speed up:
-```
+```js
 for(int i = 0; i < 3; ++i) {
   // do something
   emscripten_sleep(1000);
@@ -91,7 +91,7 @@ However by expanding the loop, two more async calls are introduced, such that mo
 **Asyncify can make performance much slower, if it ends up splitting a function which you need to be fast.**
 
 `setjmp/longjmp` and C++ exception are not working well when there are async function calls in the scope, but they still work when there's no async calls. E.g.
-```
+```js
 try {
   // do something
   if(error) throw 0; // works
