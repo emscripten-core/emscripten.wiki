@@ -15,6 +15,7 @@ emcc source.cpp -Os -s WASM=1
 `-Os` is needed to make the optimizer work at full power (you can also use `-Oz` or `-O3`). The result will be two files, JavaScript and WebAssembly as usual. You can then inspect the WebAssembly file and see what it imports: if you are only doing pure computation, it should import little or nothing, in which case it is easy to write your own [loading code](http://webassembly.org/getting-started/js-api/) to use it.
 
  * If you use C++ objects, the compiler must in many cases emit code to catch exceptions so that RAII destructors are called, and exceptions require a lot of runtime support. Build with `-fno-exceptions` to disable exceptions entirely.
+ * [More details on how this works](https://hacks.mozilla.org/2018/01/shrinking-webassembly-and-javascript-code-sizes-in-emscripten/).
 
 # Create a dynamic library
 
