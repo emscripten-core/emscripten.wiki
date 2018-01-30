@@ -117,9 +117,18 @@ Another noticeable effect is that WebAssembly is compiled asynchronously by defa
 
  * Note that even with async compilation turned off, fetching the WebAssembly binary may need to be an asynchronous operation (since the Web does not allow synchronous binary downloads on the main thread). If you can fetch the binary yourself, you can set `Module['wasmBinary']`, and that will be used synchronously.
 
-## Notes
+## Web server setup
 
- * Build with `EMCC_DEBUG=1` in the env to see Emscripten's debug output as it runs the various tools, and also to save the intermediate files in `/tmp/emscripten_temp`. It will save both the `.s` and `.wast` files there (in addition to other files it normally saves).
+To serve wasm in the most efficient way over the network, make sure your web server has the proper MIME time for `.wasm` files, which is `application/wasm`. That will allow streaming compilation, where the browser can start to compile code as it downloads.
+
+In Apache, you can do this with
+```
+    AddType application/wasm .wasm
+```
+Also make sure that gzip is enabled:
+```
+    AddOutputFilterByType DEFLATE application/wasm
+```
 
 ## New WebAssembly backend
 
