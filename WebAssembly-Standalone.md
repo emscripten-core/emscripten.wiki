@@ -9,7 +9,7 @@ There are two main ways to generate such standalone WebAssembly from Emscripten:
 As of 1.37.29, `emcc`'s optimizer is powerful enough to remove all runtime elements that are not used (it does this using meta-dce, dead code elimination that crosses the JavaScript/WebAssembly boundary). To try this, simply build with something like
 
 ```
-emcc source.cpp -Os -s WASM=1
+emcc source.c -Os -s WASM=1
 ```
 
 `-Os` is needed to make the optimizer work at full power (you can also use `-Oz` or `-O3`). The result will be two files, JavaScript and WebAssembly as usual. You can then inspect the WebAssembly file and see what it imports: if you are only doing pure computation, it should import little or nothing, in which case it is easy to write your own [loading code](http://webassembly.org/getting-started/js-api/) to use it.
@@ -23,7 +23,7 @@ Dynamic libraries have a formal definition, and are designed to be loadable in a
 
 To build a dynamic library, use
 ````
-emcc source.cpp -s WASM=1 -s SIDE_MODULE=1 -o target.wasm
+emcc source.c -s WASM=1 -s SIDE_MODULE=1 -o target.wasm
 ````
 
 That will emit the output dynamic library as `target.wasm`.
