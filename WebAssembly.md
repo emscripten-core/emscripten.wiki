@@ -134,7 +134,7 @@ Also make sure that gzip is enabled:
 
 The steps in the previous section all use Binaryen's `asm2wasm` tool to compile asm.js to WebAssembly. This option is considered stable as it passes the test suite.
 
-There is an LLVM backend being developed for WebAssembly. Emscripten has support for it, and hopes to enable it by default in the future, but currently it is not yet stable and fast enough for that.
+There is an LLVM backend being developed for WebAssembly. Emscripten has support for it, and hopes to enable it by default in the future, but currently it is not yet good enough for that (as it is still being stabilized, and generates less compact code).
 
 To use the LLVM wasm backend, build with something like
 
