@@ -130,7 +130,7 @@ Also make sure that gzip is enabled:
     AddOutputFilterByType DEFLATE application/wasm
 ```
 
-## New WebAssembly backend
+## LLVM WebAssembly backend
 
 The steps in the previous section all use Binaryen's `asm2wasm` tool to compile asm.js to WebAssembly. This option is considered stable as it passes the test suite.
 
