@@ -24,7 +24,7 @@ Here is the [list of demos and examples](Porting-Examples-and-Demos)
 **Note, this still needs to be migrated**
 
 Emscripten contains a built-in unit testing facility. A server farm performs continuous testing on the codebase on Windows 8, Ubuntu 12.10 and Mac OSX 10.7.4 systems. See the latest build results in real-time at 
-[Emscripten buildbot](http://clb.demon.fi:8112/#waterfall) page. The following targets exist:
+[Emscripten buildbot](http://ec2-54-213-252-128.us-west-2.compute.amazonaws.com:8112/#/) page. The following targets exist:
 
  * incoming branch: win-emcc-incoming-tests, ubuntu-emcc-incoming-tests, osx-emcc-incoming-tests.
  * master branch: win-emcc-master-tests, ubuntu-emcc-master-tests, osx-emcc-master-tests.
