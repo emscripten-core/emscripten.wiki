@@ -86,6 +86,7 @@
 | [Perl](http://themucker.github.io/plu/) | Port of (micro)perl-5.16.3 |  |  |  |  |
 | [pypy.js](http://pypyjs.org/) | JIT Python Interpretor |[Ryan Kelly](https://www.rfk.id.au/blog/entry/pypy-js-first-steps/) | [github](https://github.com/pypyjs/pypyjs) | [Homepage](http://pypyjs.org/) |
 | [JavaScript](https://mbbill.github.io/JSC.js/) | The JavaScript engine of WebKit | mbbill |  |  |  |
+| [Nix](https://github.com/nixos/nix/) | Nix in javascript for teaching programming in the Nix language | qknight |  | https://nixcloud.io/tour | https://lastlog.de/blog/posts/tour_of_nix.html |
 
 ### Tutorials
 
