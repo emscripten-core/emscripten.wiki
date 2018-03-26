@@ -5,4 +5,4 @@ To build a simple threaded program:
 `emcc program.c -s USE_PTHREADS=1 -s WASM=1 -o program.html` (it may also be desirable to use `-s PTHREAD_POOL_SIZE` as documented in the emscripten threading doc).
 To test with Chrome Canary, use the following flags: `--js-flags=--experimental-wasm-threads --enable-features=WebAssembly,SharedArrayBuffer --disable-features=WebAssemblyTrapHandler`. Firefox nightly has all experimental features turned on by default, except SharedArrayBuffer.
 
-Using pthreads also requires use of a memory initializer file (e.g. as if you had specified [`--mem-init-file 1`] (https://kripken.github.io/emscripten-site/docs/optimizing/Optimizing-Code.html#memory-initialization) instead of using the data section of the wasm file.
+Using pthreads also requires use of a memory initializer file (e.g. as if you had specified [`--mem-init-file 1`](https://kripken.github.io/emscripten-site/docs/optimizing/Optimizing-Code.html#memory-initialization) instead of using the data section of the wasm file.
