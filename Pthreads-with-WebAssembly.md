@@ -3,6 +3,7 @@ Emscripten has support for compiling with pthreads, using asm.js, Web Workers, a
 Emscripten now also has experimental support for the wasm threading spec. Currently you need to use the head of the `incoming` branch of emscripten.
 To build a simple threaded program:
 `emcc program.c -s USE_PTHREADS=1 -s WASM=1 -o program.html` (it may also be desirable to use `-s PTHREAD_POOL_SIZE` as documented in the emscripten threading doc).
-To test with Chrome Canary, use the following flags: `--js-flags=--experimental-wasm-threads --enable-features=WebAssembly,SharedArrayBuffer --disable-features=WebAssemblyTrapHandler`. Firefox nightly has all experimental features turned on by default, except SharedArrayBuffer.
+
+To test with Chrome Canary, use the following flags: `--js-flags=--experimental-wasm-threads --enable-features=WebAssembly,SharedArrayBuffer --disable-features=WebAssemblyTrapHandler`. (These can alternatively be enabled/disabled in chrome://flags as "WebAssembly structured cloning support" and "Experimental enabled SharedArrayBuffer support in JavaScript"). In Firefox nightly, SharedArrayBuffer can be enabled in about:config by setting the javascript.options.shared_memory preference to true.
 
 Using pthreads also requires use of a memory initializer file (e.g. as if you had specified [`--mem-init-file 1`](https://kripken.github.io/emscripten-site/docs/optimizing/Optimizing-Code.html#memory-initialization) instead of using the data section of the wasm file.
