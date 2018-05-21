@@ -105,3 +105,9 @@ As a simple result from how it is implemented, Emscripten's dynamic linker can p
 That will load and link a side module, entirely at runtime. If your module uses symbols that are resolved in that side module, they will be accessible. Note that you probably shouldn't depend on this feature, but it might be useful.
 
  * A known limitation is that while functions work fine, global variables that are linked might not. We link globals through function calls, and try to call them rarely - once per basic block. If you link and call the symbol within the same basic block, bad stuff might happen.
+
+## WebAssembly support
+
+Dynamic linking is supported in WASM with the following caveats:
+ * `dlopen(NULL, ...)` (self-loading) is not supported yet, cf. `test_dlfcn_self`.
+ * if you use `EMULATE_FUNCTION_POINTER_CASTS=1`, define it when compiling both the main and the side modules. This is not needed with WASM=0, but causes runtime errors with WASM=1.
