@@ -112,3 +112,7 @@ Dynamic linking is supported in WASM with the following caveats:
  * `dlopen(NULL, ...)` (self-loading) is not supported yet, cf. `test_dlfcn_self`.
  * if you use `EMULATE_FUNCTION_POINTER_CASTS=1`, define it when compiling both the main and the side modules. This is not needed with WASM=0, but causes runtime errors with WASM=1.
  * consider testing the patch at [#5436](https://github.com/kripken/emscripten/issues/5436) if you get errors about symbol `_emscripten_glUniform1f$legalf32` on startup
+
+## Pthreads support
+
+Currently not available as of 2018-05 (`-s LINKABLE=1 is not supported with -s USE_PTHREADS>0!`).
