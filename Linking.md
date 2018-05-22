@@ -115,4 +115,4 @@ Dynamic linking is supported in WASM with the following caveats:
 
 ## Pthreads support
 
-Currently not available as of 2018-05 (`-s LINKABLE=1 is not supported with -s USE_PTHREADS>0!`).
+Not available as of 2018-05 (`-s LINKABLE=1 is not supported with -s USE_PTHREADS>0!`).
