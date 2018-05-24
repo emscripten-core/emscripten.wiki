@@ -1,3 +1,5 @@
+**NOTE**: Due to the recent Spectre vulnerabilities, browsers have disabled SharedArrayBuffer by default. Eventually that should get fixed, but meanwhile you must enable pthreads manually to test, and probably should not do that in a non-test environment.
+
 Emscripten has support for compiling with pthreads, using asm.js, Web Workers, and SharedArrayBuffer. That support is documented [here](http://kripken.github.io/emscripten-site/docs/porting/pthreads.html) with information about porting and differences from other pthread-supporting platforms. WebAssembly has a proposed spec for threads (or more properly, for a shared linear memory and atomic memory instructions), with an overview [here](https://github.com/WebAssembly/threads/blob/master/proposals/threads/Overview.md) and spec [here](https://webassembly.github.io/threads/). This spec has experimental implementations in Firefox Nightly and Chrome Canary.
 
 Emscripten now also has experimental support for the wasm threading spec. Currently you need to use the head of the `incoming` branch of emscripten.
