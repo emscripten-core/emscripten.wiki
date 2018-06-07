@@ -5,7 +5,7 @@
 | Unity Demos | [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Dead Trigger 2](http://beta.unity3d.com/jonas/DT2/) ([blogpost](http://blogs.unity3d.com/2014/04/29/on-the-future-of-web-publishing-in-unity/)) |  |  |  |  | 
 | [Tappy Chicken](http://www.unrealengine.com/html5/) | The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days <ul><li> [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)</li><li> [Video](http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)</li></ul> |  |  |  |  |
 | [Nebula3](http://www.flohofwoe.net/demos.html) | The [Nebula3](http://flohofwoe.blogspot.com/) engine |  |  |  |  |
-| [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) | The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) **updated!** |  |  |  |   |
+| [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) | The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) |  |  |  |   |
 | [Esenthel Engine](http://www.esenthel.com) | [Live Demo](http://www.esenthel.com/?id=live_demo) |  |  |  |  | 
 | [Quake 3](http://www.quakejs.com/) | QuakeJS, a port of ioquake3 |  |  |  |   |
 | [Doom](http://kripken.github.io/boon/boon.html) | The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code |  |  |  |   |
@@ -79,7 +79,7 @@
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | [C/C++](http://kripken.github.io/clangor/demo.html) | Clang and LLVM |  |  |  |  |
-| [Lua](http://kripken.github.io/lua.vm.js/repl.html) | The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) **updated!** |  |  |  |  |
+| [Lua](http://kripken.github.io/lua.vm.js/repl.html) | The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) |  |  |  |  |
 | [Dao](http://daovm.net/demo.html) | Port of the [Dao](http://daovm.net/) language |  |  |  |  |
 | [mruby](http://joshnuss.github.io/mruby-web-irb/) | Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language |  |  |  |  |
 |[Python, Ruby, Lua](http://repl.it)|The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript ([Older Python demo](http://syntensity.com/static/python.html) ) |  |  |  |  |
