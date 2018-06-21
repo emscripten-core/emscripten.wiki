@@ -117,6 +117,6 @@ Dynamic linking is supported in WASM with the following caveats:
 
 Not available as of 2018-05 (`-s LINKABLE=1 is not supported with -s USE_PTHREADS>0!`).
 
-## EMTERPRETIFY_ASYNC support
+## EMTERPRETIFY_ASYNC support
 
 Not working as of 2018-06, though theoretically possible.
