@@ -30,7 +30,7 @@ To do this, build the project twice:
 
 ## Improving Startup 2: Set Aside Cold Code
 
-If you have a method that you know will only ever run exactly once, and doesn't need to be fast, you can run that specific method in the Emterpreter: As mentioned above, the JavaScript engine won't need to compile it, and the bytecode is smaller than asm.js, so both download and startup will be faster. Another example is exception-handling or assertion reporting code, something that should never run, and if it does, is ok to run at a slower speed.
+Imagine you have code that you know will only ever run exactly once, and doesn't need to be fast, or something like error-handling or exception reporting code that you hope will never run. You can run that code in the Emterpreter: As mentioned above, the JavaScript engine won't need to compile it, so startup should be faster. (However, the size of the download may not be smaller, as wasm is usually smaller than Emterpreter bytecode - Emterpreter bytecode is designed to be immediately interpreted at high speed, while wasm is designed to be JIT compiled).
 
 To do this, simply use the whitelist option mentioned before, with a list of the methods you want to be run as bytecode.
 
