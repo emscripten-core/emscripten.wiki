@@ -36,7 +36,7 @@
 | [Simon Tatham's Puzzles](http://www.chiark.greenend.org.uk/~sgtatham/puzzles/) | | | | |
 | [amazeballz pool](http://www.ragtagdev.com/development/amazeballz/) | Free 3D pool game you can play in your browser. Created using [Ragtag](http://www.ragtagdev.com/)'s C++ interactive software engine, [theRedEngine](http://theredengine.ragtagdev.com), compiled to JS/HTML5 using Emscripten. | [Ragtag Developments Ltd](http://www.ragtagdev.com/) | 02/04/2016 | [Game Information/Homepage](http://www.amazeballzpool.com/) |
 | [raylib](http://www.raylib.com) | A simple and easy-to-use library to learn videogames programming. Check [online examples](http://www.raylib.com/examples.htm). | [@raysan5](https://github.com/raysan5) | 6-Aug-2016 | www.raylib.com | https://github.com/raysan5/raylib |
-| [DIV](http://div-arena.co.uk) | DIV Games Studio, a full cross platform games development IDE + Compiler | [@MikeDX](https://github.com/MikeDX) | 19-Nov-2016 | www.div-arena.co.uk  |
+| [DIV](http://div-arena.co.uk) | DIV Games Studio, a full cross platform games development IDE + Compiler | [@MikeDX](https://github.com/MikeDX) | 19-Nov-2016 | www.div-arena.co.uk  | https://github.com/DIVGAMES/DIV-Games-Studio
 | [Pong](https://jackbenfu.itch.io/pong) | Another version of the famous oldie! | [@Jackbenfu](https://github.com/Jackbenfu) | 08-Nov-2017 | [jackbenfu.itch.io/pong](https://jackbenfu.itch.io/pong) | https://github.com/Jackbenfu/Pong |
 
 ### Graphics
