@@ -149,6 +149,7 @@
 | [spatiasql.js](https://github.com/jvail/spatiasql.js) | Port of [SpatiaLite](https://www.gaia-gis.it/fossil/libspatialite/index), a spatial DBMS| | |  |  |
 | [tesseract.js](https://github.com/naptha/tesseract.js-core) | Port of Tesseract, an OCR engine | [antimatter15](https://github.com/antimatter15) |  | http://tesseract.projectnaptha.com/ |  |
 | [ccv.js](https://github.com/fta2012/ccv-js) | Partial port of [CCV](http://libccv.org), a computer vision library |  |  |  | 
+| [WASM-ImageMagick](https://github.com/KnicKnic/WASM-ImageMagick) | [ImageMagick](https://github.com/ImageMagick/ImageMagick) ported via Emscripten, image transformation and manipulation  | [KnicKnic](https://github.com/KnicKnic) | 2018-09-20 | [https://knicknic.github.io/imagemagick/](https://knicknic.github.io/imagemagick/) | [https://github.com/KnicKnic/WASM-ImageMagick](https://github.com/KnicKnic/WASM-ImageMagick)
 
 ### Other Examples
 
