@@ -8,4 +8,4 @@ To build a simple threaded program:
 
 To test with Chrome Canary, use the following flags: `--js-flags=--experimental-wasm-threads --enable-features=WebAssembly,SharedArrayBuffer --disable-features=WebAssemblyTrapHandler`. These can alternatively be enabled/disabled in `chrome://flags/#enable-webassembly-threads` as "WebAssembly threads support". In Firefox nightly, SharedArrayBuffer can be enabled in `about:config` by setting the `javascript.options.shared_memory` preference to true.
 
-Using pthreads also requires use of a memory initializer file (e.g. as if you had specified [`--mem-init-file 1`](https://kripken.github.io/emscripten-site/docs/optimizing/Optimizing-Code.html#memory-initialization)) instead of using the data section of the wasm file.
+Using pthreads also currently forces use of a memory initializer file (e.g. as if you had specified [`--mem-init-file 1`](https://kripken.github.io/emscripten-site/docs/optimizing/Optimizing-Code.html#memory-initialization)) instead of using the data section of the wasm file.
