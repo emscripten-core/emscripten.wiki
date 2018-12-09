@@ -79,7 +79,7 @@
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | [C/C++](http://kripken.github.io/clangor/demo.html) | Clang and LLVM |  |  |  |  |
-| [Lua](http://kripken.github.io/lua.vm.js/repl.html) | The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) |  |  |  |  |
+| [Lua](http://daurnimator.github.io/lua.vm.js/repl.html) | The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) |  |  |  |  |
 | [Dao](http://daovm.net/demo.html) | Port of the [Dao](http://daovm.net/) language |  |  |  |  |
 | [mruby](http://joshnuss.github.io/mruby-web-irb/) | Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language |  |  |  |  |
 |[Python, Ruby, Lua](http://repl.it)|The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript ([Older Python demo](http://syntensity.com/static/python.html) ) |  |  |  |  |
