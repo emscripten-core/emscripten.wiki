@@ -7,7 +7,7 @@ Normally emcc will emit wasm and JS to load it. You can simply throw out the JS 
 emcc source.c -o output.wasm
 ```
 
-# JS/wasm ABI
+# JS/WASM ABI
 
 emcc can optionally emit useful metadata in the wasm file, that a runtime can use. See the `EMIT_EMSCRIPTEN_METADATA` option, added in [#7815](https://github.com/kripken/emscripten/pull/7815). The metadata includes versioning as well as things like the memory and table sizes the wasm needs, that the runtime needs to provide.
 
