@@ -1,15 +1,15 @@
 When compiling to WebAssembly, `emcc` emits both a JavaScipt file and a WebAssembly file. The JavaScript loads the WebAssembly which contains the compiled code. This is necessary in many cases as WebAssembly currently depends on a JavaScript runtime for features like longjmp, C++ exceptions, checking the date or time, printing to the console, using an API like WebGL, etc. However, if your WebAssembly only contains **pure computational code**, it may require almost no JavaScript support. If it in fact doesn't need any of the Emscripten runtime, then it is completely "**standalone**", and all you need to use it is some [JavaScript to load it](http://webassembly.org/getting-started/js-api/). Alternatively, it may need some runtime but you may prefer to write your own runtime code, or perhaps your runtime is not even a JS VM (e.g. [wasmjit](https://github.com/rianhunter/wasmjit)).
 
-# Emitting wasm by itself
+# Emitting WASM by itself
 
-Normally emcc will emit wasm and JS to load it. You can simply throw out the JS and load the wasm with your own code. It is better in that case, though, to tell emcc you will do that, so it can avoid optimizations that assume the JS and wasm are tightly coupled. To do that, just tell emcc to only emit a wasm file,
+Normally emcc will emit WASM and JS to load it. You can simply throw out the JS and load the WASM with your own code. It is better in that case, though, to tell emcc you will do that, so it can avoid optimizations that assume the JS and wasm are tightly coupled. To do that, just tell emcc to only emit a wasm file,
 ```
 emcc source.c -o output.wasm
 ```
 
 # JS/WASM ABI
 
-emcc can optionally emit useful metadata in the wasm file, that a runtime can use. See the `EMIT_EMSCRIPTEN_METADATA` option, added in [#7815](https://github.com/kripken/emscripten/pull/7815). The metadata includes versioning as well as things like the memory and table sizes the wasm needs, that the runtime needs to provide.
+emcc can optionally emit useful metadata in the WASM file, that a runtime can use. See the `EMIT_EMSCRIPTEN_METADATA` option, added in [#7815](https://github.com/kripken/emscripten/pull/7815). The metadata includes versioning as well as things like the memory and table sizes the wasm needs, that the runtime needs to provide.
 
 # Let the optimizer remove the runtime
 
