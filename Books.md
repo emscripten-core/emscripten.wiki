@@ -12,4 +12,4 @@
   * Author: 丁尔男, 柴树杉
   * Publication Date: ---
   * ISBN: ---
-  * Reference: https://github.com/3dgen/cppwasm-book/tree/master/en
+  * Reference: https://github.com/3dgen/cppwasm-book/tree/master/zh
