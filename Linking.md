@@ -52,7 +52,9 @@ If you want to jump to see running code, you can look in the test suite. There a
  * Build one part of your code as the main module, using `-s MAIN_MODULE=1`. (You hopefully don't need to, but may be required to do something for system libraries here, see later below.)
  * Build other parts of your code as side modules, using `-s SIDE_MODULE=1`.
 
-Note that both should have suffix `.js`, as they contain JavaScript (`emcc` uses suffixes to know what to emit). If you want, you can then rename the side modules to `.so` or such (but it is just a superficial change.)
+Important: since 1.38.16 you need to set `-s EXPORT_ALL=1` (for SIDE_MODULEs, as well as the MAIN_MODULE if it exposes functions to the modules). Alternatively, use `-s EXPORTED_FUNCTIONS` to declare the exported functions.  Without either of them, modules are useless.
+
+Note that both should have suffix `.js` or `.wasm` (`emcc` uses suffixes to know what to emit). If you want, you can then rename the side modules to `.so` or such (but it is just a superficial change.)
 
 You then need to tell the main module to load the sides. You can do that using the `Module` object, with something like
 
