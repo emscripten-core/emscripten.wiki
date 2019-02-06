@@ -8,7 +8,8 @@
 | [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) | The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) |  |  |  |   |
 | [Esenthel Engine](http://www.esenthel.com) | [Live Demo](http://www.esenthel.com/?id=live_demo) |  |  |  |  | 
 | [Quake 3](http://www.quakejs.com/) | QuakeJS, a port of ioquake3 |  |  |  |   |
-| [Doom](http://kripken.github.io/boon/boon.html) | The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code |  |  |  |   |
+| [Doom 3](http://www.continuation-labs.com/projects/d3wasm) | D3wasm, an experimental port of idTech 4 to WebAssembly / WebGL | [Gabriel Cuvillier](https://github.com/gabrielcuvillier) | Jan. 2019 | [Online demonstration using Doom 3 Demo](http://wasm.continuation-labs.com/d3demo) - [Project Page](http://www.continuation-labs.com/projects/d3wasm)| [GitHub repository](https://github.com/gabrielcuvillier/d3wasm) |
+| [Doom](http://kripken.github.io/boon/boon.html) | The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code |  |  |  | |
 | [UNIGINE](http://crypt-webgl.unigine.com/) | Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/) |  |  |  |   |
 | [BananaBread](https://developer.mozilla.org/demos/detail/bananabread) | Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Project page [here](https://github.com/kripken/BananaBread/). |  |  |  |   |
 | [Torque 2D Demo](http://stuff.cuppadev.co.uk/torque2d-web/) | An experimental port of the [Torque 2D](https://github.com/GarageGames/Torque2D/wiki) game engine. [Blogpost](http://www.cuppadev.co.uk/2013/12/torque2d-in-a-web-browser/) |  |  |  |    |
