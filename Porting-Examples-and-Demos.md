@@ -166,3 +166,4 @@
 | [libtess2.js](https://github.com/claus/libtess2.js) | libtess2 compiled to JavaScript |  |  |  |  |
 | [Projects using asm.js](https://github.com/dherman/asm.js/wiki/Projects-using-asm.js) |  |  |  |  |
 | [WAM](http://www.webaudiomodules.org/wamsynths/) | DAW style audio plug-ins for the Web  | [Jari Kleimola](https://github.com/jariseon) & [Oli Larkin](https://github.com/olilarkin) | 20-Nov-2017 | [webaudiomodules.org](https://www.webaudiomodules.org) | [github](https://github.com/orgs/webaudiomodules) |
+| [libgit2](https://github.com/libgit2/libgit2/pull/4400) | Run git inside the browser [Youtube demo](https://www.youtube.com/watch?v=rcBluzpUWE4) | [Peter Salomonsen](https://github.com/petersalomonsen) | | |
