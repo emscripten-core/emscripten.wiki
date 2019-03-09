@@ -39,6 +39,7 @@
 | [raylib](http://www.raylib.com) | A simple and easy-to-use library to learn videogames programming. Check [online examples](http://www.raylib.com/examples.htm). | [@raysan5](https://github.com/raysan5) | 6-Aug-2016 | www.raylib.com | https://github.com/raysan5/raylib |
 | [DIV](http://div-arena.co.uk) | DIV Games Studio, a full cross platform games development IDE + Compiler | [@MikeDX](https://github.com/MikeDX) | 19-Nov-2016 | www.div-arena.co.uk  | https://github.com/DIVGAMES/DIV-Games-Studio
 | [Pong](https://jackbenfu.itch.io/pong) | Another version of the famous oldie! | [@Jackbenfu](https://github.com/Jackbenfu) | 08-Nov-2017 | [jackbenfu.itch.io/pong](https://jackbenfu.itch.io/pong) | https://github.com/Jackbenfu/Pong |
+| [Open Fodder](https://github.com/OpenFodder/openfodder) | Port of Cannon Fodder | [@segrax](https://github.com/segrax) | 10-March-2019 | [Cannon Fodder Christmas Special](https://s3.amazonaws.com/openfodder/OpenFodder.html) | [https://github.com/OpenFodder/openfodder](https://github.com/OpenFodder/openfodder)
 
 ### Graphics
 
