@@ -100,7 +100,7 @@ As a simple result from how it is implemented, Emscripten's dynamic linker can p
 
 ````
   EM_ASM({
-    Runtime.loadDynamicLibrary('sideModule.js');
+    loadDynamicLibrary('sideModule.js');
   });
 ````
 
