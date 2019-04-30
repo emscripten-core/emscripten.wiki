@@ -1,7 +1,3 @@
-- [Games and Game Engines](#games-and-game-engines)
-- [](#)
-- [](#)
-
 ### Games and Game Engines 
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
