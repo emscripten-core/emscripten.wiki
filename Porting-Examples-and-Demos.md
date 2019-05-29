@@ -50,7 +50,7 @@
 | [DIV](http://div-arena.co.uk) | DIV Games Studio, a full cross platform games development IDE + Compiler | [@MikeDX](https://github.com/MikeDX) | 19-Nov-2016 | www.div-arena.co.uk  | https://github.com/DIVGAMES/DIV-Games-Studio
 | [Pong](https://jackbenfu.itch.io/pong) | Another version of the famous oldie! | [@Jackbenfu](https://github.com/Jackbenfu) | 08-Nov-2017 | [jackbenfu.itch.io/pong](https://jackbenfu.itch.io/pong) | https://github.com/Jackbenfu/Pong |
 | [Open Fodder](https://github.com/OpenFodder/openfodder) | Port of Cannon Fodder | [@segrax](https://github.com/segrax) | 10-March-2019 | [Cannon Fodder Demos](https://s3.amazonaws.com/openfodder/OpenFodder.html) | [https://github.com/OpenFodder/openfodder](https://github.com/OpenFodder/openfodder) |
-| [Stockfish.wasm](https://github.com/niklasf/stockfish.wasm) | WebAssembly port of the strong chess engine Stockfish | | 29-May-2019 | [https://github.com/niklasf/stockfish.wasm](https://github.com/niklasf/stockfish.wasm) |
+| [Stockfish.wasm](https://github.com/niklasf/stockfish.wasm) | WebAssembly port of the strong chess engine Stockfish | | 29-May-2019 | [Live demo](https://lichess.org/analysis) | [Github](https://github.com/niklasf/stockfish.wasm) |
 
 ### Graphics
 
