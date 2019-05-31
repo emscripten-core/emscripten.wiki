@@ -9,30 +9,30 @@
 
 
 ### Games and Game Engines 
-| Name | Description | Author | Submitted | Link | Source |
-| ---- | ---- | ---- | ---- | ---- | ---- |
-| [Geogram](http://homepages.loria.fr/BLevy/GEOGRAM/) | A library of geometric algorithm and interactive 3D graphics. Emscripten target natively supported by the [official version](http://alice.loria.fr/software/geogram/doc/html/index.html). The GUI is done with [ImGUI](https://github.com/ocornut/imgui), a version adapted to Emscripten is bundled in GEOGRAM. Embedded LUA interpreter in [GEOCOD](http://homepages.loria.fr/BLevy/GEOCOD/)  | | | |
-| Unity Demos | [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Tanks (wasm)](https://webassembly.org/demo/) ([older DT2 blogpost](http://blogs.unity3d.com/2014/04/29/on-the-future-of-web-publishing-in-unity/)) |  |  |  |  | 
-| [Tappy Chicken](http://www.unrealengine.com/html5/) | The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days <ul><li> [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)</li><li> [Video](http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)</li></ul> |  |  |  |  |
-| [Nebula3](http://www.flohofwoe.net/demos.html) | The [Nebula3](http://flohofwoe.blogspot.com/) engine |  |  |  |  |
-| [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) | The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) |  |  |  |   |
-| [Esenthel Engine](http://www.esenthel.com) | [Live Demo](http://www.esenthel.com/?id=live_demo) |  |  |  |  | 
-| [Quake 3](http://www.quakejs.com/) | QuakeJS, a port of ioquake3 |  |  |  |   |
-| [Doom 3](http://www.continuation-labs.com/projects/d3wasm) | D3wasm, an experimental port of idTech 4 to WebAssembly / WebGL | [Gabriel Cuvillier](https://github.com/gabrielcuvillier) | Jan. 2019 | [Online demonstration using Doom 3 Demo](http://wasm.continuation-labs.com/d3demo) - [Project Page](http://www.continuation-labs.com/projects/d3wasm)| [GitHub repository](https://github.com/gabrielcuvillier/d3wasm) |
+| Name | Description | Author | Submitted | Link | Source | Status/Date |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| [Geogram](http://homepages.loria.fr/BLevy/GEOGRAM/) | A library of geometric algorithm and interactive 3D graphics. Emscripten target natively supported by the [official version](http://alice.loria.fr/software/geogram/doc/html/index.html). The GUI is done with [ImGUI](https://github.com/ocornut/imgui), a version adapted to Emscripten is bundled in GEOGRAM. Embedded LUA interpreter in [GEOCOD](http://homepages.loria.fr/BLevy/GEOCOD/)  | | | | | ok 2019.05.30 |
+| Unity Demos | [Angry Bots](http://beta.unity3d.com/jonas/AngryBots/), [Tanks (wasm)](https://webassembly.org/demo/) ([older DT2 blogpost](http://blogs.unity3d.com/2014/04/29/on-the-future-of-web-publishing-in-unity/)) |  |  |  |  | semiok 2019.05.30 | 
+| [Tappy Chicken](http://www.unrealengine.com/html5/) | The full [Unreal Engine 3](http://www.unrealengine.com/), which was ported in 4 days <ul><li> [Announcement](http://www.unrealengine.com/en/news/epic_games_releases_epic_citadel_on_the_web/)</li><li> [Video](http://youtu.be/BV32Cs_CMqo) and [previous announcement](http://www.unrealengine.com/en/news/mozilla_and_unreal_engine_are_unlocking_the_power_of_the_web_as_a_platform/)</li></ul> |  |  |  |  | redirect 2019.05.30 |
+| [Nebula3](http://www.flohofwoe.net/demos.html) | The [Nebula3](http://flohofwoe.blogspot.com/) engine |  |  |  |  | cooldnt figure out 2019.05.30 |
+| [Bullet](http://kripken.github.com/ammo.js/examples/new/ammo.html) | The Bullet physics engine compiled to JavaScript with convenient automatically-generated bindings (through [ammo.js](https://github.com/kripken/ammo.js)) |  |  |  |   | 404 2019.05.30 |
+| [Esenthel Engine](http://www.esenthel.com) | [Live Demo](http://www.esenthel.com/?id=live_demo) |  |  |  |  | ok 2019.05.30 |
+| [Quake 3](http://www.quakejs.com/) | QuakeJS, a port of ioquake3 |  |  |  |  | page look alive but don't work 2019.05.30 |
+| [Doom 3](http://www.continuation-labs.com/projects/d3wasm) | D3wasm, an experimental port of idTech 4 to WebAssembly / WebGL | [Gabriel Cuvillier](https://github.com/gabrielcuvillier) | Jan. 2019 | [Online demonstration using Doom 3 Demo](http://wasm.continuation-labs.com/d3demo) - [Project Page](http://www.continuation-labs.com/projects/d3wasm)| [GitHub repository](https://github.com/gabrielcuvillier/d3wasm) | page look alive but don't work 2019.05.30 |
 | [Doom](http://kripken.github.io/boon/boon.html) | The open source [Freedoom](http://www.nongnu.org/freedoom/) game assets running on [PrBoom](http://prboom.sourceforge.net/), which is based on the open source Doom code |  |  |  | |
-| [UNIGINE](http://crypt-webgl.unigine.com/) | Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/) |  |  |  |   |
-| [BananaBread](https://developer.mozilla.org/demos/detail/bananabread) | Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Project page [here](https://github.com/kripken/BananaBread/). |  |  |  |   |
-| [Torque 2D Demo](http://stuff.cuppadev.co.uk/torque2d-web/) | An experimental port of the [Torque 2D](https://github.com/GarageGames/Torque2D/wiki) game engine. [Blogpost](http://www.cuppadev.co.uk/2013/12/torque2d-in-a-web-browser/) |  |  |  |    |
-| [Voxel Invaders](http://noctua-software.com/voxel-invaders/play) | [Blogpost](http://charlie137-2.blogspot.com/2013/01/voxel-invaders-ported-to-javascript.html) |  |  |  |    |
-| [Dune II](http://play-dune.com/) | Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II  |  |  |  |   |
-| [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) | A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/)) |  |  |  |    |
-| [Ceferino](http://marco-c.github.com/ceferinoweb/) | Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)) |  |  |  |   |
-| [SuperTux](http://forandom.github.com/WebSupertux/) | Port of SuperTux by @forandom |  |  |  |   | 
-| [Box2D](http://kripken.github.io/box2d.js/webgl_demo/box2d.html) |  The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js)) |  |  |  |  |
+| [UNIGINE](http://crypt-webgl.unigine.com/) | Port of the [UNIGINE](http://unigine.com/) game engine by [ACTISKU](http://www.actisku.com/) |  |  |  |   | ok 2019.05.30 |
+| [BananaBread](https://developer.mozilla.org/demos/detail/bananabread) | Port of <a href="http://sauerbraten.org/">Sauerbraten/Cube 2</a>. Project page [here](https://github.com/kripken/BananaBread/). |  |  |  |   | ok 2019.05.30 |
+| [Torque 2D Demo](http://stuff.cuppadev.co.uk/torque2d-web/) | An experimental port of the [Torque 2D](https://github.com/GarageGames/Torque2D/wiki) game engine. [Blogpost](http://www.cuppadev.co.uk/2013/12/torque2d-in-a-web-browser/) |  |  |  | | ok 2019.05.30  |
+| [Voxel Invaders](http://noctua-software.com/voxel-invaders/play) | [Blogpost](http://charlie137-2.blogspot.com/2013/01/voxel-invaders-ported-to-javascript.html) |  |  |  |    | ok 2019.05.30 |
+| [Dune II](http://play-dune.com/) | Port of [OpenDune](http://www.opendune.org/), an open source implementation of the classic real-time strategy game Dune II  |  |  |  | | "buy this domain" 2019.05.30  |
+| [Me & My Shadow](http://kripken.github.com/meandmyshadow.web/mams.html) | A 2D SDL platform/puzzle game (original [here](http://meandmyshadow.sourceforge.net/)) |  |  |  |    | ok 2019.05.30 |
+| [Ceferino](http://marco-c.github.com/ceferinoweb/) | Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)) |  |  |  |   | ok 2019.05.30 |
+| [SuperTux](http://forandom.github.com/WebSupertux/) | Port of SuperTux by @forandom |  |  |  |   |  page look alive but don't work 2019.05.30 |
+| [Box2D](http://kripken.github.io/box2d.js/webgl_demo/box2d.html) |  The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js)) |  |  |  |  | 404 2019.05.30 |
 | [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) | Port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue |  |  |  |  |
-| [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) | Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser! |  |  |  |  |
-| [drahtkern tech demo](http://www.made-apps.biz/Media/Documents/html5/techdemo/drahtkern.html) | A cross-platform 3D engine techdemo developed by [MADE](http://www.made-apps.biz) |  |  |  |  |
-| [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) | A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/) |  |  |  |  |
+| [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) | Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser! |  |  |  |  | server not found 2019.05.30 |
+| [drahtkern tech demo](http://www.made-apps.biz/Media/Documents/html5/techdemo/drahtkern.html) | A cross-platform 3D engine techdemo developed by [MADE](http://www.made-apps.biz) |  |  |  |  | 404 2019.05.30 |
+| [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) | A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/) |  |  |  |  | ok 2019.05.30 |
 | [Randomedia Game](http://hmoraldo.github.io/randomedia/randomedia.html) | An endless game with aliens and sheeps. Source code on [Github](https://github.com/hmoraldo/randomediaGameJs). |  |  |  |  |
 | [Minko Engine](http://minko.io/engine) | A free and open source 3D engine for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  |  |
 | [Minko - Sponza](http://minko.io/showcase/sponza/) | The famous Sponza 3D model rendered with the Minko Engine. |  |  |  |  |
