@@ -33,24 +33,24 @@
 | [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) | Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser! |  |  |  |  | server not found 2019.05.30 |
 | [drahtkern tech demo](http://www.made-apps.biz/Media/Documents/html5/techdemo/drahtkern.html) | A cross-platform 3D engine techdemo developed by [MADE](http://www.made-apps.biz) |  |  |  |  | 404 2019.05.30 |
 | [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) | A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/) |  |  |  |  | ok 2019.05.30 |
-| [Randomedia Game](http://hmoraldo.github.io/randomedia/randomedia.html) | An endless game with aliens and sheeps. Source code on [Github](https://github.com/hmoraldo/randomediaGameJs). |  |  |  |  |
-| [Minko Engine](http://minko.io/engine) | A free and open source 3D engine for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  |  |
-| [Minko - Sponza](http://minko.io/showcase/sponza/) | The famous Sponza 3D model rendered with the Minko Engine. |  |  |  |  |
-| [Minko - Venus de Milo](http://minko.io/showcase/venus-de-milo/) | A 3D scan of the Venus de Milo rendered with the Minko Engine. |  |  |  |  |
-| [Recast.js](https://github.com/vincent/recast.js) | - Port of [Recast](https://github.com/memononen/recastnavigation) navigation mesh library |  |  |  |  |
-| [Oxygine](http://oxygine.org/online_demo.php) | A free and open source 2D game framework for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  |  |
-| [Duck Dynasty Slots](https://apps.facebook.com/duckdynastyslots/) | A web version of Duck Dynasty Slots which was previously a mobile-only game. [Blogpost](http://code.zynga.com/2014/08/zyngas-first-foray-into-webgl-and-how-it-runs-on-ie10/) |  |  |  |  |
-| [CaveExpress and CavePacker](http://caveproductions.org) | Free and open source 2D games (SDL2). |  |  |  | https://github.com/mgerhardy/caveexpress |
-| [GDevApp](https://gdevapp.com) | Webapp to create 2D games without programming. Based on open source [GDevelop](https://github.com/4ian/GD) project, ported to JS with Emscripten. |  |  |  | |
-| [EasyRPG Player HTML5 port](https://easy-rpg.org/play/) | Port of the [EasyRPG Player](https://easy-rpg.org/) RPG Maker 2000/2003 games interpreter. |  |  |  |  |
-| [BrowserHack](http://coolwanglu.github.io/BrowserHack/) | Port of NetHack. |  |  |  |  |
-| [Simon Tatham's Puzzles](http://www.chiark.greenend.org.uk/~sgtatham/puzzles/) | | | | |
-| [amazeballz pool](http://www.ragtagdev.com/development/amazeballz/) | Free 3D pool game you can play in your browser. Created using [Ragtag](http://www.ragtagdev.com/)'s C++ interactive software engine, [theRedEngine](http://theredengine.ragtagdev.com), compiled to JS/HTML5 using Emscripten. | [Ragtag Developments Ltd](http://www.ragtagdev.com/) | 02/04/2016 | [Game Information/Homepage](http://www.amazeballzpool.com/) |
-| [raylib](http://www.raylib.com) | A simple and easy-to-use library to learn videogames programming. Check [online examples](http://www.raylib.com/examples.htm). | [@raysan5](https://github.com/raysan5) | 6-Aug-2016 | www.raylib.com | https://github.com/raysan5/raylib |
-| [DIV](http://div-arena.co.uk) | DIV Games Studio, a full cross platform games development IDE + Compiler | [@MikeDX](https://github.com/MikeDX) | 19-Nov-2016 | www.div-arena.co.uk  | https://github.com/DIVGAMES/DIV-Games-Studio
-| [Pong](https://jackbenfu.itch.io/pong) | Another version of the famous oldie! | [@Jackbenfu](https://github.com/Jackbenfu) | 08-Nov-2017 | [jackbenfu.itch.io/pong](https://jackbenfu.itch.io/pong) | https://github.com/Jackbenfu/Pong |
-| [Open Fodder](https://github.com/OpenFodder/openfodder) | Port of Cannon Fodder | [@segrax](https://github.com/segrax) | 10-March-2019 | [Cannon Fodder Demos](https://s3.amazonaws.com/openfodder/OpenFodder.html) | [https://github.com/OpenFodder/openfodder](https://github.com/OpenFodder/openfodder) |
-| [Stockfish.wasm](https://github.com/niklasf/stockfish.wasm) | WebAssembly port of the strong chess engine Stockfish | | 29-May-2019 | [Live demo](https://lichess.org/analysis) | [Github](https://github.com/niklasf/stockfish.wasm) |
+| [Randomedia Game](http://hmoraldo.github.io/randomedia/randomedia.html) | An endless game with aliens and sheeps. Source code on [Github](https://github.com/hmoraldo/randomediaGameJs). |  |  |  |  | ok 2019.05.30 |
+| [Minko Engine](http://minko.io/engine) | A free and open source 3D engine for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  | | other site 2019.05.30 |
+| [Minko - Sponza](http://minko.io/showcase/sponza/) | The famous Sponza 3D model rendered with the Minko Engine. |  |  |  |  | other site 2019.05.30 |
+| [Minko - Venus de Milo](http://minko.io/showcase/venus-de-milo/) | A 3D scan of the Venus de Milo rendered with the Minko Engine. |  |  |  |  | other site 2019.05.30 |
+| [Recast.js](https://github.com/vincent/recast.js) | - Port of [Recast](https://github.com/memononen/recastnavigation) navigation mesh library |  |  |  |  | ok 2019.05.30 |
+| [Oxygine](http://oxygine.org/online_demo.php) | A free and open source 2D game framework for HTML5, iOS, Android, Windows, Mac and Linux. |  |  |  |  | ok 2019.05.30 |
+| [Duck Dynasty Slots](https://apps.facebook.com/duckdynastyslots/) | A web version of Duck Dynasty Slots which was previously a mobile-only game. [Blogpost](http://code.zynga.com/2014/08/zyngas-first-foray-into-webgl-and-how-it-runs-on-ie10/) |  |  |  |  | 404 2019.05.30 |
+| [CaveExpress and CavePacker](http://caveproductions.org) | Free and open source 2D games (SDL2). |  |  |  | https://github.com/mgerhardy/caveexpress | ok 2019.05.30 |
+| [GDevApp](https://gdevapp.com) | Webapp to create 2D games without programming. Based on open source [GDevelop](https://github.com/4ian/GD) project, ported to JS with Emscripten. |  |  |  | | ok 2019.05.30 |
+| [EasyRPG Player HTML5 port](https://easy-rpg.org/play/) | Port of the [EasyRPG Player](https://easy-rpg.org/) RPG Maker 2000/2003 games interpreter. |  |  |  |  | ok 2019.05.30 |
+| [BrowserHack](http://coolwanglu.github.io/BrowserHack/) | Port of NetHack. |  |  |  |  | ok 2019.05.30 |
+| [Simon Tatham's Puzzles](http://www.chiark.greenend.org.uk/~sgtatham/puzzles/) | | | | | | ok 2019.05.30 |
+| [amazeballz pool](http://www.ragtagdev.com/development/amazeballz/) | Free 3D pool game you can play in your browser. Created using [Ragtag](http://www.ragtagdev.com/)'s C++ interactive software engine, [theRedEngine](http://theredengine.ragtagdev.com), compiled to JS/HTML5 using Emscripten. | [Ragtag Developments Ltd](http://www.ragtagdev.com/) | 02/04/2016 | [Game Information/Homepage](http://www.amazeballzpool.com/) | | ok 2019.05.30 |
+| [raylib](http://www.raylib.com) | A simple and easy-to-use library to learn videogames programming. Check [online examples](http://www.raylib.com/examples.html). | [@raysan5](https://github.com/raysan5) | 6-Aug-2016 | www.raylib.com | https://github.com/raysan5/raylib | ok 2019.05.30 |
+| [DIV](http://div-arena.co.uk) | DIV Games Studio, a full cross platform games development IDE + Compiler | [@MikeDX](https://github.com/MikeDX) | 19-Nov-2016 | www.div-arena.co.uk  | https://github.com/DIVGAMES/DIV-Games-Studio | ok 2019.05.30 |
+| [Pong](https://jackbenfu.itch.io/pong) | Another version of the famous oldie! | [@Jackbenfu](https://github.com/Jackbenfu) | 08-Nov-2017 | [jackbenfu.itch.io/pong](https://jackbenfu.itch.io/pong) | https://github.com/Jackbenfu/Pong | ok 2019.05.30 |
+| [Open Fodder](https://github.com/OpenFodder/openfodder) | Port of Cannon Fodder | [@segrax](https://github.com/segrax) | 10-March-2019 | [Cannon Fodder Demos](https://s3.amazonaws.com/openfodder/OpenFodder.html) | [https://github.com/OpenFodder/openfodder](https://github.com/OpenFodder/openfodder) | ok 2019.05.30 |
+| [Stockfish.wasm](https://github.com/niklasf/stockfish.wasm) | WebAssembly port of the strong chess engine Stockfish | | 29-May-2019 | [Live demo](https://lichess.org/analysis) | [Github](https://github.com/niklasf/stockfish.wasm) | ok 2019.05.30 |
 
 ### Graphics
 
