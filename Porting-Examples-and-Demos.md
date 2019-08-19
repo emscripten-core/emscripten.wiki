@@ -29,7 +29,7 @@
 | [Ceferino](http://marco-c.github.com/ceferinoweb/) | Port of a 2D action game (also available [here](https://marketplace.mozilla.org/app/ceferino/)) |  |  |  |   | ok 2019.05.30 |
 | [SuperTux](http://forandom.github.com/WebSupertux/) | Port of SuperTux by @forandom |  |  |  |   |  page look alive but don't work 2019.05.30 |
 | [Box2D](http://kripken.github.io/box2d.js/webgl_demo/box2d.html) |  The Box2D physics engine compiled to JavaScript with convenient automatically-generated bindings (through [box2d.js](https://github.com/kripken/box2d.js)) |  |  |  |  | 404 2019.05.30 |
-| [Online Freecell solver (Text-based)](http://fc-solve.shlomifish.org/js-fc-solve/text/) | Port of libfreecell-solver (part of [Freecell Solver](http://fc-solve.shlomifish.org/)) to JavaScript, with some jQuery glue |  |  |  |  |
+| [Online Freecell solver](https://fc-solve.shlomifish.org/js-fc-solve/text/) | Port of libfreecell-solver (part of [Freecell Solver](https://fc-solve.shlomifish.org/)) to WebAssembly and JavaScript, with some jQuery glue and YUI-based graphics |  |  |  |  |
 | [ScummVM ported to HTML5](http://clb.demon.fi/html5scummvm/) | Demos of Monkey Island 1, Sam & Max, Day of the Tentacle, Indiana Jones and other LucasArts classics in your web browser! |  |  |  |  | server not found 2019.05.30 |
 | [drahtkern tech demo](http://www.made-apps.biz/Media/Documents/html5/techdemo/drahtkern.html) | A cross-platform 3D engine techdemo developed by [MADE](http://www.made-apps.biz) |  |  |  |  | 404 2019.05.30 |
 | [Open Syobon Action](http://int3.github.io/open-syobon-action.js/) | A parody of Super Mario. [Original here.](http://sourceforge.net/projects/opensyobon/) |  |  |  |  | ok 2019.05.30 |
