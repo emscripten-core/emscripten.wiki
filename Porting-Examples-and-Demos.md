@@ -165,7 +165,8 @@
 | [spatiasql.js](https://github.com/jvail/spatiasql.js) | Port of [SpatiaLite](https://www.gaia-gis.it/fossil/libspatialite/index), a spatial DBMS| | |  |  |
 | [tesseract.js](https://github.com/naptha/tesseract.js-core) | Port of Tesseract, an OCR engine | [antimatter15](https://github.com/antimatter15) |  | http://tesseract.projectnaptha.com/ |  |
 | [ccv.js](https://github.com/fta2012/ccv-js) | Partial port of [CCV](http://libccv.org), a computer vision library |  |  |  | 
-| [WASM-ImageMagick](https://github.com/KnicKnic/WASM-ImageMagick) | [ImageMagick](https://github.com/ImageMagick/ImageMagick) ported via Emscripten, image transformation and manipulation  | [KnicKnic](https://github.com/KnicKnic) | 2018-09-20 | [https://knicknic.github.io/imagemagick/](https://knicknic.github.io/imagemagick/) | [https://github.com/KnicKnic/WASM-ImageMagick](https://github.com/KnicKnic/WASM-ImageMagick)
+| [WASM-ImageMagick](https://github.com/KnicKnic/WASM-ImageMagick) | [ImageMagick](https://github.com/ImageMagick/ImageMagick) ported via Emscripten, image transformation and manipulation  | [KnicKnic](https://github.com/KnicKnic) | 2018-09-20 | [https://knicknic.github.io/imagemagick/](https://knicknic.github.io/imagemagick/) | [https://github.com/KnicKnic/WASM-ImageMagick](https://github.com/KnicKnic/WASM-ImageMagick) |
+| [quantlib-wasm](https://github.com/CaptorAB/quantlib-wasm) | A wrapper of the quantitative finance library [Quantlib](https://www.quantlib.org/) | [Captor AB](https://github.com/CaptorAB) | 2019-08-21 | [NPM](https://www.npmjs.com/package/quantlib-wasm) | [GitHub](https://github.com/CaptorAB/quantlib-wasm) |
 
 ### Other Examples
 
