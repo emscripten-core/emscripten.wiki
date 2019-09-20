@@ -34,9 +34,9 @@ Notes:
 
 # Create a dynamic library
 
-Dynamic libraries have a formal definition, and are designed to be loadable in a standard way. They also do not link in system libraries like libc. For those reasons they may be useful in some cases, but dynamic libraries also have downsides, such as having relocations for memory and function pointers, which add overhead that may be unnecessary if you are only using one module (and not linking several together).
+Dynamic libraries have a formal definition, and are designed to be loadable in a standard way. They also do not link in system libraries like libc. For those reasons they may be useful in some cases, but dynamic libraries also have downsides, such as having relocations for memory and function pointers, which add overhead that may be unnecessary if you are only using one module (and not linking several together), so overall they are not recommended - use `STANDALONE_WASM` as described earlier.
 
-To build a dynamic library, use
+If you do want to build a dynamic library, use
 ````
 emcc source.c -s SIDE_MODULE=1 -o target.wasm
 ````
@@ -48,4 +48,3 @@ To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`](https://
  * The conventions for a wasm dynamic library are [here](https://github.com/WebAssembly/tool-conventions/blob/master/DynamicLinking.md).
  * Note that there is no special handling of a C stack. A module can have one internally if it wants one (it needs to ask for the memory for it, then handle it however it wants).
  * [Full example](https://gist.github.com/kripken/59c67556dc03bb6d57052fedef1e61ab).
- * The LLVM wasm backend does not support dynamic libraries yet, so you can only use this with asm2wasm (fastcomp).
