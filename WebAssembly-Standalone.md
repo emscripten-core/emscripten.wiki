@@ -48,3 +48,11 @@ To use a side module, see `loadWebAssemblyModule` in [`src/runtime.js`](https://
  * The conventions for a wasm dynamic library are [here](https://github.com/WebAssembly/tool-conventions/blob/master/DynamicLinking.md).
  * Note that there is no special handling of a C stack. A module can have one internally if it wants one (it needs to ask for the memory for it, then handle it however it wants).
  * [Full example](https://gist.github.com/kripken/59c67556dc03bb6d57052fedef1e61ab).
+
+# Just view your own compiled code
+
+To just see your own compiled code you can build to a wasm object file,
+```
+emcc input.cpp -o output.wasm -c
+```
+You can inspect that wasm file using wabt's `wasm2wat` or binaryen's `wasm-dis`.
