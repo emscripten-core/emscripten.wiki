@@ -11,7 +11,9 @@ $ emcc source.c -s STANDALONE_WASM
 ```
 then it will emit a `.js` and `.wasm` file. The wasm is standalone as before, so you don't need the JS, but it may be convenient for running it on the Web.
 
-Many APIs that emscripten uses depend on JS or Web APIs, though, like C++ exceptions as mentioned earlier, things like WebGL or WebAudio, etc. Calls to those APIs will still be emitted in standalone mode because we have no better alternative; this also gives you the option to add necessary APIs to a custom wasm embedding. Aside from such APIs, though, we try to use WASI APIs as much as possible so that the wasm can run in wasi-supporting runtimes.
+Many APIs that emscripten uses depend on JS or Web APIs, though, like C++ exceptions as mentioned earlier, things like WebGL or WebAudio, etc. Calls to those APIs will still be emitted in standalone mode because we have no better alternative; this also gives you the option to add necessary APIs to a custom wasm embedding.
+
+Aside from APIs that require JS or Web APIs, though, we try to use WASI APIs as much as possible so that the wasm can run in wasi-supporting runtimes.
 
 # JS/wasm ABI
 
