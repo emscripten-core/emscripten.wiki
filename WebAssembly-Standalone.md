@@ -1,4 +1,6 @@
-When compiling to WebAssembly, `emcc` by default emits both a JavaScript file and a WebAssembly file. The JavaScript loads the WebAssembly which contains the compiled code. This is necessary in many cases as WebAssembly currently depends on a JavaScript runtime for features like longjmp, C++ exceptions, checking the date or time, printing to the console, using an API like WebGL, etc. However, if your WebAssembly only contains **pure computational code**, it may require almost no JavaScript support. If it in fact doesn't need any of the Emscripten runtime, then it is completely "**standalone**", and you may be able to run it in a wasm runtime like [Wasmer](https://wasmer.io) or wasmtime, or write your own custom JS to load it on the Web, etc.
+When compiling to WebAssembly, `emcc` by default emits both a JavaScript file and a WebAssembly file. The JavaScript loads the WebAssembly which contains the compiled code. This is necessary in many cases as WebAssembly currently depends on a JavaScript runtime for features like longjmp, C++ exceptions, checking the date or time, printing to the console, using an API like WebGL, etc., and Emscripten will emit a JavaScript runtime to support those things.
+
+However, if you don't need those things - if you have mostly pure computational code - or if you want to write your own JavaScript runtime, you can tell Emscripten to emit a "**standalone**" wasm file, one which doesn't depend on an Emscripten JS runtime. That lets you write your own runtime if you want, and you may be able to run the wasm in a a non-JS environment such as [Wasmer](https://wasmer.io) or wasmtime.
 
 Emscripten has a [`STANDALONE_WASM`](https://github.com/emscripten-core/emscripten/pull/9461) option that is the main way we support this (note that it requires the [LLVM wasm backend](https://v8.dev/blog/emscripten-llvm-wasm#testing)). The flag is turned on automatically if you tell emcc to only emit a wasm file,
 ```bash
@@ -27,7 +29,7 @@ As of 1.37.29, `emcc`'s optimizer is powerful enough to remove all runtime eleme
 emcc source.c -Os
 ```
 
-`-Os` is needed to make the optimizer work at full power (you can also use `-Oz` or `-O3`).
+`-Os` is needed to make the optimizer work at full power. You can also use `-Oz` or `-O3` (but not `-O2` or lower).
 
 Notes:
 
