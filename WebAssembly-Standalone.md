@@ -60,3 +60,13 @@ To just see your own compiled code you can build to a wasm object file,
 emcc input.cpp -o output.wasm -c
 ```
 You can inspect that wasm file using wabt's `wasm2wat` or binaryen's `wasm-dis`.
+
+# Supplying your own system libraries
+
+Emscripten will normally link in libc and other system library code as needed. If you want to avoid that and implement system libraries in the runtime that loads the wasm (which lets the wasm files be smaller) then you can build with `EMCC_ONLY_FORCED_STDLIBS=1` in the environment, which will link in only system libs that you specify (so if you specify none, none are linked in). Any calls to libc and other system libraries will end up as unresolved symbols, which error by default, but you can pass `-s ERROR_ON_UNDEFINED_SYMBOLS=0` to turn those into just warnings, and the wasm will have imports for them.
+
+For example:
+```
+EMCC_ONLY_FORCED_STDLIBS=1  ./emcc tests/hello_world.c -o a.wasm -s ERROR_ON_UNDEFINED_SYMBOLS=0 -O3
+```
+That emits a very small wasm file that has an import for `puts` from libc. Without `EMCC_ONLY_FORCED_STDLIBS=1` libc is linked in, which makes the binary much larger.
