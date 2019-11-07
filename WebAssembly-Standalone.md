@@ -71,4 +71,4 @@ For example:
 ```
 EMCC_ONLY_FORCED_STDLIBS=1  ./emcc tests/hello_world.c -o a.wasm -s ERROR_ON_UNDEFINED_SYMBOLS=0 -O3
 ```
-That emits a very small wasm file that has an import for `puts` from libc. Without `EMCC_ONLY_FORCED_STDLIBS=1` libc is linked in, which makes the binary much larger.
+That emits a very small wasm file that has an import for `puts` from libc. (For comparison, without `EMCC_ONLY_FORCED_STDLIBS=1` libc is linked in, which makes the binary much larger.)
