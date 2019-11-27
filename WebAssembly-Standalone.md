@@ -17,6 +17,14 @@ Many APIs that emscripten uses depend on JS or Web APIs, though, like C++ except
 
 Aside from APIs that require JS or Web APIs, though, we try to use WASI APIs as much as possible so that the wasm can run in wasi-supporting runtimes.
 
+For more details, see the [blogpost on standalone wasm support](https://v8.dev/blog/emscripten-standalone-wasm), and the [meshoptimizer example](https://github.com/zeux/meshoptimizer/blob/master/js/meshopt_decoder.js).
+
+## Memory and Table
+
+In normal emscripten output we create the Memory and Table in JS, then import them in the wasm (that lets us start to operate on them in JS in parallel to wasm compilation). In standalone wasm, they are created in the wasm itself, which lets it not depend on outside code.
+
+The memory is exported by default. You can also export the table if you want, using a `wasm-ld` flag, by passing `-Wl,--export-table` to emcc.
+
 # JS/wasm ABI
 
 emcc can optionally emit useful metadata in the wasm file, that a runtime can use. See the `EMIT_EMSCRIPTEN_METADATA` option, added in [#7815](https://github.com/kripken/emscripten/pull/7815). The metadata includes versioning as well as things like the memory and table sizes the wasm needs, that the runtime needs to provide.
