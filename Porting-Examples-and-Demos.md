@@ -50,6 +50,7 @@
 | [Pong](https://jackbenfu.itch.io/pong) | Another version of the famous oldie! | [@Jackbenfu](https://github.com/Jackbenfu) | 08-Nov-2017 | [jackbenfu.itch.io/pong](https://jackbenfu.itch.io/pong) | https://github.com/Jackbenfu/Pong | ok 2019.05.30 |
 | [Open Fodder](https://github.com/OpenFodder/openfodder) | Port of Cannon Fodder | [@segrax](https://github.com/segrax) | 10-March-2019 | [Cannon Fodder Demos](https://s3.amazonaws.com/openfodder/OpenFodder.html) | [https://github.com/OpenFodder/openfodder](https://github.com/OpenFodder/openfodder) | ok 2019.05.30 |
 | [Stockfish.wasm](https://github.com/niklasf/stockfish.wasm) | WebAssembly port of the strong chess engine Stockfish | | 29-May-2019 | [Live demo](https://lichess.org/analysis) | [Github](https://github.com/niklasf/stockfish.wasm) | ok 2019.05.30 |
+| [Pyramid Solitaire Ancient Egypt](https://www.solitaireparadise.com/games_list/pyramid_solitaire_ancient_egypt.html) | Web version of Pyramid Solitaire Ancient Egypt which was previously only available as app | | | | | |
 
 ### Graphics
 
