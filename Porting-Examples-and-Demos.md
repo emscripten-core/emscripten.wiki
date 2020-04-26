@@ -168,6 +168,7 @@
 | [ccv.js](https://github.com/fta2012/ccv-js) | Partial port of [CCV](http://libccv.org), a computer vision library |  |  |  | 
 | [WASM-ImageMagick](https://github.com/KnicKnic/WASM-ImageMagick) | [ImageMagick](https://github.com/ImageMagick/ImageMagick) ported via Emscripten, image transformation and manipulation  | [KnicKnic](https://github.com/KnicKnic) | 2018-09-20 | [https://knicknic.github.io/imagemagick/](https://knicknic.github.io/imagemagick/) | [https://github.com/KnicKnic/WASM-ImageMagick](https://github.com/KnicKnic/WASM-ImageMagick) |
 | [quantlib-wasm](https://github.com/CaptorAB/quantlib-wasm) | A wrapper of the quantitative finance library [Quantlib](https://www.quantlib.org/) | [Captor AB](https://github.com/CaptorAB) | 2019-08-21 | [NPM](https://www.npmjs.com/package/quantlib-wasm) | [GitHub](https://github.com/CaptorAB/quantlib-wasm) |
+| [node-seal](https://github.com/morfix-io/node-seal) | A port of Microsoft SEAL's homomorphic encryption library to WebAssembly [Morfix.io](https://morfix.io/) | [s0l0ist](https://github.com/s0l0ist) | 2019-05-26 | [NPM](https://www.npmjs.com/package/node-seal) | [GitHub](https://github.com/morfix-io/node-seal) |
 
 ### Other Examples
 
