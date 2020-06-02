@@ -58,7 +58,7 @@ At runtime, when you run the main module, if it sees `dynamicLibraries` on `Modu
 
 ## `dlopen()` Dynamic Linking
 
-`dlopen()` is slightly simpler than general dynamic linking. The procedure begins in the same way, with the same flags used to build the main and side modules. The difference is that you do not use `Module.dynamicLibraries`; instead, you must load the side module into the filesystem, so that `dlopen` (or `fopen`, etc.) can access it. That's basically it - you can then use `dlopen(), dlsym()`, etc. normally.
+`dlopen()` is slightly simpler than general dynamic linking. The procedure begins in the same way, with the same flags used to build the main and side modules. The difference is that you do not use `Module.dynamicLibraries`; instead, you must load the side module into the filesystem, so that `dlopen` (or `fopen`, etc.) can access it (except for `dlopen(NULL)` which means to open the current executable, which just works without filesystem integration). That's basically it - you can then use `dlopen(), dlsym()`, etc. normally.
 
 # System Libraries
 
