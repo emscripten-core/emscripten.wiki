@@ -125,7 +125,7 @@
 
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| [essentia.js](https://github.com/MTG/essentia.js) | JavaScript library for extensive Music and Audio Analysis |  | [Albin Correya](https://albincorreya.github.io/) |  | https://github.com/MTG/essentia.js |
+| [essentia.js](https://github.com/MTG/essentia.js) | JavaScript library for extensive Music and Audio Analysis | [Albin Correya](https://albincorreya.github.io/) | | | https://github.com/MTG/essentia.js |
 | [openFrameworks](https://googledrive.com/host/0B1umgNr4X9vMb2V3UUJXSEZFc28/example_custom_egl.html) | openFrameworks ported via Emscripten |  |  |  |  |
 | [Vim.js](http://coolwanglu.github.io/vim.js/web/vim.html) | Vi IMproved |  |  |  |  |
 | [GnuPG](http://manuels.github.io/unix-toolbox.js-gnupg/) | The GNU Privacy Guard suite |  |  |  |  |
