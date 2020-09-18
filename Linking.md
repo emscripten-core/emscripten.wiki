@@ -1,6 +1,6 @@
 Emscripten supports linking object files - containing LLVM bitcode - statically. This lets most build systems work with Emscripten with little or no changes (see [Building Projects](http://kripken.github.io/emscripten-site/docs/compiling/Building-Projects.html)).
 
-In addition, Emscripten as of `1.32.2` has support for **dynamic** linking of JavaScript modules. This reduces throughput a little, so for best performance you should avoid it. However, the slowdown should be small, and can be reduced with proper design of the modules, see below for details.
+In addition, Emscripten as of `1.32.2` has support for **dynamic** linking of WebAssembly modules. This reduces throughput a little, so for best performance you should avoid it. However, the slowdown should be small, and can be reduced with proper design of the modules, see below for details.
 
 # Background
 
@@ -16,7 +16,7 @@ In Emscripten's case, code is typically going to run on the web. That means the 
 
 For that reason, Emscripten automatically handles system libraries for you, and automatically does dead code elimination etc. in order to do the best possible job it can at getting them small.
 
-An additional factor here is that Emscripten has "js libraries" - system libraries written in JavaScript. Such system libraries are the way we access APIs on the web. It's also a convenient way for people to connect compiled code and handwritten code on the same page. Thus, Emscripten has two types of system libraries: containing LLVM bitcode, and containing JavaScript, unlike native platforms. This is another reason for Emscripten to handle system libraries in a special way, and in particular, in a way that lets it strip out as much of those js libraries as it can, leaving only what is actually used, and again, that works best in the context of statically linking a standalone app with no external dependencies.
+An additional factor here is that Emscripten has "js libraries" - system libraries written in JavaScript. Such system libraries are the way we access APIs on the web. It's also a convenient way for people to connect compiled code and handwritten code on the same page. This is another reason for Emscripten to handle system libraries in a special way, and in particular, in a way that lets it strip out as much of those js libraries as it can, leaving only what is actually used, and again, that works best in the context of statically linking a standalone app with no external dependencies.
 
 # Overview of Dynamic Linking
 
@@ -27,7 +27,7 @@ System libraries do utilize some more advanced linking features that include suc
 1. **Main modules**, which have system libraries linked in.
 2. **Side modules**, which do not have system libraries linked in.
 
-A project should contain **exactly one** main module. It can then be linked at runtime to multiple side modules. This model also makes other things simplier, like only the singleton main module has the general JavaScript enviroment setup code to connect to the web page and so forth; side modules contain just the pure compiled LLVM bitcode and nothing more.
+A project should contain **exactly one** main module. It can then be linked at runtime to multiple side modules. This model also makes other things simpler, like only the singleton main module has the general JavaScript environment setup code to connect to the web page and so forth; side modules contain just the pure compiled WebAssembly and nothing more.
 
 The one tricky aspect to this design is that a side module might need a system library that the main doesn't know about. See the section on system libraries, below, for how to handle that.
 
@@ -41,7 +41,7 @@ If you want to jump to see running code, you can look in the test suite. There a
 
 ## General Dynamic Linking
 
- * Build one part of your code as the main module, using `-s MAIN_MODULE=1`. (You hopefully don't need to, but may be required to do something for system libraries here, see later below.)
+ * Build one part of your code as the main module, using `-s MAIN_MODULE=1`.
  * Build other parts of your code as side modules, using `-s SIDE_MODULE=1`.
 
 Important: since 1.38.16 you need to set `-s EXPORT_ALL=1` (for SIDE_MODULEs, as well as the MAIN_MODULE if it exposes functions to the modules). Alternatively, use `-s EXPORTED_FUNCTIONS` to declare the exported functions.  Without either of them, modules are useless.
@@ -78,9 +78,7 @@ That is the default behavior since it is the least surprising. But it is also po
 
 Native linkers generally only run code when all symbols are resolved. Emscripten's dynamic linker hooks up symbols to unresolved references to those symbols **dynamically**. As a result, we don't check if any symbols remain unresolved, and code can start to run even if there are. It will run successfully if they are not called in practice. If they are, you will get a runtime error. What went wrong should be clear from the stack trace (in an unminified build); building with `-s ASSERTIONS=1` can help some more.
 
-## WebAssembly support
-
-Dynamic linking is supported in WASM with the following caveats:
+## Limitations
 
  * Chromium does not support compiling >4kB WASM on the main thread, and that includes side modules; you can use `--use-preload-plugins` (in `emcc` or `file_packager.py`) to make Emscripten compile them on startup [[doc]](https://emscripten.org/docs/porting/files/packaging_files.html#preloading-files) [[discuss]](https://groups.google.com/forum/#!topic/emscripten-discuss/cE3hUV3fDSw).
  * See also [[WebAssembly-Standalone]] for mode on side modules in this context.
