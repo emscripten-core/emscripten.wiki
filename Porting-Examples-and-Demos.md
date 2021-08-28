@@ -101,7 +101,7 @@
 | [Dao](http://daovm.net/demo.html) | Port of the [Dao](http://daovm.net/) language |  |  |  |  |
 | [mruby](http://joshnuss.github.io/mruby-web-irb/) | Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language |  |  |  |  |
 |[Python, Ruby, Lua](http://repl.it)|The popular dynamic languages Python, Ruby and Lua, compiled to JavaScript ([Older Python demo](http://syntensity.com/static/python.html) ) |  |  |  |  |
-| [Perl](http://themucker.github.io/plu/) | Port of (micro)perl-5.16.3 |  |  |  |  |
+| [Perl](https://webperl.zero-g.net/) | Port of (micro)perl-5.30.x |  |  |  |  |
 | [pypy.js](http://pypyjs.org/) | JIT Python Interpretor |[Ryan Kelly](https://www.rfk.id.au/blog/entry/pypy-js-first-steps/) | [github](https://github.com/pypyjs/pypyjs) | [Homepage](http://pypyjs.org/) |
 | [JavaScript](https://mbbill.github.io/JSC.js/) | The JavaScript engine of WebKit | mbbill |  |  |  |
 | [Nix](https://github.com/nixos/nix/) | Nix in javascript for teaching programming in the Nix language | qknight |  | https://nixcloud.io/tour | https://lastlog.de/blog/posts/tour_of_nix.html |
