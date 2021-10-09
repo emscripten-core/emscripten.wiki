@@ -89,6 +89,7 @@
 
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
+| [Blazor](https://blazor.net) | Client web UI framework based on .NET and WebAssembly |  |  |  |  |
 | [pepper.js](http://trypepperjs.appspot.com/examples.html) | Ports of miscellaneous PNaCl apps (earth, voronoi, bullet, etc.) |  |  |  |  |
 | [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) | Ports of various Qt demos |  |  |  |  |
 
@@ -97,6 +98,7 @@
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | [C/C++](http://kripken.github.io/clangor/demo.html) | Clang and LLVM |  |  |  |  |
+| [C#/F#/VB](https://github.com/dotnet/runtime/tree/main/src/mono/wasm) | .NET execution runtime for WebAssembly |  |  |  |  |
 | [Lua](http://daurnimator.github.io/lua.vm.js/repl.html) | The Lua VM, ported in [lua.vm.js](https://github.com/kripken/lua.vm.js) |  |  |  |  |
 | [Dao](http://daovm.net/demo.html) | Port of the [Dao](http://daovm.net/) language |  |  |  |  |
 | [mruby](http://joshnuss.github.io/mruby-web-irb/) | Port of [mruby](https://github.com/mruby/mruby), a lightweight implementation of the Ruby language |  |  |  |  |
