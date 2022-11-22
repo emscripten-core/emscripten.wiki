@@ -93,6 +93,7 @@
 | [Blazor](https://blazor.net) | Client web UI framework based on .NET and WebAssembly |  |  |  |  |
 | [pepper.js](http://trypepperjs.appspot.com/examples.html) | Ports of miscellaneous PNaCl apps (earth, voronoi, bullet, etc.) |  |  |  |  |
 | [Qt](http://vps2.etotheipiplusone.com:30176/redmine/projects/emscripten-qt/wiki/Demos) | Ports of various Qt demos |  |  |  |  |
+| [Clarity](https://github.com/gpropf/clarity) | Clarity Web Framework |  |  |  |  |
 
 ### Programming Languages
 
