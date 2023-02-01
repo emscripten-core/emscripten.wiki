@@ -24,10 +24,10 @@ The state of Wasm is serialized in Wasm.Memory, which is an ArrayBuffer, which i
 And the state of JS can also be obtained. Since only limited modules such as GL, MemFS, and requestAnimationFrame are used by Unity, we can insert our own js code into these modules to obtain the state in js and serialize it into the snapshot.
 
 
+At present, this solution has been tested online on our Unity (web) game, which can prove that this idea is completely feasible. In the future, we will continue to improve this document to see if it can also be effective for other Wasm applications that are not Unity games.
+
+
 ## discuss
 
-You can discuss it directly here:
-
-https://groups.google.com/g/emscripten-discuss/c/--50-_ylmYU/
-
+You can discuss it directly in Google Group
 You can also contact me directly: danxionglei@gmail.com or WeChat account: ldx_me
