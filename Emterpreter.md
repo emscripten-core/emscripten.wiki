@@ -1,3 +1,5 @@
+**WARNING: The Emterpreter was removed in emscripten 1.39.17. For details, see [the changelog](https://github.com/emscripten-core/emscripten/blob/main/ChangeLog.md#13917-06052020).**
+
 The **Emterpreter** is an option that compiles asm.js output from Emscripten into a binary bytecode. It also generates an interpreter ("Emscripten interpreter", hence *Emterpreter*) capable of executing that bytecode. This lets you compile your project, or parts of your project, into bytecode that will be interpreted, as opposed to asm.js that will be executed directly by the JavaScript engine.
 
 Why does this option exist? To provide an alternative in situations where normal direct execution by the JavaScript engine has issues. The two main motivations are
