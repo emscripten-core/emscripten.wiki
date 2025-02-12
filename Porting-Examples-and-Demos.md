@@ -1,6 +1,7 @@
 - [Games and Game Engines](#games-and-game-engines)
 - [Graphics](#graphics)
 - [Emulators](#emulators)
+- [Databases](#databases)
 - [Application Frameworks](#application-frameworks)
 - [Programming Languages](#programming-languages)
 - [Tutorials](#tutorials)
@@ -86,6 +87,10 @@
 |[em-dosbox](https://github.com/dreamlayers/em-dosbox)|An Emscripten port of DOSBox||29-May-2019||[Github](https://github.com/dreamlayers/em-dosbox)|
 |[js-dos](https://js-dos.com)|The simpliest API to run DOS games in browser.|caiiiycuk|||[Github](https://github.com/caiiiycuk/js-dos)|
 
+### Databases
+| Name | Description | Author | Submitted | Link | Source |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| [PGlite](https://pglite.dev) | Embeddable Postgres - Run a full Postgres database locally in WASM with reactivity and live sync. | [Electric DB](https://electric-sql.com) | | https://pglite.dev | [Github](https://github.com/electric-sql/pglite) |
 
 ### Application Frameworks
 
