@@ -90,7 +90,7 @@
 ### Databases
 | Name | Description | Author | Submitted | Link | Source |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| [PGlite](https://pglite.dev) | Embeddable Postgres - Run a full Postgres database locally in WASM with reactivity and live sync. | [Electric DB](https://electric-sql.com) | | https://pglite.dev | [Github](https://github.com/electric-sql/pglite) |
+| [PGlite](https://pglite.dev) | Embeddable Postgres - Run a full Postgres database locally in WASM with reactivity and live sync. | [ElectricSQL](https://electric-sql.com) | | https://pglite.dev | [Github](https://github.com/electric-sql/pglite) |
 
 ### Application Frameworks
 
