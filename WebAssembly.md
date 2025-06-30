@@ -1,1 +1,0 @@
-This page has been migrated to the main site: [http://kripken.github.io/emscripten-site/docs/compiling/WebAssembly.html](http://kripken.github.io/emscripten-site/docs/compiling/WebAssembly.html).
