@@ -55,6 +55,7 @@
 | [Stockfish.wasm](https://github.com/niklasf/stockfish.wasm) | WebAssembly port of the strong chess engine Stockfish | | 29-May-2019 | [Live demo](https://lichess.org/analysis) | [Github](https://github.com/niklasf/stockfish.wasm) | ok 2019.05.30 |
 | [Pyramid Solitaire Ancient Egypt](https://www.solitaireparadise.com/games_list/pyramid_solitaire_ancient_egypt.html) | Web version of Pyramid Solitaire Ancient Egypt which was previously only available as app | | | | | |
 | [RaZ](https://github.com/Razakhel/RaZ) | Modern & multiplatform C++ game engine | [Razakhel](https://github.com/Razakhel) | 2022 Nov. 23 | [Online demo - Rendering](https://razakhel.github.io/RaZ/demo/)<br/>[Online demo - Atmospheric simulation](https://razakhel.github.io/Atmos/demo/)<br/>[Online demo - Terrain generation](https://razakhel.github.io/Midgard/demo/) | https://github.com/Razakhel/RaZ | |
+| [Crown](https://www.crownengine.org) | A complete and cross-platform game engine designed for flexibility, performance and fast-iterations. | | 2025 Oct. 16 | [Online Demos](https://crownengine.org/play) | [GitHub repo](https://github.com/crownengine/crown) | |
 
 ### Graphics
 
